@@ -9,3 +9,5 @@ out/
 .DS_Store
 .idea/
 .vscode/
+backend/config/local.yaml
+backend/config/*.local.yaml

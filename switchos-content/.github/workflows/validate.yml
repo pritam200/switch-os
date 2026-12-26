@@ -25,7 +25,7 @@ jobs:
           distribution: temurin
           java-version: '25'
           cache: maven
-          cache-dependency-path: switchos-app/api/pom.xml
+          cache-dependency-path: switchos-app/backend/pom.xml
       - name: Validate content
-        working-directory: switchos-app/api
+        working-directory: switchos-app/backend
         run: mvn -B -q compile exec:java -Dexec.args="validate ${{ github.workspace }}/switchos-content"

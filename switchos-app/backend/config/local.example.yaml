@@ -1,0 +1,83 @@
+# SwitchOS configuration file.
+#
+# Copy this file to config/local.yaml (same folder) and fill it in:
+#   cp config/local.example.yaml config/local.yaml
+# config/local.yaml is ignored by git. Never commit real keys.
+# To use a file somewhere else, set SWITCHOS_CONFIG_FILE=/path/to/file.yaml
+# Anything left out falls back to the defaults in src/main/resources/application.yaml.
+
+switchos:
+  # The address people open in the browser. Locally: http://localhost:3000.
+  # With ngrok or Cloudflare Tunnel: the https address it prints, for example https://abcd-1234.ngrok-free.app
+  # Google sign-in redirects and payment return links are built from this.
+  web-base-url: http://localhost:3000
+
+  auth:
+    # Any long random string. Generate one with: openssl rand -hex 32
+    code-pepper: change-me-to-a-long-random-string
+    # How sign-in codes are delivered:
+    #   log  = printed in the API console (local only)
+    #   smtp = emailed using the spring.mail settings below
+    #   none = email sign-in switched off
+    code-sender: log
+
+  # Sender shown on sign-in and reminder emails. Must be an address your SMTP provider lets you send from.
+  mail:
+    from: no-reply@example.com
+    from-name: SwitchOS
+
+  razorpay:
+    # Razorpay Dashboard > Account & Settings > API Keys (use Test Mode keys while testing)
+    key-id: ""
+    key-secret: ""
+    # Razorpay Dashboard > Webhooks. URL: <web-base-url>/api/v1/webhooks/razorpay
+    # Events: subscription.activated, subscription.charged, subscription.pending,
+    # subscription.halted, subscription.cancelled, subscription.completed, subscription.resumed
+    webhook-secret: ""
+    # Razorpay Dashboard > Subscriptions > Plans
+    monthly-plan-id: ""
+    annual-plan-id: ""
+
+  worker:
+    # true runs the 07:00 IST reminder emails and the 02:00 IST plan roll-forward on this instance
+    enabled: false
+
+spring:
+  # Email (SMTP). Uncomment this block and set switchos.auth.code-sender: smtp to email sign-in codes.
+  # Gmail:  host smtp.gmail.com, port 587, username = your Gmail address,
+  #         password = a 16-letter App Password (Google Account > Security > 2-Step Verification > App passwords)
+  # Brevo:  host smtp-relay.brevo.com, port 587, username/password from Brevo > SMTP & API
+  # Amazon SES (Mumbai): host email-smtp.ap-south-1.amazonaws.com, port 587, SES SMTP credentials
+  # Resend: host smtp.resend.com, port 587, username resend, password = your API key
+  # mail:
+    # host: smtp.gmail.com
+    # port: 587
+    # username: you@gmail.com
+    # password: your-app-password
+    # properties:
+      # mail.smtp.auth: true
+      # mail.smtp.starttls.enable: true
+      # mail.smtp.connectiontimeout: 10000
+      # mail.smtp.timeout: 10000
+      # mail.smtp.writetimeout: 10000
+
+  # Google sign-in. Uncomment this block to show the "Continue with Google" button.
+  # Google Cloud Console > APIs & Services > Credentials > Create OAuth client ID > Web application
+  #   Authorized JavaScript origins: <web-base-url>
+  #   Authorized redirect URIs:      <web-base-url>/login/oauth2/code/google
+  # security:
+    # oauth2:
+      # client:
+        # registration:
+          # google:
+            # client-id: your-client-id.apps.googleusercontent.com
+            # client-secret: your-client-secret
+            # scope: openid,email,profile
+            # redirect-uri: "${switchos.web-base-url}/login/oauth2/code/{registrationId}"
+
+
+  # Database. Ignored by the local dev launcher, which starts its own temporary PostgreSQL.
+  # datasource:
+  #   url: jdbc:postgresql://localhost:5432/switchos
+  #   username: switchos
+  #   password: ""

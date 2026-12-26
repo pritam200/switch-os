@@ -26,7 +26,7 @@ Track `status` is one of `draft`, `early_access`, `complete`, `coming_soon`. Cur
 Needs a checkout of `switchos-app` next to this repo:
 
 ```bash
-../switchos-app/api/build.sh -q compile exec:java -Dexec.args="validate $(pwd)"
+../switchos-app/backend/build.sh -q compile exec:java -Dexec.args="validate $(pwd)"
 ```
 
 ## Current state
