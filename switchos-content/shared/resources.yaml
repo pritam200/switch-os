@@ -172,3 +172,1803 @@ resources:
     language: en
     free: false
     verified: true
+  - id: ops-helsinki-devops-with-kubernetes-2026
+    title: "University of Helsinki: DevOps with Kubernetes (2026 edition)"
+    url: https://courses.mooc.fi/org/uh-cs/courses/devops-with-kubernetes-2026
+    provider: "University of Helsinki"
+    type: course
+    language: en
+    free: true
+    recorded_year: 2026
+    verified: true
+  - id: ops-helsinki-devops-with-docker
+    title: "University of Helsinki: DevOps with Docker"
+    url: https://devopswithdocker.com/
+    provider: "University of Helsinki"
+    type: course
+    language: en
+    free: true
+    recorded_year: 2024
+    verified: false
+  - id: ops-google-sre-book
+    title: "Google SRE Book (free online)"
+    url: https://sre.google/sre-book/table-of-contents/
+    provider: "Google"
+    type: book
+    language: en
+    free: true
+    verified: true
+  - id: ops-sre-workbook-implementing-slos
+    title: "SRE Workbook: Implementing SLOs"
+    url: https://sre.google/workbook/implementing-slos/
+    provider: "Google"
+    type: book
+    language: en
+    free: true
+    verified: true
+  - id: ops-sre-workbook-alerting-on-slos
+    title: "SRE Workbook: Alerting on SLOs"
+    url: https://sre.google/workbook/alerting-on-slos/
+    provider: "Google"
+    type: book
+    language: en
+    free: true
+    verified: true
+  - id: ops-kubernetes-tutorials
+    title: "Kubernetes docs: Tutorials"
+    url: https://kubernetes.io/docs/tutorials/
+    provider: "Kubernetes"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: ops-terraform-aws-get-started
+    title: "HashiCorp: Terraform AWS Get Started tutorials"
+    url: https://developer.hashicorp.com/terraform/tutorials/aws-get-started
+    provider: "HashiCorp"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: ops-terraform-associate-004-study
+    title: "HashiCorp: Terraform Associate (004) study path"
+    url: https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004
+    provider: "HashiCorp"
+    type: docs
+    language: en
+    free: true
+    version_tag: terraform-associate-004
+    verified: true
+  - id: ops-prometheus-first-steps
+    title: "Prometheus: First steps"
+    url: https://prometheus.io/docs/introduction/first_steps/
+    provider: "Prometheus"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: ops-grafana-prometheus-get-started
+    title: "Grafana docs: Get started with Grafana and Prometheus"
+    url: https://grafana.com/docs/grafana/latest/fundamentals/getting-started/first-dashboards/get-started-grafana-prometheus/
+    provider: "Grafana Labs"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: ops-grafana-play
+    title: "Grafana Play (public demo dashboards, no login)"
+    url: https://play.grafana.org/
+    provider: "Grafana Labs"
+    type: lab
+    language: en
+    free: true
+    verified: false
+  - id: ops-grafana-opentelemetry-demo
+    title: "grafana/opentelemetry-demo"
+    url: https://github.com/grafana/opentelemetry-demo
+    provider: "Grafana Labs"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: ops-grafana-otel-lgtm
+    title: "Grafana blog: otel-lgtm, an OpenTelemetry backend in one Docker image"
+    url: https://grafana.com/blog/2024/03/13/an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm/
+    provider: "Grafana Labs"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: ops-pagerduty-incident-response
+    title: "PagerDuty Incident Response documentation"
+    url: https://response.pagerduty.com
+    provider: "PagerDuty"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: ops-pagerduty-incident-response-training
+    title: "PagerDuty: Incident Response training course"
+    url: https://response.pagerduty.com/training/courses/incident_response/
+    provider: "PagerDuty"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: ops-pro-git
+    title: "Pro Git (2nd edition, free online)"
+    url: https://git-scm.com/book/en/v2
+    provider: "git-scm.com"
+    type: book
+    language: en
+    free: true
+    verified: true
+  - id: ops-learn-git-branching
+    title: "Learn Git Branching (interactive; repo links the live site)"
+    url: https://github.com/pcottle/learnGitBranching
+    provider: "Peter Cottle"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: ops-brendan-gregg-use-method
+    title: "Brendan Gregg: The USE Method"
+    url: https://brendangregg.com/usemethod.html
+    provider: "Brendan Gregg"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: ops-linux-upskill-challenge
+    title: "Linux Upskill Challenge (20 days of server administration)"
+    url: https://linuxupskillchallenge.org/
+    provider: "Linux Upskill Challenge"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: ops-wizardzines-networking
+    title: "Julia Evans: Networking! ACK! (zine)"
+    url: https://wizardzines.com/zines/networking/
+    provider: "Wizard Zines"
+    type: book
+    language: en
+    free: false
+    verified: true
+  - id: ops-mess-with-dns
+    title: "Julia Evans: Mess With DNS"
+    url: https://jvns.ca/blog/2021/12/15/mess-with-dns/
+    provider: "Julia Evans"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: ops-aws-skill-builder
+    title: "AWS Skill Builder free digital training (incl. Cloud Practitioner Essentials)"
+    url: https://aws.amazon.com/training/digital/
+    provider: "AWS"
+    type: course
+    language: en
+    free: true
+    recorded_year: 2026
+    verified: true
+  - id: ops-aws-free-tier-terms
+    title: "AWS Free Tier terms (credit-based Free plan)"
+    url: https://aws.amazon.com/free/terms
+    provider: "AWS"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: ops-aws-saa-certification
+    title: "AWS Certified Solutions Architect - Associate (SAA-C03)"
+    url: https://aws.amazon.com/certification/certified-solutions-architect-associate/
+    provider: "AWS"
+    type: docs
+    language: en
+    free: true
+    version_tag: saa-c03
+    verified: true
+  - id: ops-roadmap-devops
+    title: "roadmap.sh: DevOps roadmap"
+    url: https://roadmap.sh/devops
+    provider: "roadmap.sh"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: ops-roadmap-devops-projects
+    title: "roadmap.sh: DevOps projects"
+    url: https://roadmap.sh/devops/projects
+    provider: "roadmap.sh"
+    type: problem_set
+    language: en
+    free: true
+    verified: true
+  - id: ops-kubernetes-the-hard-way
+    title: "Kubernetes The Hard Way"
+    url: https://github.com/kelseyhightower/kubernetes-the-hard-way
+    provider: "Kelsey Hightower"
+    type: repo
+    language: en
+    free: true
+    version_tag: k8s-1.32
+    verified: true
+  - id: ops-devops-exercises
+    title: "devops-exercises (self-quiz Q&A)"
+    url: https://github.com/bregman-arie/devops-exercises
+    provider: "Arie Bregman"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: ops-veeramalla-devops-zero-to-hero
+    title: "Abhishek Veeramalla: DevOps Zero to Hero"
+    url: https://www.youtube.com/playlist?list=PLdpzxOOAlwvIKMhk8WhzN1pYoJ1YU8Csa
+    provider: "Abhishek Veeramalla"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2023
+    verified: true
+  - id: ops-veeramalla-python-for-devops
+    title: "Abhishek Veeramalla: Python for DevOps"
+    url: https://github.com/iam-veeramalla/python-for-devops
+    provider: "Abhishek Veeramalla"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: ops-fcc-devops-prerequisites
+    title: "freeCodeCamp: DevOps Prerequisites Course"
+    url: https://www.freecodecamp.org/news/devops-prerequisites-course/
+    provider: "freeCodeCamp"
+    type: video
+    language: en
+    free: true
+    recorded_year: 2020
+    verified: true
+  - id: ops-fcc-docker-kubernetes
+    title: "freeCodeCamp: Docker and Kubernetes course"
+    url: https://www.freecodecamp.org/news/course-on-docker-and-kubernetes/
+    provider: "freeCodeCamp"
+    type: video
+    language: en
+    free: true
+    recorded_year: 2020
+    verified: true
+  - id: ops-devops-directive-terraform
+    title: "DevOps Directive: Complete Terraform Course"
+    url: https://youtu.be/7xngnjfIlK4
+    provider: "DevOps Directive"
+    type: video
+    language: en
+    free: true
+    recorded_year: 2022
+    verified: true
+  - id: ops-devops-directive-terraform-repo
+    title: "DevOps Directive: Terraform course repo"
+    url: https://github.com/sidpalas/devops-directive-terraform-course
+    provider: "DevOps Directive"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: ops-geerling-ansible-101
+    title: "Jeff Geerling: Ansible 101 series"
+    url: https://www.jeffgeerling.com/blog/2020/ansible-101-jeff-geerling-youtube-streaming-series/
+    provider: "Jeff Geerling"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2020
+    verified: true
+  - id: ops-kodekloud-free-courses
+    title: "KodeKloud free courses, labs and challenges"
+    url: https://kodekloud.com/free-courses
+    provider: "KodeKloud"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: ops-killercoda
+    title: "Killercoda interactive scenarios"
+    url: https://killercoda.com/
+    provider: "Killercoda"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: ops-iximiuz-labs
+    title: "iximiuz Labs (Linux, containers, networking)"
+    url: https://labs.iximiuz.com
+    provider: "iximiuz Labs"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: ops-sadservers
+    title: "SadServers: fix broken Linux servers"
+    url: https://sadservers.com
+    provider: "SadServers"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: ops-sadservers-realistic-interviews
+    title: "SadServers: realistic interview scenarios"
+    url: https://sadservers.com/tag/realistic-interviews
+    provider: "SadServers"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: ops-mumshad-cka-udemy
+    title: "Mumshad Mannambeth: CKA with practice tests"
+    url: https://www.udemy.com/course/certified-kubernetes-administrator-cka-with-practice-tests/
+    provider: "Udemy"
+    type: course
+    language: en
+    free: false
+    recorded_year: 2025
+    verified: true
+  - id: ops-maarek-saa-c03-udemy
+    title: "Stephane Maarek: AWS Certified Solutions Architect Associate SAA-C03"
+    url: https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03/
+    provider: "Udemy"
+    type: course
+    language: en
+    free: false
+    recorded_year: 2022
+    version_tag: saa-c03
+    verified: true
+  - id: ops-cka-certification
+    title: "Linux Foundation: Certified Kubernetes Administrator (CKA)"
+    url: https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/
+    provider: "Linux Foundation"
+    type: docs
+    language: en
+    free: true
+    version_tag: cka-2025
+    verified: true
+  - id: ops-cka-program-changes
+    title: "Linux Foundation: CKA program changes (Feb 2025)"
+    url: https://training.linuxfoundation.org/certified-kubernetes-administrator-cka-program-changes/
+    provider: "Linux Foundation"
+    type: docs
+    language: en
+    free: true
+    version_tag: cka-2025
+    verified: true
+  - id: ops-trainwithshubham-90daysofdevops
+    title: "TrainWithShubham: 90DaysOfDevOps"
+    url: https://github.com/TrainWithShubham/90DaysOfDevOps
+    provider: "TrainWithShubham"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: ops-michaelcade-90daysofdevops
+    title: "Michael Cade: 90DaysOfDevOps"
+    url: https://github.com/MichaelCade/90DaysOfDevOps
+    provider: "Michael Cade"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: fr-striver-a2z-sheet
+    title: "Striver A2Z DSA Sheet"
+    url: https://takeuforward.org/dsa/strivers-a2z-sheet-learn-dsa-a-to-z
+    provider: "takeUforward"
+    type: problem_set
+    language: en
+    free: true
+    verified: true
+  - id: fr-striver-sde-sheet
+    title: "Striver SDE Sheet"
+    url: https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems/
+    provider: "takeUforward"
+    type: problem_set
+    language: en
+    free: true
+    verified: false
+  - id: fr-neetcode-roadmap
+    title: "NeetCode roadmap (pattern-wise problems with free video solutions)"
+    url: https://neetcode.io/roadmap
+    provider: "NeetCode"
+    type: problem_set
+    language: en
+    free: true
+    verified: true
+  - id: fr-leetcode-top-interview-150
+    title: "LeetCode Top Interview 150"
+    url: https://leetcode.com/studyplan/top-interview-150/
+    provider: "LeetCode"
+    type: problem_set
+    language: en
+    free: true
+    verified: true
+  - id: fr-leetcode-top-sql-50
+    title: "LeetCode Top SQL 50"
+    url: https://leetcode.com/studyplan/top-sql-50/
+    provider: "LeetCode"
+    type: problem_set
+    language: en
+    free: true
+    verified: false
+  - id: fr-striver-arrays-playlist
+    title: "Striver: Arrays playlist, basics to advanced"
+    url: https://www.youtube.com/playlist?list=PLgUwDviBIf0rENwdL0nEH0uGom9no0nyB
+    provider: "takeUforward (Striver)"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2023
+    verified: true
+  - id: fr-striver-binary-search-playlist
+    title: "Striver: Binary Search, beginner to advanced"
+    url: https://www.youtube.com/playlist?list=PLgUwDviBIf0pMFMWuuvDNMAkoQFi-h0ZF
+    provider: "takeUforward (Striver)"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2023
+    verified: true
+  - id: fr-striver-linked-list-playlist
+    title: "Striver: Linked List, beginner to advanced"
+    url: https://www.youtube.com/playlist?list=PLgUwDviBIf0rAuz8tVcM0AymmhTRsfaLU
+    provider: "takeUforward (Striver)"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2023
+    verified: true
+  - id: fr-striver-recursion-playlist
+    title: "Striver: Recursion and Backtracking series"
+    url: https://www.youtube.com/playlist?list=PLgUwDviBIf0rGlzIn_7rsaR2FQ5e6ZOL9
+    provider: "takeUforward (Striver)"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2021
+    verified: true
+  - id: fr-striver-stack-queue-playlist
+    title: "Striver: Stack and Queue playlist (language independent)"
+    url: https://www.youtube.com/playlist?list=PLgUwDviBIf0pOd5zvVVSzgpo6BaCpHT9c
+    provider: "takeUforward (Striver)"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2024
+    verified: true
+  - id: fr-striver-two-pointer-sliding-window-playlist
+    title: "Striver: Two Pointer and Sliding Window playlist"
+    url: https://www.youtube.com/playlist?list=PLgUwDviBIf0q7vrFA_HEWcqRqMpCXzYAL
+    provider: "takeUforward (Striver)"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2024
+    verified: true
+  - id: fr-striver-tree-series
+    title: "Striver: Tree series"
+    url: https://www.youtube.com/playlist?list=PLkjdNRgDmcc0Pom5erUBU4ZayeU9AyRRu
+    provider: "takeUforward (Striver)"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2021
+    verified: true
+  - id: fr-striver-graph-series
+    title: "Striver: Graph series"
+    url: https://www.youtube.com/playlist?list=PLgUwDviBIf0oE3gA41TKO2H5bHpPd7fzn
+    provider: "takeUforward (Striver)"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2022
+    verified: true
+  - id: fr-striver-dp-playlist
+    title: "Striver: Dynamic Programming playlist"
+    url: https://www.youtube.com/playlist?list=PLgUwDviBIf0qUlt5H_kiKYaNSqJ81PMMY
+    provider: "takeUforward (Striver)"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2022
+    verified: true
+  - id: fr-aditya-verma-dp-playlist
+    title: "Aditya Verma: Dynamic Programming playlist"
+    url: https://www.youtube.com/playlist?list=PL_z_8CaSLPWekqhdCPmFohncHwz8TY2Go
+    provider: "Aditya Verma"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2020
+    verified: true
+  - id: fr-aditya-verma-recursion-playlist
+    title: "Aditya Verma: Recursion playlist"
+    url: https://www.youtube.com/playlist?list=PL_z_8CaSLPWeT1ffjiImo0sYTcnLzo-wY
+    provider: "Aditya Verma"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2020
+    verified: true
+  - id: fr-aditya-verma-sliding-window-playlist
+    title: "Aditya Verma: Sliding Window playlist"
+    url: https://www.youtube.com/playlist?list=PL_z_8CaSLPWeM8BDJmIYDaoQ5zuwyxnfj
+    provider: "Aditya Verma"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2020
+    verified: true
+  - id: fr-aditya-verma-binary-search-playlist
+    title: "Aditya Verma: Binary Search playlist"
+    url: https://www.youtube.com/playlist?list=PL_z_8CaSLPWeYfhtuKHj-9MpYb6XQJ_f2
+    provider: "Aditya Verma"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2020
+    verified: true
+  - id: fr-aditya-verma-stack-playlist
+    title: "Aditya Verma: Stack playlist"
+    url: https://www.youtube.com/playlist?list=PL_z_8CaSLPWdeOezg68SKkeLN4-T_jNHd
+    provider: "Aditya Verma"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2020
+    verified: true
+  - id: fr-aditya-verma-heap-playlist
+    title: "Aditya Verma: Heap playlist"
+    url: https://www.youtube.com/playlist?list=PL_z_8CaSLPWdtY9W22VjnPxG30CXNZpI9
+    provider: "Aditya Verma"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2020
+    verified: true
+  - id: fr-abdul-bari-algorithms
+    title: "Abdul Bari: Algorithms"
+    url: https://www.youtube.com/playlist?list=PLDN4rrl48XKpZkf03iYFl-O29szjTrs_O
+    provider: "Abdul Bari"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2018
+    verified: true
+  - id: fr-kunal-java-dsa-course
+    title: "Kunal Kushwaha: Java + DSA + Interview Preparation course"
+    url: https://www.youtube.com/playlist?list=PL9gnSGHSqcnr_DxHsP7AW9ftq0AtAyYqJ
+    provider: "Kunal Kushwaha"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2021
+    verified: true
+  - id: fr-love-babbar-cpp-dsa-course
+    title: "Love Babbar (CodeHelp): Complete C++ Placement DSA course"
+    url: https://www.youtube.com/playlist?list=PLDzeHZWIZsTryvtXdMr6rPh4IDexB5NIA
+    provider: "CodeHelp by Babbar"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2022
+    verified: true
+  - id: fr-apna-college-java-dsa
+    title: "Apna College: Java and DSA in 30 days, course for placement"
+    url: https://www.youtube.com/playlist?list=PLfqMhTWNBTe3LtFWcvwpqTkUSlB32kJop
+    provider: "Apna College"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2024
+    verified: true
+  - id: fr-codewithharry-python
+    title: "CodeWithHarry: Python tutorials for absolute beginners (Hindi)"
+    url: https://www.youtube.com/playlist?list=PLu0W_9lII9agICnT8t4iYVSZ3eykIAOME
+    provider: "CodeWithHarry"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2023
+    verified: true
+  - id: fr-codewithharry-cpp
+    title: "CodeWithHarry: C++ tutorials (Hindi)"
+    url: https://www.youtube.com/playlist?list=PLu0W_9lII9agpFUAlPFe_VNSlXW5uE0YL
+    provider: "CodeWithHarry"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2019
+    verified: true
+  - id: fr-gate-smashers-os
+    title: "Gate Smashers: Operating System complete playlist"
+    url: https://www.youtube.com/playlist?list=PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p
+    provider: "Gate Smashers"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2019
+    verified: true
+  - id: fr-gate-smashers-dbms
+    title: "Gate Smashers: DBMS complete playlist"
+    url: https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y
+    provider: "Gate Smashers"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2018
+    verified: true
+  - id: fr-gate-smashers-cn
+    title: "Gate Smashers: Computer Networks complete playlist"
+    url: https://www.youtube.com/playlist?list=PLxCzCOWd7aiGFBD2-2joCpWOLUrDLvVV_
+    provider: "Gate Smashers"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2019
+    verified: true
+  - id: fr-neso-os
+    title: "Neso Academy: Operating System"
+    url: https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O
+    provider: "Neso Academy"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2019
+    verified: true
+  - id: fr-neso-dbms
+    title: "Neso Academy: Database Management Systems"
+    url: https://www.youtube.com/playlist?list=PLBlnK6fEyqRi_CUQ-FXxgzKQ1dwr_ZJWZ
+    provider: "Neso Academy"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2021
+    verified: true
+  - id: fr-neso-cn
+    title: "Neso Academy: Computer Networks"
+    url: https://www.youtube.com/playlist?list=PLBlnK6fEyqRgMCUAG0XRw78UA8qnv6jEx
+    provider: "Neso Academy"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2020
+    verified: true
+  - id: fr-nptel-pdsa-python
+    title: "NPTEL: Programming, Data Structures and Algorithms using Python"
+    url: https://nptel.ac.in/courses/106106145
+    provider: "NPTEL (IIT Madras)"
+    type: course
+    language: en
+    free: true
+    recorded_year: 2021
+    verified: true
+  - id: fr-cs50x-2026
+    title: "Harvard CS50x 2026"
+    url: https://cs50.harvard.edu/x/2026/
+    provider: "Harvard University"
+    type: course
+    language: en
+    free: true
+    recorded_year: 2026
+    verified: true
+  - id: fr-interviewbit-oops-questions
+    title: "InterviewBit: OOPs interview questions"
+    url: https://www.interviewbit.com/oops-interview-questions/
+    provider: "InterviewBit"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fr-indiabix-aptitude
+    title: "IndiaBix: Aptitude questions and answers"
+    url: https://www.indiabix.com/aptitude/questions-and-answers/
+    provider: "IndiaBix"
+    type: problem_set
+    language: en
+    free: true
+    verified: true
+  - id: fr-indiabix-home
+    title: "IndiaBix: logical reasoning and verbal ability sections"
+    url: https://www.indiabix.com/
+    provider: "IndiaBix"
+    type: problem_set
+    language: en
+    free: true
+    verified: false
+  - id: fr-prepinsta-tcs-nqt-syllabus
+    title: "PrepInsta: TCS NQT syllabus and pattern"
+    url: https://prepinsta.com/tcs-nqt/syllabus/
+    provider: "PrepInsta"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fr-prepinsta-interview-experiences
+    title: "PrepInsta: company-wise interview experiences"
+    url: https://prepinsta.com/interview-experiences/
+    provider: "PrepInsta"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fr-naukri-campus-interview-experiences
+    title: "Naukri Campus: company-wise interview experiences"
+    url: https://www.naukri.com/campus/career-guidance/interview-experiences/company-wise-experience
+    provider: "Naukri"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fr-gfg-interview-experiences
+    title: "GeeksforGeeks: interview experiences"
+    url: https://www.geeksforgeeks.org/category/interview-experiences/
+    provider: "GeeksforGeeks"
+    type: article
+    language: en
+    free: true
+    verified: false
+  - id: fr-tuf-plus
+    title: "takeUforward TUF+ (paid passes: DSA, core subjects + SQL, LLD + OOP, aptitude)"
+    url: https://takeuforward.org/pricing
+    provider: "takeUforward"
+    type: course
+    language: en
+    free: false
+    price_inr: 3399
+    recorded_year: 2026
+    verified: true
+  - id: fe-javascript-info-closure
+    title: "javascript.info: Variable scope, closure"
+    url: https://javascript.info/closure
+    provider: "javascript.info"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fe-javascript-info-object-methods
+    title: "javascript.info: Object methods, \"this\""
+    url: https://javascript.info/object-methods
+    provider: "javascript.info"
+    type: article
+    language: en
+    free: true
+    verified: false
+  - id: fe-javascript-info-bind
+    title: "javascript.info: Function binding"
+    url: https://javascript.info/bind
+    provider: "javascript.info"
+    type: article
+    language: en
+    free: true
+    verified: false
+  - id: fe-javascript-info-prototypes
+    title: "javascript.info: Prototypes, inheritance"
+    url: https://javascript.info/prototypes
+    provider: "javascript.info"
+    type: article
+    language: en
+    free: true
+    verified: false
+  - id: fe-javascript-info-event-loop
+    title: "javascript.info: Event loop, microtasks and macrotasks"
+    url: https://javascript.info/event-loop
+    provider: "javascript.info"
+    type: article
+    language: en
+    free: true
+    verified: false
+  - id: fe-javascript-info-async
+    title: "javascript.info: Promises, async/await"
+    url: https://javascript.info/async
+    provider: "javascript.info"
+    type: article
+    language: en
+    free: true
+    verified: false
+  - id: fe-javascript-info-decorators
+    title: "javascript.info: Decorators and forwarding, call/apply"
+    url: https://javascript.info/call-apply-decorators
+    provider: "javascript.info"
+    type: article
+    language: en
+    free: true
+    verified: false
+  - id: fe-javascript-info-modules
+    title: "javascript.info: Modules, introduction"
+    url: https://javascript.info/modules-intro
+    provider: "javascript.info"
+    type: article
+    language: en
+    free: true
+    verified: false
+  - id: fe-javascript-info-generators
+    title: "javascript.info: Generators"
+    url: https://javascript.info/generators
+    provider: "javascript.info"
+    type: article
+    language: en
+    free: true
+    verified: false
+  - id: fe-javascript-info-map-set
+    title: "javascript.info: Map and Set"
+    url: https://javascript.info/map-set
+    provider: "javascript.info"
+    type: article
+    language: en
+    free: true
+    verified: false
+  - id: fe-javascript-info-bubbling
+    title: "javascript.info: Bubbling and capturing"
+    url: https://javascript.info/bubbling-and-capturing
+    provider: "javascript.info"
+    type: article
+    language: en
+    free: true
+    verified: false
+  - id: fe-javascript-info-event-delegation
+    title: "javascript.info: Event delegation"
+    url: https://javascript.info/event-delegation
+    provider: "javascript.info"
+    type: article
+    language: en
+    free: true
+    verified: false
+  - id: fe-mdn-closures
+    title: "MDN: Closures"
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fe-mdn-prototype-chain
+    title: "MDN: Inheritance and the prototype chain"
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Inheritance_and_the_prototype_chain
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: false
+  - id: fe-mdn-promise-all
+    title: "MDN: Promise.all()"
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: false
+  - id: fe-mdn-web-storage
+    title: "MDN: Web Storage API"
+    url: https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: false
+  - id: fe-mdn-raf
+    title: "MDN: Window.requestAnimationFrame()"
+    url: https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: false
+  - id: fe-mdn-intersection-observer
+    title: "MDN: Intersection Observer API"
+    url: https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: false
+  - id: fe-mdn-http
+    title: "MDN: HTTP"
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: false
+  - id: fe-mdn-abortcontroller
+    title: "MDN: AbortController"
+    url: https://developer.mozilla.org/en-US/docs/Web/API/AbortController
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: false
+  - id: fe-mdn-cors
+    title: "MDN: Cross-Origin Resource Sharing (CORS)"
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: false
+  - id: fe-mdn-learn-html
+    title: "MDN Learn: Structuring content with HTML"
+    url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content
+    provider: "MDN"
+    type: course
+    language: en
+    free: true
+    recorded_year: 2025
+    verified: false
+  - id: fe-namaste-js-s1
+    title: "Namaste JavaScript, Season 1 (Akshay Saini)"
+    url: https://www.youtube.com/playlist?list=PLlasXeu85E9cQ32gLCvAvr9vNaUccPVNP
+    provider: "Akshay Saini (YouTube)"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2021
+    verified: false
+  - id: fe-namaste-js-s2
+    title: "Namaste JavaScript, Season 2 (Akshay Saini)"
+    url: https://www.youtube.com/playlist?list=PLlasXeu85E9eWOpw9jxHOQyGMRiBZ60aX
+    provider: "Akshay Saini (YouTube)"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2023
+    verified: false
+  - id: fe-chai-aur-javascript
+    title: "Chai aur Javascript (Hitesh Choudhary, Hindi)"
+    url: https://www.youtube.com/playlist?list=PLu71SKxNbfoBuX3f4EOACle2y-tRC5Q37
+    provider: "Chai aur Code (YouTube)"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2023
+    verified: false
+  - id: fe-chai-aur-react-repo
+    title: "Chai aur React: code repo for the Hindi React series"
+    url: https://github.com/hiteshchoudhary/chai-aur-react
+    provider: "Hitesh Choudhary"
+    type: repo
+    language: hi
+    free: true
+    version_tag: react-18
+    verified: true
+  - id: fe-wds-react-hooks
+    title: "Web Dev Simplified: React Hooks playlist"
+    url: https://www.youtube.com/playlist?list=PLZlA0Gpn_vH8EtggFGERCwMY5u5hOjf-h
+    provider: "Web Dev Simplified (YouTube)"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2020
+    verified: false
+  - id: fe-roadside-coder-fe-questions
+    title: "Roadside Coder: frontend interview questions repo"
+    url: https://github.com/piyush-eon/frontend-interview-questions
+    provider: "Roadside Coder"
+    type: repo
+    language: en
+    free: true
+    verified: false
+  - id: fe-gfe-js-questions
+    title: "GreatFrontEnd: JavaScript coding interview questions"
+    url: https://www.greatfrontend.com/questions/javascript-coding-interview-questions
+    provider: "GreatFrontEnd"
+    type: problem_set
+    language: en
+    free: true
+    verified: true
+  - id: fe-gfe-fsd-playbook
+    title: "GreatFrontEnd: Front End System Design Playbook"
+    url: https://greatfrontend.com/front-end-system-design-playbook
+    provider: "GreatFrontEnd"
+    type: book
+    language: en
+    free: true
+    verified: true
+  - id: fe-gfe-fsd-intro
+    title: "GreatFrontEnd FSD Playbook: introduction and framework"
+    url: https://greatfrontend.com/front-end-system-design-playbook/introduction
+    provider: "GreatFrontEnd"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fe-gfe-fsd-autocomplete
+    title: "GreatFrontEnd: Autocomplete system design"
+    url: https://www.greatfrontend.com/questions/system-design/autocomplete
+    provider: "GreatFrontEnd"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fe-gfe-fsd-news-feed
+    title: "GreatFrontEnd: News Feed (e.g. Facebook) system design"
+    url: https://www.greatfrontend.com/questions/system-design/news-feed-facebook
+    provider: "GreatFrontEnd"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fe-gfe-75
+    title: "GreatFrontEnd 75 study plan (Premium)"
+    url: https://www.greatfrontend.com/interviews/gfe75
+    provider: "GreatFrontEnd"
+    type: problem_set
+    language: en
+    free: false
+    verified: true
+  - id: fe-bfe-problems
+    title: "BFE.dev: frontend coding problems"
+    url: https://bigfrontend.dev/problem
+    provider: "BFE.dev"
+    type: problem_set
+    language: en
+    free: true
+    verified: true
+  - id: fe-leetcode-30-days-js
+    title: "LeetCode: 30 Days of JavaScript study plan"
+    url: https://leetcode.com/studyplan/30-days-of-javascript/
+    provider: "LeetCode"
+    type: problem_set
+    language: en
+    free: true
+    verified: true
+  - id: fe-interview-handbook
+    title: "Front End Interview Handbook"
+    url: https://github.com/yangshun/front-end-interview-handbook
+    provider: "GreatFrontEnd"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: fe-patterns-dev
+    title: "patterns.dev: design, rendering and performance patterns"
+    url: https://patterns.dev/
+    provider: "patterns.dev"
+    type: book
+    language: en
+    free: true
+    verified: true
+  - id: fe-roadmap-sh-react
+    title: "roadmap.sh: React roadmap (orientation only)"
+    url: https://roadmap.sh/react
+    provider: "roadmap.sh"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fe-namaste-dsa
+    title: "Namaste DSA (taught in JavaScript)"
+    url: https://namastedev.com/learn/namaste-dsa
+    provider: "NamasteDev"
+    type: course
+    language: en
+    free: false
+    recorded_year: 2024
+    verified: true
+  - id: fe-owasp-xss
+    title: "OWASP Cross Site Scripting Prevention Cheat Sheet"
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
+    provider: "OWASP"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fe-owasp-csrf
+    title: "OWASP Cross-Site Request Forgery Prevention Cheat Sheet"
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
+    provider: "OWASP"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fe-owasp-session-management
+    title: "OWASP Session Management Cheat Sheet"
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+    provider: "OWASP"
+    type: docs
+    language: en
+    free: true
+    verified: false
+  - id: fe-total-typescript-beginners
+    title: "Total TypeScript: Beginner's TypeScript tutorial"
+    url: https://totaltypescript.com/tutorials/beginners-typescript
+    provider: "Total TypeScript"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: fe-ts-handbook
+    title: "TypeScript Handbook"
+    url: https://www.typescriptlang.org/docs/handbook/
+    provider: "TypeScript"
+    type: docs
+    language: en
+    free: true
+    verified: false
+  - id: fe-type-challenges
+    title: "type-challenges"
+    url: https://github.com/type-challenges/type-challenges
+    provider: "type-challenges"
+    type: repo
+    language: en
+    free: true
+    verified: false
+  - id: fe-react-ts-cheatsheet
+    title: "React TypeScript Cheatsheet"
+    url: https://react-typescript-cheatsheet.netlify.app/
+    provider: "React TypeScript Cheatsheets"
+    type: docs
+    language: en
+    free: true
+    verified: false
+  - id: fe-web-dev-learn-css
+    title: "web.dev Learn CSS"
+    url: https://web.dev/learn/css
+    provider: "web.dev"
+    type: course
+    language: en
+    free: true
+    recorded_year: 2022
+    verified: false
+  - id: fe-flexbox-froggy
+    title: "Flexbox Froggy"
+    url: https://flexboxfroggy.com/
+    provider: "Codepip"
+    type: lab
+    language: en
+    free: true
+    verified: false
+  - id: fe-web-dev-learn-design
+    title: "web.dev Learn Responsive Design"
+    url: https://web.dev/learn/design
+    provider: "web.dev"
+    type: course
+    language: en
+    free: true
+    recorded_year: 2021
+    verified: false
+  - id: fe-web-dev-learn-accessibility
+    title: "web.dev Learn Accessibility"
+    url: https://web.dev/learn/accessibility
+    provider: "web.dev"
+    type: course
+    language: en
+    free: true
+    recorded_year: 2022
+    verified: false
+  - id: fe-wai-aria-apg
+    title: "WAI-ARIA Authoring Practices Guide: patterns"
+    url: https://www.w3.org/WAI/ARIA/apg/
+    provider: "W3C WAI"
+    type: docs
+    language: en
+    free: true
+    verified: false
+  - id: fe-react-dev-learn
+    title: "react.dev Learn React"
+    url: https://react.dev/learn
+    provider: "React"
+    type: docs
+    language: en
+    free: true
+    version_tag: react-19
+    verified: false
+  - id: fe-react-dev-thinking-in-react
+    title: "react.dev: Thinking in React"
+    url: https://react.dev/learn/thinking-in-react
+    provider: "React"
+    type: docs
+    language: en
+    free: true
+    version_tag: react-19
+    verified: false
+  - id: fe-react-dev-state-snapshot
+    title: "react.dev: State as a Snapshot"
+    url: https://react.dev/learn/state-as-a-snapshot
+    provider: "React"
+    type: docs
+    language: en
+    free: true
+    version_tag: react-19
+    verified: false
+  - id: fe-react-dev-queueing-updates
+    title: "react.dev: Queueing a Series of State Updates"
+    url: https://react.dev/learn/queueing-a-series-of-state-updates
+    provider: "React"
+    type: docs
+    language: en
+    free: true
+    version_tag: react-19
+    verified: false
+  - id: fe-react-dev-no-effect
+    title: "react.dev: You Might Not Need an Effect"
+    url: https://react.dev/learn/you-might-not-need-an-effect
+    provider: "React"
+    type: docs
+    language: en
+    free: true
+    version_tag: react-19
+    verified: false
+  - id: fe-react-dev-sync-effects
+    title: "react.dev: Synchronizing with Effects"
+    url: https://react.dev/learn/synchronizing-with-effects
+    provider: "React"
+    type: docs
+    language: en
+    free: true
+    version_tag: react-19
+    verified: false
+  - id: fe-react-dev-usememo
+    title: "react.dev reference: useMemo"
+    url: https://react.dev/reference/react/useMemo
+    provider: "React"
+    type: docs
+    language: en
+    free: true
+    version_tag: react-19
+    verified: false
+  - id: fe-react-dev-compiler
+    title: "react.dev: React Compiler"
+    url: https://react.dev/learn/react-compiler
+    provider: "React"
+    type: docs
+    language: en
+    free: true
+    version_tag: react-19
+    verified: false
+  - id: fe-react-dev-preserving-state
+    title: "react.dev: Preserving and Resetting State"
+    url: https://react.dev/learn/preserving-and-resetting-state
+    provider: "React"
+    type: docs
+    language: en
+    free: true
+    version_tag: react-19
+    verified: false
+  - id: fe-react-dev-rendering-lists
+    title: "react.dev: Rendering Lists"
+    url: https://react.dev/learn/rendering-lists
+    provider: "React"
+    type: docs
+    language: en
+    free: true
+    version_tag: react-19
+    verified: false
+  - id: fe-react-dev-custom-hooks
+    title: "react.dev: Reusing Logic with Custom Hooks"
+    url: https://react.dev/learn/reusing-logic-with-custom-hooks
+    provider: "React"
+    type: docs
+    language: en
+    free: true
+    version_tag: react-19
+    verified: false
+  - id: fe-react-dev-context
+    title: "react.dev: Passing Data Deeply with Context"
+    url: https://react.dev/learn/passing-data-deeply-with-context
+    provider: "React"
+    type: docs
+    language: en
+    free: true
+    version_tag: react-19
+    verified: false
+  - id: fe-react-dev-reducer
+    title: "react.dev: Extracting State Logic into a Reducer"
+    url: https://react.dev/learn/extracting-state-logic-into-a-reducer
+    provider: "React"
+    type: docs
+    language: en
+    free: true
+    version_tag: react-19
+    verified: false
+  - id: fe-react-dev-input-state
+    title: "react.dev: Reacting to Input with State"
+    url: https://react.dev/learn/reacting-to-input-with-state
+    provider: "React"
+    type: docs
+    language: en
+    free: true
+    version_tag: react-19
+    verified: false
+  - id: fe-react-dev-suspense
+    title: "react.dev reference: Suspense"
+    url: https://react.dev/reference/react/Suspense
+    provider: "React"
+    type: docs
+    language: en
+    free: true
+    version_tag: react-19
+    verified: false
+  - id: fe-react-dev-profiler
+    title: "react.dev reference: Profiler"
+    url: https://react.dev/reference/react/Profiler
+    provider: "React"
+    type: docs
+    language: en
+    free: true
+    version_tag: react-19
+    verified: false
+  - id: fe-react-dev-server-components
+    title: "react.dev reference: Server Components"
+    url: https://react.dev/reference/rsc/server-components
+    provider: "React"
+    type: docs
+    language: en
+    free: true
+    version_tag: react-19
+    verified: true
+  - id: fe-react-19-3-blog
+    title: "React 19.3 release post"
+    url: https://react.dev/blog/2026/09/09/react-19-3
+    provider: "React"
+    type: article
+    language: en
+    free: true
+    version_tag: react-19.3
+    verified: true
+  - id: fe-react-19-2-blog
+    title: "React 19.2 release post"
+    url: https://www.react.dev/blog/2025/10/01/react-19-2
+    provider: "React"
+    type: article
+    language: en
+    free: true
+    version_tag: react-19.2
+    verified: true
+  - id: fe-usehooks
+    title: "useHooks: collection of React hooks"
+    url: https://usehooks.com/
+    provider: "ui.dev"
+    type: docs
+    language: en
+    free: true
+    verified: false
+  - id: fe-redux-toolkit-docs
+    title: "Redux Toolkit documentation"
+    url: https://redux-toolkit.js.org/
+    provider: "Redux"
+    type: docs
+    language: en
+    free: true
+    verified: false
+  - id: fe-tanstack-query-docs
+    title: "TanStack Query documentation"
+    url: https://tanstack.com/query/latest
+    provider: "TanStack"
+    type: docs
+    language: en
+    free: true
+    verified: false
+  - id: fe-tanstack-virtual-docs
+    title: "TanStack Virtual documentation"
+    url: https://tanstack.com/virtual/latest
+    provider: "TanStack"
+    type: docs
+    language: en
+    free: true
+    verified: false
+  - id: fe-react-hook-form-docs
+    title: "React Hook Form documentation"
+    url: https://react-hook-form.com/
+    provider: "React Hook Form"
+    type: docs
+    language: en
+    free: true
+    verified: false
+  - id: fe-josh-comeau-rsc
+    title: "Josh Comeau: Making Sense of React Server Components"
+    url: https://www.joshwcomeau.com/react/server-components/
+    provider: "Josh W. Comeau"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fe-vercel-rsc
+    title: "Vercel: Understanding React Server Components"
+    url: https://vercel.com/blog/understanding-react-server-components
+    provider: "Vercel"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fe-kcd-rsc-talk
+    title: "Kent C. Dodds: And Now You Understand React Server Components"
+    url: https://gitnation.com/contents/rsc
+    provider: "GitNation"
+    type: video
+    language: en
+    free: true
+    recorded_year: 2024
+    verified: true
+  - id: fe-nextjs-learn-dashboard
+    title: "Next.js Learn: App Router dashboard course"
+    url: https://nextjs.org/learn/dashboard-app
+    provider: "Vercel"
+    type: docs
+    language: en
+    free: true
+    version_tag: next-16
+    verified: true
+  - id: fe-nextjs-16-blog
+    title: "Next.js 16 release post"
+    url: https://nextjs.org/blog/next-16
+    provider: "Vercel"
+    type: article
+    language: en
+    free: true
+    version_tag: next-16
+    verified: true
+  - id: fe-nextjs-16-5-blog
+    title: "Next.js 16.5 release post"
+    url: https://nextjs.org/blog/next-16-5
+    provider: "Vercel"
+    type: article
+    language: en
+    free: true
+    version_tag: next-16.5
+    verified: true
+  - id: fe-namaste-react
+    title: "Namaste React (Akshay Saini)"
+    url: https://namastedev.com/learn/namaste-react
+    provider: "NamasteDev"
+    type: course
+    language: en
+    free: false
+    recorded_year: 2023
+    version_tag: react-18
+    verified: true
+  - id: fe-namaste-fsd
+    title: "Namaste Frontend System Design"
+    url: https://namastedev.com/learn/namaste-frontend-system-design
+    provider: "NamasteDev"
+    type: course
+    language: en
+    free: false
+    recorded_year: 2024
+    verified: true
+  - id: fe-namastedev-machine-coding
+    title: "NamasteDev: What is the machine coding round in frontend interviews"
+    url: https://namastedev.com/topics/machine-coding-round/what-is-machine-coding-round-in-frontend-interviews
+    provider: "NamasteDev"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fe-web-dev-performance
+    title: "web.dev: Performance (Learn Performance hub)"
+    url: https://web.dev/performance
+    provider: "web.dev"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fe-web-dev-vitals
+    title: "web.dev: Web Vitals (LCP, INP, CLS)"
+    url: https://web.dev/vitals/
+    provider: "web.dev"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fe-web-dev-http-cache
+    title: "web.dev: Prevent unnecessary network requests with the HTTP Cache"
+    url: https://web.dev/articles/http-cache
+    provider: "web.dev"
+    type: article
+    language: en
+    free: true
+    verified: false
+  - id: fe-web-dev-samesite
+    title: "web.dev: SameSite cookies explained"
+    url: https://web.dev/articles/samesite-cookies-explained
+    provider: "web.dev"
+    type: article
+    language: en
+    free: true
+    verified: false
+  - id: fe-web-dev-learn-pwa
+    title: "web.dev Learn PWA"
+    url: https://web.dev/learn/pwa
+    provider: "web.dev"
+    type: course
+    language: en
+    free: true
+    recorded_year: 2022
+    verified: false
+  - id: fe-fm-web-perf-v2
+    title: "Frontend Masters: Web Performance Fundamentals v2 (Todd Gardner)"
+    url: https://frontendmasters.com/courses/web-perf-v2/
+    provider: "Frontend Masters"
+    type: course
+    language: en
+    free: false
+    recorded_year: 2024
+    verified: true
+  - id: fe-fm-frontend-system-design
+    title: "Frontend Masters: Front-End System Design (Evgenii Ray)"
+    url: https://frontendmasters.com/courses/frontend-system-design/
+    provider: "Frontend Masters"
+    type: course
+    language: en
+    free: false
+    recorded_year: 2024
+    verified: true
+  - id: fe-fm-intermediate-react-v6-rsc
+    title: "Frontend Masters: Intermediate React v6, React Server Components"
+    url: https://frontendmasters.com/courses/intermediate-react-v6/react-server-components-overview
+    provider: "Frontend Masters"
+    type: course
+    language: en
+    free: false
+    recorded_year: 2025
+    verified: true
+  - id: fe-epic-react
+    title: "Epic React v2 (Kent C. Dodds)"
+    url: https://epicreact.dev
+    provider: "Epic React"
+    type: course
+    language: en
+    free: false
+    recorded_year: 2024
+    version_tag: react-19
+    verified: true
+  - id: fe-testing-library-react
+    title: "React Testing Library docs"
+    url: https://testing-library.com/react
+    provider: "Testing Library"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fe-odin-react-testing
+    title: "The Odin Project: Introduction to React Testing"
+    url: https://www.theodinproject.com/lessons/react-new-introduction-to-react-testing
+    provider: "The Odin Project"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fe-fcc-vitest
+    title: "freeCodeCamp: How to test React applications with Vitest"
+    url: https://www.freecodecamp.org/news/how-to-test-react-applications-with-vitest/
+    provider: "freeCodeCamp"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fe-playwright-testing-library
+    title: "Playwright docs: migrating from Testing Library"
+    url: https://playwright.dev/docs/testing-library
+    provider: "Playwright"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fe-tih-behavioral
+    title: "Tech Interview Handbook: behavioral interviews"
+    url: https://www.techinterviewhandbook.org/behavioral-interview/
+    provider: "Tech Interview Handbook"
+    type: article
+    language: en
+    free: true
+    verified: false
+  - id: qa-playwright-docs
+    title: Playwright documentation (Node.js / TypeScript)
+    url: https://playwright.dev/docs/intro
+    provider: Microsoft
+    type: docs
+    language: en
+    free: true
+    version_tag: playwright-1.66
+    verified: true
+  - id: qa-playwright-release-notes
+    title: Playwright release notes
+    url: https://playwright.dev/docs/release-notes
+    provider: Microsoft
+    type: docs
+    language: en
+    free: true
+    version_tag: playwright-1.66
+    verified: true
+  - id: qa-playwright-java-docs
+    title: Playwright for Java documentation
+    url: https://playwright.dev/java/docs/intro
+    provider: Microsoft
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qa-selenium-docs
+    title: Selenium documentation (WebDriver, Grid, Selenium Manager, test practices)
+    url: https://www.selenium.dev/documentation/
+    provider: Selenium
+    type: docs
+    language: en
+    free: true
+    version_tag: selenium-4.55
+    verified: true
+  - id: qa-rest-assured-usage
+    title: REST Assured usage guide
+    url: https://rest-assured.io/docs/usage/
+    provider: REST Assured
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qa-allure-playwright
+    title: Allure Report for Playwright
+    url: https://allurereport.org/docs/playwright
+    provider: Allure Report
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qa-allure-playwright-java
+    title: Allure Report for Playwright Java
+    url: https://allurereport.org/docs/playwright-java/
+    provider: Allure Report
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qa-allure-testng
+    title: Allure Report TestNG reference
+    url: https://allurereport.org/docs/testng-reference/
+    provider: Allure Report
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qa-allure-3
+    title: Allure Report 3 documentation
+    url: https://allurereport.org/docs/v3/
+    provider: Allure Report
+    type: docs
+    language: en
+    free: true
+    version_tag: allure-3
+    verified: true
+  - id: qa-k6-get-started
+    title: "Grafana k6: get started"
+    url: https://grafana.com/docs/k6/latest/get-started/
+    provider: Grafana Labs
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qa-k6-test-types
+    title: "Grafana k6: load test types"
+    url: https://grafana.com/docs/k6/next/testing-guides/test-types.md
+    provider: Grafana Labs
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qa-roadmap-sh-qa
+    title: "roadmap.sh: QA roadmap"
+    url: https://roadmap.sh/qa
+    provider: roadmap.sh
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qa-tau-playwright-intro
+    title: "Test Automation University: Introduction to Playwright (TypeScript)"
+    url: https://testautomationu.applitools.com/playwright-intro/
+    provider: Applitools Test Automation University
+    type: course
+    language: en
+    free: true
+    recorded_year: 2023
+    verified: true
+  - id: qa-tau-postman
+    title: "Test Automation University: API Test Automation with Postman"
+    url: https://testautomationu.applitools.com/postman-tutorial/
+    provider: Applitools Test Automation University
+    type: course
+    language: en
+    free: true
+    recorded_year: 2021
+    verified: true
+  - id: qa-tau-exploring-service-apis
+    title: "Test Automation University: Exploring Service APIs through Test Automation"
+    url: https://testautomationu.applitools.com/exploring-service-apis-through-test-automation/
+    provider: Applitools Test Automation University
+    type: course
+    language: en
+    free: true
+    recorded_year: 2019
+    verified: true
+  - id: qa-testers-talk-playwright-ts-index
+    title: "Testers Talk: Playwright with TypeScript full course index (PDF)"
+    url: https://bakkappan.github.io/Testers-Talk-Practice-Site/Playwright_TypeScript_FullCourse_By_TestersTalk.pdf
+    provider: Testers Talk
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qa-tutorialspoint-java-for-testers
+    title: "Tutorialspoint: Java for Testers"
+    url: https://www.tutorialspoint.com/java_for_testers/index.asp
+    provider: Tutorialspoint
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qa-sqlbolt
+    title: "SQLBolt: interactive SQL lessons"
+    url: https://sqlbolt.com/
+    provider: SQLBolt
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: qa-saucedemo
+    title: "SauceDemo (Swag Labs): practice e-commerce app"
+    url: https://www.saucedemo.com/
+    provider: Sauce Labs
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: qa-the-internet-herokuapp
+    title: "The Internet: UI automation practice pages"
+    url: https://the-internet.herokuapp.com/
+    provider: Dave Haeffner
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: qa-expandtesting-practice
+    title: "Expand Testing: UI practice pages and Notes API"
+    url: https://practice.expandtesting.com/
+    provider: Expand Testing
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: qa-practice-software-testing
+    title: "Practice Software Testing (Toolshop): e-commerce app with REST API"
+    url: https://practicesoftwaretesting.com/
+    provider: Practice Software Testing
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: qa-automationexercise-api-list
+    title: "Automation Exercise: practice API list"
+    url: https://automationexercise.com/api_list
+    provider: Automation Exercise
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: qa-rahulshetty-automation-practice
+    title: "Rahul Shetty Academy: automation practice page"
+    url: https://rahulshettyacademy.com/AutomationPractice/
+    provider: Rahul Shetty Academy
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: qa-restful-booker
+    title: "Restful-booker: practice booking API"
+    url: https://restful-booker.herokuapp.com/ping
+    provider: Mark Winteringham
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: qa-petstore-swagger
+    title: "Swagger Petstore v2: public practice API"
+    url: https://petstore.swagger.io/v2/pet/findByStatus?status=available
+    provider: SmartBear
+    type: lab
+    language: en
+    free: true
+    verified: true

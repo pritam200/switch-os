@@ -1,0 +1,42 @@
+topic: hld-async-architectures
+questions:
+  - stem: "Why introduce a message queue between an order service and an email service?"
+    options:
+      - "To make emails arrive synchronously"
+      - "To decouple them so order placement does not fail or slow down when email is slow, and to absorb bursts"
+      - "To guarantee exactly-once delivery automatically"
+      - "To remove the need for retries"
+    answer: 1
+    explanation: "Queues buffer and decouple; you still need idempotency and retries."
+  - stem: "Kafka guarantees ordering at what level?"
+    options:
+      - "Across the whole topic"
+      - "Across all topics in a cluster"
+      - "Within a single partition; choose the partition key (e.g., orderId) so related events stay ordered"
+      - "No ordering at all"
+    answer: 2
+    explanation: "Per-partition ordering scales with partitions; global ordering needs a single partition and limits throughput."
+  - stem: "Most queues deliver at-least-once. What must consumers do?"
+    options:
+      - "Be idempotent, e.g., deduplicate by event ID or use upserts, so redelivery has no extra effect"
+      - "Ignore duplicates; they never happen"
+      - "Disable acknowledgements"
+      - "Use a larger consumer group"
+    answer: 0
+    explanation: "Redelivery happens after crashes or rebalances; Kafka's exactly-once covers read-process-write within Kafka, not arbitrary side effects."
+  - stem: "A service writes to its database and then publishes an event; sometimes the publish fails after commit. Which pattern fixes this?"
+    options:
+      - "Two-phase commit across DB and broker always"
+      - "Retry the whole request from the client"
+      - "Publish before writing to the database"
+      - "Transactional outbox: write the event to an outbox table in the same transaction, then relay it to the broker (e.g., via CDC with Debezium)"
+    answer: 3
+    explanation: "The outbox makes state change and event atomic locally; the relay provides at-least-once publishing."
+  - stem: "A consumer keeps failing on one malformed message and blocks the partition. What is the standard mitigation?"
+    options:
+      - "Delete the topic"
+      - "Retry a bounded number of times, then route it to a dead-letter topic for inspection"
+      - "Increase partitions"
+      - "Turn off the consumer"
+    answer: 1
+    explanation: "Poison messages need a DLQ path so healthy traffic continues; Spring Kafka's DefaultErrorHandler with DeadLetterPublishingRecoverer does this."

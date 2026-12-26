@@ -1,0 +1,42 @@
+topic: lld-behavioural-patterns
+questions:
+  - stem: "An order moves through CREATED, PAID, SHIPPED and CANCELLED, and allowed actions depend on the current status. Which pattern removes sprawling if/else checks?"
+    options:
+      - "Observer"
+      - "State, with each status as an object handling its own transitions"
+      - "Builder"
+      - "Adapter"
+    answer: 1
+    explanation: "State encapsulates per-status behaviour and legal transitions, making illegal transitions explicit."
+  - stem: "How does Strategy differ from State?"
+    options:
+      - "They are identical"
+      - "Strategy objects change themselves at runtime"
+      - "State always uses inheritance only"
+      - "Strategy is chosen by the client to vary an algorithm; State objects usually trigger transitions between themselves as context changes"
+    answer: 3
+    explanation: "With Strategy the caller selects, e.g., a pricing algorithm; with State the context's behaviour shifts as its internal state changes."
+  - stem: "A request must pass through authentication, rate limiting and validation, any of which may stop it. Which pattern models this?"
+    options:
+      - "Chain of Responsibility"
+      - "Composite"
+      - "Prototype"
+      - "Flyweight"
+    answer: 0
+    explanation: "Each handler decides to process or pass on; Servlet filters and the Spring Security filter chain are real examples."
+  - stem: "What is a common pitfall of a naive in-process Observer implementation?"
+    options:
+      - "Observers cannot receive parameters"
+      - "It requires a database"
+      - "Subscribers that are never unregistered leak memory, and a slow or throwing observer can block or break notification of others"
+      - "Observers must be singletons"
+    answer: 2
+    explanation: "Holding strong references keeps listeners alive; synchronous dispatch couples subject latency to listeners."
+  - stem: "Template Method versus Strategy: which statement is accurate?"
+    options:
+      - "Template Method uses composition; Strategy uses inheritance"
+      - "Template Method fixes the algorithm skeleton in a base class with overridable steps; Strategy swaps the whole algorithm via composition"
+      - "Both require reflection"
+      - "Strategy can only have one implementation"
+    answer: 1
+    explanation: "Spring's JdbcTemplate is template-style with callbacks; Strategy favours composition and runtime choice."

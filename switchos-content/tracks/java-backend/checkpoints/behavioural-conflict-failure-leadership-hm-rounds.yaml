@@ -1,0 +1,42 @@
+topic: behavioural-conflict-failure-leadership-hm-rounds
+questions:
+  - stem: "Asked about a disagreement with a senior engineer on a design, which answer pattern is best?"
+    options:
+      - "You escalated to the manager immediately"
+      - "You gathered data, proposed options with trade-offs, discussed openly, then committed to the agreed decision even if it was not yours"
+      - "You implemented your own design quietly"
+      - "You avoided the conflict entirely"
+    answer: 1
+    explanation: "Disagree-and-commit with data shows maturity; silent workarounds or early escalation are red flags."
+  - stem: "In a hiring manager round, what is the interviewer mainly assessing?"
+    options:
+      - "Only your coding speed"
+      - "Your knowledge of the company's stock price"
+      - "Ownership, collaboration, motivation for the switch and fit with the team's scope"
+      - "How many certifications you have"
+    answer: 2
+    explanation: "HM rounds focus on judgement, scope and motivation; prepare a clear, positive reason for leaving."
+  - stem: "Asked 'why are you leaving your current company?', what is the best approach?"
+    options:
+      - "Criticise your manager in detail"
+      - "Say it is only about salary"
+      - "Refuse to answer"
+      - "Give a forward-looking reason (scope, scale, learning) that connects to the new role, without badmouthing"
+    answer: 3
+    explanation: "Negativity raises concern about how you will talk about them later; a growth reason is credible."
+  - stem: "For an Amazon Leadership Principles style prompt like 'Tell me about a time you took ownership beyond your role', what makes the answer strong?"
+    options:
+      - "A specific situation where you acted without being asked, the risk you took, and the measurable outcome"
+      - "A generic statement that you always take ownership"
+      - "Describing your manager's ownership"
+      - "A hypothetical answer about what you would do"
+    answer: 0
+    explanation: "LP rounds want real past behaviour with data; hypotheticals and generalities score poorly."
+  - stem: "You have no formal people-management experience and are asked about leadership. What is a good answer?"
+    options:
+      - "Say you have no leadership experience"
+      - "Use an example of informal leadership, such as driving a technical decision, mentoring a junior or leading an incident"
+      - "Invent a team you managed"
+      - "Talk about leadership theory"
+    answer: 1
+    explanation: "Leadership for ICs means influence without authority; concrete examples count."

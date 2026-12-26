@@ -1,0 +1,42 @@
+topic: lld-creational-patterns
+questions:
+  - stem: "In double-checked locking for a lazy singleton, why must the instance field be volatile?"
+    options:
+      - "To make the field final"
+      - "To prevent other threads from seeing a non-null reference to a partially constructed object due to reordering"
+      - "volatile makes the method synchronized"
+      - "It is not required since Java 5"
+    answer: 1
+    explanation: "Without volatile, the reference assignment can be reordered before constructor writes become visible; volatile provides the happens-before edge."
+  - stem: "Which singleton implementation is thread-safe, lazy, and resistant to reflection and serialization attacks?"
+    options:
+      - "A public static field initialised in a static block"
+      - "Double-checked locking without volatile"
+      - "A synchronized getInstance on every call"
+      - "A single-element enum"
+    answer: 3
+    explanation: "The JVM guarantees one enum instance, handles serialization, and blocks reflective construction; the holder idiom is also lazy and thread-safe but not reflection-proof."
+  - stem: "When is the Builder pattern the better choice over constructors?"
+    options:
+      - "When an object has many parameters, several optional, and you want readable construction and possibly an immutable result"
+      - "When there is exactly one field"
+      - "When you need exactly one instance"
+      - "When subclasses must decide which class to instantiate"
+    answer: 0
+    explanation: "Builders avoid telescoping constructors and partially initialised setters; Java records or Lombok @Builder are common in modern code."
+  - stem: "What distinguishes Abstract Factory from Factory Method?"
+    options:
+      - "They are the same pattern"
+      - "Factory Method always uses static methods"
+      - "Abstract Factory creates families of related objects that must be used together; Factory Method lets a subclass or implementation decide one product to create"
+      - "Abstract Factory can only create one product"
+    answer: 2
+    explanation: "For example, a UI-theme factory producing matching Button and Checkbox versus a single createParser() hook."
+  - stem: "In a Spring Boot application, how is the singleton pattern usually achieved for a service class?"
+    options:
+      - "Writing a private constructor and static getInstance"
+      - "Relying on Spring's default singleton bean scope, one instance per application context"
+      - "Marking the class final"
+      - "Using a static field in the controller"
+    answer: 1
+    explanation: "Spring beans are singleton-scoped by default per container; hand-rolled singletons make testing and injection harder."

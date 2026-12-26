@@ -1,0 +1,42 @@
+topic: ms-inter-service-communication
+questions:
+  - stem: "Order service calls inventory, payment and shipping synchronously in sequence. What is the main downside?"
+    options:
+      - "Calls cannot carry JSON"
+      - "Latency adds up and availability multiplies, so any one service being slow or down fails the order"
+      - "Synchronous calls cannot be authenticated"
+      - "It requires Kafka"
+    answer: 1
+    explanation: "Chained sync calls couple availability; async events or parallel calls with timeouts reduce the blast radius."
+  - stem: "When is asynchronous messaging a better fit than a synchronous REST call?"
+    options:
+      - "When the caller needs the answer immediately to respond to the user"
+      - "For simple reads of a single record"
+      - "When the work can happen later and consumers should be decoupled from the producer's availability"
+      - "When you need strong consistency in the same request"
+    answer: 2
+    explanation: "Events let producers continue while consumers process at their own pace, at the cost of eventual consistency."
+  - stem: "What does an API gateway typically handle?"
+    options:
+      - "Business logic of every service"
+      - "Database migrations"
+      - "Message ordering across topics"
+      - "Edge concerns like routing, authentication, rate limiting and TLS termination"
+    answer: 3
+    explanation: "Gateways centralise cross-cutting edge concerns; putting domain logic there creates a bottleneck."
+  - stem: "In Kubernetes, how do services usually discover each other?"
+    options:
+      - "Through Kubernetes Service DNS names, which resolve to a stable virtual IP in front of the pods"
+      - "By hard-coding pod IPs"
+      - "Only through Eureka"
+      - "Through the API gateway for every internal call"
+    answer: 0
+    explanation: "Kubernetes Services give stable names and load-balance across healthy pods, so client-side registries are often unnecessary."
+  - stem: "Why is gRPC sometimes chosen over REST/JSON for internal calls?"
+    options:
+      - "It works natively in every browser"
+      - "It uses compact binary Protobuf over HTTP/2 with typed contracts and streaming"
+      - "It needs no schema"
+      - "It is always easier to debug with curl"
+    answer: 1
+    explanation: "gRPC is efficient and strongly typed with code generation; REST stays simpler for public and browser-facing APIs."

@@ -1,0 +1,42 @@
+topic: ms-resilience
+questions:
+  - stem: "A downstream service hangs and your service's threads all block waiting. Which control should come first?"
+    options:
+      - "A retry with no limit"
+      - "Bigger thread pools"
+      - "Explicit connect and read timeouts on every outbound call"
+      - "A cache in front of the database"
+    answer: 2
+    explanation: "Without timeouts, a slow dependency consumes all resources; timeouts are the foundation for retries and circuit breakers."
+  - stem: "What does a circuit breaker do in the OPEN state?"
+    options:
+      - "Fails calls fast without hitting the downstream, then after a wait lets trial calls through (HALF_OPEN)"
+      - "Retries every call three times"
+      - "Queues calls until the service recovers"
+      - "Routes calls to a random instance"
+    answer: 0
+    explanation: "Failing fast protects both sides and gives the dependency time to recover; trial calls decide when to close."
+  - stem: "Why can naive retries make an outage worse?"
+    options:
+      - "Retries are not supported over HTTP"
+      - "They reduce latency too much"
+      - "They disable timeouts"
+      - "They multiply load on an already struggling service, especially when retried at every layer"
+    answer: 3
+    explanation: "Retry storms amplify traffic; limit attempts, use backoff with jitter, and retry at one layer only."
+  - stem: "What is the purpose of a bulkhead?"
+    options:
+      - "To encrypt traffic"
+      - "To isolate resources per dependency so one slow dependency cannot exhaust capacity needed by others"
+      - "To cache responses"
+      - "To balance load across regions"
+    answer: 1
+    explanation: "Separate concurrency limits or pools per downstream contain failures, like compartments in a ship."
+  - stem: "Your call has a 2 s timeout and Resilience4j retries 3 times with backoff. The upstream caller waits only 3 s. What is wrong?"
+    options:
+      - "Nothing; the configuration is fine"
+      - "Circuit breakers cannot be combined with retries"
+      - "The total retry time can exceed the caller's deadline, wasting work after the caller has given up"
+      - "Retries must be infinite"
+    answer: 2
+    explanation: "Timeout and retry budgets must fit within the caller's deadline; otherwise retries do useless work."

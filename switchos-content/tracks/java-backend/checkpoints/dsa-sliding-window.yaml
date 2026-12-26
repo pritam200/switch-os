@@ -1,0 +1,42 @@
+topic: dsa-sliding-window
+questions:
+  - stem: "Which signal suggests a variable-size sliding window?"
+    options:
+      - "Find the longest or shortest contiguous subarray or substring satisfying a condition that changes monotonically as the window grows"
+      - "Find any pair with a given sum in an unsorted array"
+      - "Count all subsets"
+      - "Find the shortest path in a graph"
+    answer: 0
+    explanation: "Windows work when expanding and shrinking change the condition predictably, so each element enters and leaves at most once."
+  - stem: "What is the time complexity of a correct sliding window over an array of length n?"
+    options:
+      - "O(n^2), because of the inner while loop"
+      - "O(n log n)"
+      - "O(2^n)"
+      - "O(n), because each index is added and removed at most once"
+    answer: 3
+    explanation: "The inner shrink loop is amortised: the left pointer moves at most n times in total."
+  - stem: "For the longest substring without repeating characters, what does the window maintain?"
+    options:
+      - "A sorted list of characters"
+      - "A map or set of characters in the window; on a repeat, move left past the previous occurrence"
+      - "The sum of character codes"
+      - "A stack of indexes"
+    answer: 1
+    explanation: "The invariant is 'no duplicates in window'; the last-seen index map lets left jump directly."
+  - stem: "Why does the minimum-size subarray with sum >= target window fail if the array has negative numbers?"
+    options:
+      - "Java cannot sum negatives"
+      - "The window would need to be fixed size"
+      - "Shrinking no longer reliably decreases the sum, so the monotonic property breaks; use prefix sums with a deque or other methods"
+      - "It does not fail"
+    answer: 2
+    explanation: "Sliding windows rely on adding increasing and removing decreasing the measure; negatives violate that."
+  - stem: "For a sliding window maximum of size k, which structure gives O(n) total time?"
+    options:
+      - "A HashMap"
+      - "A monotonic deque holding indexes in decreasing value order"
+      - "Sorting each window"
+      - "A binary search tree with no balancing"
+    answer: 1
+    explanation: "The deque drops smaller values that can never be a max and expired indexes from the front, so each index is pushed and popped once."

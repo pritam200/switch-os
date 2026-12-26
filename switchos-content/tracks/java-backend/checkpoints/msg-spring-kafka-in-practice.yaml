@@ -1,0 +1,42 @@
+topic: msg-spring-kafka-in-practice
+questions:
+  - stem: "A @KafkaListener throws on a malformed record. With DefaultErrorHandler and a DeadLetterPublishingRecoverer configured, what happens?"
+    options:
+      - "The record is retried per the backoff, then published to a dead-letter topic and the offset moves on"
+      - "The consumer stops permanently"
+      - "The record is skipped with no trace"
+      - "The whole partition is rewound to offset 0"
+    answer: 0
+    explanation: "The error handler retries in place and then hands the record to the recoverer, keeping the partition flowing."
+  - stem: "Why can blocking retries in the listener thread be a problem with long backoffs?"
+    options:
+      - "They duplicate messages to the DLT"
+      - "They change the message key"
+      - "Spring Kafka forbids blocking"
+      - "The partition is stalled, and a long pause can exceed max.poll.interval.ms and trigger a rebalance"
+    answer: 3
+    explanation: "Long in-thread waits block later records and risk eviction; non-blocking retry topics (@RetryableTopic) move retries out of band."
+  - stem: "How do you make a consumer idempotent when the same payment event may arrive twice?"
+    options:
+      - "Set enable.auto.commit=true"
+      - "Record a unique event id (e.g. a processed-events table with a unique constraint) and skip ids already handled"
+      - "Use a single partition"
+      - "Increase session.timeout.ms"
+    answer: 1
+    explanation: "Deduplicating on a stable business or event id within the same transaction as the side effect makes redelivery harmless."
+  - stem: "Consumers frequently rebalance during long processing. Which setting is most directly related?"
+    options:
+      - "linger.ms"
+      - "batch.size"
+      - "max.poll.interval.ms together with max.poll.records"
+      - "compression.type"
+    answer: 2
+    explanation: "If processing a poll batch takes longer than max.poll.interval.ms, the consumer is considered dead; fetch fewer records or process faster."
+  - stem: "Why commit offsets after processing rather than before?"
+    options:
+      - "Committing first is faster but means a crash loses messages; committing after gives at-least-once with possible duplicates"
+      - "Kafka requires commits after processing"
+      - "Committing first creates duplicates"
+      - "There is no difference"
+    answer: 0
+    explanation: "Commit-after trades duplicates for no loss, which idempotent consumers handle; Spring's default AckMode.BATCH commits after the listener returns."

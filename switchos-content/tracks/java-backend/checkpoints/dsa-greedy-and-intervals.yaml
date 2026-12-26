@@ -1,0 +1,42 @@
+topic: dsa-greedy-and-intervals
+questions:
+  - stem: "To pick the maximum number of non-overlapping intervals, which sort order works with a greedy choice?"
+    options:
+      - "Sort by start time ascending"
+      - "Sort by interval length ascending"
+      - "Sort by end time ascending and keep each interval that starts after the last kept end"
+      - "Sort by end time descending"
+    answer: 2
+    explanation: "Finishing earliest leaves the most room for the rest; this exchange argument makes the greedy optimal."
+  - stem: "Merging overlapping intervals, what is the overall time complexity?"
+    options:
+      - "O(n log n), dominated by sorting by start"
+      - "O(n)"
+      - "O(n^2)"
+      - "O(log n)"
+    answer: 0
+    explanation: "After sorting by start, a single linear pass merges into the last output interval when they overlap."
+  - stem: "For the minimum number of meeting rooms, what does a min-heap of end times give you?"
+    options:
+      - "The longest meeting"
+      - "The sorted list of start times"
+      - "The number of meetings per hour"
+      - "The earliest-ending room, so you can reuse it if it ends before the next meeting starts; the max heap size is the answer"
+    answer: 3
+    explanation: "Process meetings by start time; the heap size tracks concurrently busy rooms. A sweep over sorted starts and ends works too."
+  - stem: "How do you justify that a greedy algorithm is correct in an interview?"
+    options:
+      - "Show it works on the sample input"
+      - "Give an exchange argument or 'greedy stays ahead' proof that any optimal solution can be transformed to the greedy one without getting worse"
+      - "Show it runs in O(n)"
+      - "Greedy algorithms never need justification"
+    answer: 1
+    explanation: "Passing examples does not prove optimality; an exchange argument shows the local choice never hurts the global result."
+  - stem: "In jump game (can you reach the last index), what does the greedy track?"
+    options:
+      - "The number of jumps so far"
+      - "The minimum value seen"
+      - "The farthest index reachable so far; fail if the current index ever exceeds it"
+      - "Every reachable path in a set"
+    answer: 2
+    explanation: "One pass updating farthest = max(farthest, i + nums[i]) solves it in O(n) without DP."

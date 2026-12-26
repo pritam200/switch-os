@@ -1,0 +1,42 @@
+topic: hld-cases-c
+questions:
+  - stem: "For a Ticketmaster-style system during a hot sale, what prevents overselling seats?"
+    options:
+      - "Showing availability from a cache and booking without checks"
+      - "Seat holds with TTL plus an atomic final reservation (conditional update or row lock) at the source of truth"
+      - "Letting payments decide"
+      - "Using eventual consistency for seat status"
+    answer: 1
+    explanation: "Seat inventory is a strong-consistency invariant; a virtual waiting room also protects the system from the spike."
+  - stem: "In ride-hailing, how do you efficiently find nearby drivers?"
+    options:
+      - "Scan all drivers and compute distances"
+      - "Sort drivers by name"
+      - "Query the relational DB with a full table scan"
+      - "Index driver locations with a geospatial scheme (geohash, quadtree, or H3 cells) held in memory, updated every few seconds"
+    answer: 3
+    explanation: "Spatial cells turn proximity search into lookups over neighbouring cells; frequent location updates favour in-memory stores."
+  - stem: "Why must payment APIs support idempotency keys?"
+    options:
+      - "Client retries after timeouts must not charge the customer twice"
+      - "They make payments faster"
+      - "Regulators require random keys"
+      - "To encrypt card numbers"
+    answer: 0
+    explanation: "The server stores the result per key and returns it on retries instead of re-executing the charge."
+  - stem: "How should a payment system reconcile with an external payment gateway?"
+    options:
+      - "Trust the gateway's webhooks only"
+      - "Never reconcile"
+      - "Keep an internal ledger, process webhooks idempotently, and run periodic reconciliation against gateway settlement reports"
+      - "Delete failed records"
+    answer: 2
+    explanation: "Webhooks can be lost or duplicated; reconciliation catches mismatches. Double-entry ledgers make audits possible."
+  - stem: "A ride-matching flow spans several services (trip, driver, payment). How is consistency usually achieved?"
+    options:
+      - "A distributed 2PC across all services"
+      - "A saga with compensating actions, coordinated by orchestration or events"
+      - "One giant shared database transaction"
+      - "Ignoring failures"
+    answer: 1
+    explanation: "Sagas give eventual consistency with explicit compensation; 2PC hurts availability and is rarely used across microservices."

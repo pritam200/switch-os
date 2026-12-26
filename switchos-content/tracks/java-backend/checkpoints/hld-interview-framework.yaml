@@ -1,0 +1,42 @@
+topic: hld-interview-framework
+questions:
+  - stem: "In the first minutes of a 45-60 minute HLD interview, what should you prioritise?"
+    options:
+      - "Drawing the full architecture immediately"
+      - "Clarifying functional and non-functional requirements, scale and what is out of scope"
+      - "Choosing a database vendor"
+      - "Writing the API code"
+    answer: 1
+    explanation: "Requirements drive every later trade-off; designing before scoping often solves the wrong problem."
+  - stem: "Why do back-of-envelope estimates matter in an HLD interview?"
+    options:
+      - "Interviewers want exact numbers"
+      - "They replace the need for a data model"
+      - "They tell you whether you need sharding, caching or a CDN, by sizing QPS, storage and bandwidth"
+      - "They are only needed for ML systems"
+    answer: 2
+    explanation: "Order-of-magnitude numbers justify design choices; precision is less important than reasoning."
+  - stem: "When should you go deep on a component during the interview?"
+    options:
+      - "After a working end-to-end high-level design exists, on the bottlenecks or areas the interviewer cares about"
+      - "At the very start, before requirements"
+      - "Never; HLD stays at the box level"
+      - "Only on the load balancer"
+    answer: 0
+    explanation: "Breadth first, then depth: deep dives on hot paths (e.g., feed fan-out, seat locking) show judgement."
+  - stem: "The interviewer asks 'what happens if this cache cluster goes down?'. What is the strongest answer style?"
+    options:
+      - "Say caches never fail"
+      - "Propose removing the cache"
+      - "Change the topic to databases"
+      - "Describe the impact (DB load spike, latency), mitigations (replication, request coalescing, rate limiting, circuit breakers) and the trade-off accepted"
+    answer: 3
+    explanation: "Failure-mode reasoning with concrete mitigations and trade-offs is what senior HLD answers look like."
+  - stem: "Why define the API before the detailed architecture?"
+    options:
+      - "APIs are required by law"
+      - "The API makes the contract and access patterns concrete, which drive data model and component choices"
+      - "It saves drawing time"
+      - "The database schema depends on the HTTP verbs only"
+    answer: 1
+    explanation: "Knowing reads versus writes, pagination and payloads shapes storage, indexing and caching."

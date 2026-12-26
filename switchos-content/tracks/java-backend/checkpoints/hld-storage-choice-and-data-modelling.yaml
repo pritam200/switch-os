@@ -1,0 +1,42 @@
+topic: hld-storage-choice-and-data-modelling
+questions:
+  - stem: "Which workload most favours a relational database like PostgreSQL?"
+    options:
+      - "Multi-row transactions with strong integrity constraints and ad-hoc joins, such as orders and payments"
+      - "Append-only time-series metrics at millions of writes per second"
+      - "Caching session tokens"
+      - "Storing large video files"
+    answer: 0
+    explanation: "ACID transactions and joins are relational strengths; time series, blobs and caches have better-suited stores."
+  - stem: "Why does Cassandra require designing tables around queries?"
+    options:
+      - "It has no primary keys"
+      - "Data is partitioned by partition key and there are no joins, so efficient reads require the query's key in the partition key"
+      - "It only stores JSON"
+      - "It cannot index columns"
+    answer: 1
+    explanation: "Query-first denormalised modelling is the norm; scatter-gather queries across partitions are slow."
+  - stem: "You add a B-tree index on a column. What is the main trade-off?"
+    options:
+      - "Reads get slower"
+      - "The table cannot be queried without it"
+      - "Faster lookups and sorted access, but extra storage and slower writes because every insert or update maintains the index"
+      - "Indexes are free"
+    answer: 2
+    explanation: "Index only what queries need; low-cardinality columns often benefit little."
+  - stem: "Where should large files such as images and videos be stored?"
+    options:
+      - "In a BLOB column in the main relational database"
+      - "In Redis"
+      - "In Kafka topics permanently"
+      - "In object storage like S3, with metadata and the object key in the database"
+    answer: 3
+    explanation: "Object stores are cheap, durable and CDN-friendly; large blobs bloat database backups and replication."
+  - stem: "When would you denormalise data in a read-heavy system?"
+    options:
+      - "Never; normalisation is always better"
+      - "When avoiding expensive joins or fan-in on hot read paths is worth extra write complexity and possible staleness"
+      - "Only to save storage"
+      - "When writes vastly outnumber reads"
+    answer: 1
+    explanation: "Denormalisation trades write cost and consistency effort for fast reads, e.g., storing author name on posts."

@@ -1,0 +1,42 @@
+topic: msg-messaging-fundamentals
+questions:
+  - stem: "What is the key difference between a traditional queue (e.g. RabbitMQ) and a log (e.g. Kafka)?"
+    options:
+      - "Queues are always faster"
+      - "A log retains messages and lets each consumer group track its own position and replay; a queue typically removes messages once acknowledged"
+      - "Logs cannot have multiple consumers"
+      - "Queues guarantee exactly-once delivery"
+    answer: 1
+    explanation: "Retention plus offsets lets many independent consumers read and replay the same stream."
+  - stem: "A consumer processes a message, crashes before acknowledging, and the broker redelivers it. Which delivery guarantee is this?"
+    options:
+      - "At-most-once"
+      - "Exactly-once"
+      - "At-least-once"
+      - "Best-effort ordering"
+    answer: 2
+    explanation: "Acknowledging after processing means a crash causes redelivery, so duplicates are possible and handlers should be idempotent."
+  - stem: "Why do most systems choose at-least-once delivery with idempotent consumers rather than chasing exactly-once?"
+    options:
+      - "Exactly-once end-to-end across external side effects is hard; deduplicating on the consumer is simpler and robust"
+      - "At-least-once is cheaper on disk"
+      - "Exactly-once is impossible in Kafka"
+      - "Idempotent consumers are faster"
+    answer: 0
+    explanation: "Broker-level exactly-once does not cover calls to other systems, so idempotency keys or upserts on the consumer handle duplicates."
+  - stem: "When is at-most-once delivery acceptable?"
+    options:
+      - "For payment events"
+      - "For order creation"
+      - "For audit logs required by regulators"
+      - "For high-volume, low-value data like metrics samples where losing a few is fine"
+    answer: 3
+    explanation: "At-most-once avoids duplicates and overhead by risking loss, which suits telemetry, not business events."
+  - stem: "A message keeps failing processing and blocks the consumer. What is the usual pattern?"
+    options:
+      - "Retry forever"
+      - "Retry a bounded number of times with backoff, then move it to a dead-letter queue for inspection"
+      - "Drop it silently"
+      - "Restart the broker"
+    answer: 1
+    explanation: "Poison messages should not stall the stream; a DLQ isolates them for later analysis or replay."

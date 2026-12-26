@@ -1,0 +1,42 @@
+topic: dsa-binary-search
+questions:
+  - stem: "You need the minimum ship capacity so all packages are delivered within D days. Why does binary search on the answer apply?"
+    options:
+      - "The package weights are sorted"
+      - "Feasibility is monotonic: if capacity C works, every capacity above C also works"
+      - "The answer is always one of the package weights"
+      - "Binary search works on any integer range regardless of the predicate"
+    answer: 1
+    explanation: "Search-on-answer needs a monotonic yes/no predicate over the answer space; the input itself does not need to be sorted."
+  - stem: "Why do careful implementations compute mid as lo + (hi - lo) / 2 instead of (lo + hi) / 2 in Java?"
+    options:
+      - "It rounds up instead of down"
+      - "It is faster on modern JVMs"
+      - "lo + hi can overflow int when both are large, producing a negative mid"
+      - "It avoids an infinite loop when lo == hi"
+    answer: 2
+    explanation: "With int indices near Integer.MAX_VALUE the sum overflows; the subtraction form stays in range (or use (lo + hi) >>> 1)."
+  - stem: "A loop uses while (lo < hi) with mid = lo + (hi - lo) / 2 and the update lo = mid when the predicate holds. What is the risk?"
+    options:
+      - "An infinite loop when hi = lo + 1, because mid equals lo and lo never moves"
+      - "An ArrayIndexOutOfBoundsException on the first iteration"
+      - "It returns the last true position instead of the first"
+      - "No risk; this is the standard template"
+    answer: 0
+    explanation: "With floor mid and lo = mid, a two-element range never shrinks; use ceil mid (lo + (hi - lo + 1) / 2) when assigning lo = mid."
+  - stem: "In a rotated sorted array with distinct values, how do you decide which half to discard?"
+    options:
+      - "Compare nums[mid] with the target only"
+      - "Always discard the left half first"
+      - "Rotation breaks binary search, so scan linearly"
+      - "One half around mid is always sorted; check whether the target lies within that sorted half's range"
+    answer: 3
+    explanation: "At least one side of mid is sorted; range-check the target against it to pick the side, keeping O(log n). Duplicates can degrade this to O(n)."
+  - stem: "Searching for the first occurrence of x in a sorted array with duplicates, what should happen when nums[mid] == x?"
+    options:
+      - "Return mid immediately"
+      - "Record mid as a candidate and continue searching the left half"
+      - "Continue searching the right half"
+      - "Switch to a linear scan leftwards from mid"
+    answer: 1
+    explanation: "Returning on first hit gives any occurrence; keep shrinking leftwards (or use a lower-bound template) to keep O(log n) and find the first one."

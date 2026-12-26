@@ -1,0 +1,190 @@
+problems:
+  - platform: leetcode
+    id: "35"
+    title: "Search Insert Position"
+    url: https://leetcode.com/problems/search-insert-position/
+    difficulty: easy
+    verified: false
+  - platform: leetcode
+    id: "121"
+    title: "Best Time to Buy and Sell Stock"
+    url: https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
+    difficulty: easy
+    verified: false
+  - platform: leetcode
+    id: "217"
+    title: "Contains Duplicate"
+    url: https://leetcode.com/problems/contains-duplicate/
+    difficulty: easy
+    verified: false
+  - platform: leetcode
+    id: "226"
+    title: "Invert Binary Tree"
+    url: https://leetcode.com/problems/invert-binary-tree/
+    difficulty: easy
+    verified: false
+  - platform: leetcode
+    id: "242"
+    title: "Valid Anagram"
+    url: https://leetcode.com/problems/valid-anagram/
+    difficulty: easy
+    verified: false
+  - platform: leetcode
+    id: "344"
+    title: "Reverse String"
+    url: https://leetcode.com/problems/reverse-string/
+    difficulty: easy
+    verified: false
+  - platform: leetcode
+    id: "703"
+    title: "Kth Largest Element in a Stream"
+    url: https://leetcode.com/problems/kth-largest-element-in-a-stream/
+    difficulty: easy
+    verified: false
+  - platform: leetcode
+    id: "2619"
+    title: "Array Prototype Last"
+    url: https://leetcode.com/problems/array-prototype-last/
+    difficulty: easy
+    verified: false
+  - platform: leetcode
+    id: "2620"
+    title: "Counter"
+    url: https://leetcode.com/problems/counter/
+    difficulty: easy
+    verified: false
+  - platform: leetcode
+    id: "2621"
+    title: "Sleep"
+    url: https://leetcode.com/problems/sleep/
+    difficulty: easy
+    verified: false
+  - platform: leetcode
+    id: "2622"
+    title: "Cache With Time Limit"
+    url: https://leetcode.com/problems/cache-with-time-limit/
+    difficulty: medium
+    verified: false
+  - platform: leetcode
+    id: "2623"
+    title: "Memoize"
+    url: https://leetcode.com/problems/memoize/
+    difficulty: medium
+    verified: false
+  - platform: leetcode
+    id: "2625"
+    title: "Flatten Deeply Nested Array"
+    url: https://leetcode.com/problems/flatten-deeply-nested-array/
+    difficulty: medium
+    verified: false
+  - platform: leetcode
+    id: "2626"
+    title: "Array Reduce Transformation"
+    url: https://leetcode.com/problems/array-reduce-transformation/
+    difficulty: easy
+    verified: false
+  - platform: leetcode
+    id: "2627"
+    title: "Debounce"
+    url: https://leetcode.com/problems/debounce/
+    difficulty: medium
+    verified: false
+  - platform: leetcode
+    id: "2628"
+    title: "JSON Deep Equal"
+    url: https://leetcode.com/problems/json-deep-equal/
+    difficulty: medium
+    premium: true
+    verified: false
+  - platform: leetcode
+    id: "2629"
+    title: "Function Composition"
+    url: https://leetcode.com/problems/function-composition/
+    difficulty: easy
+    verified: false
+  - platform: leetcode
+    id: "2630"
+    title: "Memoize II"
+    url: https://leetcode.com/problems/memoize-ii/
+    difficulty: hard
+    verified: false
+  - platform: leetcode
+    id: "2631"
+    title: "Group By"
+    url: https://leetcode.com/problems/group-by/
+    difficulty: medium
+    verified: false
+  - platform: leetcode
+    id: "2632"
+    title: "Curry"
+    url: https://leetcode.com/problems/curry/
+    difficulty: medium
+    premium: true
+    verified: false
+  - platform: leetcode
+    id: "2634"
+    title: "Filter Elements from Array"
+    url: https://leetcode.com/problems/filter-elements-from-array/
+    difficulty: easy
+    verified: false
+  - platform: leetcode
+    id: "2635"
+    title: "Apply Transform Over Each Element in Array"
+    url: https://leetcode.com/problems/apply-transform-over-each-element-in-array/
+    difficulty: easy
+    verified: false
+  - platform: leetcode
+    id: "2637"
+    title: "Promise Time Limit"
+    url: https://leetcode.com/problems/promise-time-limit/
+    difficulty: medium
+    verified: false
+  - platform: leetcode
+    id: "2665"
+    title: "Counter II"
+    url: https://leetcode.com/problems/counter-ii/
+    difficulty: easy
+    verified: false
+  - platform: leetcode
+    id: "2666"
+    title: "Allow One Function Call"
+    url: https://leetcode.com/problems/allow-one-function-call/
+    difficulty: easy
+    verified: false
+  - platform: leetcode
+    id: "2676"
+    title: "Throttle"
+    url: https://leetcode.com/problems/throttle/
+    difficulty: medium
+    premium: true
+    verified: false
+  - platform: leetcode
+    id: "2677"
+    title: "Chunk Array"
+    url: https://leetcode.com/problems/chunk-array/
+    difficulty: easy
+    verified: false
+  - platform: leetcode
+    id: "2694"
+    title: "Event Emitter"
+    url: https://leetcode.com/problems/event-emitter/
+    difficulty: medium
+    verified: false
+  - platform: leetcode
+    id: "2705"
+    title: "Compact Object"
+    url: https://leetcode.com/problems/compact-object/
+    difficulty: medium
+    verified: false
+  - platform: leetcode
+    id: "2715"
+    title: "Timeout Cancellation"
+    url: https://leetcode.com/problems/timeout-cancellation/
+    difficulty: easy
+    verified: false
+  - platform: leetcode
+    id: "2721"
+    title: "Execute Asynchronous Functions in Parallel"
+    url: https://leetcode.com/problems/execute-asynchronous-functions-in-parallel/
+    difficulty: medium
+    verified: false

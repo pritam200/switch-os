@@ -1,0 +1,42 @@
+topic: hld-cases-b
+questions:
+  - stem: "For a news feed, what is the trade-off of fan-out-on-write (push) versus fan-out-on-read (pull)?"
+    options:
+      - "Push makes reads fast but writes expensive for users with millions of followers; pull makes writes cheap but reads costlier"
+      - "Push is always better"
+      - "Pull cannot work with caching"
+      - "There is no difference at scale"
+    answer: 0
+    explanation: "Hybrid designs push for normal users and pull for celebrities at read time."
+  - stem: "In a WhatsApp-style chat, how do servers deliver messages to online users in real time?"
+    options:
+      - "Clients poll every minute over HTTP"
+      - "Email relays"
+      - "Batch jobs every hour"
+      - "Persistent connections such as WebSockets, with a session registry mapping users to the gateway server holding their connection"
+    answer: 3
+    explanation: "The registry (often Redis) routes messages to the right gateway; offline users get stored messages plus a push notification."
+  - stem: "How are message ordering and delivery receipts typically handled in chat?"
+    options:
+      - "Rely on wall-clock time from each client"
+      - "Assign per-conversation sequence numbers on the server and track sent, delivered and read acknowledgements"
+      - "Order by message length"
+      - "Ordering is impossible"
+    answer: 1
+    explanation: "Client clocks drift; server-assigned per-chat sequence gives consistent ordering, and acks drive the tick marks."
+  - stem: "A notification system must send email, SMS and push. What architecture handles retries and vendor outages well?"
+    options:
+      - "Call every vendor synchronously in the request path"
+      - "Store notifications only in logs"
+      - "Queue per channel, worker pools calling vendors with retries, backoff, idempotency keys and vendor failover"
+      - "Send everything through one SMS vendor"
+    answer: 2
+    explanation: "Queues isolate channels and absorb spikes; idempotency prevents duplicate sends on retry."
+  - stem: "Why does a feed system often store only post IDs in each user's precomputed timeline cache?"
+    options:
+      - "IDs are encrypted"
+      - "Storing full posts per follower duplicates data massively; IDs are hydrated from a post cache at read time"
+      - "Redis cannot store strings"
+      - "It prevents ordering"
+    answer: 1
+    explanation: "Fan-out of IDs keeps memory manageable and lets edits or deletes reflect immediately via the post cache."

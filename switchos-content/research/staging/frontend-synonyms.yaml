@@ -1,0 +1,31 @@
+synonyms:
+  - {term: react, competency: react, weight: 1.3}
+  - {term: reactjs, competency: react, weight: 1.3}
+  - {term: react.js, competency: react, weight: 1.3}
+  - {term: javascript, competency: js-ts, weight: 1.2}
+  - {term: dom manipulation, topic: fe-dom-events-delegation, weight: 1.1}
+  - {term: es6, topic: fe-js-modules-iterators-collections, weight: 1.0}
+  - {term: redux, topic: fe-react-state-management, weight: 1.3}
+  - {term: redux toolkit, topic: fe-react-state-management, weight: 1.3}
+  - {term: zustand, topic: fe-react-state-management, weight: 1.2}
+  - {term: react query, topic: fe-react-state-management, weight: 1.2}
+  - {term: next.js, topic: fe-nextjs-app-router, weight: 1.4}
+  - {term: nextjs, topic: fe-nextjs-app-router, weight: 1.4}
+  - {term: react server components, topic: fe-react-server-components, weight: 1.3}
+  - {term: react hooks, topic: fe-react-custom-hooks, weight: 1.2}
+  - {term: html5, topic: fe-html-semantics-forms-dom, weight: 1.0}
+  - {term: css3, topic: fe-css-flexbox-grid, weight: 1.0}
+  - {term: tailwind css, topic: fe-css-architecture, weight: 1.1}
+  - {term: responsive design, topic: fe-css-responsive-design, weight: 1.1}
+  - {term: accessibility, topic: fe-accessibility, weight: 1.2}
+  - {term: wcag, topic: fe-accessibility, weight: 1.2}
+  - {term: web performance, topic: fe-perf-core-web-vitals, weight: 1.3}
+  - {term: core web vitals, topic: fe-perf-core-web-vitals, weight: 1.4}
+  - {term: webpack, topic: fe-perf-bundle-optimisation, weight: 1.1}
+  - {term: vite, topic: fe-perf-bundle-optimisation, weight: 1.0}
+  - {term: react testing library, topic: fe-test-unit-component, weight: 1.3}
+  - {term: jest, topic: fe-test-unit-component, weight: 1.1}
+  - {term: micro frontends, topic: fe-fsd-microfrontends-design-systems, weight: 1.3}
+  - {term: frontend system design, competency: fe-system-design, weight: 1.4}
+  - {term: server-side rendering, topic: fe-perf-rendering-strategies, weight: 1.2}
+  - {term: machine coding, competency: machine-coding, weight: 1.3}

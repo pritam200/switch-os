@@ -1,0 +1,42 @@
+topic: behavioural-offer-handling-in-india
+questions:
+  - stem: "You have a 90-day notice period and the new company wants you in 30 days. What is the most reliable first step?"
+    options:
+      - "Stop going to work after 30 days"
+      - "Check your employment contract and HR policy on early release and buyout, then ask your manager for early release and confirm any buyout cost in writing"
+      - "Assume the new company will handle it"
+      - "Resign without telling the new employer your notice period"
+    answer: 1
+    explanation: "Early release depends on your current employer's approval; absconding risks failed background verification and a missing relieving letter."
+  - stem: "A recruiter asks your current CTC early. What is generally the best approach?"
+    options:
+      - "Inflate the number significantly"
+      - "Refuse to engage with the recruiter"
+      - "Share accurate figures with a clear fixed versus variable breakdown, and state your expected range based on market data"
+      - "Share only your variable pay"
+    answer: 2
+    explanation: "Indian companies typically verify payslips during background checks; misrepresentation can lead to offer revocation."
+  - stem: "Your current employer makes a counter-offer after you resign. What should you weigh most carefully?"
+    options:
+      - "Whether the original reasons you wanted to leave (role, growth, team) are actually solved, not just the salary"
+      - "Only the salary difference"
+      - "Whether the counter-offer letter looks official"
+      - "Accept immediately to avoid awkwardness"
+    answer: 0
+    explanation: "Counter-offers often fix pay but not the underlying reasons; your relationship and trust may also change."
+  - stem: "Comparing two offers in India, what is the best way to evaluate compensation?"
+    options:
+      - "Compare only the headline CTC"
+      - "Pick whichever has the higher joining bonus"
+      - "Ignore ESOPs or RSUs entirely"
+      - "Break each into fixed pay, variable (and its realistic payout), joining bonus with clawback terms, and equity with vesting schedule"
+    answer: 3
+    explanation: "Headline CTC can hide large variable components, clawbacks and illiquid equity."
+  - stem: "You hold two offers and want the better one to improve. What is the most professional approach?"
+    options:
+      - "Accept both and drop one on the joining date"
+      - "Tell the preferred company honestly about the competing offer and specifics, ask if they can match, and decline the other promptly once decided"
+      - "Invent a third, higher offer"
+      - "Ghost the company you decline"
+    answer: 1
+    explanation: "Honest, specific negotiation works and protects your reputation; offer shopping and no-shows damage you in a small industry."

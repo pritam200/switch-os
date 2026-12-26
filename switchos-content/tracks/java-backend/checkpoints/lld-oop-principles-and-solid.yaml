@@ -1,0 +1,42 @@
+topic: lld-oop-principles-and-solid
+questions:
+  - stem: "A Square class extends Rectangle and overrides setWidth to also set height. Which principle does this typically violate?"
+    options:
+      - "Single Responsibility"
+      - "Interface Segregation"
+      - "Liskov Substitution, because code relying on Rectangle's independent width and height breaks with a Square"
+      - "Dependency Inversion"
+    answer: 2
+    explanation: "A subtype must honour the base type's behavioural contract; the area expectation of callers breaks, so composition or separate types are better."
+  - stem: "A PaymentService has a switch on payment type that grows every time a new method is added. What change best follows Open/Closed?"
+    options:
+      - "Introduce a PaymentProcessor interface with one implementation per method, selected via a registry or Spring injection"
+      - "Move the switch into a static utility class"
+      - "Add a boolean flag for each new method"
+      - "Use reflection to call methods by name"
+    answer: 0
+    explanation: "New behaviour is added by new classes, not edits to tested code; in Spring you can inject List<PaymentProcessor> or Map<String, PaymentProcessor>."
+  - stem: "What does Dependency Inversion mean in a Spring service?"
+    options:
+      - "Services must create their own dependencies with new"
+      - "Lower layers should depend on controllers"
+      - "Every class must have an interface, even with a single implementation"
+      - "High-level policy depends on abstractions (e.g., a repository interface), and concrete implementations are supplied from outside via constructor injection"
+    answer: 3
+    explanation: "Depending on abstractions lets you swap implementations and test with fakes; it does not require an interface for every class mechanically."
+  - stem: "Why is composition often preferred over inheritance?"
+    options:
+      - "Inheritance is not supported for interfaces"
+      - "Composition lets behaviour be combined and changed at runtime without tight coupling to a base class's internals"
+      - "Composition always performs better"
+      - "Java does not allow more than one level of inheritance"
+    answer: 1
+    explanation: "Inheritance exposes subclasses to base-class changes (fragile base class); composing collaborators keeps contracts narrow."
+  - stem: "A Worker interface has work(), eat() and sleep(), and RobotWorker must throw UnsupportedOperationException for eat(). What is the fix?"
+    options:
+      - "Return null from eat()"
+      - "Make Worker an abstract class"
+      - "Split it into smaller role interfaces such as Workable and Feedable (Interface Segregation)"
+      - "Catch the exception in every caller"
+    answer: 2
+    explanation: "Clients should not depend on methods they do not use; small focused interfaces remove the fake implementations."

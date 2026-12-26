@@ -1,0 +1,42 @@
+topic: lld-concurrency-aware-lld
+questions:
+  - stem: "You need a thread-safe in-memory cache with high read concurrency. Which is usually the best starting point?"
+    options:
+      - "A HashMap with every method synchronized"
+      - "Collections.synchronizedMap around a HashMap"
+      - "Hashtable"
+      - "ConcurrentHashMap, using computeIfAbsent for atomic load-if-missing"
+    answer: 3
+    explanation: "ConcurrentHashMap allows concurrent reads and fine-grained writes; computeIfAbsent avoids the check-then-act race (keep the mapping function short)."
+  - stem: "What is wrong with 'if (!map.containsKey(k)) map.put(k, load(k));' on a ConcurrentHashMap?"
+    options:
+      - "It does not compile"
+      - "Two threads can both see the key missing and both load and put; the compound action is not atomic"
+      - "containsKey is O(n)"
+      - "ConcurrentHashMap does not allow put"
+    answer: 1
+    explanation: "Individual methods are thread-safe, but check-then-act sequences are not; use putIfAbsent or computeIfAbsent."
+  - stem: "Building an in-process pub-sub queue where producers must block when the queue is full, what should you use?"
+    options:
+      - "An ArrayBlockingQueue or LinkedBlockingQueue with a capacity, using put() and take()"
+      - "An ArrayList with busy-wait loops"
+      - "A ConcurrentLinkedQueue, which blocks automatically"
+      - "A synchronized LinkedList without wait/notify"
+    answer: 0
+    explanation: "Bounded blocking queues give backpressure; ConcurrentLinkedQueue is unbounded and non-blocking."
+  - stem: "For a task scheduler that runs jobs at specific future times, which structure is central?"
+    options:
+      - "A FIFO queue"
+      - "A HashSet of tasks"
+      - "A priority queue ordered by next execution time, as in ScheduledThreadPoolExecutor's DelayQueue-style work queue"
+      - "A stack"
+    answer: 2
+    explanation: "Workers take the earliest due task and wait until it is due; a DelayQueue or ScheduledExecutorService avoids hand-rolling this."
+  - stem: "With Java 21 virtual threads, what should you watch out for in concurrency-aware designs?"
+    options:
+      - "Virtual threads cannot use locks at all"
+      - "They are only for CPU-bound work"
+      - "Pooling virtual threads in a small fixed pool is recommended"
+      - "Pinning: long blocking inside synchronized blocks (before JDK 24) or native calls can pin the carrier thread; prefer ReentrantLock and do not pool virtual threads"
+    answer: 3
+    explanation: "Virtual threads are cheap and meant to be created per task; JDK 24 (JEP 491) removed most synchronized pinning, but native-frame pinning remains."

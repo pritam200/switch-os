@@ -1,0 +1,42 @@
+topic: ms-observability
+questions:
+  - stem: "A request is slow and passes through five services. What tells you which hop took the time?"
+    options:
+      - "Distributed tracing with propagated trace context, e.g. OpenTelemetry spans"
+      - "CPU metrics of each service"
+      - "Reading each service's logs by timestamp"
+      - "A heap dump"
+    answer: 0
+    explanation: "Traces link spans across services with a trace id, showing per-hop latency; metrics and logs alone do not join hops."
+  - stem: "Why is adding userId or orderId as a metric tag a bad idea?"
+    options:
+      - "Micrometer does not allow tags"
+      - "Tags are not exported to Prometheus"
+      - "It makes metrics less accurate"
+      - "High-cardinality tags create a time series per value and can overwhelm the metrics backend"
+    answer: 3
+    explanation: "Metrics should have bounded tag values; per-entity detail belongs in logs or traces."
+  - stem: "Why use structured (JSON) logs with a trace id field?"
+    options:
+      - "They are smaller than plain text"
+      - "They can be indexed and queried by fields and correlated with traces"
+      - "They remove the need for metrics"
+      - "Plain text logs are not supported in Kubernetes"
+    answer: 1
+    explanation: "Field-level search and trace id correlation let you jump from a slow trace to its exact log lines."
+  - stem: "Which metric type should you use for request latency so you can compute p99 across instances?"
+    options:
+      - "A gauge of the last latency"
+      - "A counter of total requests"
+      - "A histogram (timer with percentile histogram buckets) aggregated in the backend"
+      - "An average computed in each instance"
+    answer: 2
+    explanation: "Client-side percentiles cannot be averaged across instances; histogram buckets can be aggregated to compute global percentiles."
+  - stem: "What should an alert ideally be based on?"
+    options:
+      - "Every warning log line"
+      - "CPU above 50%"
+      - "Each individual exception"
+      - "User-facing symptoms like error rate or latency SLO burn, rather than every internal cause"
+    answer: 3
+    explanation: "Symptom-based alerts on SLOs reduce noise and page on what users feel; causes are for dashboards and diagnosis."

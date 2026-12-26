@@ -1,0 +1,42 @@
+topic: lld-machine-coding-round-format-class
+questions:
+  - stem: "In a 90-minute machine-coding round, what should you do in the first 5-10 minutes?"
+    options:
+      - "Start writing the main method"
+      - "Set up a database"
+      - "Clarify scope and must-have features, list entities and their relationships, and agree what is out of scope"
+      - "Write unit tests for every class"
+    answer: 2
+    explanation: "Machine-coding is graded on working, extensible code within time; scoping prevents building the wrong thing."
+  - stem: "What do evaluators usually value most in machine-coding submissions?"
+    options:
+      - "Working, demoable code with clean separation (models, services, strategies) and easy extensibility"
+      - "The maximum number of design patterns used"
+      - "A REST API with Spring Security"
+      - "Very long classes that contain everything"
+    answer: 0
+    explanation: "Pattern overuse hurts readability; clear responsibilities plus a working demo are what reviewers check first."
+  - stem: "The interviewer says 'add a new pricing rule' after you finish. What design choice makes this cheapest?"
+    options:
+      - "Hardcoded constants in the main class"
+      - "Duplicated logic in each service"
+      - "A static method with many if/else branches"
+      - "Pricing behind an interface (strategy) injected into the service, so a new rule is a new class"
+    answer: 3
+    explanation: "Extension questions are standard; designing for the likely change axis avoids editing core code."
+  - stem: "Unless told otherwise, what storage should you use in a machine-coding round?"
+    options:
+      - "A real PostgreSQL instance"
+      - "In-memory repositories behind an interface, so persistence could be swapped later"
+      - "Files on disk"
+      - "A cloud database"
+    answer: 1
+    explanation: "In-memory maps keep you focused on design; the interface shows you understand the persistence boundary."
+  - stem: "In a class diagram, what does composition (filled diamond) between Order and OrderItem imply?"
+    options:
+      - "OrderItem can exist independently and be shared across Orders"
+      - "Order inherits from OrderItem"
+      - "OrderItem's lifecycle is owned by Order; items do not exist without their order"
+      - "They have no relationship"
+    answer: 2
+    explanation: "Composition is strong ownership; aggregation (hollow diamond) implies the part can outlive the whole."

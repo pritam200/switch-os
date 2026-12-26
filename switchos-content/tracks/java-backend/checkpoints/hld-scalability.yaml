@@ -1,0 +1,42 @@
+topic: hld-scalability
+questions:
+  - stem: "Why is making services stateless a prerequisite for easy horizontal scaling?"
+    options:
+      - "Stateless services use less CPU"
+      - "Any instance can serve any request, so you can add or remove instances behind a load balancer freely"
+      - "Stateless services do not need databases"
+      - "It removes the need for authentication"
+    answer: 1
+    explanation: "State lives in shared stores (DB, cache), letting autoscaling and rolling deploys work without session loss."
+  - stem: "With naive hash(key) % N sharding, what happens when N changes from 10 to 11?"
+    options:
+      - "Only about 1/11 of keys move"
+      - "No keys move"
+      - "Only new keys are affected"
+      - "Most keys map to a different shard, causing massive data movement or cache misses"
+    answer: 3
+    explanation: "Modulo remaps nearly everything; consistent hashing moves only about K/N keys."
+  - stem: "Why do consistent hashing implementations use virtual nodes?"
+    options:
+      - "To encrypt keys"
+      - "To spread each physical node across many ring positions for even load and smoother rebalancing"
+      - "To reduce memory usage"
+      - "To guarantee strong consistency"
+    answer: 1
+    explanation: "Few points per node cause hotspots; many virtual nodes average out the arc lengths."
+  - stem: "A celebrity key receives a huge share of traffic and overloads one shard. What helps most?"
+    options:
+      - "Add more shards with the same hashing"
+      - "Remove the cache"
+      - "Increase the TTL on DNS"
+      - "Cache the hot key closer to clients or replicate it, and/or split the key with suffixes to spread load"
+    answer: 3
+    explanation: "Hot keys defeat uniform hashing; replication, local caching or key splitting address skew."
+  - stem: "Vertical versus horizontal scaling: which statement is accurate?"
+    options:
+      - "Vertical scaling is simpler but hits hardware limits and keeps a single point of failure; horizontal adds machines but needs partitioning and coordination"
+      - "Horizontal scaling is always cheaper and simpler"
+      - "Vertical scaling removes single points of failure"
+      - "They are the same thing"
+    answer: 0
+    explanation: "Start simple vertically, but plan horizontal scaling where growth or availability demands it."

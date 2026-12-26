@@ -37,3 +37,120 @@ synonyms:
   - {term: webflux, topic: spring-reactive-webflux-basics-and-when, weight: 1.4}
   - {term: reactive, topic: spring-reactive-webflux-basics-and-when, weight: 1.3}
   - {term: junit, topic: spring-testing, weight: 1.2}
+  - {term: terraform, topic: ops-terraform-basics, weight: 1.4}
+  - {term: infrastructure as code, competency: iac, weight: 1.3}
+  - {term: iac, competency: iac, weight: 1.3}
+  - {term: ansible, topic: ops-ansible, weight: 1.3}
+  - {term: aws, competency: cloud, weight: 1.3}
+  - {term: azure, topic: ops-azure-gcp-equivalents, weight: 1.1}
+  - {term: gcp, topic: ops-azure-gcp-equivalents, weight: 1.0}
+  - {term: eks, topic: ops-aws-ecr-ecs-eks, weight: 1.2}
+  - {term: vpc, topic: ops-aws-vpc, weight: 1.2}
+  - {term: iam, topic: ops-aws-iam, weight: 1.2}
+  - {term: helm, topic: ops-k8s-helm-kustomize, weight: 1.3}
+  - {term: argocd, topic: ops-gitops-argo-cd, weight: 1.3}
+  - {term: argo cd, topic: ops-gitops-argo-cd, weight: 1.3}
+  - {term: gitops, topic: ops-gitops-argo-cd, weight: 1.3}
+  - {term: gitlab ci, topic: ops-cicd-concepts, weight: 1.1}
+  - {term: prometheus, topic: ops-prometheus-promql, weight: 1.3}
+  - {term: grafana, topic: ops-grafana-alertmanager-alert-design, weight: 1.2}
+  - {term: opentelemetry, topic: ops-tracing-opentelemetry, weight: 1.2}
+  - {term: elk, topic: ops-logging-pipelines, weight: 1.1}
+  - {term: sre, competency: reliability, weight: 1.4}
+  - {term: site reliability engineering, competency: reliability, weight: 1.4}
+  - {term: slo, topic: ops-sli-slo-error-budgets, weight: 1.4}
+  - {term: on-call, competency: incident-management, weight: 1.2}
+  - {term: incident management, topic: ops-incident-response, weight: 1.2}
+  - {term: postmortem, topic: ops-blameless-postmortems, weight: 1.2}
+  - {term: linux administration, competency: linux, weight: 1.3}
+  - {term: bash, topic: ops-bash-scripting-fundamentals, weight: 1.3}
+  - {term: shell scripting, topic: ops-bash-scripting-fundamentals, weight: 1.3}
+  - {term: nginx, topic: ops-load-balancers-reverse-proxy-nginx, weight: 1.1}
+  - {term: cka, competency: kubernetes, weight: 1.2}
+  - {term: dbms, topic: fr-dbms-er-model-keys, weight: 1.3}
+  - {term: normalization, topic: fr-dbms-normalization, weight: 1.2}
+  - {term: operating systems, topic: fr-os-process-thread, weight: 1.3}
+  - {term: operating system, topic: fr-os-process-thread, weight: 1.3}
+  - {term: cpu scheduling, topic: fr-os-cpu-scheduling, weight: 1.2}
+  - {term: deadlock, topic: fr-os-deadlock, weight: 1.2}
+  - {term: computer networks, topic: fr-cn-osi-tcpip, weight: 1.3}
+  - {term: tcp/ip, topic: fr-cn-osi-tcpip, weight: 1.1}
+  - {term: oops, topic: fr-oop-classes-four-pillars, weight: 1.3}
+  - {term: oop, topic: fr-oop-classes-four-pillars, weight: 1.3}
+  - {term: object oriented programming, topic: fr-oop-classes-four-pillars, weight: 1.3}
+  - {term: aptitude, competency: aptitude, weight: 1.4}
+  - {term: quantitative aptitude, competency: aptitude, weight: 1.4}
+  - {term: logical reasoning, topic: fr-apt-logical-reasoning, weight: 1.3}
+  - {term: verbal ability, topic: fr-apt-verbal-ability, weight: 1.2}
+  - {term: tcs nqt, topic: fr-apt-timed-mocks, weight: 1.5}
+  - {term: c++, competency: programming-language, weight: 1.1}
+  - {term: stl, topic: fr-standard-library-containers, weight: 1.3}
+  - {term: dsa, competency: dsa, weight: 1.3}
+  - {term: competitive programming, competency: dsa, weight: 1.0}
+  - {term: problem solving, competency: dsa, weight: 0.8}
+  - {term: leetcode, competency: dsa, weight: 1.0}
+  - {term: dynamic programming, topic: fr-dp-intro-1d, weight: 1.2}
+  - {term: git, topic: fr-git-github-basics, weight: 1.0}
+  - {term: github, topic: fr-git-github-basics, weight: 0.8}
+  - {term: communication skills, competency: resume-hr, weight: 1.0}
+  - {term: hr interview, topic: fr-hr-behavioural, weight: 1.2}
+  - {term: react, competency: react, weight: 1.3}
+  - {term: reactjs, competency: react, weight: 1.3}
+  - {term: react.js, competency: react, weight: 1.3}
+  - {term: javascript, competency: js-ts, weight: 1.2}
+  - {term: dom manipulation, topic: fe-dom-events-delegation, weight: 1.1}
+  - {term: es6, topic: fe-js-modules-iterators-collections, weight: 1.0}
+  - {term: redux, topic: fe-react-state-management, weight: 1.3}
+  - {term: redux toolkit, topic: fe-react-state-management, weight: 1.3}
+  - {term: zustand, topic: fe-react-state-management, weight: 1.2}
+  - {term: react query, topic: fe-react-state-management, weight: 1.2}
+  - {term: next.js, topic: fe-nextjs-app-router, weight: 1.4}
+  - {term: nextjs, topic: fe-nextjs-app-router, weight: 1.4}
+  - {term: react server components, topic: fe-react-server-components, weight: 1.3}
+  - {term: react hooks, topic: fe-react-custom-hooks, weight: 1.2}
+  - {term: html5, topic: fe-html-semantics-forms-dom, weight: 1.0}
+  - {term: css3, topic: fe-css-flexbox-grid, weight: 1.0}
+  - {term: tailwind css, topic: fe-css-architecture, weight: 1.1}
+  - {term: responsive design, topic: fe-css-responsive-design, weight: 1.1}
+  - {term: accessibility, topic: fe-accessibility, weight: 1.2}
+  - {term: wcag, topic: fe-accessibility, weight: 1.2}
+  - {term: web performance, topic: fe-perf-core-web-vitals, weight: 1.3}
+  - {term: core web vitals, topic: fe-perf-core-web-vitals, weight: 1.4}
+  - {term: webpack, topic: fe-perf-bundle-optimisation, weight: 1.1}
+  - {term: vite, topic: fe-perf-bundle-optimisation, weight: 1.0}
+  - {term: react testing library, topic: fe-test-unit-component, weight: 1.3}
+  - {term: jest, topic: fe-test-unit-component, weight: 1.1}
+  - {term: micro frontends, topic: fe-fsd-microfrontends-design-systems, weight: 1.3}
+  - {term: frontend system design, competency: fe-system-design, weight: 1.4}
+  - {term: server-side rendering, topic: fe-perf-rendering-strategies, weight: 1.2}
+  - {term: machine coding, competency: machine-coding, weight: 1.3}
+  - {term: selenium, topic: qa-selenium-architecture, weight: 1.4}
+  - {term: selenium webdriver, topic: qa-selenium-architecture, weight: 1.4}
+  - {term: webdriver, topic: qa-selenium-architecture, weight: 1.2}
+  - {term: xpath, topic: qa-selenium-locators, weight: 1.2}
+  - {term: selenium grid, topic: qa-selenium-grid-docker, weight: 1.2}
+  - {term: playwright, topic: qa-playwright-architecture, weight: 1.5}
+  - {term: typescript, topic: qa-typescript-essentials, weight: 1.1}
+  - {term: testng, topic: qa-testng, weight: 1.3}
+  - {term: rest assured, topic: qa-rest-assured-basics, weight: 1.4}
+  - {term: restassured, topic: qa-rest-assured-basics, weight: 1.4}
+  - {term: postman, topic: qa-postman-newman, weight: 1.2}
+  - {term: newman, topic: qa-postman-newman, weight: 1.1}
+  - {term: api testing, competency: api-testing, weight: 1.3}
+  - {term: api automation, competency: api-testing, weight: 1.3}
+  - {term: test automation, competency: ui-automation, weight: 1.2}
+  - {term: ui automation, competency: ui-automation, weight: 1.2}
+  - {term: page object model, topic: qa-page-object-model, weight: 1.3}
+  - {term: pom, topic: qa-page-object-model, weight: 1.1}
+  - {term: framework design, competency: framework-design, weight: 1.3}
+  - {term: cucumber, topic: qa-bdd-cucumber, weight: 1.2}
+  - {term: bdd, topic: qa-bdd-cucumber, weight: 1.1}
+  - {term: allure, topic: qa-reporting-logging, weight: 1.1}
+  - {term: extent reports, topic: qa-reporting-logging, weight: 1.0}
+  - {term: jenkins, topic: qa-ci-pipelines-for-tests, weight: 1.1}
+  - {term: github actions, topic: qa-ci-pipelines-for-tests, weight: 1.1}
+  - {term: jmeter, topic: qa-performance-testing-basics, weight: 1.0}
+  - {term: k6, topic: qa-performance-testing-basics, weight: 1.0}
+  - {term: performance testing, competency: performance, weight: 1.0}
+  - {term: test case design, topic: qa-test-design-techniques, weight: 1.0}
+  - {term: flaky tests, topic: qa-flaky-test-diagnosis, weight: 1.2}

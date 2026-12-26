@@ -1,0 +1,42 @@
+topic: hld-networking
+questions:
+  - stem: "What is a key difference between an L4 and an L7 load balancer?"
+    options:
+      - "L4 can route by URL path"
+      - "L7 operates on TCP only"
+      - "L4 routes on IP and port without inspecting payloads; L7 understands HTTP and can route by path, header or cookie"
+      - "There is no difference"
+    answer: 2
+    explanation: "L4 is cheaper and protocol-agnostic; L7 enables content-based routing and TLS termination."
+  - stem: "Why does a CDN reduce latency for static assets?"
+    options:
+      - "It compresses images losslessly"
+      - "Edge servers close to users cache content, cutting round-trip distance and offloading origin servers"
+      - "It replaces DNS"
+      - "It encrypts traffic faster"
+    answer: 1
+    explanation: "Physical proximity reduces RTT; cache-control headers and invalidation strategy determine staleness."
+  - stem: "You change a DNS record but some users still hit the old IP for hours. Why?"
+    options:
+      - "DNS is not cached anywhere"
+      - "The load balancer is broken"
+      - "HTTP keep-alive prevents DNS lookups forever"
+      - "Resolvers and clients cache records until the TTL expires, and some ignore low TTLs"
+    answer: 3
+    explanation: "Lower the TTL well before a migration; DNS-based failover is never instant."
+  - stem: "What does a reverse proxy like Nginx or Envoy typically provide in front of services?"
+    options:
+      - "TLS termination, routing, compression, rate limiting and hiding backend topology"
+      - "Client-side DNS resolution"
+      - "Database replication"
+      - "Message ordering"
+    answer: 0
+    explanation: "A reverse proxy acts on behalf of servers; a forward proxy acts on behalf of clients."
+  - stem: "Sticky sessions on a load balancer are introduced to keep in-memory user sessions working. What is the trade-off?"
+    options:
+      - "None"
+      - "It improves failover"
+      - "Uneven load and lost sessions when an instance dies; externalising session state (e.g., Redis) keeps services stateless"
+      - "It makes HTTPS impossible"
+    answer: 2
+    explanation: "Stickiness couples users to instances; stateless services scale and fail over cleanly."

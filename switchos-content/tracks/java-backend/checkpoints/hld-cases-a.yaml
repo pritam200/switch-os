@@ -1,0 +1,42 @@
+topic: hld-cases-a
+questions:
+  - stem: "For a URL shortener, why might you generate short codes from a unique ID with base62 encoding instead of hashing the long URL?"
+    options:
+      - "Hashes cannot be truncated"
+      - "Base62 of a unique counter or Snowflake-style ID avoids collision handling and gives compact codes"
+      - "Base62 encrypts the URL"
+      - "Hashing is not deterministic"
+    answer: 1
+    explanation: "Truncated hashes collide and need checks and retries; a unique ID encoded in base62 gives about 3.5 trillion codes at 7 characters."
+  - stem: "A Snowflake-style 64-bit ID combines which parts?"
+    options:
+      - "A random UUID and a checksum"
+      - "Only a database auto-increment"
+      - "The user ID and a hash"
+      - "A timestamp, a machine/worker ID and a per-millisecond sequence number"
+    answer: 3
+    explanation: "Time-ordered, unique without coordination; clock going backwards must be handled."
+  - stem: "For a distributed rate limiter across many API gateway instances, where is the counter state usually kept?"
+    options:
+      - "In a shared fast store such as Redis, updated atomically (e.g., Lua script or INCR with expiry)"
+      - "In each instance's local memory only, with no coordination"
+      - "In the relational primary database"
+      - "In the client's browser"
+    answer: 0
+    explanation: "Local-only counters let users exceed limits by N instances; Redis gives atomic shared counters with low latency (local pre-limits can reduce load)."
+  - stem: "The URL shortener is about 100:1 read-heavy. Which design choice matters most for redirects?"
+    options:
+      - "Strong consistency across regions"
+      - "Using 2PC for each redirect"
+      - "Caching code-to-URL mappings (and CDN/edge caching), since mappings rarely change"
+      - "Storing URLs in Kafka"
+    answer: 2
+    explanation: "Immutable mappings are ideal cache entries; choose 301 versus 302 depending on whether you need analytics on each hit."
+  - stem: "A fixed-window rate limiter allows 100 requests per minute. What weakness does it have?"
+    options:
+      - "It cannot be implemented in Redis"
+      - "A client can send 100 at the end of one window and 100 at the start of the next, 200 within seconds"
+      - "It blocks all traffic after one minute"
+      - "It needs a leader election"
+    answer: 1
+    explanation: "Sliding-window log or sliding-window counter and token bucket smooth the boundary burst."

@@ -1,0 +1,42 @@
+topic: dsa-linked-list
+questions:
+  - stem: "Why does Floyd's slow/fast pointer approach detect a cycle in O(1) extra space?"
+    options:
+      - "The fast pointer marks visited nodes"
+      - "It counts nodes and compares against list length"
+      - "If a cycle exists the fast pointer gains one node per step and must eventually land on the slow pointer"
+      - "It reverses the list and checks whether it returns to head"
+    answer: 2
+    explanation: "Inside the cycle the gap closes by one each step, so they must meet; no visited set is needed, unlike a HashSet approach which costs O(n) space."
+  - stem: "What is the main benefit of using a dummy (sentinel) head node when building or deleting from a linked list?"
+    options:
+      - "Removes special cases when the real head itself changes"
+      - "It makes the list doubly linked"
+      - "It improves time complexity from O(n) to O(1)"
+      - "It prevents cycles"
+    answer: 0
+    explanation: "With a dummy node every real node has a predecessor, so inserting or deleting the head uses the same code path; complexity is unchanged."
+  - stem: "To remove the Nth node from the end in one pass, what invariant do the two pointers maintain?"
+    options:
+      - "Both move at the same speed starting at head"
+      - "The fast pointer moves two steps per iteration"
+      - "The slow pointer starts at the tail"
+      - "The fast pointer is kept exactly N nodes ahead, so when it reaches the end the slow pointer is just before the target"
+    answer: 3
+    explanation: "Advance fast N (or N+1 with a dummy) steps first, then move both together; the fixed gap locates the node from the end in one pass."
+  - stem: "Iteratively reversing a singly linked list, what must you save before re-pointing curr.next?"
+    options:
+      - "The head of the list"
+      - "curr.next, otherwise the rest of the list is lost"
+      - "The tail of the list"
+      - "Nothing; Java's garbage collector keeps the nodes reachable"
+    answer: 1
+    explanation: "Once curr.next points back to prev, the forward link is gone; saving next first lets you continue. GC only frees unreachable nodes, it does not preserve links."
+  - stem: "Merging k sorted linked lists with total N nodes, what is the time complexity using a min-heap of size k?"
+    options:
+      - "O(N log N)"
+      - "O(N * k)"
+      - "O(N log k)"
+      - "O(k log N)"
+    answer: 2
+    explanation: "Each of the N nodes is pushed and popped once from a heap holding at most k entries, giving O(N log k); naive pairwise merging can reach O(N * k)."

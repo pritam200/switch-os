@@ -1,0 +1,42 @@
+topic: dsa-graphs
+questions:
+  - stem: "Why does BFS find the shortest path in an unweighted graph?"
+    options:
+      - "It visits nodes in alphabetical order"
+      - "It explores nodes in order of increasing edge distance from the source, so the first visit is via a shortest path"
+      - "It uses a stack"
+      - "It tries every path and picks the minimum"
+    answer: 1
+    explanation: "BFS processes level by level; with weights you need Dijkstra (non-negative) or 0-1 BFS instead."
+  - stem: "When should you mark a node as visited in BFS?"
+    options:
+      - "When it is polled from the queue"
+      - "Only after all its neighbours are processed"
+      - "Never; a visited set is optional"
+      - "When it is enqueued, to avoid adding the same node many times"
+    answer: 3
+    explanation: "Marking on enqueue prevents duplicates in the queue; marking on dequeue still terminates but can blow up queue size on dense graphs or grids."
+  - stem: "Kahn's algorithm for topological sort processes fewer nodes than exist in the graph. What does that mean?"
+    options:
+      - "The graph contains a cycle"
+      - "The graph is disconnected"
+      - "The graph has a node with no edges"
+      - "The graph is undirected"
+    answer: 0
+    explanation: "Nodes in a cycle never reach in-degree zero; disconnected DAGs still produce a full ordering."
+  - stem: "Counting islands in an m x n grid with DFS, what is the time complexity?"
+    options:
+      - "O((m * n)^2)"
+      - "O(m + n)"
+      - "O(m * n)"
+      - "O(m * n * log(m * n))"
+    answer: 2
+    explanation: "Each cell is visited a constant number of times when visited cells are marked; recursive DFS depth can reach m * n, so large grids may need BFS or an explicit stack in Java."
+  - stem: "For multi-source problems like 'rotting oranges' or 'distance to nearest gate', what is the efficient approach?"
+    options:
+      - "Run a separate BFS from every source"
+      - "Push all sources into the queue at distance 0 and run a single BFS"
+      - "Use DFS from each empty cell"
+      - "Use Dijkstra with a priority queue"
+    answer: 1
+    explanation: "Multi-source BFS computes the nearest-source distance for every cell in one O(V + E) pass instead of once per source."

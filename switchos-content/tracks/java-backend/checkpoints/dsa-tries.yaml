@@ -1,0 +1,42 @@
+topic: dsa-tries
+questions:
+  - stem: "Why choose a trie over a HashSet<String> for autocomplete?"
+    options:
+      - "Tries use less memory in every case"
+      - "A trie answers prefix queries by walking the prefix once, while a HashSet must scan all words"
+      - "HashSet cannot store strings"
+      - "Tries have O(1) lookup regardless of word length"
+    answer: 1
+    explanation: "Prefix lookup is O(L) for prefix length L; tries are often more memory-hungry than a HashSet because of per-node child structures."
+  - stem: "What is the time complexity of inserting a word of length L into a trie?"
+    options:
+      - "O(L)"
+      - "O(log n) for n stored words"
+      - "O(n * L)"
+      - "O(1)"
+    answer: 0
+    explanation: "Insertion walks or creates one node per character, independent of how many words are stored."
+  - stem: "Why does a trie node need an isEnd (or word) flag?"
+    options:
+      - "To mark the root"
+      - "To speed up deletion only"
+      - "To store the character count"
+      - "To distinguish a stored word from a prefix of a longer word, e.g., 'car' versus 'cart'"
+    answer: 3
+    explanation: "Without the flag, search('car') would succeed just because 'cart' passes through those nodes."
+  - stem: "Children stored as Node[26] versus HashMap<Character, Node>: what is the trade-off?"
+    options:
+      - "The array supports Unicode, the map does not"
+      - "The map is always faster"
+      - "The array gives fast indexed access but wastes memory for sparse nodes; the map saves memory and handles larger alphabets at some lookup cost"
+      - "There is no difference"
+    answer: 2
+    explanation: "Fixed arrays suit lowercase-only inputs; maps fit large or sparse alphabets."
+  - stem: "For word search II (find many dictionary words in a grid), why combine a trie with DFS?"
+    options:
+      - "The trie sorts the output"
+      - "It lets the DFS prune as soon as the current path is not a prefix of any word, searching all words at once"
+      - "It removes the need for a visited set"
+      - "It converts the grid into a graph"
+    answer: 1
+    explanation: "Running a separate DFS per word repeats work; the trie shares prefixes and stops dead branches early."

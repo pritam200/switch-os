@@ -1,0 +1,42 @@
+topic: ms-monolith-vs-microservices-decomposition-ddd
+questions:
+  - stem: "A 6-person team is starting a new product with unclear domain boundaries. What is the most sensible architecture?"
+    options:
+      - "Twenty microservices from day one"
+      - "A well-structured modular monolith, extracting services later where boundaries and scaling needs are clear"
+      - "One service per database table"
+      - "Serverless functions for each endpoint"
+    answer: 1
+    explanation: "Microservices add operational and distributed-systems cost; they pay off with clear boundaries and independent teams."
+  - stem: "What is a bounded context in DDD?"
+    options:
+      - "A Spring application context"
+      - "A database schema"
+      - "A boundary within which a model and its language have one consistent meaning"
+      - "A Kubernetes namespace"
+    answer: 2
+    explanation: "The same word, like 'customer', can mean different things in billing and support; each context owns its model."
+  - stem: "Two services share the same database tables and both write to them. What is the main problem?"
+    options:
+      - "It uses more disk"
+      - "Services cannot use connection pools"
+      - "Reads become slower"
+      - "Tight coupling: schema changes and data ownership are tangled, so services cannot deploy or evolve independently"
+    answer: 3
+    explanation: "Each service should own its data and expose it via APIs or events; a shared database recreates a distributed monolith."
+  - stem: "What is the strangler fig pattern used for?"
+    options:
+      - "Incrementally replacing parts of a legacy system by routing specific functionality to new services"
+      - "Load testing microservices"
+      - "Encrypting traffic between services"
+      - "Merging services back into a monolith"
+    answer: 0
+    explanation: "A facade routes some calls to new components while the rest stay on the legacy system, avoiding a risky big-bang rewrite."
+  - stem: "Which is a good signal for splitting a service out?"
+    options:
+      - "The class count passed 100"
+      - "A part of the system has a clear boundary, a separate team, and different scaling or release needs"
+      - "A developer prefers a different framework"
+      - "Every new feature should be a new service"
+    answer: 1
+    explanation: "Split along business capabilities with independent ownership and change cadence, not by code size or preference."

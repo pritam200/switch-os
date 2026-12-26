@@ -1,0 +1,42 @@
+topic: hld-back-of-envelope-estimation
+questions:
+  - stem: "A service has 100 million daily active users, each making 10 requests per day. What is the approximate average QPS?"
+    options:
+      - "About 1,000"
+      - "About 100,000"
+      - "About 12,000"
+      - "About 1,000,000"
+    answer: 2
+    explanation: "10^9 requests / ~86,400 seconds is about 11,600 QPS; peak is often estimated at 2-3x the average."
+  - stem: "You store 500 million new records per day at 1 KB each, kept for 5 years. Roughly how much raw storage is that before replication?"
+    options:
+      - "About 900 TB"
+      - "About 9 TB"
+      - "About 90 PB"
+      - "About 90 GB"
+    answer: 0
+    explanation: "500 GB/day * 365 * 5 is about 912 TB; with 3x replication it approaches 3 PB."
+  - stem: "Which latency ordering is correct, from fastest to slowest?"
+    options:
+      - "Disk seek, memory read, network round trip in a datacenter"
+      - "Network round trip across continents, SSD read, memory read"
+      - "SSD random read, memory read, L1 cache"
+      - "L1 cache, main memory, SSD random read, cross-continent network round trip"
+    answer: 3
+    explanation: "Roughly nanoseconds for caches, ~100 ns for RAM, ~100 microseconds for SSD and ~100+ ms for intercontinental round trips."
+  - stem: "Your estimate shows 50,000 write QPS for a single relational database. What does that suggest?"
+    options:
+      - "A single primary will likely struggle; consider sharding, batching writes or a write-optimised store"
+      - "Nothing; any database handles that easily"
+      - "Add more read replicas"
+      - "Use a CDN"
+    answer: 0
+    explanation: "Read replicas do not scale writes; partitioning or a log-structured store does."
+  - stem: "Why round numbers aggressively (e.g., 86,400 seconds to 10^5) in interviews?"
+    options:
+      - "It is required for correctness"
+      - "Order-of-magnitude accuracy is enough for design decisions, and quick math keeps time for design discussion"
+      - "Interviewers penalise precision"
+      - "Exact numbers always mislead"
+    answer: 1
+    explanation: "The goal is to identify scale tiers; state the rounding so the interviewer can follow."

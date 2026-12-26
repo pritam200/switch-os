@@ -1,0 +1,42 @@
+topic: behavioural-walk-me-through-your-system
+questions:
+  - stem: "How should you open a 'walk me through your current system' answer?"
+    options:
+      - "Start with the class names in your codebase"
+      - "Begin with the business problem and scale (users, QPS, data), then the high-level architecture"
+      - "List every technology on your resume"
+      - "Explain your team's sprint process"
+    answer: 1
+    explanation: "Context first lets the interviewer follow; scale numbers make later design choices meaningful."
+  - stem: "The interviewer asks why you chose Kafka over a database polling approach. What is the best answer?"
+    options:
+      - "Kafka is what everyone uses"
+      - "My manager decided, so I do not know"
+      - "Explain the requirement (throughput, decoupling, replay), the alternatives considered and the trade-offs you accepted"
+      - "Polling is always wrong"
+    answer: 2
+    explanation: "Interviewers probe decisions; owning trade-offs (operational cost, ordering, duplicate handling) shows depth."
+  - stem: "What should you highlight about your own role in the system?"
+    options:
+      - "The specific components you designed or owned, decisions you drove and measurable improvements"
+      - "Every feature the whole team shipped"
+      - "Only bugs you fixed"
+      - "Nothing; focus on the architecture only"
+    answer: 0
+    explanation: "Clear ownership boundaries tell the interviewer what level you operated at."
+  - stem: "You are asked about a part of the system you did not work on. What is the right approach?"
+    options:
+      - "Make up details confidently"
+      - "Refuse to answer"
+      - "Change the subject"
+      - "Say you did not own it, share what you know at a high level, and reason about how you would approach it"
+    answer: 3
+    explanation: "Honesty plus reasoning beats fabrication, which interviewers usually detect with follow-up questions."
+  - stem: "Which addition most strengthens a project deep-dive?"
+    options:
+      - "A production incident or bottleneck you handled: symptoms, root cause, fix and what you changed to prevent recurrence"
+      - "A list of the libraries in the pom.xml"
+      - "The office location"
+      - "The number of meetings per week"
+    answer: 0
+    explanation: "Real failure handling shows operational maturity and depth beyond the happy path."

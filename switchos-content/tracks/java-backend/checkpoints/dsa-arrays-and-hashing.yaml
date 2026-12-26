@@ -1,0 +1,42 @@
+topic: dsa-arrays-and-hashing
+questions:
+  - stem: "You need the number of contiguous subarrays summing to k, and the array can contain negative numbers. Which approach fits?"
+    options:
+      - "Sliding window with two pointers"
+      - "Prefix sums with a hash map counting how often each prefix sum has occurred"
+      - "Sort and binary search"
+      - "A max-heap"
+    answer: 1
+    explanation: "Negatives break the monotonic window; counting prefix[i] - k in a map gives O(n) time."
+  - stem: "What is the time and space complexity of checking whether an array has duplicates using a HashSet?"
+    options:
+      - "O(n log n) time, O(1) space"
+      - "O(n^2) time, O(1) space"
+      - "O(n) expected time, O(n) space"
+      - "O(log n) time, O(n) space"
+    answer: 2
+    explanation: "Each insert and lookup is O(1) on average; sorting would trade to O(n log n) time with less extra space."
+  - stem: "To group words that are anagrams of each other, what makes a good hash map key?"
+    options:
+      - "The word's length"
+      - "The first character"
+      - "The word's hashCode()"
+      - "A canonical form such as the sorted characters or a 26-count signature"
+    answer: 3
+    explanation: "All anagrams share the same sorted form or character counts, so they map to the same bucket."
+  - stem: "Why initialise a prefix-sum map with {0: 1} before the loop?"
+    options:
+      - "So subarrays starting at index 0 that sum exactly to k are counted"
+      - "To avoid a NullPointerException in Java"
+      - "It speeds up hashing"
+      - "It is not needed"
+    answer: 0
+    explanation: "An empty prefix of sum 0 represents the start; without it, matches beginning at index 0 are missed."
+  - stem: "Range-sum queries are asked many times on a fixed array. What is the best preprocessing?"
+    options:
+      - "Sort the array"
+      - "Build a prefix-sum array once in O(n), then answer each query in O(1)"
+      - "Use a HashSet"
+      - "Recompute each sum in O(n)"
+    answer: 1
+    explanation: "sum(l..r) = prefix[r+1] - prefix[l]; precomputation pays off over many queries on static data."

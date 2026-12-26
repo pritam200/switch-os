@@ -1,0 +1,42 @@
+topic: lld-classic-lld-i
+questions:
+  - stem: "Designing an LRU cache with O(1) get and put, which combination of structures is standard?"
+    options:
+      - "A TreeMap keyed by access time"
+      - "A HashMap from key to node plus a doubly linked list ordered by recency"
+      - "An ArrayList and binary search"
+      - "A PriorityQueue keyed by access count"
+    answer: 1
+    explanation: "The map finds nodes in O(1) and the list moves or evicts in O(1); a priority queue gives O(log n) and evicts by frequency, which is LFU-like."
+  - stem: "In a parking lot design, how should spot allocation strategy (nearest, by floor, by vehicle size) be modelled?"
+    options:
+      - "A switch statement in the ParkingLot class"
+      - "Separate ParkingLot subclasses for each strategy"
+      - "Hardcoded in the Vehicle class"
+      - "A SpotAllocationStrategy interface injected into the lot, with implementations per policy"
+    answer: 3
+    explanation: "Strategy keeps allocation pluggable without touching lot or vehicle classes."
+  - stem: "Two cars arrive at two gates simultaneously and both try to take the last spot. What is the essential concern?"
+    options:
+      - "Spot assignment must be atomic, e.g., a lock or compare-and-set on the spot, or a synchronized allocation section"
+      - "Use a larger HashMap"
+      - "Garbage collection pauses"
+      - "Use an enum for vehicle types"
+    answer: 0
+    explanation: "Without atomic check-and-assign both gates may assign the same spot, a check-then-act race."
+  - stem: "A vending machine behaves differently in Idle, HasMoney, Dispensing and OutOfStock. Which pattern fits best?"
+    options:
+      - "Decorator"
+      - "State"
+      - "Facade"
+      - "Prototype"
+    answer: 1
+    explanation: "Each state handles insertCoin, selectProduct and dispense differently, and illegal actions become explicit."
+  - stem: "In elevator design, what is a reasonable way to model request scheduling?"
+    options:
+      - "One global FIFO queue for all elevators, always served in order"
+      - "Elevator objects polling the database"
+      - "A dispatcher with a pluggable scheduling strategy (e.g., SCAN or nearest-car) that assigns requests to elevators that track direction and stops"
+      - "Each floor button directly controlling a specific elevator"
+    answer: 2
+    explanation: "Separating dispatching from elevator state allows different algorithms; pure FIFO causes inefficient back-and-forth movement."

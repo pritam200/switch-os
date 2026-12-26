@@ -1,0 +1,42 @@
+topic: dsa-timed-practice-and-contests
+questions:
+  - stem: "In a 45-minute DSA round, what should you do before writing code?"
+    options:
+      - "Start coding immediately to save time"
+      - "Clarify inputs, constraints and edge cases, state a brute force and its complexity, then agree on an optimized approach"
+      - "Ask the interviewer for the solution"
+      - "Write test cases only"
+    answer: 1
+    explanation: "Interviewers grade communication and problem-solving; agreeing an approach first prevents rewriting code halfway."
+  - stem: "Constraints say n <= 10^5. Roughly which complexity should you target?"
+    options:
+      - "O(n^3)"
+      - "O(2^n)"
+      - "O(n log n) or better"
+      - "O(n^2) is always fine"
+    answer: 2
+    explanation: "About 10^8 simple operations per second is a common rule of thumb; n^2 = 10^10 is too slow, n log n is about 1.7 * 10^6."
+  - stem: "You are stuck on the optimal solution with 15 minutes left. What is the best move?"
+    options:
+      - "Code a correct brute force, explain its complexity, and discuss how you would optimize"
+      - "Stay silent and keep thinking"
+      - "Say the problem is impossible"
+      - "Copy a memorized solution to a different problem"
+    answer: 0
+    explanation: "Working, explained code beats an unfinished optimal attempt; narrating the optimization still earns credit."
+  - stem: "After finishing code, what should you do before saying 'done'?"
+    options:
+      - "Submit immediately"
+      - "Rewrite it in another language"
+      - "Ask whether you passed"
+      - "Dry-run a small example and edge cases (empty input, single element, duplicates, overflow) and state final complexity"
+    answer: 3
+    explanation: "Self-testing catches off-by-one and null bugs that interviewers watch for; stating complexity closes the loop."
+  - stem: "What practice habit best builds speed for timed rounds?"
+    options:
+      - "Solving only easy problems repeatedly"
+      - "Timed sets by pattern, then reviewing missed problems and re-solving them days later without notes"
+      - "Reading solutions without attempting problems"
+      - "Doing one very hard problem per week"
+    answer: 1
+    explanation: "Timed attempts plus spaced re-solving turn pattern recognition into recall; passive reading does not transfer to live rounds."

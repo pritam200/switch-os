@@ -1,0 +1,42 @@
+topic: lld-classic-lld-ii
+questions:
+  - stem: "In Splitwise, how do you minimise the number of settlement transactions?"
+    options:
+      - "Record every expense as a separate payment"
+      - "Settle in alphabetical order"
+      - "Always pay the person who paid most recently"
+      - "Compute each user's net balance, then greedily match largest debtors with largest creditors"
+    answer: 3
+    explanation: "Netting collapses pairwise debts; greedy matching with heaps keeps transactions low (true minimum is NP-hard in general, so the greedy is a practical answer)."
+  - stem: "In BookMyShow, how do you stop two users from booking the same seat?"
+    options:
+      - "Let both book and refund one later"
+      - "Temporarily hold seats with an expiry (lock or status with TTL) during payment, and confirm atomically using optimistic or row-level locking"
+      - "Only allow one user per show"
+      - "Check availability in the UI only"
+    answer: 1
+    explanation: "A short-lived hold avoids double booking while payment happens; the final confirm must be atomic at the data layer."
+  - stem: "For a rate limiter class supporting per-user limits with bursts, which algorithm is a common choice?"
+    options:
+      - "Token bucket, which refills at a fixed rate and allows bursts up to bucket capacity"
+      - "Round robin"
+      - "Binary search"
+      - "LRU eviction"
+    answer: 0
+    explanation: "Token bucket allows controlled bursts; fixed window counters are simpler but allow 2x bursts at window boundaries."
+  - stem: "A logging framework must support levels and multiple outputs (console, file, remote). Which pair of patterns fits well?"
+    options:
+      - "Singleton and Prototype"
+      - "Builder and Flyweight"
+      - "Chain of Responsibility for level handling plus Observer or Strategy for appenders"
+      - "Composite and Bridge only"
+    answer: 2
+    explanation: "Handlers filter by level and appenders are pluggable outputs, mirroring how Logback or Log4j2 separate loggers and appenders."
+  - stem: "In a snake and ladder design, how should the board's snakes and ladders be represented?"
+    options:
+      - "A separate class per snake"
+      - "A map from start cell to end cell, shared for both snakes and ladders"
+      - "A 2D array scanned every move"
+      - "Hardcoded if statements in the game loop"
+    answer: 1
+    explanation: "A jump map gives O(1) lookup per move and makes the board configurable; a dice strategy interface supports variants."

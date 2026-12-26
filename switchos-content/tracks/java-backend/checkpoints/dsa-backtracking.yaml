@@ -1,0 +1,42 @@
+topic: dsa-backtracking
+questions:
+  - stem: "What distinguishes backtracking from plain recursion over all outcomes?"
+    options:
+      - "It never uses recursion"
+      - "Choices are made, explored, then undone, and branches that cannot lead to a valid answer are pruned early"
+      - "It always runs in polynomial time"
+      - "It stores every subproblem result in a memo table"
+    answer: 1
+    explanation: "Choose, explore, unchoose plus pruning is the essence; memoization is dynamic programming, and backtracking is usually exponential in the worst case."
+  - stem: "Generating all subsets of n distinct elements, what is the output-driven time complexity?"
+    options:
+      - "O(n^2)"
+      - "O(n!)"
+      - "O(2^n * n)"
+      - "O(n log n)"
+    answer: 2
+    explanation: "There are 2^n subsets and copying each into the result costs up to O(n); permutations, by contrast, are O(n! * n)."
+  - stem: "Adding the current path to the result list, why must you add new ArrayList<>(path) instead of path?"
+    options:
+      - "Otherwise every result entry references the same mutable list, which is emptied as you backtrack"
+      - "ArrayList is not serializable"
+      - "It is required for the code to compile"
+      - "It sorts the path"
+    answer: 0
+    explanation: "The path list is mutated throughout recursion; storing the reference means all results end up showing its final (usually empty) state."
+  - stem: "Generating combinations from an input with duplicates (e.g., combination sum II), how do you avoid duplicate combinations?"
+    options:
+      - "Use a HashSet of results and accept the cost"
+      - "Shuffle the input first"
+      - "Reverse the input"
+      - "Sort the input and skip candidates[i] when i > start and candidates[i] == candidates[i - 1]"
+    answer: 3
+    explanation: "Sorting groups equal values; skipping repeats at the same recursion depth prevents identical branches without post-filtering."
+  - stem: "In N-Queens, what keeps the validity check O(1) per placement?"
+    options:
+      - "Scanning the whole board each time"
+      - "Tracking used columns and both diagonals (r - c and r + c) in sets or boolean arrays"
+      - "Placing queens row by row without any checks"
+      - "Using a priority queue of free cells"
+    answer: 1
+    explanation: "Each row gets one queen by construction, and the column plus two diagonal identifiers fully determine conflicts."

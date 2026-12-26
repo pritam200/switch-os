@@ -1,0 +1,42 @@
+topic: lld-structural-patterns
+questions:
+  - stem: "You must integrate a third-party SMS SDK whose API differs from your NotificationSender interface. Which pattern fits?"
+    options:
+      - "Adapter"
+      - "Composite"
+      - "Singleton"
+      - "Observer"
+    answer: 0
+    explanation: "An adapter wraps the SDK and implements your interface, isolating vendor details and making them swappable."
+  - stem: "How does Decorator differ from subclassing for adding behaviour such as logging and compression to a stream?"
+    options:
+      - "Decorator requires multiple inheritance"
+      - "Decorators wrap an object implementing the same interface, so behaviours can be stacked at runtime without a subclass per combination"
+      - "Decorator changes the interface of the wrapped object"
+      - "There is no difference"
+    answer: 1
+    explanation: "java.io streams are the classic example; subclassing would need one class per combination."
+  - stem: "Spring's @Transactional and @Cacheable work through which structural pattern?"
+    options:
+      - "Facade"
+      - "Flyweight"
+      - "Bridge"
+      - "Proxy, where a generated proxy intercepts calls to the bean and adds behaviour"
+    answer: 3
+    explanation: "Spring AOP creates JDK dynamic or CGLIB proxies; this is also why self-invocation inside the same bean bypasses the advice."
+  - stem: "Which pattern lets clients treat individual objects and groups uniformly, such as files and folders both exposing size()?"
+    options:
+      - "Adapter"
+      - "Proxy"
+      - "Composite"
+      - "Strategy"
+    answer: 2
+    explanation: "A folder's size() sums children that implement the same component interface, letting recursion handle arbitrary depth."
+  - stem: "What is the main purpose of a Facade?"
+    options:
+      - "To provide a simple entry point over a complex subsystem, such as one checkout() call that coordinates inventory, payment and shipping"
+      - "To restrict access with authorization checks"
+      - "To create objects without specifying classes"
+      - "To share fine-grained objects to save memory"
+    answer: 0
+    explanation: "A facade simplifies use without hiding the subsystem for those who need finer control; access control is a protection proxy concern."

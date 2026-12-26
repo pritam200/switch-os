@@ -1,0 +1,42 @@
+topic: dsa-binary-search-trees
+questions:
+  - stem: "Why does checking only node.left.val < node.val < node.right.val at every node fail to validate a BST?"
+    options:
+      - "It ignores duplicate values only"
+      - "It does not handle null children"
+      - "It is too slow"
+      - "A deep descendant can violate an ancestor's bound; you must pass min/max bounds down the recursion"
+    answer: 3
+    explanation: "Every node in a left subtree must be smaller than all ancestors where you went left; propagating (low, high) bounds or checking inorder is strictly increasing catches this."
+  - stem: "Which traversal of a BST yields its keys in sorted order?"
+    options:
+      - "Preorder"
+      - "Inorder"
+      - "Postorder"
+      - "Level order"
+    answer: 1
+    explanation: "Inorder visits left, node, right, which matches BST ordering; this is the basis for kth-smallest and validation via increasing sequence."
+  - stem: "What is the time complexity of search in a BST that was built by inserting already-sorted keys without balancing?"
+    options:
+      - "O(n), because the tree degenerates into a chain"
+      - "O(log n)"
+      - "O(1) amortized"
+      - "O(n log n)"
+    answer: 0
+    explanation: "Sorted inserts produce a skewed tree of height n; self-balancing trees like the red-black tree inside TreeMap guarantee O(log n)."
+  - stem: "Deleting a node with two children from a BST, what is the standard approach?"
+    options:
+      - "Delete the whole subtree"
+      - "Replace it with its left child always"
+      - "Replace its value with its inorder successor (or predecessor), then delete that successor node"
+      - "Rebuild the tree from scratch"
+    answer: 2
+    explanation: "The inorder successor is the smallest key in the right subtree and has at most one child, so it can be removed simply while preserving ordering."
+  - stem: "In Java, which structure would you use when you need floor/ceiling lookups on keys in O(log n)?"
+    options:
+      - "HashMap"
+      - "PriorityQueue"
+      - "LinkedHashMap"
+      - "TreeMap"
+    answer: 3
+    explanation: "TreeMap is a red-black BST and supports floorKey, ceilingKey and range views; a heap only exposes the min or max."

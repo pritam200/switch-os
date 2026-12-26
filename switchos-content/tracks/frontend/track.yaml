@@ -1,0 +1,61 @@
+slug: frontend
+name: Frontend Engineer (React)
+status: early_access
+variants: [service, product, startup]
+competencies:
+  - slug: js-ts
+    name: JavaScript and TypeScript
+    weight: 24
+    variant_weights: {service: 25, product: 22, startup: 26}
+    target_depth:
+      "1-3": Closures, this, event loop, promises; debounce, Promise.all and bind polyfills under time; TS basics
+      "3-6": Any common polyfill from scratch, output-ordering puzzles, TS generics and utility types
+      "6+": Teaches JS internals and trade-offs; library-grade typings
+  - slug: react
+    name: React
+    weight: 18
+    variant_weights: {service: 18, product: 16, startup: 20}
+    target_depth:
+      "1-3": Hooks done right, state placement, effects without misuse, component tests
+      "3-6": Rendering and reconciliation, memoisation and Compiler, React 19 Actions, RSC mental model
+      "6+": RSC and Next.js architecture decisions, state-management strategy, perf at scale
+  - slug: machine-coding
+    name: Machine coding
+    weight: 20
+    variant_weights: {service: 22, product: 18, startup: 25}
+    target_depth:
+      "1-3": Simple widgets (accordion, tabs, star rating) in 60 min
+      "3-6": Stateful widgets with a11y and tests (autocomplete, infinite scroll, data table) in 90 min
+      "6+": Extensible component APIs, perf and edge cases handled; reviews others' builds
+  - slug: dsa
+    name: DSA
+    weight: 15
+    variant_weights: {service: 15, product: 19, startup: 9}
+    target_depth:
+      "1-3": LC easy plus some medium in JS (arrays, strings, stack, trees)
+      "3-6": LC medium in 25 min; graphs and LRU for big-product loops
+      "6+": LC medium fluently; hard is rare for frontend roles
+  - slug: web-platform
+    name: Browser, networking, performance and security
+    weight: 10
+    variant_weights: {service: 10, product: 10, startup: 10}
+    target_depth:
+      "1-3": Explain the rendering pipeline, storage, CORS and XSS basics
+      "3-6": Measure and fix Core Web Vitals, HTTP caching, CSRF and CSP in practice
+      "6+": Owns performance and security budgets; teaches trade-offs
+  - slug: fe-system-design
+    name: Frontend system design
+    weight: 8
+    variant_weights: {service: 6, product: 10, startup: 6}
+    target_depth:
+      "1-3": Aware of the RADIO framework; one autocomplete design
+      "3-6": Drives autocomplete, news feed and chat designs end to end
+      "6+": Leads the discussion; micro-frontends, design systems, multi-team trade-offs
+  - slug: behavioural
+    name: Behavioural
+    weight: 5
+    variant_weights: {service: 4, product: 5, startup: 4}
+    target_depth:
+      "1-3": Learning and ownership stories, a clear why-switch pitch
+      "3-6": Conflict, prioritisation, shipping under ambiguity
+      "6+": Leadership, mentoring, influencing roadmap and design decisions

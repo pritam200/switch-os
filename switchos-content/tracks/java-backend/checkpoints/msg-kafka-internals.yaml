@@ -1,0 +1,42 @@
+topic: msg-kafka-internals
+questions:
+  - stem: "Kafka guarantees message ordering at what scope?"
+    options:
+      - "Across the whole topic"
+      - "Across the whole cluster"
+      - "Within a single partition; use the same key to keep related events in one partition"
+      - "No ordering guarantees at all"
+    answer: 2
+    explanation: "Each partition is an ordered log; the default partitioner hashes the key, so all events for an order id stay in order."
+  - stem: "A topic has 6 partitions and a consumer group has 8 consumers. What happens?"
+    options:
+      - "6 consumers get one partition each and 2 sit idle"
+      - "Partitions are split between consumers"
+      - "All 8 consumers read all partitions"
+      - "The group fails to start"
+    answer: 0
+    explanation: "A partition is assigned to at most one consumer in a group, so partitions cap the group's parallelism."
+  - stem: "With acks=all and min.insync.replicas=2 on a replication factor 3 topic, what happens if only one replica is in sync?"
+    options:
+      - "Writes succeed with acks from the leader only"
+      - "Kafka elects a new leader automatically and continues"
+      - "Messages are buffered on the broker until replicas recover"
+      - "Producers get NotEnoughReplicas errors, trading availability for durability"
+    answer: 3
+    explanation: "min.insync.replicas sets how many ISR members must acknowledge; below it, acks=all writes are rejected."
+  - stem: "What does enable.idempotence=true on a producer protect against?"
+    options:
+      - "Duplicate processing by consumers"
+      - "Duplicates written to a partition when the producer retries after a lost acknowledgement"
+      - "Messages arriving at the wrong topic"
+      - "Broker disk failure"
+    answer: 1
+    explanation: "Producer id plus sequence numbers let the broker drop retried duplicates; it is the default in modern clients and does not dedupe consumers."
+  - stem: "In Kafka 4.x, what manages cluster metadata and controller election?"
+    options:
+      - "ZooKeeper"
+      - "An external etcd cluster"
+      - "KRaft, Kafka's built-in Raft-based controller quorum"
+      - "The producers"
+    answer: 2
+    explanation: "Kafka 4.0 removed ZooKeeper; KRaft controllers store metadata in an internal log."

@@ -1,0 +1,42 @@
+topic: msg-caching
+questions:
+  - stem: "With cache-aside, a record is updated in the database. What is the usual safe step for the cache?"
+    options:
+      - "Update the cache first, then the database"
+      - "Leave the cache alone until TTL expires, always"
+      - "Delete (invalidate) the cache entry after the database write, so the next read reloads fresh data"
+      - "Write the old value back into the cache"
+    answer: 2
+    explanation: "Invalidating after the write is simpler and less race-prone than updating both; a TTL bounds any remaining staleness."
+  - stem: "A hot key expires and thousands of requests hit the database at once. What is this and one mitigation?"
+    options:
+      - "Cache stampede; use a lock or single-flight so one request reloads while others wait or get stale data"
+      - "Cache penetration; add more database replicas"
+      - "Write-behind failure; switch to write-through"
+      - "Eviction; increase maxmemory"
+    answer: 0
+    explanation: "Coordinating the reload, early refresh or jittered TTLs stop many concurrent misses from hammering the database."
+  - stem: "What is the main risk of write-behind caching?"
+    options:
+      - "Reads are slower"
+      - "It cannot be used with Redis"
+      - "Every write hits the database synchronously"
+      - "Writes acknowledged by the cache can be lost if it fails before flushing to the database"
+    answer: 3
+    explanation: "Write-behind batches writes asynchronously for speed, trading durability and consistency."
+  - stem: "Which Redis data type fits a leaderboard where you need top-N by score and a user's rank?"
+    options:
+      - "List"
+      - "Sorted set (ZSET)"
+      - "Hash"
+      - "String"
+    answer: 1
+    explanation: "Sorted sets keep members ordered by score with log-time inserts and rank or range queries."
+  - stem: "A @Cacheable method is called from another method in the same bean and the cache is never used. Why?"
+    options:
+      - "Caching requires Redis"
+      - "The method must return Optional"
+      - "Spring Cache is proxy-based, so internal self-invocation skips the caching advice"
+      - "@Cacheable only works on interfaces"
+    answer: 2
+    explanation: "Like @Transactional, @Cacheable is applied by a proxy; calls must come through the bean reference."

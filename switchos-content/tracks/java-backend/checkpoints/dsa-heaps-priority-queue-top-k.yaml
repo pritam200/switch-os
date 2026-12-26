@@ -1,0 +1,42 @@
+topic: dsa-heaps-priority-queue-top-k
+questions:
+  - stem: "To find the k largest elements in a stream of n numbers, what heap should you maintain?"
+    options:
+      - "A max-heap of all n elements"
+      - "A min-heap of size k, evicting the smallest when size exceeds k"
+      - "A max-heap of size k"
+      - "Two heaps of size n/2"
+    answer: 1
+    explanation: "The min-heap root is the smallest of the current top k, so anything smaller can be discarded; this is O(n log k) time and O(k) space."
+  - stem: "What is the time complexity of building a binary heap from an unsorted array of n elements using bottom-up heapify?"
+    options:
+      - "O(n log n)"
+      - "O(log n)"
+      - "O(n)"
+      - "O(n^2)"
+    answer: 2
+    explanation: "Most nodes are near the leaves and sift down only a little, so the sum is O(n); inserting one by one is O(n log n)."
+  - stem: "For a running median, why use two heaps?"
+    options:
+      - "A max-heap holds the lower half and a min-heap the upper half, so the median is at one or both roots"
+      - "One heap is a backup in case the other overflows"
+      - "Two min-heaps give faster insertion"
+      - "It lets you sort the stream in O(n)"
+    answer: 0
+    explanation: "Keeping sizes balanced within one makes the median O(1) to read and O(log n) to insert."
+  - stem: "A comparator is written as (a, b) -> a - b for a PriorityQueue<Integer>. What can go wrong?"
+    options:
+      - "Nothing; it is the recommended idiom"
+      - "It makes the queue a max-heap"
+      - "It throws NullPointerException for every element"
+      - "Integer overflow for large values of opposite sign can flip the ordering; use Integer.compare(a, b)"
+    answer: 3
+    explanation: "a - b overflows when, for example, a is large positive and b large negative, producing wrong ordering silently."
+  - stem: "Which statement about Java's PriorityQueue is true?"
+    options:
+      - "Iterating it returns elements in priority order"
+      - "It is thread-safe"
+      - "poll() and offer() are O(log n), but iteration order is not sorted"
+      - "remove(Object) is O(log n)"
+    answer: 2
+    explanation: "Only the head is guaranteed to be the minimum; iteration walks the backing array. remove(Object) is O(n) because it searches linearly; use PriorityBlockingQueue for concurrency."

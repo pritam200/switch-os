@@ -1,0 +1,42 @@
+topic: dsa-trees
+questions:
+  - stem: "You need the values of a binary tree grouped by level. Which traversal fits most naturally?"
+    options:
+      - "Inorder DFS"
+      - "BFS with a queue, processing queue.size() nodes per iteration"
+      - "Postorder DFS"
+      - "Morris traversal"
+    answer: 1
+    explanation: "Snapshotting the queue size at the start of each iteration processes exactly one level; DFS can do it with a depth parameter but BFS matches the shape directly."
+  - stem: "For the diameter of a binary tree, why is a postorder (bottom-up) DFS the right choice?"
+    options:
+      - "Each node needs its children's heights before computing the longest path through itself"
+      - "Postorder visits nodes in sorted order"
+      - "It uses O(1) extra space"
+      - "Preorder cannot visit every node"
+    answer: 0
+    explanation: "Return height upward and update a global max with left + right at each node; this is O(n), versus O(n^2) if you recompute heights top-down."
+  - stem: "What is the worst-case extra space of a recursive DFS on a binary tree with n nodes?"
+    options:
+      - "O(1)"
+      - "O(log n) always"
+      - "O(n log n)"
+      - "O(n), for a skewed tree where recursion depth equals n"
+    answer: 3
+    explanation: "Space is O(height); balanced trees give O(log n) but a degenerate (linked-list-like) tree gives O(n), which can also cause StackOverflowError in Java."
+  - stem: "Finding the lowest common ancestor in a plain binary tree (not a BST), what does the recursive solution return at each node?"
+    options:
+      - "The depth of the node"
+      - "Always the left child's result"
+      - "The node itself if it matches p or q, otherwise whichever non-null result came from children, or the node when both sides are non-null"
+      - "A boolean only, with the LCA reconstructed afterwards"
+    answer: 2
+    explanation: "If both subtrees report a match, the current node is the split point and therefore the LCA; otherwise pass up the non-null side."
+  - stem: "A recursive solution checks if a tree is height-balanced by calling height() on every node from the top. What is the problem?"
+    options:
+      - "It gives wrong answers for empty trees"
+      - "It is O(n^2) in the worst case; computing height and balance in one bottom-up pass makes it O(n)"
+      - "It cannot handle negative node values"
+      - "It must use BFS instead"
+    answer: 1
+    explanation: "Repeated height calls re-traverse subtrees; returning height (or a sentinel like -1 for unbalanced) from one postorder pass avoids the repeated work."

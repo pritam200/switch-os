@@ -1,0 +1,42 @@
+topic: dsa-two-pointers
+questions:
+  - stem: "What property of the input usually makes the opposite-ends two-pointer technique valid for a pair-sum problem?"
+    options:
+      - "The array is sorted, so moving a pointer predictably increases or decreases the sum"
+      - "The array has no duplicates"
+      - "The array length is even"
+      - "All values are positive"
+    answer: 0
+    explanation: "Sorting gives monotonicity: if the sum is too small move left forward, if too large move right back."
+  - stem: "For finding all unique triplets that sum to zero, what is the typical complexity with sort plus two pointers?"
+    options:
+      - "O(n)"
+      - "O(n log n)"
+      - "O(n^3)"
+      - "O(n^2)"
+    answer: 3
+    explanation: "Sorting is O(n log n), then for each element an O(n) two-pointer scan gives O(n^2) overall."
+  - stem: "In the 3-sum approach, how do you avoid duplicate triplets?"
+    options:
+      - "Store results in a HashSet of lists only"
+      - "Skip over equal adjacent values for the fixed element and after moving each pointer"
+      - "Shuffle the array"
+      - "It cannot be avoided"
+    answer: 1
+    explanation: "Because the array is sorted, duplicates are adjacent; skipping them keeps results unique without extra memory."
+  - stem: "Removing duplicates in place from a sorted array uses which pointer pattern?"
+    options:
+      - "Opposite ends moving inward"
+      - "Binary search"
+      - "A slow write pointer and a fast read pointer moving in the same direction"
+      - "A stack"
+    answer: 2
+    explanation: "The fast pointer scans, the slow pointer marks where the next unique value goes, giving O(n) time and O(1) space."
+  - stem: "For the container-with-most-water style problem, why move the pointer at the shorter line?"
+    options:
+      - "Moving the taller line can never increase area since height is limited by the shorter one and width shrinks"
+      - "It is arbitrary; either pointer works"
+      - "Because the shorter line is always at the left"
+      - "To keep the array sorted"
+    answer: 0
+    explanation: "Area is bounded by the shorter side; only replacing it can possibly increase area, which justifies the greedy move."

@@ -1,0 +1,959 @@
+topics:
+  - slug: fe-js-execution-context-hoisting
+    title: "Execution context, hoisting, TDZ"
+    unit: JavaScript core
+    competency: js-ts
+    hours: 2
+    importance: 4
+    must: true
+    learn:
+      primary: fe-namaste-js-s1
+      alternates: [fe-chai-aur-javascript]
+  - slug: fe-js-scope-closures
+    title: "Scope, lexical environment, closures"
+    unit: JavaScript core
+    competency: js-ts
+    hours: 3
+    importance: 5
+    must: true
+    requires: [fe-js-execution-context-hoisting]
+    learn:
+      primary: fe-javascript-info-closure
+      alternates: [fe-mdn-closures, fe-namaste-js-s1, fe-chai-aur-javascript]
+    practice:
+      core: ["leetcode:2620", "leetcode:2665", "leetcode:2666", "leetcode:2623"]
+      stretch: ["leetcode:2630"]
+  - slug: fe-js-this-call-apply-bind
+    title: "this, call/apply/bind and a bind polyfill"
+    unit: JavaScript core
+    competency: js-ts
+    hours: 3
+    importance: 5
+    must: true
+    requires: [fe-js-scope-closures]
+    learn:
+      primary: fe-javascript-info-object-methods
+      alternates: [fe-javascript-info-bind, fe-namaste-js-s2, fe-chai-aur-javascript]
+  - slug: fe-js-prototypes-classes
+    title: "Prototypes, prototypal inheritance, classes"
+    unit: JavaScript core
+    competency: js-ts
+    hours: 3
+    importance: 4
+    must: true
+    requires: [fe-js-this-call-apply-bind]
+    learn:
+      primary: fe-javascript-info-prototypes
+      alternates: [fe-mdn-prototype-chain, fe-chai-aur-javascript]
+    practice:
+      core: ["leetcode:2619"]
+  - slug: fe-js-event-loop
+    title: "Event loop: call stack, microtasks vs macrotasks"
+    unit: JavaScript core
+    competency: js-ts
+    hours: 3
+    importance: 5
+    must: true
+    requires: [fe-js-execution-context-hoisting]
+    learn:
+      primary: fe-namaste-js-s1
+      alternates: [fe-javascript-info-event-loop, fe-chai-aur-javascript]
+    practice:
+      core: ["leetcode:2621"]
+  - slug: fe-js-promises
+    title: "Callbacks to Promises: chaining and error handling"
+    unit: JavaScript core
+    competency: js-ts
+    hours: 3
+    importance: 5
+    must: true
+    requires: [fe-js-event-loop]
+    learn:
+      primary: fe-namaste-js-s2
+      alternates: [fe-javascript-info-async, fe-chai-aur-javascript]
+    practice:
+      core: ["leetcode:2715", "leetcode:2637"]
+  - slug: fe-js-async-await-promise-combinators
+    title: "async/await; Promise.all/allSettled/race/any and their polyfills"
+    unit: JavaScript core
+    competency: js-ts
+    hours: 4
+    importance: 5
+    must: true
+    requires: [fe-js-promises]
+    learn:
+      primary: fe-namaste-js-s2
+      alternates: [fe-mdn-promise-all, fe-javascript-info-async, fe-bfe-problems]
+    practice:
+      core: ["leetcode:2721"]
+      stretch: ["leetcode:2622"]
+  - slug: fe-js-higher-order-functions-currying
+    title: "Higher-order functions, currying, composition, memoize"
+    unit: JavaScript core
+    competency: js-ts
+    hours: 3
+    importance: 5
+    must: true
+    requires: [fe-js-scope-closures]
+    learn:
+      primary: fe-javascript-info-decorators
+      alternates: [fe-roadside-coder-fe-questions, fe-bfe-problems]
+    practice:
+      core: ["leetcode:2629"]
+      stretch: ["leetcode:2632"]
+  - slug: fe-js-debounce-throttle
+    title: "Debounce and throttle: implement and use cases"
+    unit: JavaScript core
+    competency: js-ts
+    hours: 3
+    importance: 5
+    must: true
+    requires: [fe-js-scope-closures, fe-js-event-loop]
+    learn:
+      primary: fe-gfe-js-questions
+      alternates: [fe-bfe-problems, fe-leetcode-30-days-js]
+    practice:
+      core: ["leetcode:2627"]
+      stretch: ["leetcode:2676"]
+  - slug: fe-js-array-object-polyfills
+    title: "Array/Object polyfills: map, filter, reduce, flat, deep clone, deep equal"
+    unit: JavaScript core
+    competency: js-ts
+    hours: 4
+    importance: 5
+    must: true
+    requires: [fe-js-prototypes-classes, fe-js-higher-order-functions-currying]
+    learn:
+      primary: fe-gfe-js-questions
+      alternates: [fe-leetcode-30-days-js, fe-bfe-problems, fe-roadside-coder-fe-questions]
+    practice:
+      core: ["leetcode:2625", "leetcode:2634", "leetcode:2635", "leetcode:2626"]
+      stretch: ["leetcode:2628", "leetcode:2705", "leetcode:2677"]
+  - slug: fe-js-modules-iterators-collections
+    title: "ES modules, iterators/generators, Map/Set/WeakMap"
+    unit: JavaScript core
+    competency: js-ts
+    hours: 2
+    importance: 3
+    must: false
+    requires: [fe-js-prototypes-classes]
+    learn:
+      primary: fe-javascript-info-modules
+      alternates: [fe-javascript-info-generators, fe-javascript-info-map-set]
+    practice:
+      core: ["leetcode:2631"]
+  - slug: fe-js-event-emitter-custom-promise
+    title: "Event emitter / pub-sub and a custom Promise"
+    unit: JavaScript core
+    competency: js-ts
+    hours: 3
+    importance: 4
+    must: true
+    requires: [fe-js-async-await-promise-combinators, fe-js-prototypes-classes]
+    learn:
+      primary: fe-gfe-js-questions
+      alternates: [fe-roadside-coder-fe-questions, fe-bfe-problems]
+    practice:
+      core: ["leetcode:2694"]
+  - slug: fe-ts-basics
+    title: "TypeScript basics: types, interface vs type, unions, narrowing"
+    unit: TypeScript
+    competency: js-ts
+    hours: 3
+    importance: 3
+    must: true
+    requires: [fe-js-prototypes-classes]
+    learn:
+      primary: fe-total-typescript-beginners
+      alternates: [fe-ts-handbook]
+  - slug: fe-ts-generics-utility-types
+    title: "Generics and utility types (Partial, Pick, Record, ReturnType)"
+    unit: TypeScript
+    competency: js-ts
+    hours: 3
+    importance: 3
+    must: true
+    requires: [fe-ts-basics]
+    learn:
+      primary: fe-total-typescript-beginners
+      alternates: [fe-ts-handbook, fe-type-challenges]
+  - slug: fe-ts-typing-react
+    title: "Typing React: props, events, generic components, hooks"
+    unit: TypeScript
+    competency: js-ts
+    hours: 2
+    importance: 3
+    must: true
+    requires: [fe-ts-generics-utility-types, fe-react-usestate-batching]
+    learn:
+      primary: fe-react-ts-cheatsheet
+      alternates: [fe-total-typescript-beginners]
+  - slug: fe-ts-advanced-types
+    title: "Advanced types: conditional, mapped, infer, template literal types"
+    unit: TypeScript
+    competency: js-ts
+    hours: 3
+    importance: 2
+    must: false
+    requires: [fe-ts-generics-utility-types]
+    learn:
+      primary: fe-ts-handbook
+      alternates: [fe-type-challenges]
+  - slug: fe-html-semantics-forms-dom
+    title: "Semantic HTML, forms, DOM APIs"
+    unit: HTML, CSS and accessibility
+    competency: web-platform
+    hours: 2
+    importance: 3
+    must: true
+    learn:
+      primary: fe-mdn-learn-html
+  - slug: fe-css-box-model-specificity
+    title: "Box model, specificity, positioning, stacking context"
+    unit: HTML, CSS and accessibility
+    competency: web-platform
+    hours: 2
+    importance: 3
+    must: true
+    learn:
+      primary: fe-web-dev-learn-css
+  - slug: fe-css-flexbox-grid
+    title: "Flexbox and Grid layouts"
+    unit: HTML, CSS and accessibility
+    competency: web-platform
+    hours: 3
+    importance: 4
+    must: true
+    requires: [fe-css-box-model-specificity]
+    learn:
+      primary: fe-web-dev-learn-css
+      alternates: [fe-flexbox-froggy]
+  - slug: fe-css-responsive-design
+    title: "Responsive design: media and container queries, units"
+    unit: HTML, CSS and accessibility
+    competency: web-platform
+    hours: 2
+    importance: 3
+    must: true
+    requires: [fe-css-flexbox-grid]
+    learn:
+      primary: fe-web-dev-learn-design
+  - slug: fe-accessibility
+    title: "Accessibility: ARIA, keyboard navigation, focus management"
+    unit: HTML, CSS and accessibility
+    competency: web-platform
+    hours: 3
+    importance: 3
+    must: true
+    requires: [fe-html-semantics-forms-dom]
+    learn:
+      primary: fe-web-dev-learn-accessibility
+      alternates: [fe-wai-aria-apg]
+  - slug: fe-dom-events-delegation
+    title: "DOM events: bubbling, capturing, delegation"
+    unit: HTML, CSS and accessibility
+    competency: js-ts
+    hours: 2
+    importance: 5
+    must: true
+    requires: [fe-html-semantics-forms-dom, fe-js-event-loop]
+    learn:
+      primary: fe-javascript-info-bubbling
+      alternates: [fe-javascript-info-event-delegation, fe-chai-aur-javascript]
+  - slug: fe-css-architecture
+    title: "CSS architecture: CSS Modules, Tailwind, CSS-in-JS trade-offs"
+    unit: HTML, CSS and accessibility
+    competency: web-platform
+    hours: 1.5
+    importance: 2
+    must: false
+    requires: [fe-css-flexbox-grid]
+    learn:
+      primary: fe-patterns-dev
+  - slug: fe-react-jsx-components-props
+    title: "JSX, components, props, thinking in React"
+    unit: React
+    competency: react
+    hours: 2
+    importance: 3
+    must: true
+    requires: [fe-js-scope-closures, fe-html-semantics-forms-dom]
+    learn:
+      primary: fe-react-dev-thinking-in-react
+      alternates: [fe-react-dev-learn, fe-chai-aur-react-repo, fe-roadmap-sh-react]
+  - slug: fe-react-usestate-batching
+    title: "useState, state as a snapshot, batching"
+    unit: React
+    competency: react
+    hours: 2
+    importance: 4
+    must: true
+    requires: [fe-react-jsx-components-props]
+    learn:
+      primary: fe-react-dev-state-snapshot
+      alternates: [fe-react-dev-queueing-updates, fe-wds-react-hooks, fe-chai-aur-react-repo]
+  - slug: fe-react-useeffect
+    title: "useEffect correctly: you might not need an effect, cleanup"
+    unit: React
+    competency: react
+    hours: 3
+    importance: 5
+    must: true
+    requires: [fe-react-usestate-batching, fe-js-event-loop]
+    learn:
+      primary: fe-react-dev-no-effect
+      alternates: [fe-react-dev-sync-effects, fe-wds-react-hooks]
+  - slug: fe-react-memoization-compiler
+    title: "useRef, useMemo, useCallback, React.memo; React Compiler"
+    unit: React
+    competency: react
+    hours: 3
+    importance: 5
+    must: true
+    requires: [fe-react-useeffect]
+    learn:
+      primary: fe-react-dev-usememo
+      alternates: [fe-react-dev-compiler, fe-wds-react-hooks]
+  - slug: fe-react-rendering-reconciliation
+    title: "Rendering, reconciliation, keys, Fiber (conceptual)"
+    unit: React
+    competency: react
+    hours: 3
+    importance: 5
+    must: true
+    requires: [fe-react-usestate-batching]
+    learn:
+      primary: fe-react-dev-preserving-state
+      alternates: [fe-react-dev-rendering-lists, fe-namaste-react]
+  - slug: fe-react-custom-hooks
+    title: "Custom hooks: useDebounce, useFetch, useLocalStorage"
+    unit: React
+    competency: react
+    hours: 3
+    importance: 5
+    must: true
+    requires: [fe-react-useeffect, fe-js-debounce-throttle]
+    learn:
+      primary: fe-react-dev-custom-hooks
+      alternates: [fe-usehooks, fe-wds-react-hooks, fe-bfe-problems]
+  - slug: fe-react-context-usereducer
+    title: "Context, prop drilling, useReducer"
+    unit: React
+    competency: react
+    hours: 2
+    importance: 4
+    must: true
+    requires: [fe-react-usestate-batching]
+    learn:
+      primary: fe-react-dev-context
+      alternates: [fe-react-dev-reducer]
+  - slug: fe-react-state-management
+    title: "State management: Redux Toolkit, Zustand, server state with TanStack Query"
+    unit: React
+    competency: react
+    hours: 4
+    importance: 4
+    must: true
+    requires: [fe-react-context-usereducer]
+    learn:
+      primary: fe-redux-toolkit-docs
+      alternates: [fe-tanstack-query-docs]
+  - slug: fe-react-forms
+    title: "Forms: controlled vs uncontrolled, validation"
+    unit: React
+    competency: react
+    hours: 2
+    importance: 3
+    must: true
+    requires: [fe-react-usestate-batching]
+    learn:
+      primary: fe-react-dev-input-state
+      alternates: [fe-react-hook-form-docs]
+  - slug: fe-react-error-boundaries-suspense
+    title: "Error boundaries, Suspense, lazy loading, portals"
+    unit: React
+    competency: react
+    hours: 2
+    importance: 4
+    must: true
+    requires: [fe-react-rendering-reconciliation]
+    learn:
+      primary: fe-react-dev-suspense
+      alternates: [fe-patterns-dev]
+  - slug: fe-react-19-features
+    title: "React 19: Actions, useActionState, useOptimistic, use, ref as prop; 19.2/19.3 Activity and ViewTransition"
+    unit: React
+    competency: react
+    hours: 3
+    importance: 4
+    must: true
+    requires: [fe-react-error-boundaries-suspense]
+    learn:
+      primary: fe-react-19-3-blog
+      alternates: [fe-react-19-2-blog, fe-epic-react]
+  - slug: fe-react-server-components
+    title: "Server Components and Server Functions (mental model)"
+    unit: React
+    competency: react
+    hours: 3
+    importance: 3
+    must: true
+    requires: [fe-react-19-features, fe-net-url-to-page]
+    learn:
+      primary: fe-react-dev-server-components
+      alternates: [fe-josh-comeau-rsc, fe-vercel-rsc, fe-kcd-rsc-talk, fe-fm-intermediate-react-v6-rsc]
+  - slug: fe-nextjs-app-router
+    title: "Next.js basics: App Router, layouts, data fetching, caching, rendering modes"
+    unit: React
+    competency: react
+    hours: 5
+    importance: 3
+    must: true
+    requires: [fe-react-server-components]
+    learn:
+      primary: fe-nextjs-learn-dashboard
+      alternates: [fe-nextjs-16-blog, fe-nextjs-16-5-blog]
+  - slug: fe-react-patterns
+    title: "React patterns: compound components, render props, HOCs (legacy awareness)"
+    unit: React
+    competency: react
+    hours: 2
+    importance: 3
+    must: false
+    requires: [fe-react-custom-hooks]
+    learn:
+      primary: fe-patterns-dev
+  - slug: fe-browser-critical-rendering-path
+    title: "Critical rendering path: parse, style, layout, paint, composite"
+    unit: Browser fundamentals
+    competency: web-platform
+    hours: 2
+    importance: 4
+    must: true
+    requires: [fe-css-box-model-specificity]
+    learn:
+      primary: fe-web-dev-performance
+  - slug: fe-browser-storage
+    title: "Storage: cookies, localStorage, sessionStorage, IndexedDB"
+    unit: Browser fundamentals
+    competency: web-platform
+    hours: 1.5
+    importance: 4
+    must: true
+    learn:
+      primary: fe-mdn-web-storage
+    practice:
+      stretch: ["leetcode:2622"]
+  - slug: fe-browser-event-loop-rendering
+    title: "Browser event loop and rendering: requestAnimationFrame, long tasks"
+    unit: Browser fundamentals
+    competency: web-platform
+    hours: 2
+    importance: 3
+    must: true
+    requires: [fe-js-event-loop, fe-browser-critical-rendering-path]
+    learn:
+      primary: fe-javascript-info-event-loop
+      alternates: [fe-mdn-raf]
+  - slug: fe-browser-workers-pwa
+    title: "Web workers, service workers, PWA basics"
+    unit: Browser fundamentals
+    competency: web-platform
+    hours: 2
+    importance: 2
+    must: false
+    requires: [fe-browser-event-loop-rendering]
+    learn:
+      primary: fe-web-dev-learn-pwa
+  - slug: fe-browser-observers
+    title: "IntersectionObserver, ResizeObserver, MutationObserver"
+    unit: Browser fundamentals
+    competency: web-platform
+    hours: 1.5
+    importance: 3
+    must: true
+    requires: [fe-dom-events-delegation]
+    learn:
+      primary: fe-mdn-intersection-observer
+  - slug: fe-net-http-basics
+    title: "HTTP/1.1 vs 2 vs 3, methods, status codes, headers"
+    unit: Networking
+    competency: web-platform
+    hours: 2
+    importance: 3
+    must: true
+    learn:
+      primary: fe-mdn-http
+      alternates: [fe-namaste-fsd]
+  - slug: fe-net-url-to-page
+    title: "What happens when you type a URL: DNS, TCP/TLS, CDN"
+    unit: Networking
+    competency: web-platform
+    hours: 2
+    importance: 4
+    must: true
+    requires: [fe-net-http-basics]
+    learn:
+      primary: fe-interview-handbook
+  - slug: fe-net-http-caching
+    title: "HTTP caching: Cache-Control, ETag, CDN caching"
+    unit: Networking
+    competency: web-platform
+    hours: 2
+    importance: 4
+    must: true
+    requires: [fe-net-http-basics]
+    learn:
+      primary: fe-web-dev-http-cache
+  - slug: fe-net-rest-graphql-realtime
+    title: "REST vs GraphQL; WebSockets, SSE, long polling"
+    unit: Networking
+    competency: web-platform
+    hours: 2
+    importance: 4
+    must: true
+    requires: [fe-net-http-basics]
+    learn:
+      primary: fe-gfe-fsd-playbook
+      alternates: [fe-namaste-fsd]
+  - slug: fe-net-fetch-abort-retries
+    title: "fetch, AbortController, retries, request dedup"
+    unit: Networking
+    competency: web-platform
+    hours: 2
+    importance: 4
+    must: true
+    requires: [fe-js-async-await-promise-combinators]
+    learn:
+      primary: fe-mdn-abortcontroller
+  - slug: fe-perf-core-web-vitals
+    title: "Core Web Vitals: LCP, INP, CLS (measure and fix)"
+    unit: Web performance and Core Web Vitals
+    competency: web-platform
+    hours: 3
+    importance: 4
+    must: true
+    requires: [fe-browser-critical-rendering-path]
+    learn:
+      primary: fe-web-dev-vitals
+      alternates: [fe-fm-web-perf-v2]
+  - slug: fe-perf-bundle-optimisation
+    title: "Bundle optimisation: code splitting, tree shaking, lazy loading"
+    unit: Web performance and Core Web Vitals
+    competency: web-platform
+    hours: 2
+    importance: 4
+    must: true
+    requires: [fe-react-error-boundaries-suspense]
+    learn:
+      primary: fe-web-dev-performance
+      alternates: [fe-patterns-dev]
+  - slug: fe-perf-images-fonts-resource-hints
+    title: "Images, fonts, preload/prefetch, resource hints"
+    unit: Web performance and Core Web Vitals
+    competency: web-platform
+    hours: 2
+    importance: 3
+    must: true
+    requires: [fe-perf-core-web-vitals]
+    learn:
+      primary: fe-web-dev-performance
+  - slug: fe-perf-react-profiling-virtualisation
+    title: "React performance profiling and list virtualisation (windowing)"
+    unit: Web performance and Core Web Vitals
+    competency: web-platform
+    hours: 2
+    importance: 4
+    must: true
+    requires: [fe-react-memoization-compiler, fe-react-rendering-reconciliation]
+    learn:
+      primary: fe-react-dev-profiler
+      alternates: [fe-tanstack-virtual-docs]
+  - slug: fe-perf-rendering-strategies
+    title: "Rendering strategies: CSR, SSR, SSG, ISR, streaming"
+    unit: Web performance and Core Web Vitals
+    competency: web-platform
+    hours: 2
+    importance: 4
+    must: true
+    requires: [fe-nextjs-app-router]
+    learn:
+      primary: fe-patterns-dev
+  - slug: fe-sec-xss-csp
+    title: "XSS (stored, reflected, DOM), CSP, dangerouslySetInnerHTML"
+    unit: Security
+    competency: web-platform
+    hours: 2
+    importance: 4
+    must: true
+    requires: [fe-html-semantics-forms-dom]
+    learn:
+      primary: fe-owasp-xss
+  - slug: fe-sec-csrf-cookies
+    title: "CSRF, SameSite cookies, token vs cookie auth"
+    unit: Security
+    competency: web-platform
+    hours: 2
+    importance: 3
+    must: true
+    requires: [fe-browser-storage, fe-net-http-basics]
+    learn:
+      primary: fe-owasp-csrf
+      alternates: [fe-web-dev-samesite]
+  - slug: fe-sec-cors
+    title: "CORS and preflight requests"
+    unit: Security
+    competency: web-platform
+    hours: 1.5
+    importance: 4
+    must: true
+    requires: [fe-net-http-basics]
+    learn:
+      primary: fe-mdn-cors
+      alternates: [fe-namaste-fsd]
+  - slug: fe-sec-auth-flows
+    title: "Frontend auth flows: JWT storage, OAuth/OIDC, refresh tokens"
+    unit: Security
+    competency: web-platform
+    hours: 2
+    importance: 3
+    must: false
+    requires: [fe-sec-csrf-cookies]
+    learn:
+      primary: fe-owasp-session-management
+  - slug: fe-test-unit-component
+    title: "Unit and component testing: Vitest/Jest with React Testing Library"
+    unit: Testing
+    competency: react
+    hours: 3
+    importance: 3
+    must: true
+    requires: [fe-react-custom-hooks]
+    learn:
+      primary: fe-testing-library-react
+      alternates: [fe-odin-react-testing, fe-fcc-vitest]
+  - slug: fe-test-e2e-playwright
+    title: "End-to-end testing with Playwright; the testing pyramid"
+    unit: Testing
+    competency: react
+    hours: 2
+    importance: 2
+    must: false
+    requires: [fe-test-unit-component]
+    learn:
+      primary: fe-playwright-testing-library
+  - slug: fe-fsd-radio-framework
+    title: "Frontend system design framework (RADIO: requirements, architecture, data model, interface, optimisations)"
+    unit: Frontend system design
+    competency: fe-system-design
+    hours: 2
+    importance: 4
+    must: true
+    requires: [fe-react-state-management, fe-net-rest-graphql-realtime]
+    learn:
+      primary: fe-gfe-fsd-intro
+      alternates: [fe-namaste-fsd, fe-fm-frontend-system-design]
+  - slug: fe-fsd-autocomplete
+    title: "Design: autocomplete / typeahead"
+    unit: Frontend system design
+    competency: fe-system-design
+    hours: 2
+    importance: 5
+    must: true
+    requires: [fe-fsd-radio-framework, fe-net-fetch-abort-retries]
+    learn:
+      primary: fe-gfe-fsd-autocomplete
+      alternates: [fe-gfe-fsd-playbook]
+  - slug: fe-fsd-news-feed
+    title: "Design: news feed / infinite scroll"
+    unit: Frontend system design
+    competency: fe-system-design
+    hours: 2.5
+    importance: 5
+    must: true
+    requires: [fe-fsd-radio-framework, fe-perf-react-profiling-virtualisation]
+    learn:
+      primary: fe-gfe-fsd-news-feed
+      alternates: [fe-namaste-fsd]
+  - slug: fe-fsd-chat
+    title: "Design: chat / real-time app"
+    unit: Frontend system design
+    competency: fe-system-design
+    hours: 2.5
+    importance: 4
+    must: true
+    requires: [fe-fsd-radio-framework, fe-net-rest-graphql-realtime]
+    learn:
+      primary: fe-gfe-fsd-playbook
+      alternates: [fe-namaste-fsd]
+  - slug: fe-fsd-carousel-pdp-video
+    title: "Design: image carousel, e-commerce product page, video player"
+    unit: Frontend system design
+    competency: fe-system-design
+    hours: 2
+    importance: 3
+    must: false
+    requires: [fe-fsd-radio-framework]
+    learn:
+      primary: fe-gfe-fsd-playbook
+  - slug: fe-fsd-microfrontends-design-systems
+    title: "Micro-frontends, design systems, monorepos, i18n"
+    unit: Frontend system design
+    competency: fe-system-design
+    hours: 2
+    importance: 3
+    must: false
+    requires: [fe-fsd-radio-framework]
+    learn:
+      primary: fe-patterns-dev
+      alternates: [fe-namaste-fsd]
+  - slug: fe-mc-star-rating-accordion-tabs
+    title: "Machine coding warm-ups: star rating, accordion, tabs"
+    unit: Machine coding
+    competency: machine-coding
+    hours: 3
+    importance: 4
+    must: true
+    requires: [fe-react-usestate-batching, fe-accessibility]
+    learn:
+      primary: fe-namastedev-machine-coding
+      alternates: [fe-wai-aria-apg, fe-gfe-75]
+  - slug: fe-mc-modal-focus-trap
+    title: "Machine coding: modal dialog with focus trap and portal"
+    unit: Machine coding
+    competency: machine-coding
+    hours: 2
+    importance: 5
+    must: true
+    requires: [fe-react-error-boundaries-suspense, fe-accessibility]
+    learn:
+      primary: fe-namastedev-machine-coding
+      alternates: [fe-wai-aria-apg, fe-gfe-75]
+  - slug: fe-mc-autocomplete
+    title: "Machine coding: autocomplete with debounce, caching, keyboard navigation"
+    unit: Machine coding
+    competency: machine-coding
+    hours: 3
+    importance: 5
+    must: true
+    requires: [fe-react-custom-hooks, fe-js-debounce-throttle, fe-net-fetch-abort-retries]
+    learn:
+      primary: fe-namastedev-machine-coding
+      alternates: [fe-mdn-abortcontroller, fe-roadside-coder-fe-questions, fe-gfe-75]
+  - slug: fe-mc-infinite-scroll
+    title: "Machine coding: infinite scroll / paginated list with IntersectionObserver"
+    unit: Machine coding
+    competency: machine-coding
+    hours: 3
+    importance: 5
+    must: true
+    requires: [fe-browser-observers, fe-react-custom-hooks]
+    learn:
+      primary: fe-namastedev-machine-coding
+      alternates: [fe-mdn-intersection-observer, fe-roadside-coder-fe-questions]
+  - slug: fe-mc-kanban-drag-drop
+    title: "Machine coding: todo/kanban with drag-and-drop and localStorage"
+    unit: Machine coding
+    competency: machine-coding
+    hours: 3
+    importance: 4
+    must: true
+    requires: [fe-react-state-management, fe-browser-storage]
+    learn:
+      primary: fe-namastedev-machine-coding
+      alternates: [fe-mdn-web-storage]
+  - slug: fe-mc-nested-comments-file-explorer
+    title: "Machine coding: nested comments / file explorer (recursive tree)"
+    unit: Machine coding
+    competency: machine-coding
+    hours: 3
+    importance: 5
+    must: true
+    requires: [fe-react-rendering-reconciliation]
+    learn:
+      primary: fe-namastedev-machine-coding
+      alternates: [fe-roadside-coder-fe-questions, fe-namaste-react]
+  - slug: fe-mc-progress-otp-timer
+    title: "Machine coding: progress bar, OTP input, countdown timer, traffic light"
+    unit: Machine coding
+    competency: machine-coding
+    hours: 3
+    importance: 4
+    must: true
+    requires: [fe-react-useeffect]
+    learn:
+      primary: fe-namastedev-machine-coding
+      alternates: [fe-mdn-raf, fe-gfe-75]
+  - slug: fe-mc-data-table
+    title: "Machine coding: data table with sort, filter, pagination"
+    unit: Machine coding
+    competency: machine-coding
+    hours: 3
+    importance: 4
+    must: true
+    requires: [fe-react-state-management]
+    learn:
+      primary: fe-namastedev-machine-coding
+      alternates: [fe-gfe-75]
+  - slug: fe-mc-carousel-toast
+    title: "Machine coding: image carousel, toast notification system"
+    unit: Machine coding
+    competency: machine-coding
+    hours: 2.5
+    importance: 3
+    must: false
+    requires: [fe-react-error-boundaries-suspense]
+    learn:
+      primary: fe-namastedev-machine-coding
+  - slug: fe-mc-games-state-machines
+    title: "Machine coding: tic-tac-toe, snake, memory game (state machines)"
+    unit: Machine coding
+    competency: machine-coding
+    hours: 2.5
+    importance: 3
+    must: false
+    requires: [fe-react-usestate-batching]
+    learn:
+      primary: fe-namastedev-machine-coding
+      alternates: [fe-gfe-75]
+  - slug: fe-dsa-arrays-hashing
+    title: "Complexity, arrays and hashing"
+    unit: DSA for frontend
+    competency: dsa
+    hours: 4
+    importance: 4
+    must: true
+    learn:
+      primary: neetcode-150
+      alternates: [fr-striver-a2z-sheet, fe-namaste-dsa]
+    practice:
+      core: ["leetcode:1", "leetcode:242", "leetcode:217", "leetcode:49", "leetcode:347"]
+      stretch: ["leetcode:238"]
+  - slug: fe-dsa-strings-two-pointers
+    title: "Strings and two pointers"
+    unit: DSA for frontend
+    competency: dsa
+    hours: 4
+    importance: 4
+    must: true
+    requires: [fe-dsa-arrays-hashing]
+    learn:
+      primary: neetcode-150
+      alternates: [fr-striver-a2z-sheet]
+    practice:
+      core: ["leetcode:125", "leetcode:15", "leetcode:11", "leetcode:344"]
+      stretch: ["leetcode:42"]
+  - slug: fe-dsa-sliding-window
+    title: "Sliding window"
+    unit: DSA for frontend
+    competency: dsa
+    hours: 3
+    importance: 3
+    must: true
+    requires: [fe-dsa-strings-two-pointers]
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:121", "leetcode:3", "leetcode:424"]
+      stretch: ["leetcode:76"]
+  - slug: fe-dsa-stack-queue
+    title: "Stack and queue"
+    unit: DSA for frontend
+    competency: dsa
+    hours: 3
+    importance: 4
+    must: true
+    requires: [fe-dsa-arrays-hashing]
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:20", "leetcode:155", "leetcode:739", "leetcode:150"]
+      stretch: ["leetcode:84"]
+  - slug: fe-dsa-linked-list-lru
+    title: "Linked list and LRU cache"
+    unit: DSA for frontend
+    competency: dsa
+    hours: 3
+    importance: 4
+    must: true
+    requires: [fe-dsa-arrays-hashing]
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:206", "leetcode:21", "leetcode:141", "leetcode:146"]
+      stretch: ["leetcode:23"]
+  - slug: fe-dsa-recursion-trees
+    title: "Recursion and trees (DOM-tree analogies)"
+    unit: DSA for frontend
+    competency: dsa
+    hours: 5
+    importance: 5
+    must: true
+    requires: [fe-dsa-stack-queue]
+    learn:
+      primary: neetcode-150
+      alternates: [fr-striver-a2z-sheet, fe-namaste-dsa]
+    practice:
+      core: ["leetcode:104", "leetcode:226", "leetcode:102", "leetcode:98", "leetcode:236", "leetcode:208"]
+      stretch: ["leetcode:297"]
+  - slug: fe-dsa-binary-search
+    title: "Binary search"
+    unit: DSA for frontend
+    competency: dsa
+    hours: 2
+    importance: 3
+    must: true
+    requires: [fe-dsa-arrays-hashing]
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:704", "leetcode:35", "leetcode:33"]
+      stretch: ["leetcode:875"]
+  - slug: fe-dsa-graphs
+    title: "Graph BFS/DFS: grids and dependencies"
+    unit: DSA for frontend
+    competency: dsa
+    hours: 4
+    importance: 3
+    must: false
+    requires: [fe-dsa-recursion-trees]
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:200", "leetcode:207", "leetcode:133"]
+      stretch: ["leetcode:994"]
+  - slug: fe-dsa-heaps
+    title: "Heaps and top-K"
+    unit: DSA for frontend
+    competency: dsa
+    hours: 2
+    importance: 2
+    must: false
+    requires: [fe-dsa-arrays-hashing]
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:215", "leetcode:703"]
+      stretch: ["leetcode:295"]
+  - slug: fe-dsa-dp-intro
+    title: "Intro dynamic programming (1-D)"
+    unit: DSA for frontend
+    competency: dsa
+    hours: 4
+    importance: 2
+    must: false
+    requires: [fe-dsa-recursion-trees]
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:70", "leetcode:198", "leetcode:322"]
+      stretch: ["leetcode:300"]
+  - slug: fe-behavioural-star-stories
+    title: "Behavioural: STAR stories, why switch, conflict, ownership"
+    unit: Behavioural
+    competency: behavioural
+    hours: 3
+    importance: 3
+    must: true
+    learn:
+      primary: fe-tih-behavioral

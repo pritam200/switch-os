@@ -1,0 +1,42 @@
+topic: hld-cap-pacelc-consistency-models-quorum
+questions:
+  - stem: "What does CAP actually force you to choose between?"
+    options:
+      - "Consistency and availability at all times"
+      - "Cost and performance"
+      - "Consistency and availability during a network partition"
+      - "Partitioning and replication"
+    answer: 2
+    explanation: "Partitions are unavoidable in distributed systems; CAP says when one happens you choose C or A. PACELC adds the latency versus consistency trade-off when there is no partition."
+  - stem: "With N = 3 replicas, which read/write quorum setting guarantees reads see the latest acknowledged write?"
+    options:
+      - "W = 1, R = 1"
+      - "W = 2, R = 2"
+      - "W = 1, R = 2"
+      - "W = 3, R = 0"
+    answer: 1
+    explanation: "R + W > N ensures read and write sets overlap; W = 2, R = 2 tolerates one replica down for both."
+  - stem: "Which use case most clearly needs strong consistency?"
+    options:
+      - "A like counter on a post"
+      - "Recommendations on a homepage"
+      - "Displaying view counts"
+      - "Deducting a wallet balance so it never goes negative"
+    answer: 3
+    explanation: "Money and inventory invariants need linearizable or transactional guarantees; counters and feeds tolerate eventual consistency."
+  - stem: "What does read-your-writes consistency guarantee?"
+    options:
+      - "A user always sees their own updates after making them, even if other users may see them later"
+      - "All users see all writes instantly"
+      - "Writes never conflict"
+      - "Reads are always served from the leader"
+    answer: 0
+    explanation: "It is a session guarantee, often achieved by routing a user's reads to the leader briefly or tracking versions."
+  - stem: "In Raft, why does a leader need votes from a majority to be elected?"
+    options:
+      - "It makes elections faster"
+      - "Majority voting is optional"
+      - "Any two majorities overlap, so at most one leader per term and the new leader has all committed entries"
+      - "It prevents network partitions"
+    answer: 2
+    explanation: "Majority overlap prevents split brain; a minority partition cannot elect a leader or commit writes."

@@ -1,0 +1,42 @@
+topic: hld-mock-hld-interviews
+questions:
+  - stem: "During a mock HLD interview, the interviewer pushes back on your database choice. What is the best response?"
+    options:
+      - "Defend it regardless"
+      - "Immediately switch to whatever they suggest"
+      - "Restate the requirement driving the choice, acknowledge the trade-off they raise, and adapt if the requirement shifts"
+      - "Ask to skip that part"
+    answer: 2
+    explanation: "Interviewers probe reasoning; showing trade-off awareness matters more than the specific product."
+  - stem: "What is the most useful thing to do after a recorded mock HLD?"
+    options:
+      - "Delete the recording"
+      - "Review it for time spent per phase, unstated assumptions and missed failure modes, then redo the same problem later"
+      - "Count how many boxes you drew"
+      - "Memorise the interviewer's solution word for word"
+    answer: 1
+    explanation: "Self-review exposes time management and communication gaps; re-attempting cements improvements."
+  - stem: "Thirty minutes in, you have spent 25 minutes on requirements and estimation. What should you do?"
+    options:
+      - "Move quickly to a high-level design that covers the core flow, then deep dive where it matters"
+      - "Continue estimating until perfect"
+      - "Restart from scratch"
+      - "End the interview early"
+    answer: 0
+    explanation: "Time-box each phase; an incomplete design scores worse than slightly rougher estimates."
+  - stem: "How should you handle a non-functional requirement you are unsure about, such as 'should edits be visible globally within 1 second?'"
+    options:
+      - "Assume the strictest version silently"
+      - "Ignore it"
+      - "Pick randomly"
+      - "Ask the interviewer, or state an explicit assumption and explain how the design would change under the alternative"
+    answer: 3
+    explanation: "Explicit assumptions keep the design honest and show you know what drives complexity."
+  - stem: "Which signal do senior-level HLD interviewers most look for?"
+    options:
+      - "Knowing the names of many tools"
+      - "Clear trade-off reasoning, sensible scaling and failure handling, and driving the discussion proactively"
+      - "Drawing the most components"
+      - "Using microservices for everything"
+    answer: 1
+    explanation: "Seniority shows in judgement and ownership of the conversation, not tool name-dropping."

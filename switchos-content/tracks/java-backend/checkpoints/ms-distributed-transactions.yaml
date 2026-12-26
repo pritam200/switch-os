@@ -1,0 +1,42 @@
+topic: ms-distributed-transactions
+questions:
+  - stem: "A service saves an order and then publishes an event to Kafka. The app crashes between the two. What pattern prevents the lost event?"
+    options:
+      - "Publish first, then save"
+      - "Wrap both in @Transactional"
+      - "Transactional outbox: write the event to an outbox table in the same DB transaction and relay it to Kafka afterwards"
+      - "Retry the publish in a finally block"
+    answer: 2
+    explanation: "The dual-write problem cannot be fixed by local transactions; the outbox makes the DB the single atomic write and a relay or CDC publishes it."
+  - stem: "Why is two-phase commit rarely used across microservices?"
+    options:
+      - "It cannot guarantee atomicity"
+      - "It is not supported by any database"
+      - "It is only for read operations"
+      - "It blocks participants holding locks while the coordinator is slow or down, hurting availability and coupling services"
+    answer: 3
+    explanation: "2PC is a blocking protocol needing all participants and the coordinator; sagas trade atomicity for availability."
+  - stem: "In a saga, the payment step fails after inventory was reserved. What happens?"
+    options:
+      - "A compensating action releases the inventory reservation"
+      - "The database rolls back the inventory service automatically"
+      - "The saga retries payment forever"
+      - "Nothing; the reservation stays"
+    answer: 0
+    explanation: "Sagas are sequences of local transactions with explicit compensations, so each step needs an undo action."
+  - stem: "What is the difference between choreography and orchestration in sagas?"
+    options:
+      - "Choreography uses 2PC, orchestration does not"
+      - "In choreography services react to each other's events; in orchestration a central coordinator tells each service what to do"
+      - "Orchestration does not need compensation"
+      - "They are the same thing"
+    answer: 1
+    explanation: "Choreography is decoupled but harder to trace as it grows; orchestration centralises flow logic and visibility."
+  - stem: "How does change data capture (CDC, e.g. Debezium) fit the outbox pattern?"
+    options:
+      - "It replaces the database"
+      - "It sends emails on change"
+      - "It tails the database log and publishes outbox inserts to Kafka without polling queries"
+      - "It is a type of two-phase commit"
+    answer: 2
+    explanation: "CDC reads the write-ahead log or binlog, turning committed outbox rows into events reliably and with low latency."

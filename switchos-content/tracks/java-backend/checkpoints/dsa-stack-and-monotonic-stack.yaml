@@ -1,0 +1,42 @@
+topic: dsa-stack-and-monotonic-stack
+questions:
+  - stem: "You need, for each element, the next element to its right that is greater. Which approach is optimal?"
+    options:
+      - "Nested loops, O(n^2)"
+      - "Sort the array"
+      - "A monotonic decreasing stack of indexes, popping when a larger element arrives, O(n)"
+      - "A min-heap"
+    answer: 2
+    explanation: "Each popped index has found its next greater element; every index is pushed and popped once."
+  - stem: "Why is a stack the natural choice for checking balanced brackets?"
+    options:
+      - "The most recently opened bracket must be the first closed, which is last-in-first-out"
+      - "Stacks sort brackets"
+      - "Brackets need random access"
+      - "A queue would be faster"
+    answer: 0
+    explanation: "Nesting is LIFO; at the end the stack must also be empty, a common missed edge case."
+  - stem: "In Java, what is the recommended stack implementation?"
+    options:
+      - "java.util.Stack"
+      - "LinkedList used as a list"
+      - "Vector"
+      - "ArrayDeque via push/pop/peek"
+    answer: 3
+    explanation: "Stack extends synchronized Vector and is legacy; ArrayDeque is faster and the documented replacement."
+  - stem: "For the largest rectangle in a histogram, what does popping a bar from an increasing stack tell you?"
+    options:
+      - "The bar is the tallest overall"
+      - "The current index is its right boundary and the new stack top is its left boundary, giving its maximal width"
+      - "The bar should be discarded"
+      - "Nothing; you must rescan"
+    answer: 1
+    explanation: "A bar is popped when a shorter bar appears, fixing both boundaries where it is the minimum height."
+  - stem: "In monotonic-stack problems, why store indexes rather than values?"
+    options:
+      - "Values cannot be stored in a Deque"
+      - "Indexes use less memory"
+      - "Indexes let you compute distances and widths and still look up values from the array"
+      - "It avoids sorting"
+    answer: 2
+    explanation: "Many answers need positions (days until warmer, widths), and the value is still accessible via the index."

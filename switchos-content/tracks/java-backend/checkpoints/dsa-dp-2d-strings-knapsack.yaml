@@ -1,0 +1,42 @@
+topic: dsa-dp-2d-strings-knapsack
+questions:
+  - stem: "In edit distance, when s[i-1] != t[j-1], what is dp[i][j]?"
+    options:
+      - "dp[i-1][j-1]"
+      - "max(dp[i-1][j], dp[i][j-1])"
+      - "1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])"
+      - "dp[i-1][j] + dp[i][j-1]"
+    answer: 2
+    explanation: "The three terms correspond to delete, insert and replace; when characters match, dp[i][j] = dp[i-1][j-1] with no cost."
+  - stem: "In 0/1 knapsack with a 1D array, why must the capacity loop run from high to low?"
+    options:
+      - "So each item is counted at most once; iterating upward would reuse the same item"
+      - "It is faster on the CPU cache"
+      - "To handle negative weights"
+      - "Because the array is sorted descending"
+    answer: 0
+    explanation: "Going downward reads values from the previous item row; going upward gives the unbounded knapsack, where items can repeat."
+  - stem: "What is the time and space complexity of the standard LCS DP for strings of length m and n?"
+    options:
+      - "O(m + n) time, O(1) space"
+      - "O(2^(m+n)) time"
+      - "O(m log n) time, O(n) space"
+      - "O(m * n) time; space can be reduced to O(min(m, n)) if only the length is needed"
+    answer: 3
+    explanation: "Each cell depends on the previous row and current row, so two rows suffice for the length; reconstructing the subsequence needs the full table or extra work."
+  - stem: "Counting unique grid paths with obstacles, what should dp be for an obstacle cell?"
+    options:
+      - "1"
+      - "0"
+      - "The sum of neighbours"
+      - "-1, to signal blocked"
+    answer: 1
+    explanation: "No path can pass through an obstacle, so it contributes 0 to cells to its right and below."
+  - stem: "Partition equal subset sum reduces to which DP?"
+    options:
+      - "Longest common subsequence"
+      - "Coin change minimum"
+      - "A 0/1 knapsack (subset-sum) reachability check for target = total / 2"
+      - "Matrix chain multiplication"
+    answer: 2
+    explanation: "If the total is odd the answer is false; otherwise check whether some subset reaches half the total with a boolean knapsack."
