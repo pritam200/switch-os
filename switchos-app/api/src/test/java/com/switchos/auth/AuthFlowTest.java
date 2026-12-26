@@ -70,6 +70,16 @@ class AuthFlowTest {
     }
 
     @Test
+    void longEmailSignsInAndSessionIsIndexedByUserId() throws Exception {
+        String email = "priya.ramanathan.career.switch.2027@example-long-domain.co.in";
+        requestCode(email);
+        assertThat(verify(email, codes.lastCodeFor(email)).getStatus()).isEqualTo(200);
+        assertThat(browser.get("/api/v1/me").getStatus()).isEqualTo(200);
+        String userId = jdbc.sql("select id::text from app_user where email = :e").param("e", email).query(String.class).single();
+        assertThat(jdbc.sql("select count(*) from spring_session where principal_name = :p").param("p", userId).query(Integer.class).single()).isEqualTo(1);
+    }
+
+    @Test
     void sameEmailSignsIntoSameAccount() throws Exception {
         requestCode("ravi@example.com");
         verify("ravi@example.com", codes.lastCodeFor("ravi@example.com"));

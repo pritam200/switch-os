@@ -2,10 +2,11 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 export GS_CA_ALLOW_STALE=1
-if [ -z "${SWITCHOS_JAVA_HOME:-}" ] && [ -x /usr/libexec/java_home ]; then
-  JAVA_HOME="$(/usr/libexec/java_home -v 25 2>/dev/null || /usr/libexec/java_home -v 21)"
-  export JAVA_HOME
-else
-  export JAVA_HOME="${SWITCHOS_JAVA_HOME:-$JAVA_HOME}"
+if [ -n "${SWITCHOS_JAVA_HOME:-}" ]; then
+  export JAVA_HOME="$SWITCHOS_JAVA_HOME"
+elif [ -x /usr/libexec/java_home ]; then
+  if found="$(/usr/libexec/java_home -v 25 2>/dev/null || /usr/libexec/java_home -v 21 2>/dev/null)"; then
+    export JAVA_HOME="$found"
+  fi
 fi
 exec mvn "$@"
