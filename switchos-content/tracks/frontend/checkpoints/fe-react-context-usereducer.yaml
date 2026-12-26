@@ -1,0 +1,42 @@
+topic: fe-react-context-usereducer
+questions:
+  - stem: "A component calls useContext(ThemeContext), but there is no ThemeContext provider above it. What does it get?"
+    options:
+      - "undefined, always"
+      - "It throws an error"
+      - "The default value passed to createContext"
+      - "The value from the closest provider of any context"
+    answer: 2
+    explanation: "Without a matching provider, useContext returns the default given to createContext."
+  - stem: "function reducer(state, action) {\n  if (action.type === 'add') { state.items.push(action.item); return state; }\n  return state;\n}\nAfter dispatching 'add', the UI does not update. Why?"
+    options:
+      - "The same object is returned, so React may skip the update"
+      - "Reducers must be async to update the UI"
+      - "dispatch only triggers renders when it is called inside useEffect"
+      - "push is not allowed in strict mode"
+    answer: 0
+    explanation: "Reducers must be pure and return new objects, for example { ...state, items: [...state.items, action.item] }."
+  - stem: "<AppContext.Provider value={{ user, setUser }}> sits in the root component, and every consumer re-renders whenever the root re-renders for any reason. Best fix?"
+    options:
+      - "Replace the context with props everywhere"
+      - "Wrap each consumer in an error boundary"
+      - "Move the provider below the consumers"
+      - "Memoize the value with useMemo, or split it"
+    answer: 3
+    explanation: "A new object literal each render changes the context value, notifying all consumers; a stable value only changes when its parts do."
+  - stem: "Which statement about the dispatch function returned by useReducer is true?"
+    options:
+      - "Its identity changes whenever state changes"
+      - "Its identity is stable across renders"
+      - "It must be wrapped in useCallback first"
+      - "It runs the reducer and returns new state"
+    answer: 1
+    explanation: "React guarantees dispatch (like setState) is stable. It queues an update and returns nothing."
+  - stem: "A component wrapped in React.memo reads useContext(ThemeContext). Its parent does not re-render, but the theme value changes. What happens?"
+    options:
+      - "It does not re-render, because memo blocks it"
+      - "It re-renders only if its props also change"
+      - "It re-renders; memo does not block context updates"
+      - "React logs a warning about memo and context"
+    answer: 2
+    explanation: "Context updates go directly to consuming components regardless of memo."

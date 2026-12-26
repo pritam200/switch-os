@@ -1,0 +1,42 @@
+topic: fe-perf-rendering-strategies
+questions:
+  - stem: "A marketing landing page changes about once a month and must load fast for everyone. Which strategy fits best?"
+    options:
+      - "Client-side rendering"
+      - "SSR on every request"
+      - "Static site generation"
+      - "Client-side polling"
+    answer: 2
+    explanation: "Content that rarely changes can be built once and served from a CDN, which is cheapest and fastest; per-request SSR does work that is not needed."
+  - stem: "What is the main drawback of pure client-side rendering for a content-heavy page?"
+    options:
+      - "Content appears only after the JS bundle loads and runs"
+      - "It cannot use React hooks such as useState or useEffect"
+      - "It sends more HTML over the network than SSR does"
+      - "It cannot call APIs directly from the user's browser"
+    answer: 0
+    explanation: "With CSR, users and crawlers see little until the bundle executes, hurting LCP on slow devices and making SEO less reliable."
+  - stem: "A catalogue has 50,000 product pages; prices change roughly hourly and pages must be cheap to serve. Which approach fits best?"
+    options:
+      - "ISR, with time-based revalidation of about an hour"
+      - "Static generation at build time, rebuilt once a week"
+      - "Client-side rendering with HTTP caching turned off"
+      - "Full SSR on every request with no caching at all"
+    answer: 0
+    explanation: "ISR serves cached static pages and regenerates them in the background after the revalidate window, balancing freshness and cost; rebuilding 50,000 pages each time does not scale."
+  - stem: "A Next.js App Router page has a fast header and a recommendations section whose data takes 3 seconds. How do you get the header on screen quickly?"
+    options:
+      - "Await all the data at the top of the page component"
+      - "Fetch the recommendations in a client useEffect only"
+      - "Raise the server timeout so the page never fails"
+      - "Wrap the slow section in <Suspense> to stream it"
+    answer: 3
+    explanation: "With streaming SSR, everything outside a Suspense boundary is sent immediately and the slow part streams in when its data resolves."
+  - stem: "Which of these will most likely cause a hydration mismatch warning?"
+    options:
+      - "Reading props passed down from a parent Server Component"
+      - "Rendering new Date().toLocaleTimeString() during render"
+      - "Initialising useState with a constant string or number"
+      - "Styling the component with imported CSS Modules classes"
+    answer: 1
+    explanation: "Server and client produce different text for the current time (and possibly locale or timezone), so the markup does not match; render it in an effect or after mount."

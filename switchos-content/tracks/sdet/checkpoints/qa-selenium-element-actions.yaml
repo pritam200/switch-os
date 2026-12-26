@@ -1,0 +1,42 @@
+topic: qa-selenium-element-actions
+questions:
+  - stem: "A dropdown is built from div and li elements, not a select tag. What happens if you wrap it with Selenium's Select class?"
+    options:
+      - "It works the same way as it does on a native select"
+      - "It selects the first visible option automatically"
+      - "It throws, since the element is not a select tag"
+      - "It silently does nothing and the test carries on"
+    answer: 2
+    explanation: "Select only supports select elements; custom dropdowns must be clicked open and the option clicked like any other element."
+  - stem: "Your test must ensure a Terms checkbox ends up checked, but it may already be checked. What is the right approach?"
+    options:
+      - "Click only if isSelected() returns false"
+      - "Click it once, since click always checks it"
+      - "Use sendKeys(\"true\") on the checkbox"
+      - "Click it twice to be safe"
+    answer: 0
+    explanation: "Clicking toggles the state, so checking isSelected() first makes the action idempotent."
+  - stem: "A search field is prefilled with \"abc\". You call sendKeys(\"def\") and then read its value. What do you get?"
+    options:
+      - "def"
+      - "abc"
+      - "An exception, because the field is not empty"
+      - "abcdef"
+    answer: 3
+    explanation: "sendKeys types at the cursor without clearing; call clear() first or select all before typing."
+  - stem: "click() throws ElementClickInterceptedException on a Submit button that is visible in the page. What is the most likely cause and fix?"
+    options:
+      - "The locator matches two buttons; use findElements instead"
+      - "An overlay such as a spinner covers it; wait or dismiss it"
+      - "The button is disabled; enable it with JavaScript first"
+      - "The driver version is outdated; update the browser driver"
+    answer: 1
+    explanation: "This exception means a different element would receive the click; waiting for the overlay to disappear or closing it addresses the cause."
+  - stem: "You type \"hello\" into an input, then element.getText() returns an empty string. Why, and how do you read what was typed?"
+    options:
+      - "The typing failed silently; repeat the sendKeys call"
+      - "getText() needs time to update; add a short sleep first"
+      - "getText() reads inner text; read the value property"
+      - "Input fields cannot be read back by Selenium at all"
+    answer: 2
+    explanation: "An input's typed content is its value property, not child text; read it with getDomProperty(\"value\") or getAttribute(\"value\")."

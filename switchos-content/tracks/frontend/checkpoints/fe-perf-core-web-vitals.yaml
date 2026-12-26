@@ -1,0 +1,42 @@
+topic: fe-perf-core-web-vitals
+questions:
+  - stem: "Which Core Web Vital measures how quickly the page visually responds to user interactions across the whole visit?"
+    options:
+      - "LCP"
+      - "CLS"
+      - "INP"
+      - "TTFB"
+    answer: 2
+    explanation: "Interaction to Next Paint (which replaced FID in 2024) looks at the latency of clicks, taps and key presses through the visit; good is 200 ms or less."
+  - stem: "Content jumps down when images above it finish loading. What is the most direct fix for this CLS?"
+    options:
+      - "Add loading='lazy' so the images load later"
+      - "Set width and height (or aspect-ratio) on them"
+      - "Convert the images to WebP so they load faster"
+      - "Serve the images from a CDN closer to users"
+    answer: 1
+    explanation: "Reserving the box before the image loads prevents the shift; faster loading still shifts content, just sooner."
+  - stem: "The LCP element is a hero image set as a CSS background by JavaScript after hydration, so it is discovered late. What is the best fix?"
+    options:
+      - "Add loading='lazy' to the hero so it does not block other work"
+      - "Load the hero inside a useEffect once hydration has finished"
+      - "Inline every image on the page as base64 inside the CSS bundle"
+      - "Put the hero <img> in the HTML with fetchpriority='high'"
+    answer: 3
+    explanation: "The preload scanner can then find the image in the initial HTML and fetch it at high priority; lazy loading or JS-injected images delay discovery."
+  - stem: "INP is poor on a filter page: the click handler synchronously filters and re-renders a large list for about 400 ms. Which change helps most?"
+    options:
+      - "Paint feedback first, then defer or split the heavy work"
+      - "Wrap the click handler in useMemo so it is not recreated"
+      - "Preload the script file that contains the click handler"
+      - "Debounce the click handler by one second before running"
+    answer: 0
+    explanation: "INP counts the time until the next paint after an interaction, so the main thread must be freed quickly (startTransition, yielding or a worker); useMemo does not shorten the work and a debounce delays the response."
+  - stem: "Lighthouse gives your page 98, but field data (CrUX) shows poor INP. What best explains the gap?"
+    options:
+      - "Lighthouse throttling is fake, so its scores should be ignored"
+      - "CrUX only collects data from desktop users on slow networks"
+      - "INP is only measured during the initial load of the page"
+      - "Lab runs have no real interactions; INP needs field data"
+    answer: 3
+    explanation: "A Lighthouse navigation run cannot observe real interactions (it reports TBT as a proxy), while field data captures real users on slower phones throughout the visit."

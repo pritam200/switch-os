@@ -1,0 +1,42 @@
+topic: fe-fsd-radio-framework
+questions:
+  - stem: "The interviewer says: 'Design a photo-sharing feed.' What should you do first?"
+    options:
+      - "Clarify requirements and agree on scope"
+      - "Pick a state management library to use"
+      - "Draw the complete component hierarchy"
+      - "Explain the bundle-splitting strategy"
+    answer: 0
+    explanation: "RADIO starts with Requirements; without agreed scope (core features, devices, scale, offline needs) later choices cannot be justified."
+  - stem: "Which of these belongs in the Data model part of RADIO?"
+    options:
+      - "The HTTP endpoints, their paths and request parameters"
+      - "Entities like Post and User, and where each piece of state lives"
+      - "Choosing which CDN provider will serve the uploaded images"
+      - "Lazy-loading the images that sit below the fold of the feed"
+    answer: 1
+    explanation: "The data model covers client-side entities and whether state is server cache or local UI state; endpoints belong to Interface and lazy loading to Optimisations."
+  - stem: "Which of these belongs in the Interface part of RADIO?"
+    options:
+      - "Using list virtualisation so long feeds scroll smoothly"
+      - "Listing the main user personas and their primary goals"
+      - "The feed API shape, e.g. cursor in, items and nextCursor out"
+      - "Normalising posts and users by ID inside the client store"
+    answer: 2
+    explanation: "Interface covers APIs between client and server (and between key components); virtualisation is an optimisation and normalisation is a data model concern."
+  - stem: "In a 45-minute frontend system design round, a candidate spends 25 minutes on requirements. What is the better practice?"
+    options:
+      - "Skip requirements and go straight to the architecture"
+      - "Spend most of the time on micro-optimisations instead"
+      - "Write full component code to demonstrate real depth"
+      - "Timebox each part and ask where the interviewer wants depth"
+    answer: 3
+    explanation: "Brief requirements, then architecture, data and interface, leaves time for optimisations, and checking in shows you can steer a discussion."
+  - stem: "The interviewer mentions most users are on low-end Android phones with patchy mobile data. Which design decision does this most directly drive?"
+    options:
+      - "A small JS budget, HTML-first rendering and offline-tolerant caching"
+      - "Choosing GraphQL over REST so payloads are always smaller"
+      - "Using WebSockets for every data request to cut connection setup"
+      - "Serving higher-resolution images so they look sharp on small screens"
+    answer: 0
+    explanation: "Device and network constraints are non-functional requirements that push towards less JavaScript, fast server-rendered first paint and resilience to poor connectivity."

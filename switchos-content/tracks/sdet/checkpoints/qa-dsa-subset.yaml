@@ -1,0 +1,42 @@
+topic: qa-dsa-subset
+questions:
+  - stem: "What is the time complexity of finding the first non-repeating character in a string using a hash map of counts and two passes?"
+    options:
+      - "O(n)"
+      - "O(n^2)"
+      - "O(log n)"
+      - "O(n log n)"
+    answer: 0
+    explanation: "One pass builds the counts and a second pass finds the first character with count 1, each linear in the string length."
+  - stem: "Which data structure is the natural fit for checking whether a string of brackets like `{[()]}` is balanced?"
+    options:
+      - "Queue"
+      - "Hash set"
+      - "Stack"
+      - "Binary search tree"
+    answer: 2
+    explanation: "Brackets close in reverse order of opening, which matches last-in, first-out behaviour."
+  - stem: "What does this Python print?\n\ndef f(a, t):\n    i, j = 0, len(a) - 1\n    while i < j:\n        s = a[i] + a[j]\n        if s == t: return (i, j)\n        if s < t: i += 1\n        else: j -= 1\n    return None\n\nprint(f([1, 3, 4, 6, 9], 13))"
+    options:
+      - "(1, 4)"
+      - "(2, 4)"
+      - "(3, 4)"
+      - "None"
+    answer: 1
+    explanation: "1+9=10 and 3+9=12 are too small, so i moves right twice; then 4+9=13 matches at indexes (2, 4)."
+  - stem: "Reversing a singly linked list iteratively in place requires how much extra space?"
+    options:
+      - "O(n), for a copy of the list"
+      - "O(n), for a stack of the nodes"
+      - "O(log n), for the recursion depth"
+      - "O(1), with three pointer variables"
+    answer: 3
+    explanation: "The iterative reversal just re-points each node's next using a constant number of pointer variables."
+  - stem: "What does this Python print?\n\nfrom collections import Counter\nprint(Counter(\"listen\") == Counter(\"silent\"), sorted(\"abc\") == \"abc\")"
+    options:
+      - "True False"
+      - "True True"
+      - "False False"
+      - "False True"
+    answer: 0
+    explanation: "The two words have identical letter counts, but sorted() returns a list of characters, which never equals a string."

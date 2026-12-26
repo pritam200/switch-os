@@ -1,0 +1,42 @@
+topic: ops-yaml-json-jq
+questions:
+  - stem: "Which statement about YAML indentation is true?"
+    options:
+      - "Tabs and spaces may be mixed freely"
+      - "Indentation must use spaces; tabs are not allowed"
+      - "Indentation is optional whenever all of the keys are quoted"
+      - "Exactly four spaces are required per level"
+    answer: 1
+    explanation: "YAML forbids tabs for indentation; any consistent number of spaces works."
+  - stem: "What does this output? echo '{\"a\":{\"b\":[1,2,3]}}' | jq '.a.b[1]'"
+    options:
+      - "1"
+      - "[1,2,3]"
+      - "2"
+      - "null"
+    answer: 2
+    explanation: "jq arrays are zero-indexed, so index 1 is the second element, 2."
+  - stem: "A YAML config has version: 1.10 and the app receives 1.1. Why, and what is the fix?"
+    options:
+      - "The unquoted value is parsed as a float; quote it as a string"
+      - "YAML trims trailing zeros from all strings; use JSON instead"
+      - "The key name version is reserved; rename it"
+      - "The parser rounds numbers to one decimal place; add more precision"
+    answer: 0
+    explanation: "Plain scalars that look like numbers become numbers; quoting keeps \"1.10\" as a string."
+  - stem: "A script does name=$(jq '.name' svc.json) and later fails because the value contains literal double quotes. What is the fix?"
+    options:
+      - "Pipe the jq output through sort before assigning it"
+      - "Use .name? instead of .name"
+      - "Wrap the jq filter in double quotes instead of single"
+      - "Use jq's raw output mode so strings print bare"
+    answer: 3
+    explanation: "By default jq prints JSON, so strings keep their quotes; raw output (-r) prints the bare text."
+  - stem: "Input: {\"items\":[{\"name\":\"a\",\"status\":\"Running\"},{\"name\":\"b\",\"status\":\"Failed\"},{\"name\":\"c\",\"status\":\"Failed\"}]}. What does jq '[.items[] | select(.status==\"Failed\") | .name]' output?"
+    options:
+      - "[\"a\"]"
+      - "[\"b\",\"c\"]"
+      - "\"b\" and \"c\" as separate lines"
+      - "true"
+    answer: 1
+    explanation: "select keeps matching items, .name extracts their names, and the outer brackets collect them into one array."

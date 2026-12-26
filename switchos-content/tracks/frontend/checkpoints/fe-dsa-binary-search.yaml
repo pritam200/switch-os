@@ -1,0 +1,42 @@
+topic: fe-dsa-binary-search
+questions:
+  - stem: "About how many comparisons does binary search need, at most, on 1,000,000 sorted items?"
+    options:
+      - "1,000"
+      - "500,000"
+      - "20"
+      - "1"
+    answer: 2
+    explanation: "Each step halves the range and 2^20 is about a million, so roughly 20 comparisons."
+  - stem: "What must be true of the input for a standard binary search to work?"
+    options:
+      - "Sorted by the order the comparisons use"
+      - "Every value in it appears exactly once"
+      - "Its length is an exact power of two"
+      - "It holds only numbers, not strings"
+    answer: 0
+    explanation: "Binary search relies on order to discard half the range; duplicates and non-numeric values are fine with the right comparator."
+  - stem: "let lo = 0, hi = a.length - 1;\nwhile (lo < hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (a[mid] < t) lo = mid; else hi = mid;\n}\nWhat is the bug?"
+    options:
+      - "It returns the wrong index when values are duplicated"
+      - "It is off by one, but only at the end of the array"
+      - "It throws a RangeError when the array is empty"
+      - "It can loop forever once lo and hi are adjacent"
+    answer: 3
+    explanation: "With floor division, mid equals lo when they are adjacent, so lo = mid makes no progress; use lo = mid + 1 when a[mid] < t."
+  - stem: "'Find the minimum ship capacity to deliver all packages within D days' is solved by binary searching over capacity. What property makes that valid?"
+    options:
+      - "The package weights must be given in sorted order"
+      - "If capacity c works, every larger capacity also works"
+      - "The answer is always some power of two"
+      - "D must be smaller than the number of packages"
+    answer: 1
+    explanation: "Binary search on the answer needs a yes or no check that flips exactly once across the range of candidates."
+  - stem: "Searching [4, 5, 6, 7, 0, 1, 2] (a rotated sorted array) in O(log n). At each step, how do you know which half is sorted?"
+    options:
+      - "You cannot; it needs a linear scan"
+      - "Compare a[mid] with the target only"
+      - "If a[lo] <= a[mid], the left half is"
+      - "Sort it first to locate the pivot"
+    answer: 2
+    explanation: "One half is always in order, so check whether the target falls within that half's range and discard the other."

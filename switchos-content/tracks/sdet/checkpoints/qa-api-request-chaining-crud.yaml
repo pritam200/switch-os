@@ -1,0 +1,42 @@
+topic: qa-api-request-chaining-crud
+questions:
+  - stem: "In a CRUD test, how should the GET step learn which resource to fetch after the POST creates it?"
+    options:
+      - "Hardcode an ID that usually exists in the shared test database"
+      - "Look up the newest row by creation time through the application UI"
+      - "Extract the ID from the POST response and use it in the GET"
+      - "Use a random ID and keep retrying until the API returns a 200"
+    answer: 2
+    explanation: "Chaining the ID from the create response makes the test self-contained and deterministic."
+  - stem: "A UI test for editing an invoice needs an existing invoice. What is usually the best way to create it?"
+    options:
+      - "Create it via the API in setup, then test the edit in the UI"
+      - "Create it through the UI first, in the same test"
+      - "Rely on an invoice that another test happened to create earlier in the run"
+      - "Ask the DBA to insert the invoice manually into the database before each run"
+    answer: 0
+    explanation: "API setup is faster and more reliable than UI setup and keeps the test independent of other tests."
+  - stem: "Tests create customers via the API and delete them at the end of the test body. When an assertion fails midway, junk data piles up. What is the fix?"
+    options:
+      - "Add retries so the test reaches the delete step"
+      - "Delete every customer in the whole environment before each run of the suite starts"
+      - "Never delete test data; it helps debugging"
+      - "Delete in an after-hook or fixture teardown that always runs"
+    answer: 3
+    explanation: "Teardown hooks run even when the test fails, so created data is always cleaned up."
+  - stem: "Which check best completes a CRUD flow test after `DELETE /products/{id}` returns 204?"
+    options:
+      - "Assert that the DELETE response body still contains the full product"
+      - "GET the product and assert 404 or the documented not-found result"
+      - "Send the same DELETE request again and expect a 500 server error"
+      - "Assert that the product list endpoint now returns exactly zero items"
+    answer: 1
+    explanation: "Reading the resource back proves the deletion actually happened rather than trusting the status code alone."
+  - stem: "Parallel API tests all create a user with email `qa@test.com`, and some fail with 409 Conflict. What is the best fix?"
+    options:
+      - "Run the whole suite on a single thread so creates never overlap"
+      - "Treat a 409 response as a pass in the assertion for this endpoint"
+      - "Retry the POST in a loop until the create request finally succeeds"
+      - "Generate unique data per test, such as a UUID in the email"
+    answer: 3
+    explanation: "Unique test data removes collisions on unique constraints without giving up parallelism or hiding real errors."

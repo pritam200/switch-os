@@ -1,0 +1,42 @@
+topic: qa-java-strings
+questions:
+  - stem: "What does this print?\nString s = \"test\";\ns.concat(\"ing\");\nSystem.out.println(s);"
+    options:
+      - "testing"
+      - "test"
+      - "ing"
+      - "null"
+    answer: 1
+    explanation: "Strings are immutable; concat returns a new String that is discarded here, so s still refers to \"test\"."
+  - stem: "Your assertion compares element.getText() == \"Welcome\" and fails even though the page clearly shows Welcome. Why?"
+    options:
+      - "getText() trims trailing whitespace unpredictably"
+      - "Selenium returns text in a different encoding"
+      - "String literals cannot be compared in assertions"
+      - "== compares object references, not the characters"
+    answer: 3
+    explanation: "The text from getText() is a different String object from the literal, so == is false; equals() compares the actual characters."
+  - stem: "A utility builds a log message by appending inside a loop of 10,000 iterations. What is the best choice and why?"
+    options:
+      - "StringBuilder, since it appends to one buffer instead of new Strings"
+      - "String with +=, since the JVM turns any loop into a single String"
+      - "String.concat, since it reuses the original String's memory"
+      - "StringBuffer, since its locking makes it faster on a single thread"
+    answer: 0
+    explanation: "Each += on a String in a loop creates a new object and copies content; StringBuilder mutates one buffer, which is far cheaper. StringBuffer adds synchronisation you do not need on one thread."
+  - stem: "What does this return for s = \"Madam\"?\nnew StringBuilder(s).reverse().toString().equals(s)"
+    options:
+      - "true"
+      - "Compile error"
+      - "false"
+      - "NullPointerException"
+    answer: 2
+    explanation: "The reverse is \"madaM\", which differs in case from \"Madam\"; a case-insensitive palindrome check needs equalsIgnoreCase or lowercasing first."
+  - stem: "What does this print?\nString a = \"ab\";\nString b = \"a\" + \"b\";\nString c = \"a\";\nString d = c + \"b\";\nSystem.out.println((a == b) + \" \" + (a == d));"
+    options:
+      - "false false"
+      - "true true"
+      - "false true"
+      - "true false"
+    answer: 3
+    explanation: "\"a\" + \"b\" is a compile-time constant, so b refers to the same pooled literal as a; c + \"b\" is computed at runtime and creates a new object."

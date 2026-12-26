@@ -1,0 +1,42 @@
+topic: fe-react-custom-hooks
+questions:
+  - stem: "Two components both call a custom useCounter() hook. When one increments, what happens to the other?"
+    options:
+      - "It also increments, because hooks share state"
+      - "Nothing; each call gets its own independent state"
+      - "It re-renders but keeps its value"
+      - "React throws, since a hook can be used by only one component"
+    answer: 1
+    explanation: "Custom hooks share logic, not state. Each call has its own state; to share it you need lifted state, context or a store."
+  - stem: "function Search({ enabled, url }) {\n  if (enabled) { const data = useFetch(url); }\n  ...\n}\nWhat is wrong?"
+    options:
+      - "useFetch must be called inside useEffect"
+      - "Custom hooks cannot accept arguments"
+      - "Nothing, as long as enabled rarely changes"
+      - "Hooks must run in the same order every render"
+    answer: 3
+    explanation: "React tracks hooks by call order; a conditional call shifts that order. Pass enabled into the hook and skip the work inside it instead."
+  - stem: "useDebounce(value, delay) sets debounced state with setTimeout inside useEffect, deps [value, delay], but has no cleanup. What is the effect?"
+    options:
+      - "Every value is applied after the delay; no real debounce"
+      - "It behaves exactly the same as with cleanup, since React clears timers"
+      - "Only the very first value is ever applied"
+      - "It throws an out-of-memory error quickly"
+    answer: 0
+    explanation: "Without clearTimeout in the cleanup, earlier timers are never cancelled, so each keystroke's value is applied in turn."
+  - stem: "useLocalStorage reads window.localStorage inside the useState initializer. In a Next.js app it crashes with 'window is not defined'. Best fix?"
+    options:
+      - "Wrap the hook call in try/catch"
+      - "Switch the hook to sessionStorage, which exists on the server"
+      - "Only read storage in the browser, after mount"
+      - "Add 'use server' to the hook file"
+    answer: 2
+    explanation: "Client components are also prerendered on the server, where window does not exist; storage must be read only in the browser, while keeping hydration consistent."
+  - stem: "useFetch(url, options) runs its effect with deps [url, options]. A caller writes useFetch('/api', { headers: { a: '1' } }) and the request repeats endlessly. Why?"
+    options:
+      - "fetch cannot be called inside effects"
+      - "options is a new object each render, retriggering it"
+      - "url is recalculated on every render"
+      - "The effect must have an empty dependency array"
+    answer: 1
+    explanation: "Object dependencies are compared by reference. Accept primitive arguments, or have callers memoize options."

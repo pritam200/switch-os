@@ -1,0 +1,42 @@
+topic: qa-selenium-waits
+questions:
+  - stem: "Why is Thread.sleep(5000) before a click considered bad practice?"
+    options:
+      - "It throws InterruptedException when tests run in parallel"
+      - "It always waits fully, yet may still be too short"
+      - "It is ignored completely whenever an implicit wait is set"
+      - "It was deprecated and removed from Java in recent versions"
+    answer: 1
+    explanation: "A fixed sleep wastes time when the element is ready early and still fails when it takes longer; condition-based waits adapt."
+  - stem: "What does an explicit wait with WebDriverWait do?"
+    options:
+      - "Sets one global timeout applied to every findElement call"
+      - "Pauses the current thread for a fixed number of seconds"
+      - "Retries the whole test method when an assertion fails"
+      - "Polls for one condition until it holds or times out"
+    answer: 3
+    explanation: "An explicit wait targets one condition, such as visibility or clickability, and returns as soon as it is met."
+  - stem: "A framework sets a 10 second implicit wait and also uses a 15 second explicit wait for an element to become invisible. Waits occasionally take far longer than expected. Why?"
+    options:
+      - "Mixing implicit and explicit waits can compound unpredictably"
+      - "Explicit waits ignore their timeout when implicit waits exist"
+      - "Invisibility checks are not supported by explicit waits"
+      - "The browser driver adds its own fixed delay"
+    answer: 0
+    explanation: "Inside the explicit wait, each element lookup may itself block for the implicit timeout, so total time becomes hard to predict; Selenium advises not mixing them."
+  - stem: "A test passes locally but in CI it fails intermittently on a click with an element not interactable error. What is the most likely cause and fix?"
+    options:
+      - "CI resolves CSS differently, so switch the locator to XPath"
+      - "Headless browsers cannot click, so run CI in headed mode"
+      - "CI renders slower; wait explicitly for clickability"
+      - "The CI test data differs, so reseed the database first"
+    answer: 2
+    explanation: "Slower CI machines expose timing assumptions; waiting for clickability, or for any overlay to vanish, removes the race."
+  - stem: "You configure a FluentWait with ignoring(NoSuchElementException.class) and 500 ms polling. What does the ignoring clause do?"
+    options:
+      - "It makes the wait succeed even if the element never appears"
+      - "Those exceptions during polling cause a retry, not a failure"
+      - "It suppresses that exception for the remainder of the test"
+      - "It tells the wait to skip the element lookup entirely"
+    answer: 1
+    explanation: "Ignored exceptions are swallowed during polling so the wait keeps trying; if the timeout is reached, a TimeoutException is thrown."

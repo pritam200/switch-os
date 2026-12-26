@@ -1,0 +1,42 @@
+topic: fe-dsa-linked-list-lru
+questions:
+  - stem: "An LRU cache needs O(1) get and put. Which combination is the classic design?"
+    options:
+      - "An array kept sorted by access time"
+      - "A singly linked list used on its own"
+      - "A hash map plus a doubly linked list"
+      - "A binary min-heap keyed by access time"
+    answer: 2
+    explanation: "The map finds the node in O(1) and the doubly linked list reorders or evicts it in O(1); a heap would be O(log n)."
+  - stem: "In a JS LRU cache built on Map (which keeps insertion order), what should get(key) do on a hit?"
+    options:
+      - "Delete the key and set it again to make it newest"
+      - "Just return the value; Map tracks access order itself"
+      - "Sort the Map's entries so this key moves to the front"
+      - "Clear the whole Map and reinsert every entry in order"
+    answer: 0
+    explanation: "Map orders by insertion, not access, so re-inserting marks the key as most recent, and map.keys().next().value is then the least recent key to evict."
+  - stem: "How do you detect a cycle in a singly linked list using O(1) extra space?"
+    options:
+      - "Store each visited node in a Set"
+      - "Reverse the list and compare heads"
+      - "Assume a cycle after a million steps"
+      - "Slow and fast pointers, 1 and 2 steps"
+    answer: 3
+    explanation: "Floyd's algorithm: if there is a cycle the fast pointer eventually meets the slow one; a Set works but uses O(n) space."
+  - stem: "LRU cache with capacity 2: put(1), put(2), get(1), put(3), get(2). What does the final get(2) return?"
+    options:
+      - "2"
+      - "-1, because key 2 was evicted"
+      - "1"
+      - "An error, because the cache is full"
+    answer: 1
+    explanation: "get(1) made key 1 most recent, so put(3) evicts key 2, the least recently used."
+  - stem: "Why does the LRU design use a doubly linked list instead of a singly linked one?"
+    options:
+      - "Each node takes less memory than in a singly linked list"
+      - "Walking the list from the head becomes noticeably faster"
+      - "A node found via the map can be unlinked in O(1)"
+      - "Hash maps can only hold references to doubly linked nodes"
+    answer: 2
+    explanation: "Unlinking needs the node's predecessor; with only next pointers you would need an O(n) walk to find it."

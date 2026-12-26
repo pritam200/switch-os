@@ -1,0 +1,42 @@
+topic: fr-dp-strings
+questions:
+  - stem: "What is the length of the longest common subsequence of \"ABCBDAB\" and \"BDCABA\"?"
+    options:
+      - "3"
+      - "4"
+      - "5"
+      - "6"
+    answer: 1
+    explanation: "One LCS is \"BCBA\" (another is \"BDAB\"); no common subsequence of length 5 exists."
+  - stem: "What is the edit distance (insert, delete, replace each cost 1) between \"kitten\" and \"sitting\"?"
+    options:
+      - "2"
+      - "4"
+      - "3"
+      - "5"
+    answer: 2
+    explanation: "Replace k with s, replace e with i, and insert g at the end: 3 operations, and fewer is impossible."
+  - stem: "In the LCS table, when a[i] != b[j], what is dp[i][j]?"
+    options:
+      - "max(dp[i-1][j], dp[i][j-1])"
+      - "dp[i-1][j-1]"
+      - "1 + max(dp[i-1][j], dp[i][j-1])"
+      - "min(dp[i-1][j], dp[i][j-1])"
+    answer: 0
+    explanation: "If the last characters differ, one of them is not in the LCS, so take the better of dropping a[i] or dropping b[j]."
+  - stem: "What is the length of the longest palindromic subsequence of \"bbbab\"?"
+    options:
+      - "3"
+      - "5"
+      - "2"
+      - "4"
+    answer: 3
+    explanation: "Dropping the 'a' leaves \"bbbb\", a palindrome of length 4; the whole string \"bbbab\" is not a palindrome."
+  - stem: "What is the minimum number of deletions needed to turn \"aebcbda\" into a palindrome?"
+    options:
+      - "3"
+      - "1"
+      - "2"
+      - "4"
+    answer: 2
+    explanation: "Minimum deletions = n - LPS. The LPS is \"abcba\" (length 5), so 7 - 5 = 2 (delete 'e' and 'd')."

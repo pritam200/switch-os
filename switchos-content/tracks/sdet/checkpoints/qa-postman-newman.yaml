@@ -1,0 +1,42 @@
+topic: qa-postman-newman
+questions:
+  - stem: "A variable `baseUrl` is defined both as a global and in the active environment with different values. Which value does a request use?"
+    options:
+      - "The global value, because globals override every other variable scope"
+      - "Whichever variable was created first"
+      - "The environment value; environment is narrower than global"
+      - "Postman reports a variable conflict"
+    answer: 2
+    explanation: "Postman resolves the narrowest scope first, and environment variables take precedence over globals."
+  - stem: "What is a pre-request script typically used for?"
+    options:
+      - "Computing values like a timestamp or signature and setting variables"
+      - "Asserting on the response status code and body after the request returns"
+      - "Exporting the collection and environment so Newman can run it in CI"
+      - "Mocking the server's response so the request never leaves Postman"
+    answer: 0
+    explanation: "Pre-request scripts run before sending, so they are used to prepare dynamic data the request needs."
+  - stem: "A Login request's test script stores a token with pm.collectionVariables.set. In the runner, Get Profile gets 401 because it runs before Login. Why?"
+    options:
+      - "Collection variables cannot be read inside request headers, only in the request body"
+      - "Test scripts run before the request is sent, so the token is never set in time"
+      - "The runner shuffles request order randomly"
+      - "The runner follows collection order, so Get Profile ran first"
+    answer: 3
+    explanation: "The collection runner follows the order of requests in the collection, so dependent requests must come after the request that sets the variable."
+  - stem: "In CI, `newman run api.postman_collection.json -e staging.json -r cli,junit` reports two failed assertions. What happens to the pipeline step by default?"
+    options:
+      - "It passes; Newman always exits with 0 and only writes the report files"
+      - "It fails, since Newman exits non-zero when assertions fail"
+      - "It retries the failed requests automatically until they eventually pass"
+      - "It waits for manual approval"
+    answer: 1
+    explanation: "Newman returns a non-zero exit code on test failures, which CI treats as a failed step."
+  - stem: "You run `newman run c.json -d users.csv`; users.csv has a header row plus 5 data rows and the collection has 3 requests. How many request executions happen?"
+    options:
+      - "3"
+      - "5"
+      - "18"
+      - "15"
+    answer: 3
+    explanation: "Each data row is one iteration and each iteration runs every request, so 5 x 3 = 15; the header row only names the variables."

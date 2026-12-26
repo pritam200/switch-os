@@ -1,0 +1,42 @@
+topic: fr-binary-search-on-answer
+questions:
+  - stem: "Each hour you can eat up to s bananas from one pile. With piles [3, 6, 7, 11] and h = 8 hours, what is the minimum s that lets you finish?"
+    options:
+      - "5"
+      - "3"
+      - "4"
+      - "6"
+    answer: 2
+    explanation: "At s = 4 the hours are 1 + 2 + 2 + 3 = 8, which fits. At s = 3 they are 1 + 2 + 3 + 4 = 10, which is too many."
+  - stem: "Binary search on the answer needs a feasibility check feasible(x). What property must it have?"
+    options:
+      - "It is monotonic: once x is feasible, every larger x is also feasible"
+      - "It can be computed in O(1)"
+      - "It returns the exact optimal value"
+      - "Its input array must be sorted"
+    answer: 0
+    explanation: "Binary search needs the answers to split into a no-zone and a yes-zone. Monotonic feasibility gives that single boundary to search for."
+  - stem: "You binary-search for the minimum ship capacity that delivers weights [1, 2, ..., 10] in order within D days. What is the right initial search range for capacity?"
+    options:
+      - "lo = 1, hi = 10"
+      - "lo = 0, hi = 55"
+      - "lo = 1, hi = 5"
+      - "lo = 10, hi = 55"
+    answer: 3
+    explanation: "Capacity must be at least the heaviest package (10), or that package can never ship. Capacity equal to the total (55) always ships everything in one day."
+  - stem: "For the banana problem with n piles and largest pile M, what is the time complexity of binary search on the answer?"
+    options:
+      - "O(n * M)"
+      - "O(n log M)"
+      - "O(M log n)"
+      - "O(log n + log M)"
+    answer: 1
+    explanation: "The speed is searched over [1, M], which takes O(log M) steps, and each step checks feasibility in O(n) by scanning the piles."
+  - stem: "You must place 3 cows in stalls [1, 2, 4, 8, 9] so that the minimum distance between any two cows is as large as possible. What is that largest minimum distance?"
+    options:
+      - "4"
+      - "2"
+      - "3"
+      - "8"
+    answer: 2
+    explanation: "With distance 3, greedy placement at 1, 4 and 8 fits all three cows. With distance 4, greedy places 1 and 8 and then has no stall left."

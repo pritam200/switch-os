@@ -1,0 +1,42 @@
+topic: ops-cicd-concepts
+questions:
+  - stem: "What distinguishes continuous delivery from continuous deployment?"
+    options:
+      - "Delivery builds the code, while deployment only runs the tests"
+      - "Delivery keeps changes releasable; deployment also ships them automatically"
+      - "Delivery targets container platforms, while deployment targets virtual machines"
+      - "They are the same practice described under two names"
+    answer: 1
+    explanation: "Continuous delivery keeps main always deployable with a manual release decision; continuous deployment pushes every passing change to production automatically."
+  - stem: "Why should the same build artifact be promoted from staging to production rather than rebuilt for each environment?"
+    options:
+      - "Rebuilding is slower, but the output is otherwise identical"
+      - "Registries do not allow the same tag to be pushed twice"
+      - "Production builds need different compiler flags anyway"
+      - "It guarantees that what you tested is exactly what you ship"
+    answer: 3
+    explanation: "Rebuilding can pull different dependencies or base images, so only a single promoted artifact guarantees prod matches what was tested."
+  - stem: "A pipeline runs a 25-minute integration suite before a 30-second lint and unit test stage. What is the best change?"
+    options:
+      - "Run lint and unit tests first so cheap failures stop the pipeline early"
+      - "Remove the unit tests entirely, since the integration tests cover them"
+      - "Run every stage only on the main branch"
+      - "Move all the tests after the production deploy to get faster releases"
+    answer: 0
+    explanation: "Ordering fast, cheap checks first gives developers feedback in seconds and avoids wasting runner time on doomed builds."
+  - stem: "A test fails in about 5% of runs and developers just rerun the pipeline. What is the best response?"
+    options:
+      - "Configure unlimited automatic retries so the pipeline stays green"
+      - "Delete the test, since intermittent failures are not real bugs"
+      - "Quarantine it with an owner and fix it, since reruns erode trust in CI"
+      - "Raise the pipeline timeout so the test has more time to finish"
+    answer: 2
+    explanation: "Flaky tests teach people to ignore red builds; quarantining with an owner keeps the signal useful while the flakiness is fixed."
+  - stem: "Production manifests reference myapp:latest. A rollback reapplies yesterday's manifest, but the bug is still there. Why?"
+    options:
+      - "Kubernetes caches manifests and ignores reapplied ones"
+      - "The latest tag now points to the new image, so the old manifest pulls it"
+      - "Rollbacks only work if the whole pipeline is rerun from scratch with a clean cache"
+      - "The registry deleted yesterday's image automatically"
+    answer: 1
+    explanation: "Mutable tags break rollbacks because the same tag now resolves to the new image; deploy immutable version tags or digests."

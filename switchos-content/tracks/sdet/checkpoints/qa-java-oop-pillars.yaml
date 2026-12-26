@@ -1,0 +1,42 @@
+topic: qa-java-oop-pillars
+questions:
+  - stem: "A page object keeps its locators private and exposes methods like login(user, pass). Which OOP principle does this mainly show?"
+    options:
+      - "Inheritance"
+      - "Polymorphism"
+      - "Method overloading"
+      - "Encapsulation"
+    answer: 3
+    explanation: "Hiding the locators and exposing only meaningful actions is encapsulation; tests stay unaware of how the page is built."
+  - stem: "Why do frameworks write WebDriver driver = new ChromeDriver(); rather than ChromeDriver driver = new ChromeDriver();?"
+    options:
+      - "It hides the driver's fields from tests through encapsulation"
+      - "Code depends on the interface, so drivers can be swapped"
+      - "It enables method overloading on every driver method call"
+      - "Java does not allow variables declared as a concrete driver class"
+    answer: 1
+    explanation: "Coding against the WebDriver interface is runtime polymorphism; switching to Firefox or a RemoteWebDriver needs no change to calling code."
+  - stem: "What does this print?\nclass Base { void show() { System.out.print(\"Base\"); } }\nclass Child extends Base { void show() { System.out.print(\"Child\"); } }\nBase b = new Child();\nb.show();"
+    options:
+      - "Child"
+      - "Base"
+      - "BaseChild"
+      - "Compile error"
+    answer: 0
+    explanation: "Instance methods are overridden and dispatched on the runtime object type, which is Child."
+  - stem: "You want a shared BaseTest that holds a driver field and implements common setUp and tearDown, while each test class adds its own tests. What fits best?"
+    options:
+      - "An interface, since interfaces can hold the driver as an instance field"
+      - "An enum, since it guarantees a single shared instance of the base"
+      - "An abstract class, since it can hold state and shared code"
+      - "A final class, since it prevents subclasses duplicating setup"
+    answer: 2
+    explanation: "Interfaces cannot hold instance state, while an abstract class can keep the driver field and share concrete methods with subclasses."
+  - stem: "What does this print?\nclass P { static String n() { return \"P\"; } }\nclass C extends P { static String n() { return \"C\"; } }\nP p = new C();\nSystem.out.println(p.n());"
+    options:
+      - "C"
+      - "P"
+      - "Compile error"
+      - "Runtime exception"
+    answer: 1
+    explanation: "Static methods are hidden, not overridden; the call is resolved by the declared type P at compile time."

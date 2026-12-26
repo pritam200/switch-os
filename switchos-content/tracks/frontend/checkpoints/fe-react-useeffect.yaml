@@ -1,0 +1,42 @@
+topic: fe-react-useeffect
+questions:
+  - stem: "When does useEffect(() => { ... }) with no dependency array run?"
+    options:
+      - "Only once after mount"
+      - "Only when props change"
+      - "After every render"
+      - "Before every render"
+    answer: 2
+    explanation: "Omitting the array means the effect runs after each commit; [] runs once after mount, and [a, b] runs when a or b change."
+  - stem: "useEffect(() => { setFiltered(items.filter(i => i.name.includes(q))); }, [items, q]);\nWhat is the better approach?"
+    options:
+      - "Compute filtered during render instead"
+      - "Add filtered to the dependency array"
+      - "Switch the effect to useLayoutEffect"
+      - "Store filtered in a ref, not state"
+    answer: 0
+    explanation: "Derived data does not need an effect; the effect causes an extra render with stale data first. Calculate it while rendering."
+  - stem: "An effect fetches the profile for userId. When userId changes quickly, an older response sometimes overwrites the newer one. Best fix?"
+    options:
+      - "Add a short setTimeout before fetching"
+      - "Remove userId from the dependency array"
+      - "Move the fetch call into the render body"
+      - "Ignore stale responses via cleanup or abort"
+    answer: 3
+    explanation: "Cleanup runs before the next effect; marking the old request stale (or aborting it with AbortController) prevents race conditions."
+  - stem: "In development, your chat subscription effect connects twice on mount. Why?"
+    options:
+      - "useEffect always runs twice on mount"
+      - "The dependency array is missing a value"
+      - "React 19 removed effect deduplication"
+      - "StrictMode remounts once to test cleanup"
+    answer: 3
+    explanation: "The extra development-only cycle checks that your effect cleans up; returning a disconnect function makes it harmless."
+  - stem: "const options = { roomId };\nuseEffect(() => { const c = connect(options); return () => c.close(); }, [options]);\nThe connection reconnects on every render. Best fix?"
+    options:
+      - "Wrap the effect in useCallback"
+      - "Remove the dependency array"
+      - "Create options inside the effect and depend on roomId"
+      - "Use JSON.stringify(options) as the key of the component"
+    answer: 2
+    explanation: "A new object each render is a new dependency. Depending on the primitive roomId only re-runs when the room actually changes."

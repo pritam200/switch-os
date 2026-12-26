@@ -1,0 +1,42 @@
+topic: ops-blameless-postmortems
+questions:
+  - stem: "What does blameless mean in a postmortem?"
+    options:
+      - "No one is named anywhere and action items are left without owners"
+      - "It focuses on systems and conditions, not on punishing individuals"
+      - "Only managers may attend, to protect the engineers"
+      - "Incidents caused by human mistakes are excluded from the review"
+    answer: 1
+    explanation: "Blameless culture assumes people acted reasonably with the information they had, so they share details honestly and the system gets fixed."
+  - stem: "Which event most clearly should trigger a postmortem?"
+    options:
+      - "Any pull request that needed review changes"
+      - "A developer's local build failing"
+      - "A planned maintenance that went exactly as expected"
+      - "An outage that consumed a large share of the error budget"
+    answer: 3
+    explanation: "Postmortems are triggered by significant user impact, budget burn, data loss or near misses, not routine work."
+  - stem: "A draft RCA says: root cause, an engineer ran the wrong command. What is the main problem?"
+    options:
+      - "It blames a person instead of asking why the system allowed it"
+      - "It should also name the engineer's manager"
+      - "Shell commands are never a valid part of an incident timeline"
+      - "Root causes must always be hardware failures"
+    answer: 0
+    explanation: "Human error is a starting point; the analysis should ask why the command was possible, unguarded and easy to get wrong."
+  - stem: "Which postmortem action item is best written?"
+    options:
+      - "Remind every engineer to be much more careful when running production deploys"
+      - "Improve monitoring and alerting across all of the services this quarter"
+      - "Add a CI gate blocking migrations without a rollback, with owner and due date"
+      - "Discuss the outage again at the next company all-hands"
+    answer: 2
+    explanation: "Good action items are specific, verifiable, owned and dated, and they add a technical safeguard rather than relying on vigilance."
+  - stem: "Why do many teams prefer listing multiple contributing factors over naming a single root cause?"
+    options:
+      - "Naming a single root cause is banned by most audit and compliance frameworks"
+      - "Outages usually need several conditions at once, each a place to add defences"
+      - "It spreads the blame evenly across every team involved in the incident"
+      - "It keeps postmortem documents shorter"
+    answer: 1
+    explanation: "Incidents in complex systems usually come from several latent issues lining up, and each one is a chance to break the chain next time."

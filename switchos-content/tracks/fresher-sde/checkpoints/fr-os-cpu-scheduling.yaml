@@ -1,0 +1,42 @@
+topic: fr-os-cpu-scheduling
+questions:
+  - stem: "FCFS scheduling, all arriving at time 0 in order P1, P2, P3 with bursts 24, 3, 3. What is the average waiting time?"
+    options:
+      - "3"
+      - "17"
+      - "27"
+      - "13"
+    answer: 1
+    explanation: "Waiting times are 0, 24 and 27, so the average is 51 / 3 = 17."
+  - stem: "Which scheduling algorithm is most prone to starving long jobs?"
+    options:
+      - "Shortest Job First"
+      - "First Come First Serve"
+      - "Round Robin"
+      - "Priority scheduling with aging"
+    answer: 0
+    explanation: "SJF keeps choosing shorter jobs, so a long job can wait indefinitely if short ones keep arriving; aging and RR prevent this."
+  - stem: "Non-preemptive SJF, all arriving at time 0, bursts P1 = 6, P2 = 8, P3 = 7, P4 = 3. What is the average waiting time?"
+    options:
+      - "10.25"
+      - "6"
+      - "7"
+      - "9"
+    answer: 2
+    explanation: "Run order is P4, P1, P3, P2 with waits 0, 3, 9, 16; the sum is 28, so the average is 7 (10.25 is the FCFS answer)."
+  - stem: "Round robin with quantum 4. P1 = 10, P2 = 4, P3 = 6, all arriving at time 0 in that order. What is the average waiting time?"
+    options:
+      - "8.67"
+      - "15.33"
+      - "6.67"
+      - "10"
+    answer: 0
+    explanation: "The timeline is P1 0-4, P2 4-8, P3 8-12, P1 12-16, P3 16-18, P1 18-20; waits are 10, 4, 12, giving 26 / 3 = 8.67 (15.33 is average turnaround)."
+  - stem: "Preemptive SJF (SRTF). Arrival/burst: P1 0/8, P2 1/4, P3 2/9, P4 3/5. What is the average waiting time?"
+    options:
+      - "7.75"
+      - "5.25"
+      - "8.75"
+      - "6.5"
+    answer: 3
+    explanation: "The schedule is P1 0-1, P2 1-5, P4 5-10, P1 10-17, P3 17-26; waits are 9, 0, 15, 2, giving 26 / 4 = 6.5 (7.75 is non-preemptive SJF)."

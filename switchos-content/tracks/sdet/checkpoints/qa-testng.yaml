@@ -1,0 +1,42 @@
+topic: qa-testng
+questions:
+  - stem: "Which TestNG annotation runs before every single test method in a class?"
+    options:
+      - "@BeforeClass"
+      - "@BeforeSuite"
+      - "@BeforeMethod"
+      - "@BeforeTest"
+    answer: 2
+    explanation: "@BeforeMethod runs before each @Test method; @BeforeClass runs once per class and @BeforeTest once per test tag in the suite XML."
+  - stem: "A @DataProvider returns three rows of username and password. How many times does the linked test method run?"
+    options:
+      - "3 times, once per row"
+      - "Once, with all rows as one array"
+      - "Once per parameter, so 6 times"
+      - "It depends on thread-count"
+    answer: 0
+    explanation: "TestNG invokes the test once for each row the data provider returns."
+  - stem: "A class has b() with priority = 1, a() with no priority, and c() with priority = 0. In what order do they run?"
+    options:
+      - "b, c, a"
+      - "c, a, b"
+      - "a, b, c"
+      - "a, c, b"
+    answer: 3
+    explanation: "Missing priority defaults to 0; lower priority runs first, and ties are ordered by method name, so a and c run before b."
+  - stem: "testCheckout uses dependsOnMethods = \"testLogin\". testLogin fails. What happens to testCheckout?"
+    options:
+      - "It runs and fails too"
+      - "It is marked as skipped"
+      - "It runs first to recover"
+      - "It is marked as passed"
+    answer: 1
+    explanation: "A test depending on a failed method is skipped, clearly separating cause from consequence in reports."
+  - stem: "The suite runs with parallel=\"methods\" and thread-count=\"4\". The driver is an instance field set in @BeforeMethod, and tests close each other's browsers. Why?"
+    options:
+      - "parallel=methods gives each method its own new class instance"
+      - "TestNG resets all instance fields between test methods"
+      - "Methods share one instance, so threads overwrite the field"
+      - "thread-count must match the number of test classes exactly"
+    answer: 2
+    explanation: "TestNG reuses one class instance for its methods, so parallel threads race on the same field; a ThreadLocal driver isolates them."

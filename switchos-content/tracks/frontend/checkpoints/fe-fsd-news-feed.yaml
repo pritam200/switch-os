@@ -1,0 +1,42 @@
+topic: fe-fsd-news-feed
+questions:
+  - stem: "Why prefer cursor-based over offset-based pagination for a live news feed?"
+    options:
+      - "New posts shift offsets, causing duplicates or gaps"
+      - "Cursors are always smaller in bytes than offsets"
+      - "Offset pagination only works with a GraphQL API"
+      - "Cursors remove the need for any database index"
+    answer: 0
+    explanation: "When items are inserted at the top, page 2 by offset repeats items already seen; a cursor anchors on the last item seen."
+  - stem: "What is the recommended way to trigger loading the next page in an infinite feed?"
+    options:
+      - "A scroll listener that measures every post's height"
+      - "An IntersectionObserver on a sentinel near the end"
+      - "A setInterval checking the scroll position each 100 ms"
+      - "A MutationObserver watching the feed container"
+    answer: 1
+    explanation: "Observing a sentinel avoids per-scroll layout work and fires only when the end is near."
+  - stem: "After 30 minutes of scrolling, the feed becomes sluggish and memory keeps rising. What is the likely cause and fix?"
+    options:
+      - "The network is slow; request larger pages each time"
+      - "StrictMode double-renders; turn it off in production"
+      - "Too many posts stay mounted; virtualise the list"
+      - "A CSS animation leaks; remove all the transitions"
+    answer: 2
+    explanation: "Thousands of mounted posts and images bloat the DOM and memory; virtualisation keeps a bounded set mounted."
+  - stem: "New posts arrive via polling while the user is reading mid-feed. What is the best UX?"
+    options:
+      - "Insert them at the top at once so the feed stays fresh"
+      - "Reload the whole feed as soon as new posts are found"
+      - "Ignore new posts entirely until the next app launch"
+      - "Show an 'N new posts' pill and prepend only on tap"
+    answer: 3
+    explanation: "Inserting content above the reading position shifts it (bad UX and CLS); letting the user choose keeps their place."
+  - stem: "The same post appears in the feed and in an open detail modal. Liking it in the modal does not update the feed card. What is the best data model fix?"
+    options:
+      - "Update both copies by hand inside every like handler"
+      - "Refetch the entire feed from the server after each like"
+      - "Store each post's like count in the URL query string"
+      - "Normalise posts by ID so every view reads one record"
+    answer: 3
+    explanation: "With a normalised store (or a query cache keyed by post ID), one update is reflected everywhere the post appears."

@@ -1,0 +1,42 @@
+topic: fe-css-box-model-specificity
+questions:
+  - stem: "An element has width: 200px; padding: 20px; border: 5px solid; and the default box-sizing. How wide is it on screen?"
+    options:
+      - "200px"
+      - "240px"
+      - "250px"
+      - "210px"
+    answer: 2
+    explanation: "With content-box, padding and border are added outside the width: 200 + 2*20 + 2*5 = 250px. border-box would keep it at 200px."
+  - stem: "Which rule wins for a link color: #nav a { } or .menu .link { }?"
+    options:
+      - "'.menu .link', because two classes beat one ID"
+      - "'#nav a', because an ID outranks any number of classes"
+      - "Whichever rule appears last in the stylesheet"
+      - "Neither; they tie on specificity, so the browser default applies"
+    answer: 1
+    explanation: "Specificity compares IDs first: (1,0,1) beats (0,2,0). Source order only breaks ties."
+  - stem: "A modal has z-index: 9999 but still renders under the header (z-index: 10). The modal's ancestor has transform: translateZ(0) and z-index: 1. Why?"
+    options:
+      - "The ancestor creates a stacking context that caps the modal"
+      - "z-index values above 999 are clamped and ignored by most browsers"
+      - "z-index only takes effect with position: fixed"
+      - "The header must be declared with !important"
+    answer: 0
+    explanation: "A transform (or other properties) creates a stacking context; children are compared only inside it, and the ancestor as a whole sits at 1. Portaling the modal out is the usual fix."
+  - stem: "A child with position: absolute; top: 0 lands at the top of the page instead of its card. What is the cause?"
+    options:
+      - "The card needs display: flex for this to work"
+      - "absolute always positions against the viewport, never a parent"
+      - "top: 0 is ignored unless left is also set"
+      - "The card is static, so it is not the containing block"
+    answer: 3
+    explanation: "Absolute elements are placed relative to the nearest positioned ancestor; add position: relative to the card."
+  - stem: "Two stacked block siblings: the first has margin-bottom: 20px, the second margin-top: 30px. What is the gap between them?"
+    options:
+      - "50px"
+      - "30px"
+      - "20px"
+      - "10px"
+    answer: 1
+    explanation: "Vertical margins of adjacent blocks collapse to the larger one. This does not happen in flex or grid containers."

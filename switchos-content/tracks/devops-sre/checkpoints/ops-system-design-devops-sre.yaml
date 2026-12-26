@@ -1,0 +1,42 @@
+topic: ops-system-design-devops-sre
+questions:
+  - stem: "For a highly available web app on AWS in a single region, what is the baseline design?"
+    options:
+      - "Instances across AZs behind a load balancer, plus a Multi-AZ database"
+      - "One large instance with a bigger EBS volume"
+      - "Many instances in one AZ behind a load balancer, plus a database replica"
+      - "Instances in two regions that share one single-AZ database"
+    answer: 0
+    explanation: "Spreading stateless instances across AZs behind a load balancer and using a Multi-AZ database survives the loss of an instance or a zone."
+  - stem: "Why should the web tier be stateless in an autoscaled design?"
+    options:
+      - "Stateless servers do not need a load balancer"
+      - "Any instance can serve any request, so instances come and go freely"
+      - "Stateless servers never need to be patched or restarted"
+      - "It allows the database to be removed from the design entirely"
+    answer: 1
+    explanation: "Keeping sessions and files in shared stores like Redis, S3 or the database lets the autoscaler replace instances without losing user state."
+  - stem: "A business requires an RPO of 5 minutes and an RTO of 1 hour for its database. What does that mean?"
+    options:
+      - "Back up every hour and recover within 5 minutes"
+      - "The database may be down 5 minutes per month"
+      - "Replicas must run in 5 regions and sync with each other hourly"
+      - "Lose at most 5 minutes of data; restore service within 1 hour"
+    answer: 3
+    explanation: "RPO bounds data loss measured back in time, and RTO bounds how long recovery may take; together they drive backup and replication design."
+  - stem: "You are designing a shared Kubernetes platform for 20 product teams. What gives reasonable isolation with low overhead?"
+    options:
+      - "One namespace shared by all teams, with cluster-admin for everyone"
+      - "A separate cluster for every microservice"
+      - "A namespace per team with RBAC, ResourceQuotas and NetworkPolicies"
+      - "Separate node pools only, with no RBAC at all"
+    answer: 2
+    explanation: "Namespace-per-team with RBAC, quotas and network policies gives soft multi-tenancy without the cost of running hundreds of clusters."
+  - stem: "Read traffic is overwhelming the primary Postgres, and 90% of queries are reads. What is the most cost-effective first step?"
+    options:
+      - "Shard the database across 10 primaries"
+      - "Move to a bigger instance every time CPU passes 70%"
+      - "Add a cache and read replicas, and route read queries to them"
+      - "Disable connection pooling to reduce per-query overhead on the primary"
+    answer: 2
+    explanation: "Read-heavy load is best offloaded to caches and replicas; sharding is complex and expensive, and endless vertical scaling hits limits."

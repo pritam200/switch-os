@@ -1,0 +1,42 @@
+topic: qa-flaky-test-diagnosis
+questions:
+  - stem: "Which is the most common root cause of flaky UI tests?"
+    options:
+      - "Using too many assertions in each test method"
+      - "Timing issues: acting before the app is ready"
+      - "Running the tests in headed rather than headless mode"
+      - "Writing the tests in Java rather than in Python"
+    answer: 1
+    explanation: "Most UI flakiness comes from races between the test and asynchronous app behaviour."
+  - stem: "What is the healthiest stance on automatic test retries?"
+    options:
+      - "Retries fix flakiness, so set them high and move on to new work"
+      - "Never use retries under any circumstances, even temporarily"
+      - "Retries are only meant for performance and load tests"
+      - "Limited retries, while tracking flaky tests and fixing causes"
+    answer: 3
+    explanation: "Retries buy stability in the short term, but without tracking they hide real bugs and growing flakiness."
+  - stem: "A test always passes when run alone but fails about a third of the time in the full parallel suite. What category of cause is most likely?"
+    options:
+      - "Shared state or order dependency"
+      - "A locator that matches the wrong element"
+      - "A syntax error somewhere in the test class"
+      - "A missing @Test annotation on the method"
+    answer: 0
+    explanation: "Passing in isolation but failing alongside others points to tests interfering through shared data or ordering."
+  - stem: "A test fails only in CI, about once in ten runs. What is the best first step?"
+    options:
+      - "Delete the test, since a flaky test is worse than no test at all"
+      - "Raise every timeout in the suite to five minutes so it stops failing"
+      - "Capture traces and logs in CI and compare failing vs passing runs"
+      - "Run it locally once and close the ticket if it passes on the first try"
+    answer: 2
+    explanation: "Evidence from the failing environment is needed to find the real cause rather than guessing or masking it."
+  - stem: "A billing test fails only on the last day of each month and on 29 February. Which root-cause category is this, and what is the fix?"
+    options:
+      - "Network instability; add retries around the billing calls"
+      - "Time dependency; inject a fixed date or fake clock"
+      - "Locator fragility; switch every locator to XPath"
+      - "Resource exhaustion; give the CI agents more memory"
+    answer: 1
+    explanation: "Date-sensitive failures come from relying on the real clock; fixing the date makes the test deterministic."

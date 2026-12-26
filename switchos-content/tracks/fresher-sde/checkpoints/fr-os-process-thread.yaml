@@ -1,0 +1,42 @@
+topic: fr-os-process-thread
+questions:
+  - stem: "Which of these is shared by all threads of the same process?"
+    options:
+      - "Stack"
+      - "Program counter"
+      - "CPU register values"
+      - "Heap and global variables"
+    answer: 3
+    explanation: "Threads share the process address space (code, globals, heap, open files), but each thread has its own stack, registers and program counter."
+  - stem: "How many times does this C program print \"hi\"?\nint main() {\n  fork();\n  fork();\n  fork();\n  printf(\"hi\\n\");\n}"
+    options:
+      - "3"
+      - "8"
+      - "6"
+      - "7"
+    answer: 1
+    explanation: "Each fork doubles the number of processes, so after three forks there are 2^3 = 8 processes, and each one prints once."
+  - stem: "A user program calls read() on a file. What happens at the system-call boundary?"
+    options:
+      - "A trap switches the CPU to kernel mode, the kernel does the I/O, then returns"
+      - "A new child process is created to perform the read for the caller"
+      - "The C library reads the disk directly while staying in user mode"
+      - "The CPU stays in user mode but the process gets a higher priority"
+    answer: 0
+    explanation: "System calls work through a trap instruction that enters kernel mode, where privileged I/O is done before the CPU returns to user mode."
+  - stem: "Assume output goes to a terminal (line-buffered). How many times is \"x\" printed?\nfor (int i = 0; i < 2; i++) {\n  fork();\n  printf(\"x\\n\");\n}"
+    options:
+      - "4"
+      - "8"
+      - "6"
+      - "3"
+    answer: 2
+    explanation: "In iteration 0 there are 2 processes after the fork, so 2 prints; in iteration 1 there are 4, so 4 prints; 2 + 4 = 6."
+  - stem: "What does the parent print?\nint x = 5;\nint main() {\n  if (fork() == 0) { x += 10; return 0; }\n  wait(NULL);\n  printf(\"%d\", x);\n}"
+    options:
+      - "15"
+      - "10"
+      - "It is unpredictable"
+      - "5"
+    answer: 3
+    explanation: "The child gets its own copy of the address space (copy-on-write), so its change to x does not affect the parent's x."

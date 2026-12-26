@@ -1,0 +1,42 @@
+topic: ops-monitoring-vs-observability
+questions:
+  - stem: "Which pairing of telemetry signal and strength is correct?"
+    options:
+      - "Logs: the cheapest way to track request rate over months"
+      - "Traces: the best way to count CPU usage per node"
+      - "Metrics: cheap aggregates for trends and alerting"
+      - "Metrics: the full detail of each individual request"
+    answer: 2
+    explanation: "Metrics are compact numeric time series ideal for dashboards and alerts; logs and traces carry per-event detail at higher cost."
+  - stem: "The RED method for a request-driven service tracks which signals?"
+    options:
+      - "Rate, Errors, Duration"
+      - "Reads, Errors, Disk"
+      - "Requests, Events, Downtime"
+      - "Restarts, Exceptions, Delay"
+    answer: 0
+    explanation: "RED measures requests per second, failed requests and latency distribution for each service."
+  - stem: "You suspect a database host's disk is the bottleneck. Which method fits, and what do you check?"
+    options:
+      - "RED: measure the request rate, errors and duration of the disk itself"
+      - "Golden path: trace a single request end to end"
+      - "SLO: compare the disk's latency with the service's error budget"
+      - "USE: disk utilisation, saturation such as queue depth, and errors"
+    answer: 3
+    explanation: "USE is designed for resources like CPU, disks and NICs, where saturation often reveals a bottleneck before utilisation hits 100%."
+  - stem: "What best captures the difference between monitoring and observability?"
+    options:
+      - "Monitoring relies on metrics, while observability relies only on log search"
+      - "Monitoring watches known failure modes; observability lets you probe unknown ones"
+      - "Observability is simply monitoring with more dashboards"
+      - "Monitoring is for infrastructure, while observability is only for front-end apps"
+    answer: 1
+    explanation: "Monitoring answers predefined questions; observability means the telemetry is rich enough to investigate failures you did not anticipate."
+  - stem: "Latency spikes affect only some checkout requests. Metrics show the p99 rising but not why. What gets you to the cause fastest?"
+    options:
+      - "Add user_id as a Prometheus label on every latency metric"
+      - "Shorten the scrape interval to 1 second"
+      - "Add more host-level CPU, memory and network dashboards for the nodes"
+      - "Inspect distributed traces of slow requests to find the slow span"
+    answer: 3
+    explanation: "Traces, for example from OpenTelemetry, show where time goes inside a single request; user_id labels would explode metric cardinality."

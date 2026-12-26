@@ -1,0 +1,42 @@
+topic: fe-dsa-arrays-hashing
+questions:
+  - stem: "What is the time complexity of arr.filter((x, i) => arr.indexOf(x) === i) for an array of n items?"
+    options:
+      - "O(n)"
+      - "O(n log n)"
+      - "O(n^2)"
+      - "O(1)"
+    answer: 2
+    explanation: "indexOf scans the array, up to O(n), and it runs once per element, giving O(n^2); new Set(arr) dedups in O(n)."
+  - stem: "Two Sum: find indices of two numbers in an unsorted array that add up to a target. What is the best approach?"
+    options:
+      - "One pass with a value-to-index hash map"
+      - "Two nested loops comparing every pair"
+      - "Sort, then binary search for each partner"
+      - "Recursively try every subset of the array"
+    answer: 0
+    explanation: "For each x, check whether target - x is already in the map, then insert x; O(1) lookups make it O(n), while sorting loses the original indices unless you track them."
+  - stem: "console.log([...new Set([3, 1, 3, 2, 1])]);\nWhat is printed?"
+    options:
+      - "[1, 2, 3]"
+      - "[3, 1, 2]"
+      - "[3, 1, 3, 2]"
+      - "[2, 1, 3]"
+    answer: 1
+    explanation: "A Set keeps the first occurrence of each value in insertion order; it does not sort."
+  - stem: "const m = new Map(); m.set(1, 'a'); m.set('1', 'b');\nconst o = {}; o[1] = 'a'; o['1'] = 'b';\nconsole.log(m.size, Object.keys(o).length);\nWhat is printed?"
+    options:
+      - "1 1"
+      - "2 2"
+      - "1 2"
+      - "2 1"
+    answer: 3
+    explanation: "Map keys keep their type, so 1 and '1' are different keys; plain-object keys are converted to strings, so both writes hit the same key."
+  - stem: "Group anagrams by using each word's sorted letters as a hash key. For n words of length up to k, what is the time complexity?"
+    options:
+      - "O(n log n)"
+      - "O(n * k log k)"
+      - "O(n^2 * k log k)"
+      - "O(k * n log n)"
+    answer: 1
+    explanation: "Each of the n words is sorted in O(k log k) and each map insert is effectively constant time; a 26-letter count key brings it down to O(n * k)."

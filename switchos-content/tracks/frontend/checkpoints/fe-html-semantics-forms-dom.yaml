@@ -1,0 +1,42 @@
+topic: fe-html-semantics-forms-dom
+questions:
+  - stem: "A teammate builds a button as <div class='btn' onclick='save()'>Save</div>. What is the best fix?"
+    options:
+      - "Add tabindex='0' to the div"
+      - "Add role='button' to the div"
+      - "Use an <a> tag with no href"
+      - "Use a <button type='button'>"
+    answer: 3
+    explanation: "A native button is focusable, activates with Enter and Space, and is announced correctly; patching a div needs role, tabindex and key handlers."
+  - stem: "Clicking a 'Cancel' <button> inside a <form> unexpectedly submits the form. Why?"
+    options:
+      - "Buttons inside a form default to type='submit'"
+      - "The form is missing an action attribute"
+      - "onClick always runs after submit"
+      - "Browsers submit forms on any click inside them"
+    answer: 0
+    explanation: "The default button type is submit; set type='button' for buttons that should not submit."
+  - stem: "const items = document.getElementsByClassName('item');\nfor (let i = 0; i < items.length; i++) items[i].classList.remove('item');\nOnly about half the elements lose the class. Why?"
+    options:
+      - "classList.remove runs asynchronously"
+      - "The collection is a static snapshot of the DOM"
+      - "It is a live collection that shrinks during the loop"
+      - "The loop must use for...in to visit every element in the collection"
+    answer: 2
+    explanation: "HTMLCollections from getElementsBy* update live. Use querySelectorAll (static NodeList) or iterate a copy."
+  - stem: "new FormData(form) contains every field except the email input. What is the most likely cause?"
+    options:
+      - "The input has no id"
+      - "The input is type='email'"
+      - "The input has no associated label"
+      - "The input has no name attribute"
+    answer: 3
+    explanation: "Only successful controls with a name are included in form submission and FormData; id and label do not matter."
+  - stem: "Which line safely displays a user-supplied comment inside a div?"
+    options:
+      - "el.innerHTML = comment"
+      - "el.textContent = comment"
+      - "el.outerHTML = comment"
+      - "document.write(comment)"
+    answer: 1
+    explanation: "textContent inserts plain text and never parses HTML, which prevents injected markup or event-handler XSS."

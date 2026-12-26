@@ -1,0 +1,42 @@
+topic: fr-cn-http-dns-url-flow
+questions:
+  - stem: "A client calls a protected API with no auth token or an expired one. Which status code is most appropriate?"
+    options:
+      - "401 Unauthorized"
+      - "403 Forbidden"
+      - "400 Bad Request"
+      - "404 Not Found"
+    answer: 0
+    explanation: "401 means the request has no valid authentication. 403 means the server knows who you are but you lack permission."
+  - stem: "You type https://example.com into a browser with empty caches. In what order do these happen?"
+    options:
+      - "TCP handshake, DNS lookup, TLS handshake, HTTP request"
+      - "DNS lookup, TCP handshake, TLS handshake, HTTP request"
+      - "DNS lookup, TLS handshake, TCP handshake, HTTP request"
+      - "TLS handshake, DNS lookup, TCP handshake, HTTP request"
+    answer: 1
+    explanation: "The browser needs the IP before connecting, TLS runs on top of an established TCP connection, and the HTTP request goes over the encrypted channel."
+  - stem: "Which HTTP method is NOT idempotent by definition?"
+    options:
+      - "POST"
+      - "PUT"
+      - "DELETE"
+      - "GET"
+    answer: 0
+    explanation: "Repeating a PUT, DELETE or GET leaves the server in the same state, but repeating a POST can create duplicate resources."
+  - stem: "What mainly protects you when the browser verifies a site's TLS certificate?"
+    options:
+      - "It hides the destination IP address from your ISP"
+      - "It encrypts the DNS lookup made before the connection"
+      - "It compresses the page so that it loads faster"
+      - "It confirms you are talking to the real server, not an impostor"
+    answer: 3
+    explanation: "The certificate is signed by a trusted CA for that domain, which blocks man-in-the-middle impersonation; the IP and plain DNS stay visible."
+  - stem: "A recursive resolver with an empty cache resolves www.example.com. In what order does it query servers?"
+    options:
+      - ".com TLD, then root, then example.com's authoritative server"
+      - "example.com's authoritative server, then .com TLD, then root"
+      - "Root, then .com TLD, then example.com's authoritative server"
+      - "Root, then example.com's authoritative server, then .com TLD"
+    answer: 2
+    explanation: "Each level refers the resolver to the next: root points to the .com servers, which point to the domain's authoritative name servers."

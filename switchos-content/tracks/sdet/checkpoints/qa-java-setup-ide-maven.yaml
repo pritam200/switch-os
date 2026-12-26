@@ -1,0 +1,42 @@
+topic: qa-java-setup-ide-maven
+questions:
+  - stem: "You installed JDK 21, but running java -version in a new terminal still reports Java 17. What is the most likely cause?"
+    options:
+      - "The JDK 21 installer did not finish copying its binaries"
+      - "PATH or JAVA_HOME still points to JDK 17"
+      - "IntelliJ overrides the system Java version for all terminals"
+      - "Java 21 reports itself as 17 for backward compatibility"
+    answer: 1
+    explanation: "The shell resolves java from PATH (and many tools use JAVA_HOME), so if those still reference JDK 17, that version runs even though 21 is installed."
+  - stem: "In a standard Maven project, where should your TestNG or JUnit test classes live so Maven compiles and runs them by default?"
+    options:
+      - "src/main/java"
+      - "src/main/resources"
+      - "src/test/java"
+      - "test/java at the project root"
+    answer: 2
+    explanation: "Maven's default layout compiles src/test/java during test-compile and runs those classes in the test phase."
+  - stem: "Your project builds fine inside IntelliJ, but mvn test on the command line fails with an error that release 21 is not supported. The pom sets maven.compiler.release to 21. What is the best explanation?"
+    options:
+      - "The Maven command is running on an older JDK than 21"
+      - "IntelliJ caches compiled classes that Maven cannot read"
+      - "The surefire plugin does not support Java 21"
+      - "Maven requires release to be written as 1.21"
+    answer: 0
+    explanation: "IntelliJ can use its own configured JDK, while command-line Maven uses JAVA_HOME; if that is older than 21, the compiler cannot target release 21."
+  - stem: "You add a dependency to pom.xml with scope set to test. What effect does that have?"
+    options:
+      - "It is downloaded only when you run mvn clean install"
+      - "It is bundled into the jar but hidden from runtime code"
+      - "It is available to all code but skipped by CI builds"
+      - "It is on the test classpath only, not for main code"
+    answer: 3
+    explanation: "Test scope makes the dependency available when compiling and running tests, but not when compiling src/main/java or packaging the artifact."
+  - stem: "Two of your direct dependencies each pull in a different version of the same library transitively, at different depths in the tree. Without any explicit configuration, which version does Maven use?"
+    options:
+      - "Always the highest version number found in the tree"
+      - "The one nearest to your project in the tree"
+      - "The one declared by the last dependency in the pom"
+      - "None; Maven fails the build until you choose one"
+    answer: 1
+    explanation: "Maven resolves conflicts by nearest-wins (shortest path), using declaration order only to break ties; this is why dependencyManagement or exclusions are used to pin versions."

@@ -1,0 +1,42 @@
+topic: fe-js-execution-context-hoisting
+questions:
+  - stem: "What does this log?\nconsole.log(a);\nvar a = 5;"
+    options:
+      - "5"
+      - "undefined"
+      - "ReferenceError"
+      - "null"
+    answer: 1
+    explanation: "The var declaration is hoisted and initialised to undefined during the creation phase; the assignment of 5 happens only when that line executes."
+  - stem: "What does this log?\nconsole.log(b);\nlet b = 1;"
+    options:
+      - "undefined, because let is hoisted like var"
+      - "null, because let bindings start out as null before assignment"
+      - "ReferenceError, because b is still in the temporal dead zone"
+      - "1, because the value is hoisted too"
+    answer: 2
+    explanation: "let is hoisted but stays uninitialised in the temporal dead zone until its declaration runs, so reading it earlier throws a ReferenceError."
+  - stem: "What happens?\nfoo();\nbar();\nfunction foo() { console.log('foo'); }\nvar bar = function () { console.log('bar'); };"
+    options:
+      - "Both log, since both are hoisted"
+      - "Both throw ReferenceError"
+      - "foo throws, then bar logs"
+      - "foo logs, then a TypeError for bar"
+    answer: 3
+    explanation: "Function declarations are hoisted with their body, but bar is a var holding undefined at that point, so calling it throws 'bar is not a function'."
+  - stem: "What happens?\nlet x = 1;\n{\n  console.log(x);\n  let x = 2;\n}"
+    options:
+      - "ReferenceError, because the inner x is in its TDZ"
+      - "Logs 1, because the inner x does not exist yet"
+      - "Logs undefined, because the inner let behaves like var here"
+      - "Logs 2, because the value is hoisted too"
+    answer: 0
+    explanation: "The inner let x shadows the outer one for the entire block, and it is in the TDZ until its declaration line, so the read throws."
+  - stem: "What does this log?\nvar x = 1;\nfunction x() {}\nconsole.log(typeof x);"
+    options:
+      - "'function'"
+      - "'number'"
+      - "'undefined'"
+      - "SyntaxError"
+    answer: 1
+    explanation: "During creation the function declaration binds x first (a var with the same name does not override it), but then the assignment x = 1 runs, so typeof x is 'number'."

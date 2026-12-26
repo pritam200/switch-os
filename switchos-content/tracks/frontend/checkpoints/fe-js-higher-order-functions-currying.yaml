@@ -1,0 +1,42 @@
+topic: fe-js-higher-order-functions-currying
+questions:
+  - stem: "const add = a => b => a + b;\nWhat does add(2) return?"
+    options:
+      - "2"
+      - "A function that waits for b"
+      - "NaN"
+      - "An error, since b is missing"
+    answer: 1
+    explanation: "add is curried: calling it with a returns a new function that closes over a and adds b when called."
+  - stem: "const compose = (...fns) => x => fns.reduceRight((v, f) => f(v), x);\ncompose(x => x + 1, x => x * 2)(5) returns?"
+    options:
+      - "12"
+      - "10"
+      - "11"
+      - "7"
+    answer: 2
+    explanation: "compose applies functions right to left: 5 * 2 = 10, then 10 + 1 = 11. Left to right (pipe) would give 12."
+  - stem: "A memoize helper caches results in a Map keyed by args[0]. It is called repeatedly as fn({ id: 1 }) with a new object literal each time. What is the cache hit rate?"
+    options:
+      - "0%, since each literal is a new object reference"
+      - "100% after the first call, since the shape matches"
+      - "About 50%, depending on engine key hashing"
+      - "It throws, because objects cannot be Map keys"
+    answer: 0
+    explanation: "Map compares object keys by reference, so structurally equal but new objects never match. You need a derived key such as the id."
+  - stem: "Which function is NOT safe to memoize?"
+    options:
+      - "(a, b) => a * b, called with numbers"
+      - "n => fib(n), where fib is pure, recursive and exponential"
+      - "price => price * taxRate, with a mutable taxRate"
+      - "s => s.trim().toUpperCase() for strings"
+    answer: 2
+    explanation: "Memoization assumes the output depends only on the arguments; reading mutable outer state means cached results can go stale."
+  - stem: "A generic curry uses fn.length to decide when to call fn. It misbehaves for function (a, b = 0, c) {}. Why?"
+    options:
+      - "Default parameters cannot be used with functions passed to curry"
+      - "fn.length is 1, since counting stops at the first default"
+      - "Rest parameters inside curry break the closure"
+      - "Regular functions do not have a length property"
+    answer: 1
+    explanation: "Function.length counts parameters only up to the first default or rest parameter, so curry thinks one argument is enough."

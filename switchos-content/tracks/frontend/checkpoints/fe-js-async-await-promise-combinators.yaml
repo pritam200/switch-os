@@ -1,0 +1,42 @@
+topic: fe-js-async-await-promise-combinators
+questions:
+  - stem: "Promise.all([p1, p2, p3]): p2 rejects after 100ms, p1 and p3 resolve after 500ms. What happens?"
+    options:
+      - "It resolves after 500ms with the two successful values"
+      - "It rejects at about 100ms with p2's reason"
+      - "It resolves with [v1, undefined, v3]"
+      - "It waits 500ms and then rejects"
+    answer: 1
+    explanation: "Promise.all rejects as soon as any input rejects, with that reason; it does not wait for the others."
+  - stem: "You want to show results for every request, including which ones failed. Which combinator fits?"
+    options:
+      - "Promise.all"
+      - "Promise.race"
+      - "Promise.any"
+      - "Promise.allSettled"
+    answer: 3
+    explanation: "allSettled waits for all inputs and returns a status/value or status/reason object for each one, never rejecting early."
+  - stem: "const a = await getA();\nconst b = await getB();\nThe calls are independent and each takes 1s, so this takes about 2s. What is the best fix?"
+    options:
+      - "Run both together with await Promise.all([getA(), getB()])"
+      - "Wrap each await in its own try/catch block"
+      - "Replace each await with a chained .then() call"
+      - "Use await Promise.race([getA(), getB()]) so the faster one wins"
+    answer: 0
+    explanation: "Starting both promises before awaiting lets them run concurrently, so total time is about 1s. race would only give the first result."
+  - stem: "What does Promise.any([Promise.reject(1), Promise.reject(2)]) settle with?"
+    options:
+      - "It resolves with undefined once both settle"
+      - "It rejects with the first reason, which is 1"
+      - "It rejects with an AggregateError of all reasons"
+      - "It stays pending forever, since nothing fulfils"
+    answer: 2
+    explanation: "any fulfils with the first fulfilment; if all inputs reject it rejects with an AggregateError whose errors array contains every reason."
+  - stem: "In a Promise.all polyfill, why store results with results[i] = value and a completion counter, instead of results.push(value)?"
+    options:
+      - "push is noticeably slower on large arrays"
+      - "push cannot store undefined values correctly"
+      - "index assignment is what prevents unhandled rejection warnings"
+      - "push orders results by settle time, not input order"
+    answer: 3
+    explanation: "Inputs settle in any order; writing by index preserves input order, and the counter tells you when all have fulfilled."

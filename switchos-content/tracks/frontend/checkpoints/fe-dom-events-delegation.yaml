@@ -1,0 +1,42 @@
+topic: fe-dom-events-delegation
+questions:
+  - stem: "A <button> sits inside a <div>; both have click listeners added with default options. In what order do they run when the button is clicked?"
+    options:
+      - "div, then button"
+      - "button, then div"
+      - "Only button"
+      - "Only div"
+    answer: 1
+    explanation: "Default listeners run in the bubbling phase, from the target outward to its ancestors."
+  - stem: "A list renders 1,000 rows and adds more dynamically. What is the best way to handle row clicks?"
+    options:
+      - "Attach a separate listener to each row after every render"
+      - "Use inline onclick attributes on every row"
+      - "Poll document.activeElement on an interval"
+      - "One listener on the list, using target.closest('li')"
+    answer: 3
+    explanation: "Event delegation uses bubbling so a single listener handles current and future rows, with less memory and setup."
+  - stem: "A click listener is on a <button> that contains a <span>. The user clicks the span text. What are event.target and event.currentTarget?"
+    options:
+      - "target is the span, currentTarget is the button"
+      - "Both are the button"
+      - "target is the button, currentTarget is the span"
+      - "Both are the span"
+    answer: 0
+    explanation: "target is the element where the event originated; currentTarget is the element whose listener is running."
+  - stem: "A parent has addEventListener('click', p, { capture: true }); its child has a normal click listener c. The child is clicked. What order?"
+    options:
+      - "c, then p"
+      - "Only c runs"
+      - "p, then c"
+      - "Only p runs"
+    answer: 2
+    explanation: "The capture phase goes from the window down to the target before bubbling back up, so the parent's capture listener runs first."
+  - stem: "Delegating 'focus' events on a form element never fires for its inputs. Best fix?"
+    options:
+      - "Listen for 'focusin', which bubbles"
+      - "Add tabindex='0' to the form"
+      - "Call stopPropagation on each input"
+      - "Listen for 'blur', which bubbles"
+    answer: 0
+    explanation: "focus and blur do not bubble; focusin and focusout do, and capture-phase listeners also see non-bubbling events."

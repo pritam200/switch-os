@@ -1,0 +1,42 @@
+topic: qa-java-collections
+questions:
+  - stem: "You need to store browser names with no duplicates while keeping the order in which they were added. Which collection fits?"
+    options:
+      - "ArrayList"
+      - "HashSet"
+      - "LinkedHashSet"
+      - "TreeMap"
+    answer: 2
+    explanation: "LinkedHashSet rejects duplicates and preserves insertion order; HashSet makes no ordering guarantee."
+  - stem: "What does this print?\nMap<String, Integer> m = new HashMap<>();\nm.put(\"a\", 1);\nm.put(\"a\", 2);\nSystem.out.println(m.size() + \" \" + m.get(\"a\"));"
+    options:
+      - "2 1"
+      - "1 1"
+      - "2 2"
+      - "1 2"
+    answer: 3
+    explanation: "Keys are unique, so the second put replaces the value for \"a\"; the map has one entry whose value is 2."
+  - stem: "A test removes failed results from an ArrayList inside a for-each loop over the same list, and it throws ConcurrentModificationException. What is the right fix?"
+    options:
+      - "Use Iterator.remove() or list.removeIf(...)"
+      - "Wrap the loop in a synchronized block"
+      - "Switch to a plain array of results"
+      - "Catch the exception and continue the loop"
+    answer: 0
+    explanation: "The for-each iterator detects structural changes made outside it; removing through the iterator or with removeIf is safe."
+  - stem: "A custom TestKey class overrides equals() but not hashCode(). You put an entry, then look it up with a new, equal TestKey and usually get null. Why?"
+    options:
+      - "HashMap only ever compares keys using the == operator"
+      - "Their hash codes likely differ, so a different bucket is searched"
+      - "HashMap never calls equals() when looking up a key at all"
+      - "HashMap does not allow user-defined classes to be used as keys"
+    answer: 1
+    explanation: "HashMap uses hashCode to pick a bucket before calling equals; equal objects must return equal hash codes or lookups miss."
+  - stem: "In a Java 8+ HashMap, two different keys produce hash codes that map to the same bucket. What happens?"
+    options:
+      - "The second key overwrites the first entry"
+      - "HashMap throws an exception for the collision"
+      - "Both entries share the bucket and equals() tells them apart"
+      - "The map immediately doubles its capacity to separate them"
+    answer: 2
+    explanation: "Colliding entries are chained in the bucket (converted to a tree when a bucket grows large), and equals() picks the right one; heavy collisions slow lookups but lose no data."

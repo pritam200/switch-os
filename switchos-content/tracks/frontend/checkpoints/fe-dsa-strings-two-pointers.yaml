@@ -1,0 +1,42 @@
+topic: fe-dsa-strings-two-pointers
+questions:
+  - stem: "Checking a palindrome with two pointers versus s === [...s].reverse().join(''): what extra space does each need?"
+    options:
+      - "Both need O(1) extra space"
+      - "Pointers O(1); reversing O(n)"
+      - "Both need O(n) extra space"
+      - "Pointers O(n); reversing O(1)"
+    answer: 1
+    explanation: "The pointers only need two indices, while reversing builds a new array and string of length n."
+  - stem: "In a sorted array, you look for a pair summing to a target with left and right pointers. The current sum is less than the target. What do you do?"
+    options:
+      - "Move right one step left"
+      - "Move both pointers inward"
+      - "Restart from both ends"
+      - "Move left one step right"
+    answer: 3
+    explanation: "Because the array is sorted, moving left rightward is the only move that can increase the sum."
+  - stem: "Remove duplicates in place from the sorted array [1, 1, 2, 3, 3] using a slow and a fast pointer, returning the count of unique values. What is returned?"
+    options:
+      - "3"
+      - "5"
+      - "2"
+      - "4"
+    answer: 0
+    explanation: "The slow pointer writes each new value the fast pointer finds, leaving [1, 2, 3] at the front, so the count is 3."
+  - stem: "In the 'container with most water' problem, why do you move the pointer at the shorter line inward?"
+    options:
+      - "The taller side is likelier to have even taller lines next"
+      - "It is arbitrary; moving either pointer gives the same result"
+      - "The short line caps the area, and width only shrinks from here"
+      - "It is what keeps the algorithm's extra space at O(1)"
+    answer: 2
+    explanation: "Any container that keeps the shorter line with a smaller width has smaller area, so that line can be safely discarded."
+  - stem: "const s = 'a\\u{1F600}b';  // 'a', one emoji outside the BMP, 'b'\nconsole.log(s.length, [...s].length);\nWhat is printed?"
+    options:
+      - "3 3"
+      - "4 3"
+      - "4 4"
+      - "3 4"
+    answer: 1
+    explanation: "length counts UTF-16 code units and the emoji is a surrogate pair (2 units), while spreading a string iterates by code point; this is why split('').reverse() can corrupt emoji."

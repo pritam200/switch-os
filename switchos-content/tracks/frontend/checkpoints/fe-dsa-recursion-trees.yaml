@@ -1,0 +1,42 @@
+topic: fe-dsa-recursion-trees
+questions:
+  - stem: "A tree: A has children B and C; B has child D. What is the pre-order depth-first traversal?"
+    options:
+      - "A B C D"
+      - "A B D C"
+      - "D B C A"
+      - "B D A C"
+    answer: 1
+    explanation: "Pre-order visits a node, then fully explores each child in turn: A, then B and its subtree D, then C. A B C D is breadth-first order."
+  - stem: "You need the shallowest element in a DOM subtree that matches a condition. Which traversal fits best?"
+    options:
+      - "Depth-first pre-order"
+      - "Depth-first post-order"
+      - "Recursion without a base case"
+      - "Breadth-first with a queue"
+    answer: 3
+    explanation: "BFS visits nodes level by level, so the first match found is the shallowest; DFS may dive deep before checking shallower siblings."
+  - stem: "A recursive function that flattens nested JSON crashes with 'Maximum call stack size exceeded' on input nested 100,000 levels deep. What is the best fix?"
+    options:
+      - "Rewrite it iteratively with an explicit stack"
+      - "Wrap the recursive call inside a try/catch"
+      - "Use arrow functions instead of declarations"
+      - "Memoise the results of the recursive function"
+    answer: 0
+    explanation: "Each recursive call uses a call stack frame and the engine's stack is limited; an explicit array-based stack lives on the heap."
+  - stem: "Two DOM trees A and B have identical structure. Given a node in A, how do you find the corresponding node in B?"
+    options:
+      - "Compare the innerHTML of every node in B with the node's"
+      - "Look the node up in B using the same id attribute"
+      - "Record its child-index path in A, then replay it in B"
+      - "Run BFS through B comparing each node's tagName only"
+    answer: 2
+    explanation: "The index path depends only on structure, so it works without ids and with duplicate content; cost is O(depth times siblings)."
+  - stem: "A BST check only verifies left.val < node.val < right.val at each node. Tree: root 5, left 3, right 7, and 7's left child is 4. What is true?"
+    options:
+      - "Valid, since every parent-child pair is in order"
+      - "Invalid: 4 sits in 5's right subtree; pass bounds down"
+      - "Valid, because in-order traversal does not matter"
+      - "Invalid, but only because the tree is unbalanced"
+    answer: 1
+    explanation: "BST ordering applies to whole subtrees, not just direct children; passing min and max bounds down the recursion (or checking in-order is increasing) catches it."

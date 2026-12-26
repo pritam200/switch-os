@@ -1,0 +1,42 @@
+topic: fr-strings
+questions:
+  - stem: "You keep only alphanumeric characters, lowercase them, and check with two pointers whether \"Race a car\" is a palindrome. What is the result?"
+    options:
+      - "True"
+      - "False"
+      - "It raises an error"
+      - "True, but only if spaces are kept"
+    answer: 1
+    explanation: "After cleaning, the string is \"raceacar\". Its third character from the left ('c') does not match the third from the right ('a'), so it is not a palindrome."
+  - stem: "What does this Java code print?\n\nString a = new String(\"hi\");\nString b = \"hi\";\nSystem.out.println((a == b) + \" \" + a.equals(b));"
+    options:
+      - "false true"
+      - "true true"
+      - "false false"
+      - "true false"
+    answer: 0
+    explanation: "new String creates a separate object, so == (which compares references) is false, while equals compares the characters and is true."
+  - stem: "In Java, you build a string of n characters with s = s + c inside a loop. What is the total cost?"
+    options:
+      - "O(n), since each append is O(1)"
+      - "O(n log n), because of capacity doubling"
+      - "O(log n), thanks to string interning"
+      - "O(n^2), since every concatenation copies the whole string"
+    answer: 3
+    explanation: "Java strings are immutable, so each + builds a new string and copies everything so far. Use StringBuilder to get O(n) in total."
+  - stem: "What does this Python code print?\n\ns = \"  -42abc\"\ni = 0\nwhile i < len(s) and s[i] == ' ':\n    i += 1\nsign = 1\nif i < len(s) and s[i] in '+-':\n    sign = -1 if s[i] == '-' else 1\n    i += 1\nnum = 0\nwhile i < len(s) and s[i].isdigit():\n    num = num * 10 + int(s[i])\n    i += 1\nprint(sign * num)"
+    options:
+      - "42"
+      - "0"
+      - "-42"
+      - "ValueError"
+    answer: 2
+    explanation: "The code skips the spaces, reads the '-' sign, then reads digits until it hits 'a', so it prints -42."
+  - stem: "For longest palindromic substring by expanding around centres, why must you also expand from the gaps between characters?"
+    options:
+      - "To handle uppercase and lowercase letters"
+      - "To find even-length palindromes such as \"bb\" in \"cbbd\""
+      - "To cut the time from O(n^2) to O(n)"
+      - "To skip single-character palindromes"
+    answer: 1
+    explanation: "An even-length palindrome has no middle character. Expanding from the 2n - 1 centres (characters and gaps) covers both odd and even lengths."

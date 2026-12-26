@@ -1,0 +1,42 @@
+topic: fe-js-array-object-polyfills
+questions:
+  - stem: "What does [].reduce((a, b) => a + b) do?"
+    options:
+      - "Returns 0, the identity value for addition"
+      - "Returns undefined, since there are no elements to add together"
+      - "Throws a TypeError, since there is no initial value"
+      - "Returns NaN, from adding undefined values"
+    answer: 2
+    explanation: "Without an initial value, reduce uses the first element as the accumulator; an empty array has none, so it throws. A correct polyfill must do the same."
+  - stem: "const copy = { ...orig };\ncopy.address.city = 'Pune';\nWhat happens to orig.address.city?"
+    options:
+      - "It is unchanged, since copy is a new object"
+      - "A TypeError is thrown, since orig is frozen"
+      - "copy.address is undefined, since spread skips objects"
+      - "It also becomes 'Pune', since spread is shallow"
+    answer: 3
+    explanation: "Spread makes a shallow copy; nested objects are shared by reference between orig and copy."
+  - stem: "Which built-in best deep-clones { date: new Date(), m: new Map([[1, 'a']]) }?"
+    options:
+      - "structuredClone(obj)"
+      - "JSON.parse(JSON.stringify(obj))"
+      - "Object.assign({}, obj)"
+      - "{ ...obj }"
+    answer: 0
+    explanation: "structuredClone preserves Dates, Maps, Sets and cycles. The JSON round trip turns the Date into a string and the Map into {}."
+  - stem: "What does [1, [2, [3, [4]]]].flat() return?"
+    options:
+      - "[1, 2, 3, 4]"
+      - "[1, 2, 3, [4]]"
+      - "[1, [2, [3, [4]]]]"
+      - "[1, 2, [3, [4]]]"
+    answer: 3
+    explanation: "flat() defaults to depth 1, removing only one level of nesting. Use flat(Infinity) to flatten fully."
+  - stem: "Your recursive deepClone crashes with 'Maximum call stack size exceeded' on an object that references itself. Best fix?"
+    options:
+      - "Wrap the recursion in try/catch and return an empty object on failure"
+      - "Track visited objects in a WeakMap and reuse their clones"
+      - "Freeze the input with Object.freeze before cloning"
+      - "Cap the recursion depth at 10 nested levels"
+    answer: 1
+    explanation: "Tracking visited objects handles cycles and also preserves shared references; the other options lose data or do not fix the cycle."

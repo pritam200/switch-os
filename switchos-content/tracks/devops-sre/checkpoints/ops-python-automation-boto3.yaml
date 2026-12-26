@@ -1,0 +1,42 @@
+topic: ops-python-automation-boto3
+questions:
+  - stem: "By default, does subprocess.run([\"systemctl\", \"restart\", \"app\"]) raise an exception if the command exits non-zero?"
+    options:
+      - "Yes, it always raises CalledProcessError on any non-zero code"
+      - "Yes, but only when output is captured"
+      - "No, it terminates the whole Python process with the same code"
+      - "No, it sets returncode; it raises only with check=True"
+    answer: 3
+    explanation: "subprocess.run reports the exit code in its result and raises only when check=True."
+  - stem: "requests.get(url) receives an HTTP 500. What happens by default?"
+    options:
+      - "It returns a Response with status_code 500, no exception"
+      - "It raises an HTTPError immediately for any 5xx status"
+      - "It retries automatically until it receives a 200 response"
+      - "It returns None"
+    answer: 0
+    explanation: "requests only raises for HTTP errors if you call raise_for_status()."
+  - stem: "A script runs subprocess.run(f\"ping -c1 {host}\", shell=True) where host comes from user input. What is the main risk and fix?"
+    options:
+      - "Slow execution; add a timeout so the ping cannot hang"
+      - "Encoding errors; set text=True"
+      - "Shell injection; pass an argument list without shell=True"
+      - "Zombie processes; call wait() on the child process afterwards"
+    answer: 2
+    explanation: "With shell=True, input like ;rm -rf ~ runs as a command; an argument list avoids the shell entirely."
+  - stem: "A boto3 script calls list_objects_v2 on a bucket with 50,000 objects and gets only 1,000. What is the right fix?"
+    options:
+      - "Raise the account's S3 service quota"
+      - "Use a paginator to iterate through all pages"
+      - "Call the method again with a much larger timeout value"
+      - "Switch to list_buckets instead"
+    answer: 1
+    explanation: "The API returns at most 1,000 keys per call; paginators follow continuation tokens for you."
+  - stem: "A boto3 script will run on an EC2 instance. What is the best way to give it AWS credentials?"
+    options:
+      - "Hard-code access keys in the script"
+      - "Put access keys in an environment file inside the repo"
+      - "Copy your personal ~/.aws credentials file onto the instance"
+      - "Attach an IAM role and let boto3 pick it up automatically"
+    answer: 3
+    explanation: "boto3's default credential chain picks up short-lived role credentials automatically, with no stored secrets."

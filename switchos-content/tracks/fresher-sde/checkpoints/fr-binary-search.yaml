@@ -1,0 +1,42 @@
+topic: fr-binary-search
+questions:
+  - stem: "In the worst case, about how many comparisons does binary search make on a sorted array of 1000 elements?"
+    options:
+      - "32"
+      - "10"
+      - "500"
+      - "100"
+    answer: 1
+    explanation: "Each step halves the search range, and 2^10 = 1024 > 1000, so about 10 comparisons are enough."
+  - stem: "What index does lower_bound (first element >= target) return for target 4 in [1, 2, 4, 4, 4, 7]?"
+    options:
+      - "2"
+      - "3"
+      - "4"
+      - "5"
+    answer: 0
+    explanation: "The first element that is >= 4 is at index 2. Index 5 is what upper_bound returns."
+  - stem: "This code loops forever on some inputs. Which change fixes it?\n\nlo, hi = 0, n - 1\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if a[mid] <= x:\n        lo = mid\n    else:\n        hi = mid - 1"
+    options:
+      - "Change the loop to while lo <= hi"
+      - "Use hi = mid instead of hi = mid - 1"
+      - "Use mid = (lo + hi + 1) // 2"
+      - "Start with hi = n"
+    answer: 2
+    explanation: "When hi = lo + 1, rounding down makes mid == lo, and lo = mid makes no progress. Rounding mid up guarantees the range shrinks."
+  - stem: "You search for 0 in the rotated sorted array [4, 5, 6, 7, 0, 1, 2]. At lo = 0, hi = 6, mid = 3 (value 7), what is the right move?"
+    options:
+      - "Right half is sorted; set hi = 2"
+      - "Left half is sorted and 0 < 4, so set hi = 2"
+      - "Neither half is sorted; scan linearly"
+      - "Left half is sorted; 0 is not in [4, 7], so set lo = 4"
+    answer: 3
+    explanation: "a[lo] <= a[mid], so the left half [4..7] is sorted. 0 is outside that range, so it must be in the right half."
+  - stem: "Peak finding: if a[mid] < a[mid + 1], you set lo = mid + 1. Why must a peak exist to the right?"
+    options:
+      - "The right side is always sorted"
+      - "Going right, values either rise to the end (the last element is a peak) or drop somewhere, which makes a peak"
+      - "The global maximum is always in the right half"
+      - "a[mid + 1] is always a peak itself"
+    answer: 1
+    explanation: "Starting from a rise at mid, the sequence must either rise all the way to the end or turn down at some point. Either way there is a peak in the right part."

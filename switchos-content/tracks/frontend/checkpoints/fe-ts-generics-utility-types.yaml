@@ -1,0 +1,42 @@
+topic: fe-ts-generics-utility-types
+questions:
+  - stem: "updateUser(id, patch) should accept any subset of User's fields. What type fits patch best?"
+    options:
+      - "Pick<User, keyof User>"
+      - "Partial<User>"
+      - "Required<User>"
+      - "Record<string, User>"
+    answer: 1
+    explanation: "Partial makes every property optional. Pick with all keys keeps them required, and Record maps keys to User values."
+  - stem: "What does Record<'a' | 'b', number> describe?"
+    options:
+      - "An object type with required number properties a and b"
+      - "An object with any string keys, each mapped to a number value"
+      - "An array of numbers"
+      - "A Map whose keys are 'a' or 'b'"
+    answer: 0
+    explanation: "Record<K, V> builds an object type with each key in K mapped to V; with a literal union, both keys are required."
+  - stem: "function getProp<T, K extends keyof T>(obj: T, key: K): T[K] { return obj[key]; }\ngetProp({ id: 1, name: 'x' }, 'age');\nWhat happens?"
+    options:
+      - "It returns undefined at runtime"
+      - "It returns a value typed as any"
+      - "It compiles, but obj[key] fails at runtime with a TypeError"
+      - "Compile error: 'age' is not a key of the object"
+    answer: 3
+    explanation: "The constraint K extends keyof T limits key to the object's known keys, catching the typo at compile time."
+  - stem: "async function fetchUser(): Promise<User> { ... }\nWhich type gives you User?"
+    options:
+      - "ReturnType<typeof fetchUser>"
+      - "Parameters<typeof fetchUser>[0]"
+      - "Awaited<ReturnType<typeof fetchUser>>"
+      - "InstanceType<typeof fetchUser>"
+    answer: 2
+    explanation: "ReturnType alone gives Promise<User>; Awaited unwraps the promise to User."
+  - stem: "type ToArray<T> = T extends any ? T[] : never;\nWhat is ToArray<string | number>?"
+    options:
+      - "(string | number)[]"
+      - "string[] | number[]"
+      - "never"
+      - "string[] & number[]"
+    answer: 1
+    explanation: "Conditional types distribute over a naked type parameter, applying to each union member separately. Wrapping as [T] extends [any] would prevent that."

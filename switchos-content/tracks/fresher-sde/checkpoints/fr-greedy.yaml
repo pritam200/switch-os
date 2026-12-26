@@ -1,0 +1,42 @@
+topic: fr-greedy
+questions:
+  - stem: "To pick the maximum number of non-overlapping activities, which greedy rule is optimal?"
+    options:
+      - "Repeatedly take the activity that finishes earliest and does not conflict"
+      - "Repeatedly take the activity that starts earliest"
+      - "Repeatedly take the shortest activity"
+      - "Repeatedly take the activity with the fewest conflicts"
+    answer: 0
+    explanation: "Finishing earliest leaves the most room for the remaining activities. An exchange argument shows this choice is never worse than an optimal one."
+  - stem: "With coins {1, 3, 4} and amount 6, how many coins does the greedy rule (largest coin first) use, and how many does the optimal solution use?"
+    options:
+      - "2 greedy vs 2 optimal"
+      - "3 greedy vs 2 optimal"
+      - "3 greedy vs 3 optimal"
+      - "4 greedy vs 2 optimal"
+    answer: 1
+    explanation: "Greedy takes 4 + 1 + 1 (3 coins), but 3 + 3 needs only 2. Greedy is not safe for arbitrary coin systems."
+  - stem: "Using earliest finish time, what is the maximum number of non-overlapping activities among (1,4), (3,5), (0,6), (5,7), (3,9), (5,9), (6,10), (8,11), (8,12), (2,14), (12,16)? An activity may start when the previous one ends."
+    options:
+      - "3"
+      - "5"
+      - "4"
+      - "6"
+    answer: 2
+    explanation: "Greedy picks (1,4), then (5,7), then (8,11), then (12,16). Nothing else fits between them."
+  - stem: "In Jump Game, each value is the maximum jump length from that index. Tracking the farthest index you can reach on [3, 2, 1, 0, 4], can you reach the last index?"
+    options:
+      - "Yes, via 0 -> 3 -> 4"
+      - "Yes, via 0 -> 1 -> 4"
+      - "No, the farthest reach stops at index 2"
+      - "No, the farthest reach stops at index 3"
+    answer: 3
+    explanation: "Indices 0, 1 and 2 can each reach index 3 at most, and nums[3] = 0, so index 4 can never be reached."
+  - stem: "Fractional knapsack with capacity 50 and items (value, weight) = (60, 10), (100, 20), (120, 30). What is the maximum value if you take items greedily by value/weight ratio?"
+    options:
+      - "220"
+      - "240"
+      - "180"
+      - "260"
+    answer: 1
+    explanation: "The ratios are 6, 5 and 4. Take the first two whole (value 160, weight 30), then 20/30 of the third for 80 more, giving 240."

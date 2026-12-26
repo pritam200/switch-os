@@ -1,0 +1,42 @@
+topic: qa-playwright-locators-assertions
+questions:
+  - stem: "Which locator does Playwright recommend for a Submit button?"
+    options:
+      - "page.getByRole('button', { name: 'Submit' })"
+      - "page.locator('div > div:nth-child(3) > button')"
+      - "page.locator('//html/body/div[2]/button')"
+      - "page.locator('.btn-primary-xyz123')"
+    answer: 0
+    explanation: "Role-based locators reflect how users and assistive technology see the page and survive markup or styling changes."
+  - stem: "Which assertion is web-first, meaning it retries until it passes or times out?"
+    options:
+      - "expect(await locator.textContent()).toBe('Saved')"
+      - "expect(await locator.isVisible()).toBe(true)"
+      - "await expect(locator).toHaveText('Saved')"
+      - "expect(locator).toBeTruthy()"
+    answer: 2
+    explanation: "Assertions called on a locator with await expect(...) re-query the element until it matches; reading a value first checks only once."
+  - stem: "page.getByRole('button', { name: 'Delete' }).click() fails because the page has three Delete buttons. What is the error about?"
+    options:
+      - "The click times out waiting for the button to be visible"
+      - "No error; Playwright silently clicks the first button"
+      - "No error; Playwright clicks all three buttons in order"
+      - "A strict mode violation: the locator matches 3 elements"
+    answer: 3
+    explanation: "Locators are strict for actions; you must narrow to one element, for example by filtering on a containing row."
+  - stem: "A table lists users with an Edit button per row. How do you click Edit for the row containing Alice?"
+    options:
+      - "page.getByRole('button', { name: 'Edit' }).and(page.getByText('Alice'))"
+      - "page.getByRole('row').filter({ hasText: 'Alice' }).getByRole('button', { name: 'Edit' })"
+      - "page.getByText('Alice').locator('xpath=following::button').first()"
+      - "page.locator('table tr').nth(1).locator('button', { hasText: 'Edit' })"
+    answer: 1
+    explanation: "Filtering rows by text and then chaining the button locator scopes the search to the correct row without relying on position."
+  - stem: "After clicking Save, you assert the spinner is gone with expect(await spinner.isVisible()).toBe(false). It passes even when saving is broken. Why, and what is better?"
+    options:
+      - "isVisible() doesn't retry; use await expect(spinner).toBeHidden()"
+      - "isVisible() always returns false in headless mode; run the test headed"
+      - "The spinner sits inside an iframe; use frameLocator to reach it"
+      - "toBe(false) is unreliable for booleans; switch to toBeFalsy()"
+    answer: 0
+    explanation: "isVisible() returns immediately without retrying, so it can run before the spinner shows; a web-first assertion waits for the expected state."

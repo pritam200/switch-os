@@ -1,0 +1,42 @@
+topic: fe-mc-kanban-drag-drop
+questions:
+  - stem: "With the native HTML Drag and Drop API, the drop event never fires on your column. What is usually missing?"
+    options:
+      - "draggable='true' set on the column"
+      - "Returning true from the onDragEnter"
+      - "e.preventDefault() inside dragover"
+      - "An onDrop handler on the dragged card"
+    answer: 2
+    explanation: "Elements are not drop targets by default; cancelling dragover marks the element as a valid drop zone."
+  - stem: "localStorage.setItem('t', [{ id: 1 }]);\nconsole.log(localStorage.getItem('t'));\nWhat is printed?"
+    options:
+      - "[object Object]"
+      - "[{\"id\":1}]"
+      - "An array with one object"
+      - "null"
+    answer: 0
+    explanation: "localStorage stores strings, so the array is converted with toString(); use JSON.stringify to save and JSON.parse to read."
+  - stem: "On reload, the board briefly shows empty and saved data is sometimes overwritten. It starts with an empty board, loads from localStorage in a useEffect, and saves in another effect. What is the best fix?"
+    options:
+      - "Read localStorage inside useLayoutEffect instead"
+      - "Read it in a lazy useState initialiser on first render"
+      - "Read localStorage on every render in the body"
+      - "Switch both effects over to sessionStorage"
+    answer: 1
+    explanation: "A lazy initialiser runs once before the first render, so there is no empty flash and the save effect never writes the empty default over real data."
+  - stem: "Moving a card from one column to another. Which state update is correct?"
+    options:
+      - "board[to].push(card); then setBoard(board);"
+      - "board[from].splice(i, 1); then setBoard({ ...board });"
+      - "Object.assign(board, { [to]: next }); then setBoard(board);"
+      - "New arrays for both columns, inside a new board object"
+    answer: 3
+    explanation: "React needs new references for changed data; the other options mutate existing arrays or reuse the same board object, so updates are missed or memoised children go stale."
+  - stem: "Your kanban uses native HTML drag and drop. Which accessibility gap matters most?"
+    options:
+      - "Dragged cards need a higher z-index than other cards"
+      - "Columns should all be given role='presentation'"
+      - "Drag events must be throttled to 60 per second"
+      - "Keyboard users cannot drag, so add another way to move"
+    answer: 3
+    explanation: "Native drag is mouse-centric (and unreliable on touch); options such as Space to pick up plus arrow keys, or 'Move to' buttons, make the board usable."

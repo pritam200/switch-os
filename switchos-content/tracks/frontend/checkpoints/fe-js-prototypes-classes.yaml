@@ -1,0 +1,42 @@
+topic: fe-js-prototypes-classes
+questions:
+  - stem: "What does typeof return for class A {}?"
+    options:
+      - "'class'"
+      - "'object'"
+      - "'function'"
+      - "'prototype'"
+    answer: 2
+    explanation: "Classes are syntax over constructor functions, so typeof a class is 'function'."
+  - stem: "const proto = { greet() { return 'hi'; } };\nconst o = Object.create(proto);\nWhat do o.greet() and Object.hasOwn(o, 'greet') give?"
+    options:
+      - "'hi' and true"
+      - "'hi' and false"
+      - "TypeError and false"
+      - "undefined and false"
+    answer: 1
+    explanation: "greet is found through the prototype chain, but it is not an own property of o."
+  - stem: "class Btn {\n  handle = () => this;\n  click() { return this; }\n}\nWhich statement is true?"
+    options:
+      - "Both live on Btn.prototype"
+      - "handle lives on the prototype; click is copied onto each instance"
+      - "Both are created for every instance"
+      - "click lives on the prototype; handle is created per instance"
+    answer: 3
+    explanation: "Methods declared in the class body go on the prototype; class fields (including arrow function fields) are assigned to each instance in the constructor."
+  - stem: "What happens on new B()?\nclass A {}\nclass B extends A {\n  constructor() { this.x = 1; }\n}"
+    options:
+      - "It works, because super() is called implicitly"
+      - "TypeError, because A has no explicit constructor defined in its body"
+      - "It works, but x ends up on A.prototype"
+      - "ReferenceError, because this is used before super()"
+    answer: 3
+    explanation: "In a derived class, this is not initialised until super() runs; an explicit constructor must call it before touching this."
+  - stem: "function Dog() {}\nDog.prototype.tricks = [];\nconst a = new Dog(), b = new Dog();\na.tricks.push('sit');\nconsole.log(b.tricks.length);"
+    options:
+      - "1, because both share one array on the prototype"
+      - "0, because each instance gets its own copy"
+      - "undefined, because tricks is not an own property"
+      - "TypeError, because push cannot mutate a prototype"
+    answer: 0
+    explanation: "push mutates the single array on the prototype; neither instance has an own tricks property, so both see the change."

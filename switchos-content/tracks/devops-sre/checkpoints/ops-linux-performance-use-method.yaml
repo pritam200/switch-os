@@ -1,0 +1,42 @@
+topic: ops-linux-performance-use-method
+questions:
+  - stem: "In the USE method, what do the three letters stand for?"
+    options:
+      - "Users, Services, Events"
+      - "Uptime, Scalability, Efficiency"
+      - "Usage, Storage, Endpoints"
+      - "Utilization, Saturation, Errors"
+    answer: 3
+    explanation: "For every resource, check how busy it is, how much work is queued, and whether errors occur."
+  - stem: "A 4-core server shows a steady load average of 8.0. What does that suggest?"
+    options:
+      - "The CPUs are only about 8% busy, so there is plenty of headroom"
+      - "Demand is about twice CPU capacity, or tasks are waiting on I/O"
+      - "Exactly eight processes exist on the system, one per scheduler slot"
+      - "Memory usage is at about 80%"
+    answer: 1
+    explanation: "Linux load counts runnable and uninterruptible tasks; 8 on 4 cores means work is queuing or waiting."
+  - stem: "Load average is high, but CPU idle is also high, vmstat shows high wa, and several processes are in D state. What is the likely bottleneck?"
+    options:
+      - "Disk or storage I/O"
+      - "Too many CPU cores"
+      - "DNS resolution latency"
+      - "Kernel entropy"
+    answer: 0
+    explanation: "Tasks in uninterruptible sleep waiting for I/O raise Linux load without using CPU."
+  - stem: "free shows very little free memory, but a large available value. Should you worry?"
+    options:
+      - "Yes, the system is about to start OOM killing"
+      - "Yes, there is a memory leak in the kernel"
+      - "No, most memory is reclaimable page cache"
+      - "No, because swap is always used first"
+    answer: 2
+    explanation: "Linux uses idle RAM for cache; available estimates what can be handed to applications without swapping."
+  - stem: "During a slow-request incident on an 8-core box, overall CPU is about 13%, but per-CPU stats show one core pinned at 100%. What does this point to?"
+    options:
+      - "The server has too much RAM"
+      - "Network packet loss on the NIC"
+      - "A disk that is almost full"
+      - "A single-threaded bottleneck"
+    answer: 3
+    explanation: "One saturated core with others idle means the work is not parallel; averages hide it, which is why per-CPU views matter."

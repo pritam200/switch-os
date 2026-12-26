@@ -1,0 +1,42 @@
+topic: fe-accessibility
+questions:
+  - stem: "An icon-only close button (an X svg inside <button>) is announced by screen readers as just 'button'. Best fix?"
+    options:
+      - "Add aria-label='Close' to the button"
+      - "Add aria-hidden='true' to the svg only"
+      - "Add role='button' to the button element"
+      - "Add tabindex='0' to make it reachable"
+    answer: 0
+    explanation: "The button needs an accessible name; aria-label (or visually hidden text) provides it. It is already focusable and has the button role."
+  - stem: "A purely decorative background-style image is placed with <img>. How should alt be set?"
+    options:
+      - "Leave the alt attribute out"
+      - "alt='' so assistive technology skips it"
+      - "alt='image'"
+      - "alt='decorative image of a pattern'"
+    answer: 1
+    explanation: "An empty alt marks the image as decorative. A missing alt often makes screen readers announce the file name."
+  - stem: "After a custom modal closes, keyboard users find focus reset to the top of the page. What is missing?"
+    options:
+      - "Add aria-modal to the trigger button"
+      - "Raise the z-index of the modal overlay"
+      - "Add role='alert' to the modal content"
+      - "Return focus to the trigger on close"
+    answer: 3
+    explanation: "Good dialog focus management moves focus in on open, keeps it inside while open, and restores it to the trigger on close. Native <dialog> with showModal handles much of this."
+  - stem: "A 'Saved' message appears after an async save, but screen readers never announce it. Best fix?"
+    options:
+      - "Give the message tabindex='0' when shown"
+      - "Add aria-hidden='false' to the message"
+      - "Put it in a live region already in the DOM"
+      - "Render the message in a bold font weight"
+    answer: 2
+    explanation: "Live regions announce content changes, but they must be present before the update; inserting a new live region together with its text is often missed."
+  - stem: "A developer gives the search box tabindex='5' so it gets focus first. What is the main problem?"
+    options:
+      - "Search inputs cannot receive keyboard focus"
+      - "tabindex only accepts the values 0 and -1"
+      - "It disables keyboard typing inside the field for screen reader users"
+      - "It jumps ahead of the natural order, confusing focus flow"
+    answer: 3
+    explanation: "Positive values create a separate ordering that is hard to maintain and confuses users; rely on DOM order or move focus programmatically."

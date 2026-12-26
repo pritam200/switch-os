@@ -1,0 +1,42 @@
+topic: fr-arrays-strings-memory-model
+questions:
+  - stem: "What does this Java code print?\n\nstatic void f(int x) { x = 10; }\n...\nint a = 5;\nf(a);\nSystem.out.println(a);"
+    options:
+      - "10"
+      - "0"
+      - "5"
+      - "Compile error"
+    answer: 2
+    explanation: "Java passes primitives by value; f changes its own copy, so a stays 5."
+  - stem: "What does this Java code print?\n\nstatic void f(int[] arr) { arr[0] = 10; }\n...\nint[] a = {1, 2, 3};\nf(a);\nSystem.out.println(a[0]);"
+    options:
+      - "1"
+      - "Compile error"
+      - "0"
+      - "10"
+    answer: 3
+    explanation: "The reference to the array is copied, but both copies point to the same array object, so writing arr[0] changes a[0]."
+  - stem: "What does this Java code print?\n\nstatic void f(int[] arr) {\n    arr = new int[]{9, 9};\n    arr[0] = 7;\n}\n...\nint[] a = {1, 2};\nf(a);\nSystem.out.println(a[0]);"
+    options:
+      - "1"
+      - "7"
+      - "9"
+      - "It throws an exception"
+    answer: 0
+    explanation: "Reassigning the parameter only changes the local copy of the reference; the caller's array is never touched, so a[0] is still 1."
+  - stem: "What does this Python code print?\n\ns = \"hello\"\nt = s\ns += \"!\"\nprint(t)"
+    options:
+      - "hello!"
+      - "hello"
+      - "None"
+      - "TypeError: strings are immutable"
+    answer: 1
+    explanation: "Strings are immutable, so s += \"!\" builds a new string and rebinds s; t still refers to the original \"hello\"."
+  - stem: "What does this Python code print?\n\na = [[0] * 2] * 3\na[0][0] = 1\nprint(a)"
+    options:
+      - "[[1, 0], [0, 0], [0, 0]]"
+      - "[[1, 1], [0, 0], [0, 0]]"
+      - "[[1, 0], [1, 0], [1, 0]]"
+      - "TypeError"
+    answer: 2
+    explanation: "Multiplying the outer list copies the reference three times, so all three rows are the same inner list and the change shows up in every row."

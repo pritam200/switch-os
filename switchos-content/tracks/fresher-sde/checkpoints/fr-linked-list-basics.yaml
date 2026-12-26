@@ -1,0 +1,42 @@
+topic: fr-linked-list-basics
+questions:
+  - stem: "What is the time complexity of reaching the k-th node of a singly linked list from its head?"
+    options:
+      - "O(1)"
+      - "O(log k)"
+      - "O(k)"
+      - "O(k log k)"
+    answer: 2
+    explanation: "A linked list has no random access, so you follow k next pointers one at a time."
+  - stem: "Which code correctly inserts newNode at the head of a singly linked list?"
+    options:
+      - "head = newNode; newNode.next = head;"
+      - "head.next = newNode; head = newNode;"
+      - "newNode = head; head.next = newNode;"
+      - "newNode.next = head; head = newNode;"
+    answer: 3
+    explanation: "Point the new node at the current head first, then move head. Doing it in the other order makes the new node point to itself, and the old list is lost."
+  - stem: "You are given only a pointer to a node (not the tail) in a singly linked list, with no access to head. How do you delete it in O(1)?"
+    options:
+      - "Copy the next node's value into it, then unlink the next node"
+      - "Set the node to null"
+      - "Walk back to the previous node and unlink this one"
+      - "Swap it with the head node"
+    answer: 0
+    explanation: "You cannot reach the previous node, so you overwrite this node with its successor's data and then skip the successor."
+  - stem: "For the list 1 -> 2 -> 3 -> 4 -> 5, what is c after this code runs?\n\nNode* p = head; int c = 0;\nwhile (p && p->next) { c++; p = p->next->next; }"
+    options:
+      - "3"
+      - "2"
+      - "5"
+      - "4"
+    answer: 1
+    explanation: "p moves from 1 to 3 (c = 1), then from 3 to 5 (c = 2). Node 5 has no next, so the loop stops."
+  - stem: "Which sequence correctly inserts node n after node x in a doubly linked list, where x.next may be null?"
+    options:
+      - "x.next = n; n.prev = x; n.next = x.next; x.next.prev = n"
+      - "n.next = x.next; x.next = n; x.next.prev = n; n.prev = x"
+      - "n.prev = x; n.next = x.next; if x.next: x.next.prev = n; x.next = n"
+      - "n.prev = x; x.next = n; n.next = x.next; n.next.prev = n"
+    answer: 2
+    explanation: "n has to save the old x.next before x.next is overwritten, and the old successor's prev must be pointed at n. The other orders either lose the successor or leave its prev pointer wrong."

@@ -1,0 +1,42 @@
+topic: qa-java-arrays-classic-programs
+questions:
+  - stem: "What does this print?\nint[] a = new int[3];\nSystem.out.println(a[1]);"
+    options:
+      - "null"
+      - "0"
+      - "A random leftover value"
+      - "ArrayIndexOutOfBoundsException"
+    answer: 1
+    explanation: "Java initialises int array elements to 0; only object arrays default to null."
+  - stem: "What happens here?\nint[] a = {1, 2, 3};\nSystem.out.println(a[3]);"
+    options:
+      - "Prints 3, the last element"
+      - "Prints 0, the default int value"
+      - "Throws ArrayIndexOutOfBoundsException"
+      - "Fails to compile due to the invalid index"
+    answer: 2
+    explanation: "Valid indexes are 0 to 2; the compiler does not check index values, so the JVM throws at runtime."
+  - stem: "A candidate reverses an array in place by swapping a[i] with a[a.length - 1 - i] for i from 0 to a.length - 1. What is the result?"
+    options:
+      - "It ends up unchanged, since each pair is swapped twice"
+      - "It is reversed correctly, since every index is visited"
+      - "Only the first half ends up reversed, the rest is unchanged"
+      - "It throws ArrayIndexOutOfBoundsException on the last index"
+    answer: 0
+    explanation: "Looping across the full length swaps each pair once in the first half and back again in the second half; the loop must stop at a.length / 2."
+  - stem: "You need to report which values appear more than once in an int array of one million elements. Which approach is the most efficient in time?"
+    options:
+      - "Bubble sort the array, then compare neighbouring values"
+      - "Compare every element with every other in nested loops"
+      - "Join the array into a String and search it with indexOf"
+      - "Add each value to a HashSet and flag failed adds"
+    answer: 3
+    explanation: "HashSet add is O(1) on average and returns false for an existing value, giving an O(n) pass; nested loops are O(n squared)."
+  - stem: "What does this print for a = {-5, -2, -9}?\nint max = 0;\nfor (int v : a) if (v > max) max = v;\nSystem.out.println(max);"
+    options:
+      - "-2"
+      - "-9"
+      - "-5"
+      - "0"
+    answer: 3
+    explanation: "No element is greater than the initial 0, so max never changes; initialising max to a[0] fixes the bug for all-negative input."

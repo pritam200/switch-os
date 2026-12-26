@@ -1,0 +1,42 @@
+topic: qa-playwright-architecture
+questions:
+  - stem: "In Playwright, what is a browser context?"
+    options:
+      - "A separate browser process launched fresh for each test"
+      - "An isolated session in one browser with its own storage"
+      - "A tab that shares cookies and storage with all other tabs"
+      - "A configuration file listing browser launch options"
+    answer: 1
+    explanation: "Contexts behave like fresh incognito profiles inside a single browser, so they are quick to create and keep tests isolated."
+  - stem: "Before performing a click, what does Playwright's auto-waiting check?"
+    options:
+      - "Only that the element is present somewhere in the DOM"
+      - "That the network has been idle for at least 5 seconds"
+      - "Nothing at all; you must add explicit waits yourself"
+      - "That it is visible, stable, enabled and receives events"
+    answer: 3
+    explanation: "Actionability checks run automatically before actions, which removes most manual waits."
+  - stem: "A test needs two users chatting in real time within the same test. What is the idiomatic Playwright approach?"
+    options:
+      - "Two browser contexts in one browser, one per user"
+      - "Two tabs in one context, logging in twice in turn"
+      - "Two separate test runner processes started in parallel"
+      - "One page, swapping cookies between each step of the chat"
+    answer: 0
+    explanation: "Separate contexts give each user independent cookies and storage while sharing one browser process."
+  - stem: "Which statement about how Playwright drives browsers is accurate?"
+    options:
+      - "It drives each browser through a separate driver binary such as chromedriver"
+      - "It runs entirely inside the page as injected JavaScript"
+      - "It keeps one persistent connection instead of an HTTP call per command"
+      - "It supports only Chromium-based browsers such as Chrome and Edge"
+    answer: 2
+    explanation: "Playwright talks to Chromium, Firefox and WebKit builds over a long-lived connection, which helps speed and event handling."
+  - stem: "Every test logs in through the UI, adding 8 seconds each. What is the recommended Playwright way to avoid this?"
+    options:
+      - "Share one page object across all tests in the run"
+      - "Disable test isolation in the Playwright config file"
+      - "Merge all tests into a single long test function"
+      - "Log in once, save storage state, reuse it in contexts"
+    answer: 3
+    explanation: "Saved storage state restores cookies and local storage in each fresh context, keeping isolation without repeating the login."

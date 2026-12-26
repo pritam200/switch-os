@@ -1,0 +1,42 @@
+topic: ops-sli-slo-error-budgets
+questions:
+  - stem: "Which is the best example of an SLI?"
+    options:
+      - "Our goal is 99.9% availability for the checkout service each month"
+      - "We refund 10% of monthly fees if uptime falls below 99.5%"
+      - "Proportion of HTTP requests served successfully in under 300 ms"
+      - "Number of engineers on the on-call rota"
+    answer: 2
+    explanation: "An SLI is a measured ratio of good events to total events; the first option is an SLO and the second is an SLA term."
+  - stem: "How do SLOs and SLAs usually relate?"
+    options:
+      - "The SLA is a contract with penalties; the internal SLO is stricter"
+      - "The SLA is internal, while the SLO is shared with customers"
+      - "They must always be the same number"
+      - "SLAs always measure latency, while SLOs measure only availability"
+    answer: 0
+    explanation: "Setting the SLO tighter than the SLA gives a safety margin to react before contractual penalties apply."
+  - stem: "A 99.9% availability SLO over 30 days allows roughly how much downtime?"
+    options:
+      - "About 4.3 minutes"
+      - "About 7.2 hours"
+      - "About 8.8 hours"
+      - "About 43 minutes"
+    answer: 3
+    explanation: "30 days is 43,200 minutes, and 0.1% of that is about 43 minutes; 8.8 hours is the yearly figure for 99.9%."
+  - stem: "A service has used its entire error budget with two weeks left in the window. What does a typical error budget policy call for?"
+    options:
+      - "Lower the SLO target so the budget is restored"
+      - "Pause risky feature releases and prioritise reliability work"
+      - "Stop measuring until the next window begins"
+      - "Ship features faster, since the budget no longer matters"
+    answer: 1
+    explanation: "The error budget policy turns the SLO into a decision tool: when the budget is gone, change velocity yields to reliability work."
+  - stem: "Why alert on error budget burn rate, for example 14.4x over both 1 hour and 5 minutes, instead of on any error above zero?"
+    options:
+      - "Burn rate alerts never fire on short outages, however severe they are"
+      - "Raw error-count alerts cannot be expressed in PromQL at all"
+      - "It guarantees zero false positives and zero missed incidents"
+      - "It pages only when budget is consumed fast enough to threaten the SLO"
+    answer: 3
+    explanation: "Burn rate ties alerts to SLO impact, and the multiwindow pairing catches fast burns quickly while the short window lets alerts reset promptly."

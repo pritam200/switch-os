@@ -1,0 +1,42 @@
+topic: fe-ts-basics
+questions:
+  - stem: "Which of these can a type alias express directly that an interface cannot?"
+    options:
+      - "An object shape with methods"
+      - "Extending another named type"
+      - "A union such as 'idle' | 'loading'"
+      - "A function's parameter list type"
+    answer: 2
+    explanation: "Interfaces describe object shapes and can be extended or merged, but a union must be written with a type alias."
+  - stem: "function f(x: string | number) {\n  if (typeof x === 'string') return x.toUpperCase();\n  return x.toFixed(2);\n}\nWhat is the type of x on the last line?"
+    options:
+      - "string | number"
+      - "number"
+      - "any"
+      - "never"
+    answer: 1
+    explanation: "The typeof check narrows x to string inside the if; after the early return, control-flow analysis leaves only number."
+  - stem: "In a switch over a discriminated union, why write default: const _check: never = value;?"
+    options:
+      - "It makes the switch run faster at runtime"
+      - "It converts value to undefined at runtime"
+      - "switch statements over unions need a default branch in order to compile"
+      - "Adding an unhandled union member becomes a compile error"
+    answer: 3
+    explanation: "If every case is handled, value is never there; an unhandled new member is not assignable to never, so the compiler flags it."
+  - stem: "const data: unknown = JSON.parse(s);\nconsole.log(data.name);\nWhat happens?"
+    options:
+      - "It compiles, because unknown behaves like any"
+      - "Compile error, because unknown must be narrowed first"
+      - "It compiles, but throws at runtime if name is missing on the object"
+      - "It compiles, and data.name is typed as never"
+    answer: 1
+    explanation: "unknown is the safe counterpart of any: you can assign anything to it, but must narrow it (typeof, in, a type guard) before use."
+  - stem: "interface P { x: number }\nconst a = { x: 1, y: 2 };\nconst p: P = a;          // (1)\nconst q: P = { x: 1, y: 2 }; // (2)\nWhich lines error?"
+    options:
+      - "Both lines error, since y is not in P"
+      - "Neither line errors, since typing is structural"
+      - "Only (2), since fresh literals get excess property checks"
+      - "Only (1), since variable a carries an extra inferred property y"
+    answer: 2
+    explanation: "Structural typing allows extra properties on an existing variable, but object literals assigned directly to a typed target get excess property checks."

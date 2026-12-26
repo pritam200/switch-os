@@ -1,0 +1,42 @@
+topic: fe-sec-xss-csp
+questions:
+  - stem: "const comment = \"<img src=x onerror=alert(1)>\";\nreturn <div>{comment}</div>;\nWhat happens in React?"
+    options:
+      - "The alert runs once the image fails to load"
+      - "The string is displayed as literal text"
+      - "React throws an error about unsafe HTML"
+      - "React silently strips the string out"
+    answer: 1
+    explanation: "React escapes values interpolated into JSX text, so markup is rendered as text rather than parsed as HTML."
+  - stem: "An attacker posts a comment containing a script; it is saved in the database and runs in the browser of every visitor who views the thread. What type of XSS is this?"
+    options:
+      - "Reflected XSS"
+      - "DOM-based XSS"
+      - "Cross-site request forgery"
+      - "Stored XSS"
+    answer: 3
+    explanation: "The payload is persisted on the server and served to other users, which is stored (persistent) XSS; reflected XSS bounces off a single request."
+  - stem: "You render user-written rich text with dangerouslySetInnerHTML. What is the correct protection?"
+    options:
+      - "Run it through an allowlist sanitiser such as DOMPurify"
+      - "Escape the whole string with encodeURIComponent first"
+      - "Strip any <script> tags out with a regular expression"
+      - "Nothing extra, because React escapes it automatically"
+    answer: 0
+    explanation: "dangerouslySetInnerHTML bypasses React's escaping; an allowlist sanitiser also removes event handlers and dangerous URLs, which regex stripping misses."
+  - stem: "const q = new URLSearchParams(location.search).get('q');\nref.current.innerHTML = `Results for ${q}`;\nWhat is this, and what is the simplest fix?"
+    options:
+      - "Reflected XSS; fix it by URL-encoding q on the server"
+      - "Not exploitable, since URLSearchParams decodes safely"
+      - "CSRF; fix it by giving the session a SameSite cookie"
+      - "DOM-based XSS; write it with textContent or JSX instead"
+    answer: 3
+    explanation: "Attacker-controlled URL data reaches an HTML sink entirely in the browser, which is DOM XSS; a text sink means the input is never parsed as markup."
+  - stem: "Your CSP is script-src 'self' and it blocks a small inline analytics bootstrap script you need. What is the safest way to allow it?"
+    options:
+      - "Add 'unsafe-inline' to script-src for that page"
+      - "Add 'unsafe-eval' to script-src so it can execute"
+      - "Add a per-response nonce or a hash for that script"
+      - "Disable CSP on the pages that need this script"
+    answer: 2
+    explanation: "A fresh random nonce or exact hash allows only that script, whereas 'unsafe-inline' allows any injected inline script and defeats CSP's XSS protection."

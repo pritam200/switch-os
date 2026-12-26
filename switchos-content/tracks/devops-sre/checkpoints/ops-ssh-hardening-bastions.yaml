@@ -1,0 +1,42 @@
+topic: ops-ssh-hardening-bastions
+questions:
+  - stem: "Which sshd change most reduces the risk from password brute-force attacks?"
+    options:
+      - "Disable password authentication and require keys"
+      - "Allow root login so admins share one account"
+      - "Increase the login grace time so slow clients can connect"
+      - "Enable X11 forwarding for all users"
+    answer: 0
+    explanation: "With passwords disabled, guessing attacks have nothing to guess."
+  - stem: "Why is rsync usually preferred over scp for re-syncing a large directory?"
+    options:
+      - "It encrypts traffic in transit, while scp sends it in plain text"
+      - "It works without SSH on the remote host"
+      - "It skips unchanged files and sends only differences"
+      - "It compresses files permanently on disk"
+    answer: 2
+    explanation: "rsync compares files and transfers only what changed, which makes repeat syncs much faster."
+  - stem: "You must reach a private host through a bastion. What is the best approach?"
+    options:
+      - "Copy your private key onto the bastion and SSH onward from there"
+      - "Use jump-host proxying so the key stays on your laptop"
+      - "Open port 22 on the private host to 0.0.0.0/0"
+      - "Enable agent forwarding on every server by default"
+    answer: 1
+    explanation: "ProxyJump tunnels through the bastion without placing keys on it; agent forwarding exposes your agent to a compromised bastion."
+  - stem: "You edited sshd_config on a remote server to disable root login and passwords. What is the safest way to apply it?"
+    options:
+      - "Restart sshd immediately and close your session to confirm it applied"
+      - "Reboot the server so that every setting loads cleanly from scratch"
+      - "Disable the firewall while you test the change"
+      - "Validate, reload, and test a new login with the current session open"
+    answer: 3
+    explanation: "A syntax check plus an open fallback session prevents locking yourself out if the new config is wrong."
+  - stem: "What is the difference between rsync -a src/ dest/ and rsync -a src dest/ ?"
+    options:
+      - "The first copies src's contents into dest; the second creates dest/src"
+      - "The first creates dest/src; the second copies the contents into dest"
+      - "There is no difference at all"
+      - "The first also deletes extra files in dest; the second leaves them alone"
+    answer: 0
+    explanation: "A trailing slash on the source means copy its contents; without it, rsync copies the directory itself."

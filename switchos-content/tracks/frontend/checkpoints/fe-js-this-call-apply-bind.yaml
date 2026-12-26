@@ -1,0 +1,42 @@
+topic: fe-js-this-call-apply-bind
+questions:
+  - stem: "In an ES module (strict mode):\nconst obj = { name: 'A', greet() { return this.name; } };\nconst g = obj.greet;\ng();\nWhat happens?"
+    options:
+      - "Returns 'A', since greet was defined on obj"
+      - "Returns undefined silently"
+      - "TypeError, because this is undefined"
+      - "Returns '' from the global object"
+    answer: 2
+    explanation: "Calling a detached method gives a plain function call, so this is undefined in strict code and reading this.name throws."
+  - stem: "What is the difference between fn.call(ctx, ...) and fn.apply(ctx, ...)?"
+    options:
+      - "call takes arguments one by one; apply takes them as an array"
+      - "call returns a new bound function; apply invokes the function immediately"
+      - "apply binds this permanently; call binds it once"
+      - "They differ only in speed"
+    answer: 0
+    explanation: "Both invoke the function immediately with the given this; only the argument format differs. bind is the one that returns a new function."
+  - stem: "What does obj.run() return?\nconst obj = {\n  name: 'A',\n  run() { return [1].map(() => this.name)[0]; }\n};"
+    options:
+      - "undefined"
+      - "'A'"
+      - "TypeError"
+      - "The global object"
+    answer: 1
+    explanation: "Arrow functions have no own this; the arrow inherits this from run, which was called as obj.run(), so this is obj."
+  - stem: "What does g() return?\nfunction f() { return this.x; }\nconst g = f.bind({ x: 1 }).bind({ x: 2 });"
+    options:
+      - "2"
+      - "undefined"
+      - "TypeError"
+      - "1"
+    answer: 3
+    explanation: "A bound function's this cannot be changed by binding again; the first bind wins, so this.x is 1."
+  - stem: "A bind polyfill:\nFunction.prototype.myBind = function (ctx, ...a) {\n  const fn = this;\n  return function (...b) { return fn.apply(ctx, [...a, ...b]); };\n};\nWhich case does it get wrong compared to native bind?"
+    options:
+      - "Pre-filling leading arguments at bind time"
+      - "Passing through the original function's return value unchanged"
+      - "Being called with new, where native bind ignores ctx"
+      - "Accepting more arguments at call time"
+    answer: 2
+    explanation: "Native bound functions used with new create an instance of the original function and ignore the bound this; this polyfill always forces ctx and sets no prototype link."

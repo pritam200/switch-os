@@ -1,0 +1,42 @@
+topic: fe-mc-progress-otp-timer
+questions:
+  - stem: "const [count, setCount] = useState(10);\nuseEffect(() => {\n  const id = setInterval(() => setCount(count - 1), 1000);\n  return () => clearInterval(id);\n}, []);\nWhat does the UI show over time?"
+    options:
+      - "It counts down from 10 to 0"
+      - "It jumps straight to 0"
+      - "It shows 9 and stays there"
+      - "It shows NaN after a tick"
+    answer: 2
+    explanation: "The interval callback closes over count = 10, so it sets 9 every second; use setCount(c => c - 1)."
+  - stem: "In a 6-box OTP input, how should focus move to the next box after a digit is typed?"
+    options:
+      - "Hold refs to all inputs; focus the next after a digit"
+      - "Use getElementById plus sequential tabindex values"
+      - "Updating state moves focus to the next box by itself"
+      - "Put autoFocus on all six inputs at the same time"
+    answer: 0
+    explanation: "Refs give direct access to each input so you can call focus() on the next one; state changes do not move focus."
+  - stem: "Which attributes best support SMS code autofill and a numeric keypad on phones for OTP boxes?"
+    options:
+      - "type='number' together with maxLength={1}"
+      - "pattern='[0-9]' on its own, with no other attribute"
+      - "autoComplete='off' on every single box"
+      - "inputMode='numeric' plus autoComplete='one-time-code'"
+    answer: 3
+    explanation: "inputMode brings up the numeric keypad on a text input and one-time-code enables OS autofill; type='number' ignores maxLength and accepts input like 'e'."
+  - stem: "A 5-minute countdown drifts several seconds behind, especially after switching tabs. What is the best fix?"
+    options:
+      - "Tick more often, for example every 10 ms"
+      - "Store the end time; derive remaining from Date.now()"
+      - "Use recursive setTimeout instead of setInterval"
+      - "Move the timer logic into useLayoutEffect"
+    answer: 1
+    explanation: "Timers are imprecise and throttled in background tabs; deriving the display from a fixed end time stays accurate whatever the tick timing."
+  - stem: "A traffic light shows red for 4s, green for 3s and yellow for 1s, in a loop. What is the cleanest React implementation?"
+    options:
+      - "One 1-second setInterval that switches the light on each tick"
+      - "Three setTimeouts created on mount, firing at 4s, 7s and 8s"
+      - "An effect on the current light: one timeout, cleared on cleanup"
+      - "A while loop with await sleep() inside the component's render"
+    answer: 2
+    explanation: "Each state change schedules exactly one next transition with the right duration, and cleanup prevents leaks on unmount; timers fixed at mount do not loop."

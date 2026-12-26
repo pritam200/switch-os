@@ -1,0 +1,42 @@
+topic: qa-selenium-tables-dynamic-elements-files
+questions:
+  - stem: "Where is the best place to capture a screenshot when a UI test fails?"
+    options:
+      - "At the start of every test method, as a baseline image"
+      - "In a failure hook like a listener, before quitting"
+      - "In teardown, right after driver.quit() has completed"
+      - "Only when running locally from the IDE, never in CI"
+    answer: 1
+    explanation: "A listener or extension runs on failure while the browser session is still alive, so the screenshot shows the failing state."
+  - stem: "How do you upload a file through a standard input element of type file in Selenium?"
+    options:
+      - "Click the input and automate the OS dialog with Robot"
+      - "Use JavaScript to set the file content"
+      - "Drag the file onto the browser window"
+      - "Send the absolute file path to the input with sendKeys"
+    answer: 3
+    explanation: "Sending a path to the file input sets the file without opening the native dialog; with RemoteWebDriver a file detector uploads it to the node."
+  - stem: "You store the rows of a table, click a column header to sort, then read the stored rows and get StaleElementReferenceException. Why?"
+    options:
+      - "The table has too many rows for Selenium to track"
+      - "The locator syntax becomes invalid after sorting"
+      - "Sorting re-rendered rows, so old references are dead"
+      - "The driver lost its session while the table sorted"
+    answer: 2
+    explanation: "References are tied to specific DOM nodes; after the DOM changes, you must locate the rows again."
+  - stem: "Which XPath gets the third cell of the row whose cell text is Laptop?"
+    options:
+      - "//tr[td[text()='Laptop']]/td[3]"
+      - "//td[text()='Laptop']/td[3]"
+      - "//tr[3]/td[text()='Laptop']"
+      - "//table/td[3][text()='Laptop']"
+    answer: 0
+    explanation: "The predicate selects the tr containing a td with Laptop, then /td[3] picks that row's third cell."
+  - stem: "In headless Chrome on CI, you need to verify that clicking Export downloads a report. What is the most reliable approach?"
+    options:
+      - "Screenshot the browser's download bar and compare it"
+      - "Assert that the Export button click did not throw"
+      - "Use the Actions class to accept the native save dialog"
+      - "Set a download folder and wait for the finished file"
+    answer: 3
+    explanation: "Configuring the download directory and polling for the completed file (not a partial download) verifies the result without any OS dialog."

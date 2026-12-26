@@ -1,0 +1,42 @@
+topic: fe-react-state-management
+questions:
+  - stem: "Which kind of tool is designed for caching API responses with deduplication, background refetching and stale-while-revalidate behaviour?"
+    options:
+      - "A client state store like Redux Toolkit or Zustand"
+      - "A server-state library like TanStack Query"
+      - "React context"
+      - "useReducer"
+    answer: 1
+    explanation: "Server state has caching and freshness concerns that a server-state library handles; client stores would need all of that hand-built."
+  - stem: "In a Redux Toolkit createSlice reducer you write state.todos.push(action.payload). What is true?"
+    options:
+      - "It mutates the store and breaks time travel"
+      - "It throws, because state is frozen"
+      - "It must be followed by return state"
+      - "It is fine, because Immer handles it"
+    answer: 3
+    explanation: "createSlice wraps reducers with Immer, so mutating syntax on the draft results in a correct immutable update. You should either mutate or return, not both."
+  - stem: "With Zustand, a component uses const { count } = useStore(); and re-renders whenever any unrelated field in the store changes. Best fix?"
+    options:
+      - "Use a selector: useStore(s => s.count)"
+      - "Wrap the component in React.memo"
+      - "Split the component into two files"
+      - "Call useStore inside a useEffect"
+    answer: 0
+    explanation: "Without a selector the hook subscribes to the whole store; a selector re-renders only when the selected value changes."
+  - stem: "useQuery({ queryKey: ['todos'], queryFn: () => fetchTodos(filter) }) shows data for the old filter after filter changes. Why?"
+    options:
+      - "staleTime is set too short"
+      - "queryFn is not marked async"
+      - "filter is missing from the query key"
+      - "useQuery does not accept arguments"
+    answer: 2
+    explanation: "The query key identifies cached data and triggers refetches; any variable the fetch depends on belongs in the key."
+  - stem: "A team copies useQuery data into a Redux slice with a useEffect, and components read from Redux. What is the main problem?"
+    options:
+      - "Redux cannot store arrays of objects"
+      - "useEffect is not allowed to dispatch"
+      - "Query data is frozen and cannot be copied"
+      - "Two sources of truth; the copy can go stale"
+    answer: 3
+    explanation: "Duplicating server state loses the query cache's freshness guarantees; read from the query directly where needed."

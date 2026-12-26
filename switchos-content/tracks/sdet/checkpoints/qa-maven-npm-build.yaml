@@ -1,0 +1,42 @@
+topic: qa-maven-npm-build
+questions:
+  - stem: "When you run mvn test, which phases execute?"
+    options:
+      - "Only the test phase, using previously compiled classes"
+      - "The test phase and then package, to build the jar"
+      - "All prior phases (compile, test-compile), then test"
+      - "clean first to wipe target, then compile and test"
+    answer: 2
+    explanation: "Invoking a phase runs every preceding phase in the default lifecycle; clean belongs to a separate lifecycle."
+  - stem: "In CI you want to install exactly the versions in package-lock.json and fail if it is out of sync with package.json. Which command fits?"
+    options:
+      - "npm install"
+      - "npm ci"
+      - "npm update"
+      - "npm install --force"
+    answer: 1
+    explanation: "npm ci performs a clean install strictly from the lockfile and errors on a mismatch, which makes builds reproducible."
+  - stem: "A test class named LoginChecks.java contains valid JUnit 5 tests, but mvn test reports zero tests run. What is the most likely cause?"
+    options:
+      - "Its name does not match Surefire's default include patterns"
+      - "JUnit 5 tests only run from inside the IDE, not from Maven"
+      - "Maven skips any test class placed in the default package"
+      - "Each test class needs a main method to be picked up by Maven"
+    answer: 0
+    explanation: "By default Surefire includes classes named Test*, *Test, *Tests or *TestCase; other names need an explicit includes configuration."
+  - stem: "package.json lists \"@playwright/test\": \"^1.48.0\". Which versions can npm install satisfy this with?"
+    options:
+      - "Exactly 1.48.0 and nothing else"
+      - "Any later version, including 2.x"
+      - "Only 1.48.x patch releases"
+      - "1.48.0 or any later 1.x release"
+    answer: 3
+    explanation: "The caret allows minor and patch updates within the same major version, so >=1.48.0 and <2.0.0."
+  - stem: "Selenium is declared with scope test, but your page classes live in src/main/java. mvn compile fails with package org.openqa.selenium does not exist. Why?"
+    options:
+      - "The Selenium jar in the local ~/.m2 repository is corrupted"
+      - "Test-scoped dependencies are invisible to main code"
+      - "Maven compiles main code with a different JDK than tests"
+      - "Page classes need an annotation before they can see Selenium"
+    answer: 1
+    explanation: "Test scope applies only to src/test; either move the framework code to src/test/java or use compile scope."

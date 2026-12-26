@@ -1,0 +1,42 @@
+topic: fr-binary-tree-traversals
+questions:
+  - stem: "Use this tree:\n\n      1\n     / \\\n    2   3\n   / \\   \\\n  4   5   6\n\nWhat is the inorder traversal?"
+    options:
+      - "4 2 5 1 3 6"
+      - "1 2 4 5 3 6"
+      - "4 5 2 6 3 1"
+      - "4 2 5 1 6 3"
+    answer: 0
+    explanation: "Inorder is left, node, right: 4 2 5 (left subtree), then 1, then 3 6 (3 has only a right child)."
+  - stem: "Use this tree:\n\n      1\n     / \\\n    2   3\n   / \\   \\\n  4   5   6\n\nWhat is the postorder traversal?"
+    options:
+      - "4 2 5 6 3 1"
+      - "1 2 4 5 3 6"
+      - "4 5 2 3 6 1"
+      - "4 5 2 6 3 1"
+    answer: 3
+    explanation: "Postorder is left, right, node: 4 5 2, then 6 3, then the root 1 last."
+  - stem: "Iterative preorder with a stack: push root, then repeatedly pop a node and visit it. Which child do you push first?"
+    options:
+      - "The left child, so it is processed first"
+      - "The right child, so the left child ends up on top and is processed first"
+      - "Either order gives preorder"
+      - "Neither; preorder needs a queue"
+    answer: 1
+    explanation: "A stack is last in, first out, so pushing right before left means left is popped next, which is what preorder (node, left, right) needs."
+  - stem: "A tree has preorder 3 9 20 15 7 and inorder 9 3 15 20 7. What is its postorder?"
+    options:
+      - "9 15 20 7 3"
+      - "15 7 20 9 3"
+      - "9 15 7 20 3"
+      - "9 7 15 20 3"
+    answer: 2
+    explanation: "The root is 3, with left subtree {9} and right subtree rooted at 20 (children 15 and 7). Postorder is 9, 15, 7, 20, 3."
+  - stem: "Use this tree:\n\n      1\n     / \\\n    2   3\n   / \\   \\\n  4   5   6\n\nWhat is the zigzag level-order traversal, with the first level left to right and the direction alternating each level?"
+    options:
+      - "1 2 3 6 5 4"
+      - "1 3 2 4 5 6"
+      - "1 3 2 6 5 4"
+      - "1 2 3 4 5 6"
+    answer: 1
+    explanation: "Level 0: 1. Level 1, right to left: 3 2. Level 2, left to right: 4 5 6."

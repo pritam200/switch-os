@@ -1,0 +1,42 @@
+topic: ops-k8s-scheduling
+questions:
+  - stem: "A node has the taint gpu=true:NoSchedule. What happens to a new pod with no tolerations?"
+    options:
+      - "The scheduler will not place it on that node"
+      - "It is scheduled there but at a lower priority"
+      - "It is placed there and then evicted after 5 minutes"
+      - "It can run there only if it requests a GPU"
+    answer: 0
+    explanation: "A NoSchedule taint repels any pod that does not tolerate it, so the scheduler skips that node."
+  - stem: "You add a toleration for gpu=true:NoSchedule to a pod. Where can it now be scheduled?"
+    options:
+      - "Only on the tainted GPU nodes"
+      - "On GPU nodes or untainted nodes; tolerations do not attract"
+      - "Only on nodes that have no taints at all"
+      - "On any node, and the taint is removed from the GPU nodes"
+    answer: 1
+    explanation: "A toleration only permits placement on tainted nodes; to force pods onto them you also need node affinity or a nodeSelector."
+  - stem: "You need exactly one log-shipping agent pod on every node, including nodes added later. What fits best?"
+    options:
+      - "A Deployment with replicas equal to the node count"
+      - "A CronJob that runs on each node every minute"
+      - "A StatefulSet with pod anti-affinity"
+      - "A DaemonSet"
+    answer: 3
+    explanation: "A DaemonSet runs one pod per eligible node and automatically adds pods when new nodes join."
+  - stem: "A Job with completions: 1 runs a pod whose container exits with code 1 every time. What happens?"
+    options:
+      - "It keeps restarting the pod forever, just like a Deployment would"
+      - "It is marked Complete because the pod terminated"
+      - "It retries with backoff, then is marked Failed at its backoff limit"
+      - "It runs once, and the controller never retries a failed Job pod"
+    answer: 2
+    explanation: "The Job controller retries failed pods with exponential backoff until backoffLimit is reached, then marks the Job Failed."
+  - stem: "A Deployment of 5 replicas has required pod anti-affinity against itself on kubernetes.io/hostname. The cluster has 3 schedulable nodes. What is the result?"
+    options:
+      - "All 5 run, with two nodes hosting two replicas each"
+      - "The Deployment is rejected by the API server"
+      - "3 pods run and 2 stay Pending"
+      - "All 5 stay Pending until a fifth node exists"
+    answer: 2
+    explanation: "Required anti-affinity allows at most one replica per node, so only 3 can be placed; preferred anti-affinity or topology spread constraints would allow doubling up."

@@ -1,0 +1,42 @@
+topic: qa-java-exceptions-file-io
+questions:
+  - stem: "Which of these exceptions must be caught or declared with throws for the code to compile?"
+    options:
+      - "NullPointerException"
+      - "IOException"
+      - "ArrayIndexOutOfBoundsException"
+      - "IllegalArgumentException"
+    answer: 1
+    explanation: "IOException is a checked exception; the others extend RuntimeException and are unchecked."
+  - stem: "What does this print?\ntry { System.out.print(\"T\"); throw new RuntimeException(); }\ncatch (RuntimeException e) { System.out.print(\"C\"); }\nfinally { System.out.print(\"F\"); }"
+    options:
+      - "TCF"
+      - "TC"
+      - "TF"
+      - "CF"
+    answer: 0
+    explanation: "The try prints T and throws, the catch prints C, and finally always runs afterward and prints F."
+  - stem: "Your framework reads config with new FileInputStream(\"src/test/resources/config.properties\"). It works in the IDE but fails in CI with FileNotFoundException. What is the most robust fix?"
+    options:
+      - "Hardcode the absolute path used on the CI agent"
+      - "Move the properties file up to the project root folder"
+      - "Catch the exception and fall back to default values"
+      - "Load it from the classpath with getResourceAsStream"
+    answer: 3
+    explanation: "Relative file paths depend on the working directory; resources under src/test/resources are on the test classpath and load reliably via the class loader."
+  - stem: "What does try-with-resources guarantee for a BufferedReader opened in its header?"
+    options:
+      - "The file is read fully into memory before the block runs"
+      - "Checked exceptions inside the block become unchecked"
+      - "close() is called automatically, even if the block throws"
+      - "The reader retries automatically if reading fails"
+    answer: 2
+    explanation: "Resources declared in the try header that implement AutoCloseable are closed when the block exits, normally or by exception."
+  - stem: "A helper does try { element.click(); } catch (Exception e) { } and a test using it passes even though the button was never clicked. What is the best change?"
+    options:
+      - "Catch Throwable instead so that no error is missed"
+      - "Add a Thread.sleep before the click to let the page settle"
+      - "Log the exception message and return true to the caller"
+      - "Rethrow a clear exception that keeps the original cause"
+    answer: 3
+    explanation: "Swallowing exceptions hides real failures; rethrowing with context and the cause makes the test fail and keeps the stack trace."

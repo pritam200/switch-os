@@ -1,0 +1,42 @@
+topic: ops-terraform-basics
+questions:
+  - stem: "What does terraform plan do?"
+    options:
+      - "Applies changes but skips any destructive ones"
+      - "Downloads providers and initialises the backend"
+      - "Diffs config against state and real infrastructure, showing changes"
+      - "Formats the code and validates the HCL syntax, without contacting any API"
+    answer: 2
+    explanation: "plan refreshes state, diffs it against configuration, and prints the create, update and destroy actions without making them."
+  - stem: "In Terraform, what is a provider?"
+    options:
+      - "A plugin that maps resources to a platform's API, such as AWS"
+      - "A remote server that stores and locks the shared state file"
+      - "A reusable folder of resources with inputs and outputs"
+      - "A CLI command that provisions servers over SSH"
+    answer: 0
+    explanation: "Providers are plugins that know how to create, read, update and delete resources through a particular API."
+  - stem: "plan marks an aws_instance as destroy-then-create replacement after you edited its AMI. Why?"
+    options:
+      - "Terraform always recreates resources on any change"
+      - "The state file is corrupted and must be rebuilt from real resources"
+      - "The provider version was upgraded since the last successful apply"
+      - "That attribute cannot change in place, so the resource is replaced"
+    answer: 3
+    explanation: "Some attributes force a new resource because the API cannot change them on an existing object; plan shows this as a replacement."
+  - stem: "Variable region has default us-east-1, terraform.tfvars sets ap-south-1, and the command line passes region=eu-west-1 as a variable. Which value is used?"
+    options:
+      - "us-east-1"
+      - "eu-west-1"
+      - "ap-south-1"
+      - "Terraform errors on the conflicting values"
+    answer: 1
+    explanation: "Command-line variables have the highest precedence, overriding tfvars files, environment variables and defaults."
+  - stem: "Users are created with count over the list ['asha', 'bilal', 'chen']. You remove 'bilal'. What does plan show, and what is the better pattern?"
+    options:
+      - "Only bilal is destroyed, because count tracks each item by its value"
+      - "All three are destroyed and recreated; add depends_on to prevent this churn"
+      - "Nothing changes until you refresh; add lifecycle ignore_changes"
+      - "Index 1 is updated to chen and index 2 destroyed; use for_each keyed by name"
+    answer: 3
+    explanation: "count addresses instances by position, so removing a middle item shifts everything after it; for_each keys instances by a stable value."

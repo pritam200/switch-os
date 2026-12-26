@@ -1,0 +1,42 @@
+topic: ops-lab-setup
+questions:
+  - stem: "What is the key practical difference between WSL1 and WSL2 on Windows?"
+    options:
+      - "WSL1 runs a full Linux kernel while WSL2 only translates system calls"
+      - "WSL2 can only run Ubuntu, while WSL1 supports any distribution"
+      - "WSL1 is required for Docker, while WSL2 does not support containers"
+      - "WSL2 runs a real Linux kernel in a light VM, so Docker just works"
+    answer: 3
+    explanation: "WSL2 uses a genuine Linux kernel inside a lightweight utility VM, giving full system-call compatibility."
+  - stem: "You generated an ed25519 key pair to log in to a server. Which file do you place in the server's authorized_keys?"
+    options:
+      - "The private key file id_ed25519 itself"
+      - "The public key file id_ed25519.pub"
+      - "Your local known_hosts file"
+      - "Your local ssh config file"
+    answer: 1
+    explanation: "Only the public key is shared; the private key never leaves your machine."
+  - stem: "SSH refuses your key with a warning that permissions 0644 on the private key are too open. What is the fix?"
+    options:
+      - "Restrict it so only your user can read it, e.g. mode 600"
+      - "Make the private key world-readable so the SSH agent can load it"
+      - "Regenerate the key pair with a longer passphrase"
+      - "Copy the private key into authorized_keys on the server"
+    answer: 0
+    explanation: "OpenSSH ignores private keys readable by others; chmod 600 (owner read/write only) satisfies the check."
+  - stem: "In WSL2, git status and npm install are very slow on a project stored under /mnt/c. What is the best fix?"
+    options:
+      - "Disable Windows Defender scanning completely for the whole C drive"
+      - "Switch the distribution back to WSL1 for all work"
+      - "Keep the project in the Linux filesystem, e.g. ~/projects"
+      - "Increase the memory limit of the WSL2 VM"
+    answer: 2
+    explanation: "Accessing Windows files across the VM boundary is slow; files in the Linux ext4 filesystem are much faster from WSL2."
+  - stem: "You rebuilt your lab VM with the same IP. SSH now warns that the remote host identification has changed and refuses to connect. What should you do?"
+    options:
+      - "Disable strict host key checking globally in your SSH config"
+      - "Regenerate your own client key pair and add it to the server again"
+      - "Delete authorized_keys on the server so trust is reset from scratch"
+      - "Confirm it is expected, drop the old known_hosts entry, reconnect"
+    answer: 3
+    explanation: "The rebuilt VM has a new host key; once you know why it changed, removing the stale entry (for example with ssh-keygen -R) is correct, while disabling checks would hide real attacks."

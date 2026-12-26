@@ -1,0 +1,42 @@
+topic: qa-framework-design-patterns
+questions:
+  - stem: "A framework keeps the WebDriver in a static field (a classic Singleton). What happens when tests run in parallel threads?"
+    options:
+      - "Each thread automatically gets its own separate browser instance"
+      - "Threads share one driver and interfere with each other"
+      - "Tests are isolated in separate JVMs, so the static field is safe"
+      - "Selenium throws an error at startup"
+    answer: 1
+    explanation: "A single static driver is shared state; parallel threads end up clicking and navigating in the same browser."
+  - stem: "Why should a ThreadLocal<WebDriver> holder call `remove()` in teardown, after `quit()`?"
+    options:
+      - "remove() closes the browser window"
+      - "ThreadLocal values cannot be overwritten unless remove() is called"
+      - "The next test class will fail to compile without the remove() call"
+      - "Pooled threads are reused, so stale drivers would leak"
+    answer: 3
+    explanation: "Test runners reuse threads, so clearing the ThreadLocal prevents memory leaks and accidental reuse of a dead driver."
+  - stem: "Tests need Chrome, Firefox or a remote grid driver depending on config. Which pattern best centralises that creation logic?"
+    options:
+      - "Factory"
+      - "Observer"
+      - "Decorator"
+      - "Iterator"
+    answer: 0
+    explanation: "A driver factory hides the construction details and returns the right driver type based on configuration."
+  - stem: "An API payload has 25 fields, most optional, and each test sets a different few. Which pattern keeps test data creation readable?"
+    options:
+      - "Singleton, so every test shares one payload object"
+      - "A 25-parameter constructor"
+      - "Builder, with defaults and chained setters"
+      - "Static global variables, one for each payload field"
+    answer: 2
+    explanation: "A builder lets each test state only the fields that matter while defaults fill the rest, avoiding telescoping constructors."
+  - stem: "Which object is generally a reasonable candidate for a shared Singleton in a parallel test framework?"
+    options:
+      - "The WebDriver instance used by tests"
+      - "Immutable config loaded at startup"
+      - "Per-test data created during a test"
+      - "The current test's soft-assert collector"
+    answer: 1
+    explanation: "Read-only, immutable state is safe to share across threads; anything per-test or mutable must not be a Singleton."

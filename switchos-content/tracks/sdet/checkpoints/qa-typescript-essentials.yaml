@@ -1,0 +1,42 @@
+topic: qa-typescript-essentials
+questions:
+  - stem: "What happens when you compile this TypeScript?\nconst x: number = \"5\";"
+    options:
+      - "It compiles and x becomes the number 5"
+      - "It compiles but throws at runtime"
+      - "The compiler reports a type error"
+      - "x is silently typed as any"
+    answer: 2
+    explanation: "TypeScript checks types at compile time and rejects assigning a string to a variable declared as number."
+  - stem: "A Playwright test calls page.click('#save') without await, then asserts the success message. What is the most likely result?"
+    options:
+      - "Flaky behaviour, as later steps can run before the click finishes"
+      - "No issue, as TypeScript awaits every Promise automatically"
+      - "The click is skipped entirely, so the test always fails"
+      - "Playwright quietly converts the call into a synchronous click"
+    answer: 0
+    explanation: "Without await, the Promise is left floating; later steps race against it, causing flaky failures or errors after the test ends."
+  - stem: "What order is logged?\nconsole.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nPromise.resolve().then(() => console.log(\"C\"));\nconsole.log(\"D\");"
+    options:
+      - "A B C D"
+      - "A C D B"
+      - "A D B C"
+      - "A D C B"
+    answer: 3
+    explanation: "Synchronous logs run first (A, D); Promise callbacks are microtasks that run before timer callbacks (macrotasks), so C precedes B."
+  - stem: "Given async function f() { return 5; }, what does calling f() return?"
+    options:
+      - "The number 5"
+      - "A Promise that resolves to 5"
+      - "undefined until the event loop runs"
+      - "A function that returns 5"
+    answer: 1
+    explanation: "An async function always returns a Promise; the returned value becomes the resolved value."
+  - stem: "An API test casts a JSON response to a User interface with a required email field. The server omits email. What happens at runtime?"
+    options:
+      - "TypeScript throws a type error as soon as the response arrives"
+      - "The cast fills in email with an empty string by default"
+      - "Nothing checks it; email is undefined without runtime validation"
+      - "The HTTP client retries the request until email is present"
+    answer: 2
+    explanation: "TypeScript types are erased after compilation, so a cast is only a compile-time promise; runtime schema validation is needed to catch it."

@@ -1,0 +1,42 @@
+topic: fr-resume-linkedin-naukri
+questions:
+  - stem: "Which resume bullet is strongest for a fresher?"
+    options:
+      - "Worked on a backend project using many different modern technologies"
+      - "Cut report load time from 8 s to 1.5 s by adding Redis caching to a Node.js API"
+      - "Responsible for handling the APIs and the database for a team project"
+      - "Hardworking team player with good knowledge of backend development"
+    answer: 1
+    explanation: "It names the tech, the action and a measurable result; the others are vague or just claims."
+  - stem: "Why should key details not be put inside images, text boxes or page headers in a resume?"
+    options:
+      - "Many ATS parsers cannot reliably extract text from them"
+      - "Recruiters are not allowed to open resumes with images"
+      - "Such files are always rejected for being too large"
+      - "Headers are kept only for the candidate's photograph"
+    answer: 0
+    explanation: "If the ATS cannot parse a field, your skills or contact details may be missing from the searchable profile."
+  - stem: "You have no internship. What should take the most prominent space on your one-page resume?"
+    options:
+      - "A long career objective paragraph at the very top"
+      - "A complete list of every school-level achievement"
+      - "Hobbies and personal details such as date of birth"
+      - "Projects with links, tech stack and a measurable outcome"
+    answer: 3
+    explanation: "For freshers, projects are the main evidence of skill; links let interviewers check the work."
+  - stem: "Which action most improves how often recruiters find your Naukri profile?"
+    options:
+      - "Upload a resume as a scanned image so its formatting stays exact"
+      - "Leave the key skills section empty so recruiters read the resume"
+      - "Use role-relevant key skills and a clear headline, and update it often"
+      - "Add every technology you have heard of to the key skills section"
+    answer: 2
+    explanation: "Recruiters search by keywords and recent activity; accurate, relevant skills and regular updates raise visibility without misrepresenting you."
+  - stem: "A JD asks for Java, Spring Boot and SQL. You used all three in a project, but your resume only says \"backend technologies\". What is the best fix?"
+    options:
+      - "Paste the full JD into the resume in white text to beat the ATS"
+      - "Name Java, Spring Boot and SQL in your skills and project bullets"
+      - "Add a star rating chart showing your level in each technology"
+      - "Replace the project with a certificate course on these skills"
+    answer: 1
+    explanation: "Naming the exact technologies you truly used matches ATS keywords honestly; hidden keyword stuffing is deceptive and often detected."

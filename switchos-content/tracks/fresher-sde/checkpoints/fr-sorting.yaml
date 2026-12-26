@@ -1,0 +1,42 @@
+topic: fr-sorting
+questions:
+  - stem: "What is the time complexity of insertion sort on an array that is already sorted?"
+    options:
+      - "O(n^2)"
+      - "O(n log n)"
+      - "O(n)"
+      - "O(log n)"
+    answer: 2
+    explanation: "Each new element is compared once with the element before it and stays where it is, so the sort makes only n - 1 comparisons."
+  - stem: "Which of these sorting algorithms is stable in its standard form?"
+    options:
+      - "Selection sort (swap-based)"
+      - "Quick sort (Lomuto partition)"
+      - "Heap sort"
+      - "Merge sort"
+    answer: 3
+    explanation: "Merge sort keeps equal elements in their original order as long as the merge takes from the left half on ties. The other three can swap equal elements past each other."
+  - stem: "What does the array [5, 1, 4, 2, 8] look like after the first pass of bubble sort (ascending)?"
+    options:
+      - "[1, 4, 2, 5, 8]"
+      - "[1, 2, 4, 5, 8]"
+      - "[1, 5, 4, 2, 8]"
+      - "[1, 4, 5, 2, 8]"
+    answer: 0
+    explanation: "The pass swaps 5 with 1, then with 4, then with 2, and leaves 5 before 8, giving [1, 4, 2, 5, 8]."
+  - stem: "Quick sort always picks the last element as the pivot (Lomuto). What is its running time on an array that is already sorted?"
+    options:
+      - "O(n log n), because each partition is linear"
+      - "O(n^2), because each partition splits off only one element"
+      - "O(n), because the input is already sorted"
+      - "O(n log n), because recursion depth is log n"
+    answer: 1
+    explanation: "The pivot is always the maximum, so each partition leaves n - 1 elements on one side. That gives n + (n-1) + ... = O(n^2)."
+  - stem: "You run a Lomuto partition on [3, 8, 2, 5, 1, 4] with the last element (4) as the pivot. What does the array look like after partitioning?"
+    options:
+      - "[1, 2, 3, 4, 5, 8]"
+      - "[3, 2, 1, 4, 5, 8]"
+      - "[3, 2, 1, 4, 8, 5]"
+      - "[2, 3, 1, 4, 8, 5]"
+    answer: 2
+    explanation: "Elements smaller than 4 (3, 2, 1) are swapped to the front as they are found. Then the pivot is swapped into index 3, which moves 5 to the end: [3, 2, 1, 4, 8, 5]."

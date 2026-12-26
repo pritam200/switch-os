@@ -1,0 +1,42 @@
+topic: ops-k8s-rbac-networkpolicy
+questions:
+  - stem: "A CI service account must manage Deployments in the staging namespace only. What should you create?"
+    options:
+      - "A ClusterRole bound with a ClusterRoleBinding"
+      - "A Role in staging and a RoleBinding in staging"
+      - "A RoleBinding in kube-system pointing at cluster-admin"
+      - "A NetworkPolicy allowing the account to reach the API"
+    answer: 1
+    explanation: "A namespaced Role plus RoleBinding scopes permissions to that namespace; a ClusterRoleBinding would grant them cluster-wide."
+  - stem: "In a namespace with no NetworkPolicies, which pod traffic is allowed, assuming a CNI that enforces policy?"
+    options:
+      - "Only traffic within the same namespace"
+      - "Only traffic to pods that are exposed by a Service"
+      - "None, until a policy explicitly allows it"
+      - "All traffic, both ingress and egress"
+    answer: 3
+    explanation: "Pods are non-isolated by default; they become isolated only once a NetworkPolicy selects them for ingress or egress."
+  - stem: "You apply a policy that selects all pods with policyTypes: [Egress] and no egress rules. Pods start failing to resolve Service names. Why?"
+    options:
+      - "DNS egress to CoreDNS on port 53 is now blocked"
+      - "NetworkPolicies disable kube-proxy for the selected namespace"
+      - "CoreDNS needs a ClusterRole to answer queries from that namespace"
+      - "Egress policies also block traffic between containers in one pod"
+    answer: 0
+    explanation: "A default-deny egress policy blocks DNS lookups too; you must add a rule allowing UDP and TCP 53 to the cluster DNS pods."
+  - stem: "An app never calls the Kubernetes API. What is the best hardening step for its ServiceAccount token?"
+    options:
+      - "Bind the service account to the view ClusterRole instead of edit"
+      - "Rotate the token daily with a CronJob"
+      - "Disable automatic token mounting for the pod or service account"
+      - "Store the token in a ConfigMap rather than a Secret"
+    answer: 2
+    explanation: "If the app does not need the API, not mounting the token removes a credential an attacker could steal from a compromised pod."
+  - stem: "A developer wants an RBAC setup that grants everything in a namespace except deleting Secrets. How does RBAC handle this?"
+    options:
+      - "Add a deny rule for delete on secrets, since denies override allows"
+      - "RBAC has no deny rules, so grant only the verbs and resources you want"
+      - "Bind the edit role, then add a RoleBinding with verbs set to none"
+      - "Use a NetworkPolicy to block delete calls to the API server"
+    answer: 1
+    explanation: "Kubernetes RBAC is purely additive; to exclude an action you must build a role that lists only the permitted verbs and resources."

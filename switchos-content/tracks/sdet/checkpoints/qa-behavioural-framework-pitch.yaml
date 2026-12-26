@@ -1,0 +1,42 @@
+topic: qa-behavioural-framework-pitch
+questions:
+  - stem: "In a STAR answer, which part should usually get the most detail?"
+    options:
+      - "Situation, so the interviewer understands the company"
+      - "Task, to describe the team's goals"
+      - "Result, listing every available metric"
+      - "Action, explaining what you personally did and why"
+    answer: 3
+    explanation: "Interviewers assess you through your actions and reasoning; situation and task are brief context."
+  - stem: "An interviewer asks why you are switching from manual testing to an SDET role. Which framing works best?"
+    options:
+      - "Manual testing is repetitive and the pay growth is slower than in development"
+      - "Automation I have already built, what I learned, and the impact I want"
+      - "My manager suggested I should switch, so I am exploring SDET roles now"
+      - "I want to stop testing altogether and move into a developer role eventually"
+    answer: 1
+    explanation: "A positive story backed by concrete steps already taken shows motivation and readiness instead of escape."
+  - stem: "Asked to 'walk me through your framework', which structure is strongest?"
+    options:
+      - "List every library in pom.xml in alphabetical order, with their versions"
+      - "Explain only the folder structure"
+      - "Goals, architecture, key trade-offs, CI and reporting, then impact"
+      - "Walk through the most complex test case in the suite line by line in detail"
+    answer: 2
+    explanation: "A top-down pitch from purpose to design decisions to measurable impact shows engineering judgement, not just tool lists."
+  - stem: "A developer closes your bug as 'works on my machine'. You believe it affects customers. What is the best next step?"
+    options:
+      - "Share repro steps, logs or a recording and user impact, then discuss"
+      - "Reopen the bug repeatedly until the developer finally agrees to fix it"
+      - "Escalate straight to the director without talking to the developer first"
+      - "Drop it, since the developer knows the code best and has already checked"
+    answer: 0
+    explanation: "Good bug advocacy relies on evidence and impact, presented collaboratively, before any escalation."
+  - stem: "You co-built a framework with three teammates. How should you describe it in an interview?"
+    options:
+      - "Say you built all of it yourself, since interviewers rarely verify claims"
+      - "Talk only about the team, using 'we'"
+      - "Credit the team and be specific about the parts you owned"
+      - "Avoid mentioning it at all"
+    answer: 2
+    explanation: "Being precise about your own contribution is honest and lets you answer probing questions with real depth."

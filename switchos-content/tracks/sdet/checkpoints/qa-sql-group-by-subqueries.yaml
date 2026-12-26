@@ -1,0 +1,42 @@
+topic: qa-sql-group-by-subqueries
+questions:
+  - stem: "A table has 5 rows and the `email` column is NULL in 2 of them. What do `COUNT(*)` and `COUNT(email)` return?"
+    options:
+      - "5 and 5"
+      - "3 and 5"
+      - "5 and 3"
+      - "3 and 3"
+    answer: 2
+    explanation: "COUNT(*) counts rows, while COUNT(column) skips NULL values in that column."
+  - stem: "Which query lists customer ids with more than 5 orders?"
+    options:
+      - "SELECT customer_id FROM orders GROUP BY customer_id HAVING COUNT(*) > 5;"
+      - "SELECT customer_id FROM orders WHERE COUNT(*) > 5 GROUP BY customer_id;"
+      - "SELECT customer_id FROM orders GROUP BY customer_id WHERE COUNT(*) > 5;"
+      - "SELECT customer_id, COUNT(*) > 5 AS many FROM orders GROUP BY customer_id;"
+    answer: 0
+    explanation: "Aggregates cannot appear in WHERE; HAVING filters groups after GROUP BY has computed them."
+  - stem: "Which query returns the second-highest distinct salary?"
+    options:
+      - "SELECT MAX(salary) FROM employees WHERE salary > (SELECT MAX(salary) FROM employees);"
+      - "SELECT salary FROM employees ORDER BY salary DESC LIMIT 2;"
+      - "SELECT MIN(salary) FROM employees GROUP BY salary HAVING COUNT(*) = 2;"
+      - "SELECT MAX(salary) FROM employees WHERE salary < (SELECT MAX(salary) FROM employees);"
+    answer: 3
+    explanation: "The subquery finds the top salary, and the outer MAX picks the largest value below it."
+  - stem: "A bug report says signup allows duplicate emails. Which query shows which emails are duplicated?"
+    options:
+      - "SELECT DISTINCT email FROM users ORDER BY email;"
+      - "SELECT email, COUNT(*) FROM users GROUP BY email HAVING COUNT(*) > 1;"
+      - "SELECT email FROM users WHERE COUNT(email) > 1 GROUP BY email;"
+      - "SELECT email, COUNT(*) FROM users GROUP BY email ORDER BY COUNT(*) DESC LIMIT 1;"
+    answer: 1
+    explanation: "Grouping by email and keeping groups with more than one row lists exactly the duplicated values."
+  - stem: "`SELECT id FROM customers WHERE id NOT IN (SELECT customer_id FROM orders);` returns zero rows, although some customers have no orders. orders.customer_id contains a few NULLs. What is the cause?"
+    options:
+      - "NOT IN cannot be used with a subquery, only with a literal list of values"
+      - "The subquery must use DISTINCT"
+      - "An implicit ORDER BY removes them"
+      - "A NULL in the list makes NOT IN unknown; use NOT EXISTS"
+    answer: 3
+    explanation: "x NOT IN (..., NULL) can never be true, so no rows qualify; NOT EXISTS does not have this trap."

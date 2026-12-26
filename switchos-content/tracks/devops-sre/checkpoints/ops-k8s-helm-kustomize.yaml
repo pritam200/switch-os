@@ -1,0 +1,42 @@
+topic: ops-k8s-helm-kustomize
+questions:
+  - stem: "What is the core difference in approach between Helm and Kustomize?"
+    options:
+      - "Helm only works with CRDs, while Kustomize only handles built-in resources"
+      - "Kustomize requires a server-side component, while Helm runs only on the client"
+      - "Helm renders templates from values, while Kustomize patches plain YAML via overlays"
+      - "They are identical, but Kustomize is the newer name for Helm"
+    answer: 2
+    explanation: "Helm is a templating and packaging tool with release tracking; Kustomize is template-free and layers patches over base YAML."
+  - stem: "After a helm upgrade breaks a release, what does helm rollback do?"
+    options:
+      - "Redeploys the manifests from a previous release revision"
+      - "Reverts the chart repository to an older chart version"
+      - "Restores persistent volume data to its pre-upgrade state"
+      - "Deletes the release and reinstalls the latest chart"
+    answer: 0
+    explanation: "Helm stores each release revision, and rollback reapplies the manifests of the chosen earlier revision; it does not touch data in volumes."
+  - stem: "A chart's values.yaml sets replicas: 2. You install with a values file prod.yaml containing replicas: 5, and also set replicas=3 on the command line. What is deployed?"
+    options:
+      - "2 replicas"
+      - "5 replicas"
+      - "The install fails due to conflicting values"
+      - "3 replicas"
+    answer: 3
+    explanation: "Helm merges values with the chart defaults lowest, then values files, then command-line set values highest."
+  - stem: "You need dev, staging and prod variants that differ only in replicas, image tag and one ConfigMap. Which Kustomize layout fits?"
+    options:
+      - "Three full copies of every manifest, one folder per environment"
+      - "One shared base plus a small overlay per environment patching the differences"
+      - "One overlay that uses if statements to branch on the environment name"
+      - "A base per environment and a single overlay shared by all of them"
+    answer: 1
+    explanation: "The base holds common manifests and each overlay patches only what differs, avoiding duplication; Kustomize has no conditionals."
+  - stem: "Why do teams use Kustomize's configMapGenerator instead of a static ConfigMap manifest?"
+    options:
+      - "It encrypts ConfigMap values before they reach etcd"
+      - "It lets a single ConfigMap grow beyond the usual 1 MiB size limit"
+      - "It keeps the ConfigMap synced from a remote Git repository at runtime"
+      - "Its content-hash name suffix makes Deployments roll when config changes"
+    answer: 3
+    explanation: "The generator appends a hash of the contents to the name and rewrites references, so a config change alters the pod template and triggers a rollout."

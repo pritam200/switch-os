@@ -1,0 +1,42 @@
+topic: fe-net-rest-graphql-realtime
+questions:
+  - stem: "A dashboard needs a one-way stream of price updates from server to browser, over plain HTTP, with built-in automatic reconnection. What fits best?"
+    options:
+      - "Server-Sent Events via EventSource"
+      - "A WebSocket with a custom protocol"
+      - "Short polling the API every second"
+      - "A GraphQL mutation per price update"
+    answer: 0
+    explanation: "SSE is a simple server-to-client stream over HTTP and EventSource reconnects automatically; WebSockets work but add bidirectional complexity you do not need."
+  - stem: "A mobile screen needs 3 fields from an endpoint that returns 40, plus data from 3 other endpoints. Which approach most directly fixes the over-fetching and extra round trips?"
+    options:
+      - "Server-Sent Events streaming each of the four endpoints"
+      - "WebSockets carrying every request over one connection"
+      - "HTTP/1.1 pipelining so the four requests go out together"
+      - "One GraphQL query that selects only the needed fields"
+    answer: 3
+    explanation: "GraphQL lets the client declare the exact shape it needs across related resources in a single request; the other options still return all 40 fields."
+  - stem: "Why is HTTP or CDN caching harder for GraphQL than for REST, out of the box?"
+    options:
+      - "GraphQL responses cannot be encoded as JSON, so caches reject them"
+      - "Queries usually POST to one URL, so URL-keyed caches cannot help"
+      - "The GraphQL specification forbids caching any query response"
+      - "GraphQL responses are always larger than equivalent REST ones"
+    answer: 1
+    explanation: "HTTP caches key on method and URL; a single POST endpoint gives them nothing to key on, so teams use persisted queries over GET or normalised client caches."
+  - stem: "Which description matches long polling?"
+    options:
+      - "The client sends a request every N seconds and the server replies at once"
+      - "The server pushes frames over a persistent, bidirectional connection"
+      - "The server holds each request until data or a timeout, then the client re-asks"
+      - "The browser opens an EventSource and the server streams text/event-stream"
+    answer: 2
+    explanation: "Long polling keeps each request pending until there is data, lowering latency compared with short polling while still using plain request and response."
+  - stem: "A WebSocket chat loses messages whenever mobile users briefly lose connectivity. What is the best client-side fix?"
+    options:
+      - "Raise the ping interval to five minutes so drops are noticed less"
+      - "Switch to Server-Sent Events, because those connections cannot drop"
+      - "Reload the entire page whenever the socket fires its close event"
+      - "Reconnect with backoff, then resync from the last acknowledged ID"
+    answer: 3
+    explanation: "Reconnecting alone does not recover what was missed offline; fetching everything after the last seen sequence or ID does, and backoff with jitter avoids reconnection storms."

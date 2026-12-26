@@ -1,0 +1,42 @@
+topic: ops-k8s-storage-statefulsets
+questions:
+  - stem: "What is the relationship between a PersistentVolumeClaim and a PersistentVolume?"
+    options:
+      - "A PV is a request made by a pod; a PVC is the disk that satisfies it"
+      - "They are aliases, and Kubernetes accepts either name"
+      - "A PVC is a snapshot of a PV taken when the pod starts"
+      - "A PVC requests storage; a PV is the actual volume bound to satisfy it"
+    answer: 3
+    explanation: "Users or workloads create PVCs describing size and access mode; Kubernetes binds each one to a PV representing real storage."
+  - stem: "A PVC names a StorageClass backed by a CSI driver, and no matching PV exists yet. What happens?"
+    options:
+      - "The PVC stays Pending until an admin creates a PV by hand"
+      - "The pod silently falls back to the node's local disk"
+      - "The provisioner creates a new volume and PV automatically"
+      - "The PVC binds to any free PV regardless of its size"
+    answer: 2
+    explanation: "Dynamic provisioning uses the StorageClass's provisioner to create a backing volume and PV on demand."
+  - stem: "Why run a 3-node database cluster as a StatefulSet rather than as a Deployment?"
+    options:
+      - "StatefulSets restart pods faster after a node failure"
+      - "Each pod gets a stable name, DNS identity and its own persistent volume"
+      - "StatefulSets share one volume among all replicas for consistency"
+      - "Deployments cannot mount PersistentVolumeClaims at all"
+    answer: 1
+    explanation: "StatefulSets give pods ordinal names like db-0, stable DNS through a headless Service, and per-pod PVCs from volumeClaimTemplates."
+  - stem: "You scale a StatefulSet from 3 to 2 replicas with default settings. What happens to the PVC used by the removed pod?"
+    options:
+      - "It is retained, so the data is reattached if you scale back up"
+      - "It is deleted together with the pod"
+      - "It is reassigned to pod 0 and mounted there as extra storage"
+      - "It is converted to a volume snapshot and the PVC is then deleted"
+    answer: 0
+    explanation: "By default StatefulSet PVCs are retained on scale-down and deletion, protecting data; this can be changed with the PVC retention policy."
+  - stem: "After a node failure, a StatefulSet pod backed by an EBS volume stays Pending with a volume node affinity conflict. The remaining nodes are in other AZs. Why?"
+    options:
+      - "The block volume is zonal and can attach only to a node in its own zone"
+      - "The PVC must be deleted before any pod can mount it again"
+      - "StatefulSet pods can only ever run on the node they first started on"
+      - "The StorageClass reclaim policy blocks reattachment after a failure"
+    answer: 0
+    explanation: "EBS and similar block volumes live in one AZ, so the pod can only run on a node in that zone; keep capacity in every zone used by stateful workloads."

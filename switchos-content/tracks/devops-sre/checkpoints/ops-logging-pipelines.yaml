@@ -1,0 +1,42 @@
+topic: ops-logging-pipelines
+questions:
+  - stem: "How does Loki's storage approach differ from Elasticsearch's?"
+    options:
+      - "Loki fully indexes every word of every log line"
+      - "Loki indexes only labels and stores log content compressed in chunks"
+      - "Loki stores logs only in memory, with no persistence to object storage"
+      - "Loki requires logs to be converted to metrics first"
+    answer: 1
+    explanation: "Loki keeps a small label index and brute-force scans chunks at query time, which makes it cheaper to run than full-text indexing."
+  - stem: "In Kubernetes, where should an app write its logs so a node-level agent can collect them?"
+    options:
+      - "To a file inside the container's writable layer"
+      - "Directly to the Elasticsearch HTTP API"
+      - "To the node's syslog over TCP"
+      - "To stdout and stderr"
+    answer: 3
+    explanation: "The container runtime writes stdout and stderr to files on the node, where agents like Fluent Bit or Grafana Alloy pick them up."
+  - stem: "A team adds request_id as a Loki label. Ingestion and query performance collapse. Why?"
+    options:
+      - "Each unique label value creates a new stream, exploding the index"
+      - "Loki cannot store label values longer than 8 characters"
+      - "Label values are encrypted, so every query must decrypt them first"
+      - "Collectors drop any logs with more than three labels"
+    answer: 0
+    explanation: "Loki labels define streams, so high-cardinality values create millions of tiny streams; keep such fields in the log line and filter at query time."
+  - stem: "Why prefer JSON structured logs over free-text log lines?"
+    options:
+      - "JSON logs are always smaller on disk than equivalent free-text lines"
+      - "Free-text logs cannot be shipped by Fluent Bit"
+      - "Fields can be parsed and filtered reliably without fragile regexes"
+      - "Structured logs remove the need for retention policies"
+    answer: 2
+    explanation: "Structured fields such as level, trace_id and user can be queried directly, and they survive message format changes that would break regexes."
+  - stem: "The Elasticsearch cluster slows down and log shippers on the nodes start dropping logs. What is the best design improvement?"
+    options:
+      - "Increase app log verbosity so proportionally fewer lines are lost"
+      - "Add a durable buffer, such as Kafka or disk queues, before storage"
+      - "Have each application write directly to Elasticsearch instead"
+      - "Disable log rotation on nodes so files are never lost"
+    answer: 1
+    explanation: "A durable buffer absorbs backpressure and bursts, so storage slowdowns delay logs instead of losing them."

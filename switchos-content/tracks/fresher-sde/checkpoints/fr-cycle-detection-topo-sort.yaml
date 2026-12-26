@@ -1,0 +1,42 @@
+topic: fr-cycle-detection-topo-sort
+questions:
+  - stem: "When does a directed graph have a topological ordering?"
+    options:
+      - "Exactly when it is connected"
+      - "Exactly when it is a tree"
+      - "Exactly when it has no directed cycle"
+      - "Exactly when every node has in-degree at most 1"
+    answer: 2
+    explanation: "A topological order exists exactly when the graph is a DAG. A cycle would need some node to come before itself."
+  - stem: "How does Kahn's algorithm begin?"
+    options:
+      - "Enqueue every node with in-degree 0"
+      - "Run DFS from the node with the most edges"
+      - "Enqueue every node with out-degree 0"
+      - "Sort the nodes by label and output them"
+    answer: 0
+    explanation: "Nodes with in-degree 0 have no prerequisites, so they can come first. Removing them lowers their neighbours' in-degrees."
+  - stem: "You run Kahn's algorithm on edges 5->2, 5->0, 4->0, 4->1, 2->3, 3->1 (nodes 0 to 5). The initial queue is filled in increasing node order, and each node's neighbours are processed in the order the edges are listed. What order is produced?"
+    options:
+      - "4 5 0 2 3 1"
+      - "4 5 2 0 3 1"
+      - "5 4 2 3 1 0"
+      - "5 2 3 4 0 1"
+    answer: 1
+    explanation: "The queue starts as [4, 5]. Popping 4 lowers 0 and 1 to in-degree 1. Popping 5 frees 2 and then 0. Popping 2 frees 3. Then 0 is popped, 3 frees 1, and 1 is popped last."
+  - stem: "Why is a single visited[] array not enough to detect cycles in a directed graph with DFS?"
+    options:
+      - "Directed graphs cannot be traversed with DFS"
+      - "visited[] does not record edge weights"
+      - "A directed graph can have parallel edges"
+      - "Reaching an already-visited node may just be a cross edge, so you must track nodes on the current recursion stack"
+    answer: 3
+    explanation: "With edges 0->1, 0->2 and 1->2, node 2 is seen twice but there is no cycle. Only an edge back to a node still on the stack (gray) proves a cycle."
+  - stem: "On a directed graph with 5 nodes, Kahn's algorithm outputs only 3 nodes before the queue runs empty. What can you conclude?"
+    options:
+      - "The graph is disconnected"
+      - "The graph has exactly 2 source nodes"
+      - "The graph contains a directed cycle"
+      - "Those 3 nodes plus the other 2 in any order form a valid topological order"
+    answer: 2
+    explanation: "Nodes on a cycle, or reachable only through one, never reach in-degree 0. Processing fewer than V nodes means there is a cycle."

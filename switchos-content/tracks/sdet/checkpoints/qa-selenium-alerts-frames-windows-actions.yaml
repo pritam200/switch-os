@@ -1,0 +1,42 @@
+topic: qa-selenium-alerts-frames-windows-actions
+questions:
+  - stem: "An element is visible on screen, but findElement throws NoSuchElementException. Inspecting the DOM shows it is inside an iframe. What do you do?"
+    options:
+      - "Switch to the frame before locating the element"
+      - "Use a longer implicit wait"
+      - "Use an absolute XPath from the top document"
+      - "Refresh the page and retry"
+    answer: 0
+    explanation: "The driver searches only the current browsing context; you must switch into the iframe to find its elements."
+  - stem: "After driver.switchTo().frame(\"payment\"), where do later findElement calls search?"
+    options:
+      - "The whole page, including every nested frame"
+      - "The top-level document only, ignoring frames"
+      - "Inside the payment frame until you switch back"
+      - "Whichever window or tab was opened most recently"
+    answer: 2
+    explanation: "The context stays inside the frame until you call defaultContent() or parentFrame()."
+  - stem: "Clicking a Help link opens a new tab, but your next findElement still searches the original page. How should you continue?"
+    options:
+      - "Call driver.navigate().refresh() on the original page"
+      - "Add a wait, since Selenium switches to new tabs itself"
+      - "Use the Actions class to click into the new tab's body"
+      - "Switch to the window handle that is not the original"
+    answer: 3
+    explanation: "The driver stays on its current window; you switch explicitly using the new tab's handle."
+  - stem: "You build new Actions(driver).moveToElement(menu).click(item) to use a hover menu, but nothing happens in the browser. What is missing?"
+    options:
+      - "A call to build() before moveToElement"
+      - "A call to perform() at the end"
+      - "A switch to the default content"
+      - "An implicit wait on the Actions object"
+    answer: 1
+    explanation: "Actions only queues steps until perform() sends them to the browser."
+  - stem: "A teammate replaces a failing click with a JavaScript executor click, and the test now passes. Why is this risky?"
+    options:
+      - "It can click things a real user could not, hiding bugs"
+      - "JavaScript clicks are much slower than native clicks"
+      - "The JavaScript executor does not work in Chrome at all"
+      - "It leaves the driver focused on a different frame afterward"
+    answer: 0
+    explanation: "A JS click bypasses visibility and overlay checks, so a covered or hidden button would be clicked in the test but not by a user."

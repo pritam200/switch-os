@@ -1,0 +1,42 @@
+topic: ops-filesystems-disks-lvm
+questions:
+  - stem: "What does an inode store on a typical Linux filesystem such as ext4?"
+    options:
+      - "The file name and its full path"
+      - "Metadata such as owner, mode, timestamps and block locations"
+      - "Only the file's contents, compressed"
+      - "The list of processes that currently have the file open for writing"
+    answer: 1
+    explanation: "Names live in directory entries that point to inodes; the inode holds metadata and block pointers."
+  - stem: "You mounted a new data disk by hand and it is gone after a reboot. What is the right fix?"
+    options:
+      - "Add it to /etc/fstab, ideally by filesystem UUID"
+      - "Run mount again inside /etc/profile for every login"
+      - "Format the disk again with a journaling filesystem"
+      - "Add the mount command to root's crontab every minute"
+    answer: 0
+    explanation: "/etc/fstab defines mounts at boot; UUIDs avoid problems when device names change."
+  - stem: "Writes fail with no space left on device, but df -h shows 40% free. What should you check?"
+    options:
+      - "Whether the disk was remounted read-only after an error"
+      - "Whether swap is full"
+      - "Whether the CPU is overloaded"
+      - "Inode usage, since many tiny files can exhaust inodes"
+    answer: 3
+    explanation: "Each file needs an inode; df -i reveals inode exhaustion even when blocks are free."
+  - stem: "You deleted a 30 GB log file, yet df still shows the filesystem 100% full and du totals far less. Why?"
+    options:
+      - "The filesystem needs an fsck before space is reclaimed"
+      - "du does not count files in /var"
+      - "A running process still holds the deleted file open"
+      - "Deleted files stay in a trash folder for 24 hours"
+    answer: 2
+    explanation: "Space is freed only when the last open handle closes; find it with lsof and restart the process or truncate the file."
+  - stem: "You ran lvextend to add 20 GB to the logical volume backing /var, but df still shows the old size. Why?"
+    options:
+      - "LVM changes only become visible after a reboot"
+      - "The filesystem itself has not been grown yet"
+      - "The volume group must be recreated first"
+      - "df caches sizes until the next day"
+    answer: 1
+    explanation: "Extending the LV only enlarges the block device; grow the filesystem with resize2fs or xfs_growfs, or use lvextend's resize option."

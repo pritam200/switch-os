@@ -1,0 +1,42 @@
+topic: ops-shell-files-pipes-text-tools
+questions:
+  - stem: "You run: echo hi > f.txt ; echo hi > f.txt ; echo yo >> f.txt. What does f.txt contain?"
+    options:
+      - "hi, hi, yo on three lines"
+      - "hi then yo on two lines"
+      - "only yo"
+      - "hi, hi on two lines"
+    answer: 1
+    explanation: "> truncates the file each time, so after two runs it holds one hi; >> then appends yo."
+  - stem: "What does this pipeline print? cat access.log | grep \" 500 \" | wc -l"
+    options:
+      - "The number of lines containing \" 500 \""
+      - "The lines that contain \" 500 \""
+      - "The total number of lines in access.log"
+      - "The number of characters in matching lines"
+    answer: 0
+    explanation: "grep filters matching lines and wc -l counts them."
+  - stem: "Where does stderr go with: cmd 2>&1 > out.txt"
+    options:
+      - "Both stdout and stderr go to out.txt"
+      - "stderr goes to out.txt and stdout to the terminal"
+      - "Both are discarded"
+      - "stdout to out.txt, stderr still to the terminal"
+    answer: 3
+    explanation: "Redirections apply left to right: 2>&1 copies stderr to the current stdout (the terminal) before stdout is moved to the file."
+  - stem: "What does this produce? awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -5  (field 1 is the client IP)"
+    options:
+      - "The first five lines of the log, sorted by IP"
+      - "Five random IPs with their line numbers"
+      - "The top five client IPs by request count"
+      - "Every unique IP, but only the first five characters"
+    answer: 2
+    explanation: "awk extracts IPs, sort groups them so uniq -c can count, sort -rn orders by count descending, and head keeps five."
+  - stem: "A line in config.txt reads: foo foo. After sed -i 's/foo/bar/' config.txt, what is the line?"
+    options:
+      - "bar foo"
+      - "bar bar"
+      - "foo bar"
+      - "foo foo, since -i only previews"
+    answer: 0
+    explanation: "Without the g flag, s replaces only the first match on each line; -i edits the file in place."

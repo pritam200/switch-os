@@ -1,0 +1,42 @@
+topic: ops-systemd-journalctl-boot
+questions:
+  - stem: "You edited /etc/systemd/system/app.service. What must happen before a restart uses the new unit file?"
+    options:
+      - "Reboot the machine"
+      - "Run systemctl enable app again"
+      - "Delete the journal for that unit"
+      - "Run systemctl daemon-reload"
+    answer: 3
+    explanation: "systemd caches unit definitions; daemon-reload makes it re-read changed unit files."
+  - stem: "You run systemctl enable app and nothing else. What is the state of the service?"
+    options:
+      - "It will start at next boot but is not running now"
+      - "It is running now and will start at every boot"
+      - "It is running now but will not start automatically at boot"
+      - "It is masked and cannot be started"
+    answer: 0
+    explanation: "enable only creates the boot-time symlinks; start (or enable --now) is needed to run it immediately."
+  - stem: "A unit with Restart=on-failure keeps crashing, then systemd stops restarting it and reports the start request repeated too quickly. What is happening?"
+    options:
+      - "systemd ran out of memory and disabled the unit"
+      - "The unit file has a syntax error that only appears on restart"
+      - "The start rate limit was hit; fix the crash, then reset it"
+      - "Restart=on-failure only allows a single retry"
+    answer: 2
+    explanation: "StartLimitBurst within StartLimitIntervalSec caps restarts; after fixing the root cause, systemctl reset-failed lets it start again."
+  - stem: "After a reboot, journalctl shows no entries for the previous boot. What is the most likely cause?"
+    options:
+      - "The journal is persistent, but it rotates on every boot"
+      - "Journal storage is volatile in /run, so logs vanish at reboot"
+      - "journald cannot record any logs before networking has started"
+      - "Only root can ever see entries from previous boots"
+    answer: 1
+    explanation: "With volatile storage the journal lives in RAM; create /var/log/journal or set Storage=persistent to keep history."
+  - stem: "app.service has After=postgresql.service but no Wants= or Requires=. You start only app. What happens?"
+    options:
+      - "systemd starts PostgreSQL first because of After, then starts app"
+      - "app refuses to start until PostgreSQL is started by hand"
+      - "systemd starts both units at the same time, in parallel, with no order"
+      - "app starts alone; After orders units but does not pull them in"
+    answer: 3
+    explanation: "After= controls ordering only when both units are in the same transaction; pulling in a dependency needs Wants= or Requires=."

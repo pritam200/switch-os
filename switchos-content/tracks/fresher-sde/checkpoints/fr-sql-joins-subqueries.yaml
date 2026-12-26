@@ -1,0 +1,42 @@
+topic: fr-sql-joins-subqueries
+questions:
+  - stem: "Table A has 3 rows and table B has 4 rows. How many rows does A CROSS JOIN B return?"
+    options:
+      - "7"
+      - "12"
+      - "4"
+      - "3"
+    answer: 1
+    explanation: "A cross join pairs every row of A with every row of B: 3 x 4 = 12."
+  - stem: "customers has 4 rows. orders has 3 rows: customer 1 has 2 orders and customer 2 has 1. How many rows does customers LEFT JOIN orders ON customers.id = orders.customer_id return?"
+    options:
+      - "5"
+      - "4"
+      - "3"
+      - "7"
+    answer: 0
+    explanation: "Customer 1 produces 2 rows, customer 2 produces 1, and customers 3 and 4 produce 1 row each with NULLs: 2 + 1 + 1 + 1 = 5."
+  - stem: "Which query lists customers who have NO orders?"
+    options:
+      - "INNER JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL"
+      - "LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL"
+      - "LEFT JOIN orders o ON o.customer_id = c.id AND o.id IS NULL"
+      - "LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id = NULL"
+    answer: 1
+    explanation: "A left join keeps unmatched customers with NULL order columns, and WHERE o.id IS NULL keeps only those. Putting the test in ON keeps every customer, and = NULL is never true."
+  - stem: "emp(name, dept, salary): (A,d1,100), (B,d1,200), (C,d2,300), (D,d2,300), (E,d2,600). What does this return?\nSELECT name FROM emp e\nWHERE salary > (SELECT AVG(salary) FROM emp e2 WHERE e2.dept = e.dept);"
+    options:
+      - "E"
+      - "B, C, D, E"
+      - "B, E"
+      - "C, D, E"
+    answer: 2
+    explanation: "The d1 average is 150, so B qualifies; the d2 average is 400, so only E qualifies. The correlated subquery runs once for each outer row's department."
+  - stem: "A has ids 1, 2, 3. B.a_id contains 1 and NULL. What does this return?\nSELECT id FROM A WHERE id NOT IN (SELECT a_id FROM B);"
+    options:
+      - "2 and 3"
+      - "Only 1"
+      - "An error"
+      - "No rows"
+    answer: 3
+    explanation: "id NOT IN (1, NULL) means id <> 1 AND id <> NULL; the second part is UNKNOWN, so no row qualifies. NOT EXISTS avoids this trap."

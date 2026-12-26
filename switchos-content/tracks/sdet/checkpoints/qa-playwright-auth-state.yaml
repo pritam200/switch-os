@@ -1,0 +1,42 @@
+topic: qa-playwright-auth-state
+questions:
+  - stem: "What does saving `storageState` after logging in capture so later tests can skip the login UI?"
+    options:
+      - "The full page DOM and screenshots of the logged-in session"
+      - "Only the username and password typed during login"
+      - "Browser cookies and local storage for the visited origins"
+      - "A HAR file of the login network requests"
+    answer: 2
+    explanation: "storageState serialises cookies and local storage, which is what most apps use to keep a session alive."
+  - stem: "What is the recommended way in modern Playwright Test to log in once and reuse the session for all tests?"
+    options:
+      - "A setup project saves storageState; dependent projects load that file"
+      - "Log in through the UI in a beforeEach hook in every spec"
+      - "Hardcoding a session cookie value copied from the browser directly in the config file"
+      - "Running all tests in a single worker so that the login session persists in memory"
+    answer: 0
+    explanation: "A setup project with project dependencies runs the login once, appears in reports and traces, and feeds the saved state to dependent projects."
+  - stem: "Some specs must run as an admin and others as a normal user. What is the cleanest way to handle this with storage state?"
+    options:
+      - "Log in as admin in setup and switch roles by editing cookies inside each individual test"
+      - "Use one shared state file and log out and back in whenever a different role is needed"
+      - "Disable storageState entirely and log in through the UI for every role-based test"
+      - "Save one state file per role and select it with test.use per file or describe block"
+    answer: 3
+    explanation: "Separate state files per role, chosen with test.use, keep tests fast and make the role explicit without manual logins."
+  - stem: "Your setup writes `playwright/.auth/user.json`. A teammate proposes committing it so CI is faster. What is the main problem?"
+    options:
+      - "Playwright cannot read state files that come from a git checkout, only generated ones"
+      - "It holds live session tokens: a credential leak that also goes stale"
+      - "The JSON format differs between operating systems, so Windows agents cannot load it"
+      - "Committed state files disable parallel execution"
+    answer: 1
+    explanation: "State files contain real session secrets and expire; they should be generated at runtime and git-ignored."
+  - stem: "All workers reuse one logged-in account. Tests that change that account's preferences start failing intermittently in parallel. What is the best fix?"
+    options:
+      - "Increase retries to 3 to absorb the interference"
+      - "Re-save storageState before every single test so each one starts from fresh cookies"
+      - "Set fullyParallel to true so tests overlap less"
+      - "A worker-scoped fixture that logs in a separate account per worker"
+    answer: 3
+    explanation: "Tests that mutate server-side account state need isolated accounts; one account per worker removes the shared-state collision."

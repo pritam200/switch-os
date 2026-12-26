@@ -1,0 +1,42 @@
+topic: fe-js-debounce-throttle
+questions:
+  - stem: "A search box calls an API on every keystroke. You want one call only after the user pauses typing for 300ms. Which technique?"
+    options:
+      - "Throttle"
+      - "setInterval polling"
+      - "Debounce"
+      - "Promise.race"
+    answer: 2
+    explanation: "Debounce delays the call until events stop for the given period; each new keystroke resets the timer."
+  - stem: "A scroll handler updates a progress bar. You want updates at most every 100ms while scrolling continues. Which technique?"
+    options:
+      - "Throttle"
+      - "Debounce"
+      - "A microtask"
+      - "Memoize"
+    answer: 0
+    explanation: "Throttle guarantees regular execution at a capped rate during a continuous stream; debounce would wait until scrolling stops."
+  - stem: "What is wrong with this debounce?\nfunction debounce(fn, ms) {\n  return (...args) => {\n    let t;\n    clearTimeout(t);\n    t = setTimeout(() => fn(...args), ms);\n  };\n}"
+    options:
+      - "Nothing; it debounces correctly as written"
+      - "It fires fn only once and then never again"
+      - "It throws, because t is undefined on the first call"
+      - "It never debounces, since t is local to each call"
+    answer: 3
+    explanation: "The timer id must live in the outer closure shared across calls; declaring it inside means clearTimeout always receives undefined."
+  - stem: "Inside a React component body you write const onSearch = debounce(search, 300) and use it in onChange. Debouncing does not work. Best fix?"
+    options:
+      - "Keep it stable across renders with useMemo or useRef"
+      - "Increase the delay to 1000ms so calls can merge"
+      - "Call debounce(search, 300) inside onChange instead"
+      - "Move the debounce call into a useEffect with no dependency array"
+    answer: 0
+    explanation: "Each render creates a brand new debounced function with its own timer, so nothing is ever cancelled; it must persist across renders."
+  - stem: "Debounce with leading: true, trailing: false and wait 300ms. Calls happen at 0, 100, 200 and 600ms. When does fn run?"
+    options:
+      - "Only at 0"
+      - "At 0 and 600"
+      - "At 500 and 900"
+      - "At 0, 100, 200 and 600"
+    answer: 1
+    explanation: "Leading mode fires on the first call of a burst. Calls at 100 and 200 keep the burst alive; the call at 600 comes 400ms after the last, so a new burst starts."

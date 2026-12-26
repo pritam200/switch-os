@@ -1,0 +1,42 @@
+topic: qa-ci-pipelines-for-tests
+questions:
+  - stem: "In GitHub Actions, the step that uploads the HTML test report is skipped whenever tests fail. What fixes it?"
+    options:
+      - "Add `if: always()` to the upload step"
+      - "Move upload before tests"
+      - "Set continue-on-error on the checkout step instead"
+      - "Upload the report only when running on the main branch"
+    answer: 0
+    explanation: "Steps are skipped after a failure by default; an always() condition makes the report upload run anyway."
+  - stem: "Why do teams publish JUnit-format XML results in Jenkins or GitHub Actions?"
+    options:
+      - "It makes the tests run faster on the CI agents"
+      - "The test sources will not compile without the XML file"
+      - "CI can show per-test results, failures and trends"
+      - "It encrypts the test results before they are archived"
+    answer: 2
+    explanation: "JUnit XML is the common format CI tools parse to display test-level results and history."
+  - stem: "Every pipeline run spends 4 minutes downloading Maven dependencies. What is the standard improvement?"
+    options:
+      - "Run the tests less often, for example only once a week"
+      - "Cache the Maven repository, keyed on the pom hash"
+      - "Commit the whole .m2 folder into the repository"
+      - "Move every job to a bigger and more expensive runner"
+    answer: 1
+    explanation: "Dependency caching keyed on the build file reuses downloads until dependencies actually change."
+  - stem: "A full regression suite takes 90 minutes. What is the most sensible pipeline design?"
+    options:
+      - "Run the full suite on every commit and block merges until it finishes"
+      - "Run nothing in CI and rely on manual regression just before each release"
+      - "Run only unit tests in CI"
+      - "Smoke tests on each PR; the full suite nightly or pre-release"
+    answer: 3
+    explanation: "Tiered pipelines give fast feedback on pull requests while still running full coverage regularly."
+  - stem: "API tests that need a staging token pass on internal branches but fail on pull requests from external forks in GitHub Actions. Why?"
+    options:
+      - "Secrets are withheld from fork pull request workflows by default"
+      - "Forks build with a different Java version from the upstream repository"
+      - "GitHub Actions blocks all outbound HTTP calls from workflows run on forks"
+      - "Fork PRs always run on Windows"
+    answer: 0
+    explanation: "To protect secrets, GitHub withholds them from pull_request workflows started from forks, so the token is empty."

@@ -1,0 +1,42 @@
+topic: qa-docker-parallel-sharding
+questions:
+  - stem: "What is the main benefit of running the test suite inside a Docker container in CI?"
+    options:
+      - "Tests no longer need assertions because the container verifies the build"
+      - "Tests always run faster than they would on a bare machine"
+      - "It removes the need for a CI server to schedule the test runs"
+      - "A reproducible environment: same OS, browsers and dependencies"
+    answer: 3
+    explanation: "Containers pin the runtime environment so the suite behaves the same on laptops and CI agents."
+  - stem: "What does `npx playwright test --shard=2/4` do?"
+    options:
+      - "Runs the tests with 2 workers on each of 4 machines"
+      - "Runs the second of four slices of the suite"
+      - "Retries failures 2 of 4 times"
+      - "Runs only the tests that are tagged with @shard2"
+    answer: 1
+    explanation: "Sharding splits the suite into N parts; each CI job runs one part, here the second of four."
+  - stem: "You start Selenium Grid with Docker Compose (a hub plus Chrome and Firefox nodes). How do the tests use it?"
+    options:
+      - "Install ChromeDriver manually on each node container first, then point tests at it"
+      - "Run the tests inside the hub container"
+      - "Use RemoteWebDriver pointed at the grid URL"
+      - "Use the local ChromeDriver binary and pass it a --grid flag with the hub address"
+    answer: 2
+    explanation: "Tests talk to the grid through RemoteWebDriver, and the grid routes each session to a matching node."
+  - stem: "Tests inside a Docker container call `http://localhost:8080`, where the app runs on the host machine, and get connection refused. Why?"
+    options:
+      - "In the container, localhost is the container itself"
+      - "Docker blocks all outbound HTTP traffic from containers by default"
+      - "Docker reserves port 8080"
+      - "The container needs a GUI installed before it can make HTTP calls"
+    answer: 0
+    explanation: "Each container has its own network namespace; reach the host via a host alias or put both in the same Docker network."
+  - stem: "You shard a Playwright suite across 4 CI jobs and want one combined HTML report. What is the usual approach?"
+    options:
+      - "Download each shard's HTML report and keep whichever one is the largest"
+      - "Run all shards in one job"
+      - "Blob reporter per shard, then `npx playwright merge-reports`"
+      - "Point all shards at the same output folder even though they run on separate machines"
+    answer: 2
+    explanation: "Blob reports from each shard are designed to be merged into a single report in a follow-up job."

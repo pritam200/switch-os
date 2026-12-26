@@ -1,0 +1,42 @@
+topic: fr-hashing
+questions:
+  - stem: "For two-sum, you scan the array once and keep a hash map from value to index, checking whether target - x is already in the map. What is the expected time complexity?"
+    options:
+      - "O(n^2)"
+      - "O(n log n)"
+      - "O(n)"
+      - "O(log n)"
+    answer: 2
+    explanation: "Each element needs one expected O(1) lookup and one expected O(1) insert, so the whole scan is O(n)."
+  - stem: "You build a frequency map of \"swiss\" and then scan the string again. What is the first character whose count is 1?"
+    options:
+      - "s"
+      - "i"
+      - "No such character"
+      - "w"
+    answer: 3
+    explanation: "The counts are s:3, w:1, i:1. Scanning in order, w (index 1) is the first character with count 1."
+  - stem: "Using a prefix-sum frequency map, how many contiguous subarrays of [1, 1, 1] have sum k = 2?"
+    options:
+      - "2"
+      - "3"
+      - "1"
+      - "4"
+    answer: 0
+    explanation: "The subarrays [1, 1] at indices 0-1 and 1-2 both sum to 2. No other contiguous subarray does."
+  - stem: "Longest consecutive sequence (for example [100, 4, 200, 1, 3, 2] gives 4) can be solved in O(n) with a hash set. What keeps it from being O(n^2)?"
+    options:
+      - "Sort the set first, which costs O(n)"
+      - "Only start counting from x when x - 1 is not in the set"
+      - "Use a TreeSet so elements come out in order"
+      - "Stop after the first run longer than 1"
+    answer: 1
+    explanation: "Starting only at the beginning of a run means each element is stepped over inside exactly one run, so the total work is O(n)."
+  - stem: "To group anagrams, you use each string's sorted characters as a hash-map key. With n strings of length at most k, what is the time complexity?"
+    options:
+      - "O(n log n + k)"
+      - "O(n^2 * k)"
+      - "O(n * k log k)"
+      - "O(k log k)"
+    answer: 2
+    explanation: "Each of the n strings is sorted in O(k log k), and hashing a key of length k costs O(k), so the total is O(n * k log k)."

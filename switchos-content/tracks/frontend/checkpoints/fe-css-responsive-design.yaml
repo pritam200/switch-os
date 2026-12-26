@@ -1,0 +1,42 @@
+topic: fe-css-responsive-design
+questions:
+  - stem: "Your media queries work on desktop, but on phones the page looks zoomed out and the mobile styles never apply. Most likely cause?"
+    options:
+      - "The queries use em units instead of px"
+      - "The stylesheet is loaded after the body"
+      - "The viewport meta tag is missing from the head"
+      - "Mobile browsers ignore min-width media queries"
+    answer: 2
+    explanation: "Without the viewport meta tag, mobile browsers lay out at a wide virtual width (about 980px) and scale down, so narrow queries never match."
+  - stem: "Nested lists use font-size: 1.2em, and text grows larger at every level. Which change keeps the size consistent?"
+    options:
+      - "Use 1.2rem, relative to the root font size"
+      - "Use 1.2vw, relative to the viewport width"
+      - "Use 120%, a percentage of the parent size"
+      - "Use font-size: larger, a relative keyword"
+    answer: 0
+    explanation: "em (and %) compound against the parent's font size; rem always refers to the html element's font size."
+  - stem: "A card component should switch to a horizontal layout when the card's own slot is wider than 400px, wherever it is placed. What should you use?"
+    options:
+      - "@media (min-width: 400px) on the card styles"
+      - "A JavaScript resize listener on window"
+      - "Percentage widths on the card alone"
+      - "A container query on the card's parent element"
+    answer: 3
+    explanation: "Container queries respond to the size of a containing element, not the viewport, so the same component adapts in a sidebar or a main column."
+  - stem: "A full-height mobile hero using height: 100vh gets cut off behind the browser toolbar. Which unit is designed for this?"
+    options:
+      - "100%"
+      - "100dvh (or 100svh)"
+      - "100vmax"
+      - "100em"
+    answer: 1
+    explanation: "Dynamic and small viewport units account for collapsing browser UI; classic vh uses the largest viewport size."
+  - stem: ".box { width: 100%; }\n@media (min-width: 1024px) { .box { width: 50%; } }\n@media (min-width: 768px) { .box { width: 75%; } }\nWhat is the width on a 1200px-wide viewport?"
+    options:
+      - "50%"
+      - "75%"
+      - "100%"
+      - "62.5%"
+    answer: 1
+    explanation: "Both queries match and have equal specificity, so the later one wins. Mobile-first min-width queries should go from smallest to largest."

@@ -1,0 +1,42 @@
+topic: ops-jenkins-pipelines
+questions:
+  - stem: "Why keep the pipeline as a Jenkinsfile in the application repo rather than configuring it in the Jenkins UI?"
+    options:
+      - "Jenkins executes Jenkinsfiles faster than jobs defined in the UI"
+      - "UI-defined jobs cannot run shell commands"
+      - "Jenkinsfiles do not need any agents to execute"
+      - "The pipeline is versioned, reviewed and branched with the code"
+    answer: 3
+    explanation: "Pipeline as code gets history, code review and per-branch variations, and can be rebuilt if the Jenkins server is lost."
+  - stem: "In a declarative pipeline, what does agent none at the top level, with an agent set in each stage, achieve?"
+    options:
+      - "The whole pipeline runs on the controller without executors"
+      - "Stages are skipped unless an agent label matches the branch"
+      - "Each stage can run on a different, suitably labelled agent"
+      - "All stages share one workspace on a single random agent"
+    answer: 2
+    explanation: "agent none avoids allocating a global executor, letting each stage pick an agent by label, for example a Docker-capable node for builds."
+  - stem: "Builds run directly on the Jenkins controller's executors. Why is this discouraged?"
+    options:
+      - "The controller is unable to run Git checkouts"
+      - "Builds can read the controller's secrets and their load slows it down"
+      - "Builds on the controller are unable to archive or fingerprint artifacts"
+      - "The controller can only run scripted pipelines, never declarative ones"
+    answer: 1
+    explanation: "Untrusted build scripts on the controller can read its configuration and secrets, and heavy builds slow the UI and scheduling for everyone."
+  - stem: "Forty repos copy the same 200-line deploy logic into their Jenkinsfiles. What is the Jenkins-native fix?"
+    options:
+      - "Move it into a shared library and call it as a step from each Jenkinsfile"
+      - "Put the logic into a global environment variable"
+      - "Create one freestyle job that every repo triggers by name with parameters"
+      - "Increase the executor count so the duplicated logic can run in parallel"
+    answer: 0
+    explanation: "Shared libraries hold reusable Groovy steps in their own versioned repo, so a fix lands once instead of in forty places."
+  - stem: "Inside withCredentials, a script prints the bound token after base64 encoding it. What will the console log show?"
+    options:
+      - "The encoded token in clear; masking matches only the exact secret"
+      - "Asterisks, because Jenkins masks every value derived from a bound credential"
+      - "Nothing, because echo is disabled inside withCredentials blocks"
+      - "An error, because credentials cannot be passed to shell steps"
+    answer: 0
+    explanation: "Jenkins masks only literal occurrences of the secret string, so transformed values leak; never print secrets in any form."

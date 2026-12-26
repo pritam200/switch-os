@@ -1,0 +1,42 @@
+topic: fr-linked-list-patterns
+questions:
+  - stem: "Using while fast and fast.next: slow = slow.next; fast = fast.next.next, which node does slow end on for 1 -> 2 -> 3 -> 4 -> 5 -> 6?"
+    options:
+      - "3"
+      - "4"
+      - "5"
+      - "6"
+    answer: 1
+    explanation: "slow goes 1, 2, 3, 4 while fast goes 1, 3, 5, then null. With an even length, this loop stops on the second middle node."
+  - stem: "How much extra space does Floyd's tortoise-and-hare cycle detection use?"
+    options:
+      - "O(n)"
+      - "O(log n)"
+      - "O(1)"
+      - "O(sqrt n)"
+    answer: 2
+    explanation: "It needs only the two pointers, unlike a visited hash set, which needs O(n)."
+  - stem: "Floyd's slow and fast pointers have met inside a cycle. How do you find the node where the cycle starts?"
+    options:
+      - "Restart fast from head and keep moving it two steps"
+      - "Return the meeting node; it is always the start"
+      - "Count the cycle length and return head"
+      - "Move one pointer back to head, then advance both one step at a time until they meet"
+    answer: 3
+    explanation: "The distance from head to the cycle start equals the distance from the meeting point forward to the start, measured around the cycle. So the two pointers meet exactly at the start."
+  - stem: "To remove the 2nd node from the end of 1 -> 2 -> 3 -> 4 -> 5 in one pass, you move fast n steps ahead and then move both pointers together. What list results?"
+    options:
+      - "1 -> 2 -> 3 -> 5"
+      - "1 -> 2 -> 4 -> 5"
+      - "1 -> 2 -> 3 -> 4"
+      - "2 -> 3 -> 4 -> 5"
+    answer: 0
+    explanation: "The 2nd node from the end is 4. When fast reaches the end, slow is on 3, which is then relinked to 5."
+  - stem: "What is the result of reversing 1 -> 2 -> 3 -> 4 -> 5 in groups of k = 3, leaving a final group with fewer than k nodes as it is?"
+    options:
+      - "3 -> 2 -> 1 -> 5 -> 4"
+      - "3 -> 2 -> 1 -> 4 -> 5"
+      - "1 -> 2 -> 3 -> 5 -> 4"
+      - "5 -> 4 -> 3 -> 2 -> 1"
+    answer: 1
+    explanation: "The first group 1, 2, 3 is reversed. The remaining two nodes are fewer than k, so they keep their order."

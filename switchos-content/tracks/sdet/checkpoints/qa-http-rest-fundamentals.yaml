@@ -1,0 +1,42 @@
+topic: qa-http-rest-fundamentals
+questions:
+  - stem: "Which HTTP method is NOT idempotent by definition?"
+    options:
+      - "PUT"
+      - "POST"
+      - "DELETE"
+      - "GET"
+    answer: 1
+    explanation: "Repeating a POST can create multiple resources, whereas repeating GET, PUT or DELETE leaves the server in the same state as doing it once."
+  - stem: "A user with a valid, unexpired token tries to delete a resource they have no rights to. Which status code is most appropriate?"
+    options:
+      - "400 Bad Request"
+      - "401 Unauthorized"
+      - "500 Internal Server Error"
+      - "403 Forbidden"
+    answer: 3
+    explanation: "The caller is authenticated but not permitted, which is 403; 401 means the identity itself is missing or invalid."
+  - stem: "A POST to /orders successfully creates an order. Which response best follows REST conventions?"
+    options:
+      - "201 Created with a Location header for the new order"
+      - "200 OK with an empty body and no headers describing the order"
+      - "204 No Content with the full order representation in the body"
+      - "302 Found redirecting to /orders"
+    answer: 0
+    explanation: "201 signals that a resource was created, and the Location header tells the client where to find it."
+  - stem: "An API implements PUT /users/7 with strict replace semantics. A test sends only `{\"email\": \"a@b.com\"}`. What should it expect for other fields such as name?"
+    options:
+      - "They stay unchanged, because PUT always merges the sent fields into the existing record"
+      - "It must fail with 405 Method Not Allowed"
+      - "They may be cleared, since PUT replaces the whole resource"
+      - "They are copied over from the previous version automatically by the HTTP protocol"
+    answer: 2
+    explanation: "PUT replaces the full representation, so omitted fields can be lost; PATCH is the method for partial updates."
+  - stem: "Calling DELETE /items/5 twice returns 204 the first time and 404 the second. Is DELETE still idempotent here?"
+    options:
+      - "No, because the second response code differs from the first one"
+      - "Yes, the server state is the same after one call or many"
+      - "No, DELETE must always return 204"
+      - "Yes, but only if the server caches the first response and replays it"
+    answer: 1
+    explanation: "Idempotency concerns the effect on the server, not identical responses; after either call the item is gone."

@@ -1,0 +1,42 @@
+topic: fr-apt-timed-mocks
+questions:
+  - stem: "In an aptitude section with NO negative marking, 30 seconds remain and 3 questions are unanswered. What is the best move?"
+    options:
+      - "Leave all three blank"
+      - "Solve one fully and skip two"
+      - "Mark a best guess on all three"
+      - "Answer only the easiest one"
+    answer: 2
+    explanation: "Without a penalty, a guess has positive expected value and a blank scores zero."
+  - stem: "Compute quickly: 15% of 240 + 25% of 120"
+    options:
+      - "60"
+      - "72"
+      - "66"
+      - "54"
+    answer: 2
+    explanation: "15% of 240 = 36 and 25% of 120 = 30, so the total is 66."
+  - stem: "Find the next term: 3, 5, 9, 17, 33, ?"
+    options:
+      - "49"
+      - "65"
+      - "64"
+      - "66"
+    answer: 1
+    explanation: "Each term is double the previous minus 1 (the differences 2, 4, 8, 16 double too), so 33 x 2 - 1 = 65."
+  - stem: "A can do a job in 20 days and B in 30 days. They work together for 6 days, then A leaves. How many more days does B need to finish?"
+    options:
+      - "12"
+      - "18"
+      - "10"
+      - "15"
+    answer: 3
+    explanation: "In 6 days they finish 6 x (1/20 + 1/30) = 1/2 of the job, and B does the other half at 1/30 per day, which takes 15 days."
+  - stem: "How many integers from 1 to 100 (inclusive) are divisible by 3 or 5?"
+    options:
+      - "47"
+      - "53"
+      - "46"
+      - "40"
+    answer: 0
+    explanation: "By inclusion-exclusion, 33 (multiples of 3) + 20 (multiples of 5) - 6 (multiples of 15) = 47."

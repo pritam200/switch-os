@@ -1,0 +1,42 @@
+topic: ops-aws-iam
+questions:
+  - stem: "An application on EC2 needs to read from S3. What is the recommended way to grant access?"
+    options:
+      - "Attach an IAM role to the instance via an instance profile"
+      - "Create an IAM user and store its access keys on the instance"
+      - "Use the root account's access keys"
+      - "Make the bucket public"
+    answer: 0
+    explanation: "Roles provide auto-rotating temporary credentials, with no long-lived keys to leak."
+  - stem: "Policy A allows s3:* on a bucket. Policy B, attached to the same user, explicitly denies s3:DeleteObject. Can the user delete objects?"
+    options:
+      - "Yes, because the allow is broader"
+      - "Yes, if policy A was attached to the user first"
+      - "No, because an explicit deny always wins"
+      - "It depends on the bucket's region"
+    answer: 2
+    explanation: "IAM evaluation gives explicit deny priority over any allow."
+  - stem: "Account B's service needs to read a bucket in account A. What is the standard pattern?"
+    options:
+      - "Share account A's root credentials with B"
+      - "Create IAM users in A for every service in B and share keys"
+      - "Make the bucket public and restrict access by source IP"
+      - "Create a role in A that trusts B; B assumes it via STS"
+    answer: 3
+    explanation: "Cross-account roles grant temporary, scoped credentials without sharing long-term secrets."
+  - stem: "A CI pipeline only uploads build artifacts to the builds/ prefix of one bucket. Which policy follows least privilege?"
+    options:
+      - "s3:* on all resources"
+      - "s3:PutObject on arn:aws:s3:::my-bucket/builds/*"
+      - "s3:* on arn:aws:s3:::my-bucket and everything in it"
+      - "The AmazonS3FullAccess managed policy"
+    answer: 1
+    explanation: "Grant only the action needed on only the resources needed."
+  - stem: "A user with an allow for sts:AssumeRole on a role still gets AccessDenied when assuming it. What is the most likely cause?"
+    options:
+      - "The role's trust policy does not allow that user"
+      - "STS is disabled by default in newly created accounts"
+      - "The user needs the AdministratorAccess policy"
+      - "The role has no permissions policy attached to it yet"
+    answer: 0
+    explanation: "Assuming a role needs both the caller's permission and the role's trust policy to allow that principal."

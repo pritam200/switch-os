@@ -1,0 +1,42 @@
+topic: fe-mc-infinite-scroll
+questions:
+  - stem: "What is the standard IntersectionObserver setup for infinite scroll?"
+    options:
+      - "Observe every item and load more when any one is visible"
+      - "Observe a sentinel after the last item; load when it shows"
+      - "Compare scrollY with document height inside onscroll"
+      - "Observe the container with ResizeObserver and load on resize"
+    answer: 1
+    explanation: "A single sentinel at the end tells you the user is near the bottom without per-scroll calculations."
+  - stem: "The next page sometimes loads twice because the sentinel fires again before the first request finishes. What is the fix?"
+    options:
+      - "Set rootMargin to 0px so it fires a bit later"
+      - "Set threshold to 1.0 so it fires only once"
+      - "Observe the sentinel twice to debounce it"
+      - "Skip while loading or when no pages remain"
+    answer: 3
+    explanation: "An isLoading and hasMore guard ensures one request per page; observer options change when it fires, not how your code reacts."
+  - stem: "useEffect(() => {\n  const io = new IntersectionObserver(([e]) => {\n    if (e.isIntersecting) loadPage(page + 1);\n  });\n  io.observe(sentinel.current);\n  return () => io.disconnect();\n}, []);\nIt keeps requesting page 2. Why?"
+    options:
+      - "The callback is stuck with the first render's page value"
+      - "IntersectionObserver cannot read React state at all"
+      - "The threshold must be 0.5 for page to update correctly"
+      - "io.takeRecords() must be called before each page load"
+    answer: 0
+    explanation: "With an empty deps array the callback closes over the first render's page forever (a stale closure); use a ref, a functional update, or include page in the deps."
+  - stem: "Why use rootMargin: '0px 0px 400px 0px' on the sentinel observer?"
+    options:
+      - "To wait until the user stops scrolling before loading"
+      - "To only observe elements that are 400px or wider"
+      - "To start loading before the sentinel reaches the screen"
+      - "To ignore intersections in the top 400px of the page"
+    answer: 2
+    explanation: "A positive bottom margin grows the root's box, so the callback fires while the sentinel is still 400px below the visible area."
+  - stem: "Page 1 is too short to fill a tall screen, so the sentinel is visible on load. Page 2 loads, the sentinel is still visible, and no more pages ever load. Why?"
+    options:
+      - "It fires on intersection changes; the sentinel never left view"
+      - "IntersectionObserver throws when content is shorter than the screen"
+      - "rootMargin has to be negative for pages shorter than the viewport"
+      - "React batches the second observer callback away with the first"
+    answer: 0
+    explanation: "The observer reports threshold crossings; if the sentinel stays intersecting there is no new event, so re-check after each load (e.g. unobserve then observe) until the viewport fills."

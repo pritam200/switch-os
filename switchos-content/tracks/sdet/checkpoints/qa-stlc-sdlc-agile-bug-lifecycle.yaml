@@ -1,0 +1,42 @@
+topic: qa-stlc-sdlc-agile-bug-lifecycle
+questions:
+  - stem: "A developer marks a bug Fixed. On retest, you can still reproduce it in the same build. What should the bug status become?"
+    options:
+      - "Closed"
+      - "Reopened"
+      - "Deferred"
+      - "Duplicate"
+    answer: 1
+    explanation: "A fix that does not work on retest sends the bug back to the developer as Reopened."
+  - stem: "The company name is misspelled on the homepage banner. Nothing is functionally broken. How would you classify it?"
+    options:
+      - "High severity, low priority"
+      - "High severity, high priority"
+      - "Low severity, low priority"
+      - "Low severity, high priority"
+    answer: 3
+    explanation: "Severity is the functional impact, which is low; priority is the business urgency, which is high because it is visible and harms the brand."
+  - stem: "Which of these is a typical exit criterion for the test execution phase?"
+    options:
+      - "Planned tests run and no open critical or high defects"
+      - "The test plan document has been reviewed and approved"
+      - "The test environment has been built and smoke-checked"
+      - "Requirements have been handed over to the test team"
+    answer: 0
+    explanation: "Exit criteria define when testing can stop; the other options are entry criteria or earlier STLC activities."
+  - stem: "A developer says your bug cannot be reproduced. What is the most useful next step?"
+    options:
+      - "Close the bug as not reproducible and move on"
+      - "Raise its priority so that it gets more attention"
+      - "Add exact steps, data, environment, logs and a video"
+      - "Reassign it to the product manager to decide on it"
+    answer: 2
+    explanation: "Most \"cannot reproduce\" cases come from missing context; precise environment details and evidence let the developer recreate it."
+  - stem: "A developer fixes a tax rounding bug in checkout. Which testing best follows the fix?"
+    options:
+      - "Retest the failing case, then regress cart and invoices"
+      - "Rerun only the single failing case and close the bug"
+      - "Rerun the full suite but skip the originally failing case"
+      - "Do exploratory testing on modules unrelated to checkout"
+    answer: 0
+    explanation: "Retesting confirms the fix, and regression testing checks that the change did not break neighbouring functionality."

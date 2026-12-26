@@ -1,0 +1,42 @@
+topic: qa-sql-joins
+questions:
+  - stem: "Why does `SELECT * FROM users WHERE phone = NULL;` return no rows even when some phones are NULL?"
+    options:
+      - "SELECT c.* FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;"
+      - "SELECT c.* FROM customers c INNER JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;"
+      - "SELECT c.* FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id = NULL;"
+      - "SELECT c.* FROM customers c RIGHT JOIN orders o ON o.customer_id = c.id WHERE c.id IS NOT NULL;"
+    answer: 1
+    explanation: "NULL means unknown, so any = comparison with it is unknown and filtered out; IS NULL tests for it correctly."
+  - stem: "customers has 10 rows and 7 of them have at least one order. How many ids does `SELECT DISTINCT c.id FROM customers c INNER JOIN orders o ON o.customer_id = c.id;` return?"
+    options:
+      - "10"
+      - "3"
+      - "17"
+      - "7"
+    answer: 3
+    explanation: "An inner join keeps only customers with a matching order, and DISTINCT collapses customers with several orders to one row."
+  - stem: "Which query finds customers who have never placed an order?"
+    options:
+      - "SELECT c.* FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;"
+      - "SELECT c.* FROM customers c INNER JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;"
+      - "SELECT c.* FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id = NULL;"
+      - "SELECT c.* FROM customers c RIGHT JOIN orders o ON o.customer_id = c.id;"
+    answer: 0
+    explanation: "The left join keeps every customer, and unmatched ones have NULL order columns, which IS NULL picks out."
+  - stem: "employees(id, name, manager_id). Which query lists each employee next to their manager's name, including employees with no manager?"
+    options:
+      - "SELECT e.name, m.name FROM employees e INNER JOIN employees m ON e.manager_id = m.id;"
+      - "SELECT e.name, m.name FROM employees e, employees m;"
+      - "SELECT e.name, m.name FROM employees e LEFT JOIN employees m ON e.manager_id = m.id;"
+      - "SELECT e.name, m.name FROM employees e LEFT JOIN employees m ON e.id = m.id;"
+    answer: 2
+    explanation: "A self left join on manager_id = id pairs each employee with their manager and keeps those with a NULL manager_id."
+  - stem: "`SELECT c.name, o.id FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.status = 'PAID';` Customers without orders were expected with NULL order ids, but they are missing. Why?"
+    options:
+      - "A LEFT JOIN never returns NULL values for columns from the right-hand table"
+      - "WHERE on o.status drops the NULL rows; move it into ON"
+      - "The status column must be compared using IS rather than = in this query"
+      - "It needs GROUP BY c.name to keep them"
+    answer: 1
+    explanation: "Filtering a right-side column in WHERE removes the NULL-extended rows, effectively turning the left join into an inner join."

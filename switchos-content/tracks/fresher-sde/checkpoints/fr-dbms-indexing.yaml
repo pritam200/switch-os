@@ -1,0 +1,42 @@
+topic: fr-dbms-indexing
+questions:
+  - stem: "Why are B+ trees usually preferred over B trees for database indexes that serve range queries?"
+    options:
+      - "B+ trees store records inside every internal node"
+      - "B+ trees are always exactly two levels deep"
+      - "B+ trees do not need to stay height-balanced"
+      - "All keys sit in leaves that are linked in sorted order"
+    answer: 3
+    explanation: "A range scan finds the first key and then walks the linked leaves sequentially, without going back up the tree."
+  - stem: "There is an index on last_name. Which WHERE clause generally CANNOT use the index to seek?"
+    options:
+      - "last_name = 'Sharma'"
+      - "last_name LIKE '%son'"
+      - "last_name LIKE 'Sh%'"
+      - "last_name BETWEEN 'A' AND 'C'"
+    answer: 1
+    explanation: "A leading wildcard means the start of the key is unknown, so the sorted index cannot be used to jump to matches."
+  - stem: "A table has a composite index on (a, b). Which query cannot use the index for an efficient seek?"
+    options:
+      - "WHERE b = 5"
+      - "WHERE a = 1"
+      - "WHERE a = 1 AND b = 5"
+      - "WHERE a = 1 ORDER BY b"
+    answer: 0
+    explanation: "A composite index is sorted by a first, so it supports filters on a leftmost prefix; filtering on b alone does not."
+  - stem: "A B+ tree index has a fanout of about 100. Roughly how many levels are needed to index 1,000,000 keys?"
+    options:
+      - "20"
+      - "6"
+      - "2"
+      - "3"
+    answer: 3
+    explanation: "100^3 = 10^6, so about 3 levels are enough; 20 would be a binary tree (log2 of 10^6)."
+  - stem: "Disk block size is 1024 bytes, a search key is 9 bytes and a block pointer is 7 bytes. What is the maximum order p (number of child pointers) of a B+ tree internal node?"
+    options:
+      - "65"
+      - "113"
+      - "64"
+      - "146"
+    answer: 2
+    explanation: "p pointers and p - 1 keys must fit: 7p + 9(p - 1) <= 1024 gives 16p <= 1033, so p = 64."

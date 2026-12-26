@@ -1,0 +1,42 @@
+topic: fe-react-forms
+questions:
+  - stem: "<input value={name} /> is rendered without an onChange handler. What happens when the user types?"
+    options:
+      - "It works normally, like any input"
+      - "React throws an error on the first key"
+      - "The text cannot change, and React warns"
+      - "The value updates but state stays stale"
+    answer: 2
+    explanation: "A controlled input always shows the value prop; without onChange there is no way to update it. Use defaultValue for uncontrolled inputs."
+  - stem: "An uncontrolled form uses <input name='email' defaultValue='' />. Which is a clean way to read the value on submit?"
+    options:
+      - "Read it with new FormData(e.currentTarget)"
+      - "Read the defaultValue prop on submit"
+      - "Sync a useState from onChange as well"
+      - "Read e.target.value from the submit event"
+    answer: 0
+    explanation: "Uncontrolled inputs keep their own DOM state; read it from the form (FormData) or a ref when you need it."
+  - stem: "<input value={user.name} onChange={...} /> logs a warning that a component is changing an uncontrolled input to be controlled. user.name is undefined at first. Fix?"
+    options:
+      - "Add a key prop to the input"
+      - "Pass both defaultValue and value"
+      - "Wrap the input in a <form> element"
+      - "Use value={user.name ?? ''}"
+    answer: 3
+    explanation: "value={undefined} makes React treat the input as uncontrolled; switching to a string later changes its mode. Provide a defined initial value."
+  - stem: "Your React form validates email format and required fields on the client. What else is needed?"
+    options:
+      - "Nothing; client validation is sufficient"
+      - "Validate again on the server as well"
+      - "Hide the submit button until valid"
+      - "Encrypt field values in the browser"
+    answer: 1
+    explanation: "Requests can be sent without your UI; the server must enforce the same rules."
+  - stem: "A 60-field controlled form re-renders the whole form on every keystroke and feels sluggish. Which approach helps most?"
+    options:
+      - "Use uncontrolled inputs or isolate field state"
+      - "Debounce every setState by two seconds"
+      - "Move all values into a root-level context"
+      - "Use useLayoutEffect for every field"
+    answer: 0
+    explanation: "Keeping state out of the form root avoids re-rendering all fields; a root-level context would make every consumer re-render anyway."

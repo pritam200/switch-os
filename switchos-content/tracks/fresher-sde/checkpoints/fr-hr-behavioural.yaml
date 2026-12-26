@@ -1,0 +1,42 @@
+topic: fr-hr-behavioural
+questions:
+  - stem: "What does STAR stand for in behavioural answers?"
+    options:
+      - "Strength, Task, Attitude, Result"
+      - "Situation, Task, Action, Result"
+      - "Situation, Talent, Approach, Review"
+      - "Story, Task, Action, Reflection"
+    answer: 1
+    explanation: "STAR structures a story: the context, your responsibility, what you did and the outcome."
+  - stem: "Which is the best structure for \"Tell me about yourself\" in a fresher interview?"
+    options:
+      - "Your life story in order, starting from your school days"
+      - "Reading out your resume line by line from top to bottom"
+      - "Brief background, 1-2 relevant projects or skills, why this role"
+      - "Mostly your hobbies, so the panel sees your personality"
+    answer: 2
+    explanation: "A 60 to 90 second pitch that links your background and best evidence to the role is focused and memorable."
+  - stem: "\"Tell me about a conflict in a team project.\" What makes the strongest answer?"
+    options:
+      - "Why the other teammate was wrong and how the faculty agreed with you"
+      - "A claim that you have never had any conflict in a team"
+      - "Your own actions to resolve it, the result and what you learned"
+      - "A general opinion that conflicts are bad and should be avoided"
+    answer: 2
+    explanation: "Interviewers look for ownership, communication and learning, not blame or a denial."
+  - stem: "A service-based company asks, \"Are you comfortable with a 2-year service agreement?\" What is the best approach?"
+    options:
+      - "Say yes immediately while planning to leave within six months"
+      - "Refuse straight away and argue that bonds are unfair to freshers"
+      - "Ask the panel how other freshers have got out of the bond"
+      - "Clarify any terms you do not understand, then answer honestly"
+    answer: 3
+    explanation: "Understanding the terms and giving a truthful answer protects both you and the employer; agreeing in bad faith can backfire later."
+  - stem: "\"What is your biggest weakness?\" Which answer is best?"
+    options:
+      - "A real, non-critical weakness and the steps you take to improve it"
+      - "\"I am a perfectionist and I work too hard on everything.\""
+      - "\"I honestly do not think I have any real weaknesses.\""
+      - "A weakness central to the role, with no plan to address it"
+    answer: 0
+    explanation: "A genuine weakness with evidence of improvement shows self-awareness; clich\u00e9s and denials sound rehearsed."

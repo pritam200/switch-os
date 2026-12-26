@@ -1,0 +1,42 @@
+topic: ops-deployment-strategies
+questions:
+  - stem: "What is the main benefit of a blue-green deployment?"
+    options:
+      - "Fast cutover and rollback by switching traffic between two stacks"
+      - "It needs no extra capacity compared with a rolling update"
+      - "It sends a small slice of real traffic to the new version first"
+      - "It removes the need to handle database migrations"
+    answer: 0
+    explanation: "Green is fully deployed and tested before the switch, and rolling back is just pointing traffic back at blue, at the cost of double capacity."
+  - stem: "A canary release sends 5% of traffic to v2. What is the purpose?"
+    options:
+      - "To load test v2 using only synthetic traffic"
+      - "To limit the impact of a bad release while watching real metrics"
+      - "To keep v1 around as a cold standby in case v2 fails later"
+      - "To run v2 permanently for internal employees only, never customers"
+    answer: 1
+    explanation: "A canary exposes a small share of real users so problems show up in metrics before most users are affected."
+  - stem: "A release renames a database column. During a rolling update, old and new pods run at the same time. What approach avoids errors?"
+    options:
+      - "Run the rename migration first, then roll out the new code everywhere"
+      - "Roll out the new code first, then rename the column"
+      - "Use blue-green so that old and new code never touch the same database"
+      - "Expand and contract: add the new column, backfill, drop the old later"
+    answer: 3
+    explanation: "Expand and contract keeps the schema compatible with both versions during the overlap; old and new code always share the database in practice."
+  - stem: "How do feature flags change the relationship between deploying and releasing?"
+    options:
+      - "They replace the need for automated tests"
+      - "They make every deploy instantly visible to all users at the same time"
+      - "Code can ship dark and be enabled later, or disabled without a redeploy"
+      - "They only work when combined with blue-green or canary deployments"
+    answer: 2
+    explanation: "Flags decouple deploy from release, so features can be turned on gradually and switched off quickly if they misbehave."
+  - stem: "A canary at 5% shows the same error rate as the baseline after 10 minutes, but it has served only 40 requests. What is the right call?"
+    options:
+      - "Promote to 100%, since the error rates match"
+      - "Roll back, since such low traffic means the canary routing is broken"
+      - "Keep it running longer or raise its share; 40 requests prove little"
+      - "Switch to blue-green, since canaries cannot be measured"
+    answer: 2
+    explanation: "With such a small sample, matching error rates are not statistically meaningful; the canary needs more traffic or time before a decision."

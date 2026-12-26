@@ -1,0 +1,42 @@
+topic: fr-standard-library-containers
+questions:
+  - stem: "What is the time complexity of find() on a C++ std::map (or Java TreeMap) holding n keys?"
+    options:
+      - "O(1)"
+      - "O(n)"
+      - "O(log n)"
+      - "O(1) amortized"
+    answer: 2
+    explanation: "std::map and TreeMap are balanced binary search trees (red-black trees), so a lookup walks one root-to-leaf path of height O(log n)."
+  - stem: "What does a single call to list.insert(0, x) cost on a Python list with n elements?"
+    options:
+      - "O(1)"
+      - "O(log n)"
+      - "O(1) amortized"
+      - "O(n)"
+    answer: 3
+    explanation: "A Python list is a dynamic array, so inserting at the front shifts all n existing elements one place to the right."
+  - stem: "What does this C++ code print?\n\nset<int> s = {5, 1, 5, 3, 1};\nfor (int x : s) cout << x << \" \";"
+    options:
+      - "1 3 5"
+      - "5 1 3"
+      - "5 1 5 3 1"
+      - "1 1 3 5 5"
+    answer: 0
+    explanation: "std::set drops duplicates and keeps keys in sorted order, so iteration gives 1 3 5."
+  - stem: "A Python BFS uses a plain list as its queue and removes from the front with pop(0). Over n enqueues and n dequeues, how does the total cost compare with collections.deque and popleft()?"
+    options:
+      - "O(n) total either way"
+      - "O(n) with list, O(log n) with deque"
+      - "O(n log n) with list, O(n) with deque"
+      - "O(n^2) with list, O(n) with deque"
+    answer: 3
+    explanation: "list.pop(0) shifts the remaining elements, costing O(n) each, while deque.popleft() is O(1)."
+  - stem: "What does this C++ code print?\n\npriority_queue<int> pq;\nfor (int x : {3, 1, 4, 1, 5}) pq.push(x);\npq.pop();\ncout << pq.top();"
+    options:
+      - "4"
+      - "5"
+      - "1"
+      - "3"
+    answer: 0
+    explanation: "std::priority_queue is a max-heap by default: pop() removes 5, so the new top is 4."

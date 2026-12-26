@@ -1,0 +1,42 @@
+topic: ops-users-groups-permissions
+questions:
+  - stem: "A file is owned by alice:dev with mode 640. What can bob, a member of group dev, do with it?"
+    options:
+      - "Read and write it"
+      - "Read and execute it"
+      - "Read it only"
+      - "Nothing at all"
+    answer: 2
+    explanation: "640 gives owner rw, group r, others nothing; bob gets the group read bit."
+  - stem: "With umask 022, what permissions does a newly created regular file get by default?"
+    options:
+      - "755"
+      - "644"
+      - "022"
+      - "600"
+    answer: 1
+    explanation: "Files start from 666 and the umask removes write for group and others, giving 644."
+  - stem: "You ran usermod to add user deploy to the docker group, but docker ps in the same shell still says permission denied. Why?"
+    options:
+      - "Group membership is read at login, so a new session is needed"
+      - "usermod changes only take effect after a full reboot of the host"
+      - "The docker group grants access only to the root user"
+      - "The docker daemon must be reinstalled to see new users"
+    answer: 0
+    explanation: "A process keeps the groups it started with; log out and in (or use newgrp) to pick up the new group."
+  - stem: "/data is drwxr--r-- root root. User bob runs cd /data. What happens?"
+    options:
+      - "It works because others have read permission on the directory"
+      - "It works, but bob can only list names and not open any files"
+      - "It works only if bob owns a file inside"
+      - "Permission denied: entering a directory needs the execute bit"
+    answer: 3
+    explanation: "On directories, x (search) permission is required to enter or traverse; r alone only allows reading names."
+  - stem: "A team wants every file created in /srv/shared to belong to group proj, whoever creates it. What is the right setting?"
+    options:
+      - "Set the sticky bit on the directory"
+      - "Set the setgid bit on the directory"
+      - "Set the setuid bit on the directory"
+      - "Set umask 002 for all team members"
+    answer: 1
+    explanation: "setgid on a directory makes new files inherit the directory's group; the sticky bit only restricts deletion."

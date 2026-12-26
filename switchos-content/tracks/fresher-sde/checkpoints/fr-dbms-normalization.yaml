@@ -1,0 +1,42 @@
+topic: fr-dbms-normalization
+questions:
+  - stem: "A Customer table stores phone numbers as \"98xxxxxx01, 99xxxxxx02\" in a single column. Which normal form does this violate?"
+    options:
+      - "2NF"
+      - "3NF"
+      - "1NF"
+      - "BCNF"
+    answer: 2
+    explanation: "1NF requires atomic (single-valued) attributes; a comma-separated list in one column breaks that."
+  - stem: "Enrollment(student_id, course_id, student_name, grade), key (student_id, course_id). student_name depends only on student_id. Which normal form is violated?"
+    options:
+      - "1NF, because the table uses a composite primary key"
+      - "3NF only, because this is a transitive dependency"
+      - "BCNF only; the table is otherwise in 3NF already"
+      - "2NF, as a non-key column depends on part of the key"
+    answer: 3
+    explanation: "A non-prime attribute depending on part of a composite key is a partial dependency, which 2NF forbids."
+  - stem: "R(A, B, C) with key A and dependencies A -> B and B -> C. What is the highest normal form R satisfies?"
+    options:
+      - "3NF"
+      - "2NF"
+      - "BCNF"
+      - "1NF"
+    answer: 1
+    explanation: "The key is a single attribute, so there are no partial dependencies (2NF holds), but A -> B -> C is a transitive dependency of a non-prime attribute, which breaks 3NF."
+  - stem: "R(student, course, teacher) with (student, course) -> teacher and teacher -> course. What is the highest normal form R satisfies?"
+    options:
+      - "3NF"
+      - "BCNF"
+      - "2NF"
+      - "1NF"
+    answer: 0
+    explanation: "In teacher -> course, teacher is not a superkey (BCNF fails), but course is prime because it is part of the key (student, course), so 3NF holds."
+  - stem: "R(A, B, C) with the single dependency A -> B. Which decomposition is lossless-join?"
+    options:
+      - "R1(A, B) and R2(B, C)"
+      - "R1(A, B) and R2(A, C)"
+      - "R1(A, C) and R2(B, C)"
+      - "R1(A) and R2(B, C)"
+    answer: 1
+    explanation: "A decomposition is lossless if the common attributes are a key of one part; A is common and A -> B makes A a key of R1(A, B)."

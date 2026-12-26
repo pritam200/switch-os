@@ -1,0 +1,42 @@
+topic: ops-k8s-pods-deployments-rollouts
+questions:
+  - stem: "You delete one pod that belongs to a Deployment with 3 replicas. What happens?"
+    options:
+      - "The ReplicaSet creates a replacement pod to restore 3 replicas"
+      - "The Deployment is scaled down to 2 replicas to match"
+      - "Nothing happens until you run a rollout restart"
+      - "The kubelet restarts the same pod with the same name on that node"
+    answer: 0
+    explanation: "The ReplicaSet controller continuously reconciles the actual pod count to the desired count, so it creates a new pod."
+  - stem: "You change the container image in a Deployment's pod template. With the default strategy, what happens?"
+    options:
+      - "The existing pods are patched in place with the new image"
+      - "A new ReplicaSet is created and pods move to it gradually"
+      - "All old pods are deleted first, then new ones are created"
+      - "The existing ReplicaSet is edited and its pods restart one by one"
+    answer: 1
+    explanation: "A template change creates a new ReplicaSet, and the RollingUpdate strategy scales it up while scaling the old one down."
+  - stem: "A Deployment has replicas: 4, maxSurge: 1 and maxUnavailable: 0. How does a rollout proceed?"
+    options:
+      - "Up to four new pods are created at once, then old ones are removed"
+      - "One old pod is removed first, then a new one is created in its place"
+      - "The rollout cannot proceed because maxUnavailable of 0 blocks it"
+      - "One extra pod is added, and an old one is removed only after it is Ready"
+    answer: 3
+    explanation: "maxUnavailable 0 means capacity never drops below 4, so Kubernetes surges one new pod and removes an old pod only once the new one is Ready."
+  - stem: "A new image fails its readiness probe. With default RollingUpdate settings, what happens and what is the quick fix?"
+    options:
+      - "All old pods are already gone, so you must redeploy from scratch"
+      - "Kubernetes rolls back to the previous revision automatically once the progress deadline passes"
+      - "The rollout stalls with old pods still serving; undo it to the previous revision"
+      - "Traffic shifts to the new pods anyway, so scale the Deployment to zero"
+    answer: 2
+    explanation: "Unready pods never count as available, so the rollout stalls with most old pods serving; the progress deadline only marks a condition and does not roll back by itself."
+  - stem: "During an incident you run kubectl rollout undo. The next CI run applies the manifest from Git, which still has the bad image. What happens?"
+    options:
+      - "Nothing changes, because the Deployment remembers the undo"
+      - "The apply fails because the revision history conflicts"
+      - "The bad image is rolled out again, because the undo never changed Git"
+      - "Kubernetes keeps the rolled-back image and ignores the new manifest"
+    answer: 2
+    explanation: "rollout undo only changes live cluster state; the source of truth in Git must also be fixed or the next apply reintroduces the bad version."

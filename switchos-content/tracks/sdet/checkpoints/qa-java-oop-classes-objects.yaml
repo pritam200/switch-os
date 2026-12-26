@@ -1,0 +1,42 @@
+topic: qa-java-oop-classes-objects
+questions:
+  - stem: "Class Counter has static int count = 0 and its constructor does count++. After new Counter() is called three times, what is Counter.count?"
+    options:
+      - "1"
+      - "0"
+      - "3"
+      - "Compile error"
+    answer: 2
+    explanation: "A static field belongs to the class and is shared by all instances, so each constructor call increments the same variable."
+  - stem: "Your LoginPage class declares only the constructor LoginPage(WebDriver driver). A teammate writes new LoginPage(). What happens?"
+    options:
+      - "Compile error, since no no-argument constructor exists"
+      - "It compiles, because Java always adds a default constructor"
+      - "It compiles, and the driver field gets a new ChromeDriver"
+      - "It compiles but throws an exception when the object is built"
+    answer: 0
+    explanation: "Java only supplies a default constructor when a class declares none; once you write any constructor, a no-argument call no longer compiles."
+  - stem: "In a page object constructor, a teammate writes driver = driver; where both the parameter and the field are named driver. What is the consequence?"
+    options:
+      - "The parameter is copied into the field as intended"
+      - "The compiler reports a duplicate variable named driver"
+      - "The field silently becomes a static shared reference"
+      - "The field stays null, so a later call throws NPE"
+    answer: 3
+    explanation: "The parameter shadows the field, so the assignment sets the parameter to itself; this.driver = driver is needed to set the field."
+  - stem: "What does new B() print?\nclass A { A() { System.out.print(\"A\"); } }\nclass B extends A { B() { System.out.print(\"B\"); } }"
+    options:
+      - "BA"
+      - "AB"
+      - "B"
+      - "Compile error"
+    answer: 1
+    explanation: "A subclass constructor implicitly calls super() first, so the parent constructor body runs before the child's."
+  - stem: "BaseTest stores the driver as a static WebDriver field. When TestNG runs tests in parallel, tests start clicking in each other's browsers. Why?"
+    options:
+      - "One static field is shared by all threads, so tests overwrite it"
+      - "Static fields are reset to null by TestNG between test methods"
+      - "WebDriver objects cannot be kept in any field during parallel runs"
+      - "TestNG starts a new JVM per thread, so the field is lost each time"
+    answer: 0
+    explanation: "Static state is shared across every instance and thread; a ThreadLocal<WebDriver> gives each thread its own driver."

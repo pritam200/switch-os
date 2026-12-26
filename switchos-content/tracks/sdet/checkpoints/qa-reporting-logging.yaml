@@ -1,0 +1,42 @@
+topic: qa-reporting-logging
+questions:
+  - stem: "After a TestNG run with the Allure listener, there is an `allure-results` folder full of JSON but no HTML. What is missing?"
+    options:
+      - "The tests did not actually run, so no report data was produced"
+      - "Allure only supports JUnit 5"
+      - "Generating the HTML from the results with the Allure CLI"
+      - "A Log4j2 configuration file that tells Allure where to write HTML"
+    answer: 2
+    explanation: "The listener writes raw result files; the Allure CLI or a CI plugin turns them into the HTML report."
+  - stem: "What is the most useful thing to attach automatically to a UI test report when a test fails?"
+    options:
+      - "A screenshot, logs or trace captured at the failure"
+      - "The full source code of the failing test class"
+      - "A screenshot of every step that passed before it"
+      - "The complete list of environment variables on the agent"
+    answer: 0
+    explanation: "Failure-time evidence lets someone diagnose the problem from the report without rerunning the test."
+  - stem: "Log4j2's root level is set to INFO. Which logging calls produce output?"
+    options:
+      - "Only error()"
+      - "debug(), info(), warn() and error()"
+      - "Only debug()"
+      - "info(), warn() and error()"
+    answer: 3
+    explanation: "A level threshold lets that level and anything more severe through, so DEBUG is suppressed at INFO."
+  - stem: "With parallel execution, the single log file becomes an unreadable mix of lines from different tests. What helps most?"
+    options:
+      - "Switch the log level to TRACE so every line has more detail"
+      - "Tag each line with the test name via ThreadContext (MDC)"
+      - "Log to System.out instead of using Log4j2 appenders"
+      - "Turn off logging entirely while tests run in parallel"
+    answer: 1
+    explanation: "Tagging each line with test or thread context lets you filter interleaved output back into per-test stories."
+  - stem: "Your Allure report in CI never shows trend graphs across builds. What is the usual cause?"
+    options:
+      - "Trends only work with Playwright"
+      - "The report needs more than 100 tests before it starts drawing trend graphs"
+      - "Trends need a paid TestOps licence"
+      - "The previous report's history folder is not carried over"
+    answer: 3
+    explanation: "Allure builds trends from the history folder of the last report, so CI must carry it into the next run's results."

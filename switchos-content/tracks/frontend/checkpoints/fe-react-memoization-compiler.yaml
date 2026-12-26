@@ -1,0 +1,42 @@
+topic: fe-react-memoization-compiler
+questions:
+  - stem: "A component increments clicksRef.current on each click and displays it, but the number on screen never updates. Why?"
+    options:
+      - "Changing a ref does not trigger a re-render"
+      - "Refs can only hold DOM nodes"
+      - "The ref is reset on every render"
+      - "useRef must be initialised with null"
+    answer: 0
+    explanation: "Refs persist across renders without causing them; use state for anything that should appear in the UI."
+  - stem: "A React.memo child still re-renders whenever its parent does. The parent passes onClick={() => select(id)}. Why?"
+    options:
+      - "React.memo only works on class components"
+      - "The inline arrow is new each render, failing shallow compare"
+      - "memo compares props deeply and finds a difference in the arrow's body"
+      - "The child is missing a stable key prop"
+    answer: 1
+    explanation: "memo does a shallow comparison; a new function reference fails it. useCallback (or the React Compiler) keeps the reference stable."
+  - stem: "const sorted = useMemo(() => sortBig(items), [items]); recomputes on every render even though the data looks unchanged. Most likely cause?"
+    options:
+      - "useMemo ignores dependency arrays in development"
+      - "sortBig is too slow for React to cache"
+      - "useMemo can only cache primitive values"
+      - "The parent builds a new items array each render"
+    answer: 3
+    explanation: "Dependencies are compared with Object.is; a freshly created array is a new reference each time, so the memo never hits."
+  - stem: "Which statement about the React Compiler is accurate?"
+    options:
+      - "It replaces the virtual DOM with direct DOM writes"
+      - "It deep-compares all props at runtime"
+      - "It auto-memoizes components and values at build time"
+      - "It only optimises class components"
+    answer: 2
+    explanation: "The compiler analyses components and inserts memoization, making most manual useMemo, useCallback and memo unnecessary; code that breaks the rules may be skipped."
+  - stem: "const Card = React.memo(CardImpl);\n<Card title='Hi'><Icon /></Card>\nCard re-renders whenever the parent does. Why?"
+    options:
+      - "children is a new element each render, so props differ"
+      - "memo does not support a prop named title"
+      - "Icon itself is not wrapped in memo"
+      - "memo is disabled whenever a component is given children"
+    answer: 0
+    explanation: "JSX creates new element objects on each render, and children is just another prop; pass stable children or memoize them."

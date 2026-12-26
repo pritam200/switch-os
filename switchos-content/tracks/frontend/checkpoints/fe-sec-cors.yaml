@@ -1,0 +1,42 @@
+topic: fe-sec-cors
+questions:
+  - stem: "A request to your API works in Postman but fails in the browser with a CORS error. Why?"
+    options:
+      - "CORS is enforced by browsers, so other clients skip it"
+      - "The server blocks requests carrying Postman's user agent"
+      - "Postman uses HTTP/3 while browsers fall back to HTTP/2"
+      - "The API happened to be down when the browser called it"
+    answer: 0
+    explanation: "CORS is a browser rule about which origins page scripts may read responses from; the server only sends headers, and tools like curl ignore them."
+  - stem: "Which cross-origin request triggers a CORS preflight?"
+    options:
+      - "A GET request with no custom headers"
+      - "A POST sent as form-urlencoded data"
+      - "A POST with Content-Type application/json"
+      - "An image loaded through an <img> tag"
+    answer: 2
+    explanation: "application/json is not a CORS-safelisted content type, so the browser sends an OPTIONS preflight first; simple GETs and form-encoded POSTs do not need one."
+  - stem: "fetch(url, { credentials: 'include' }) fails although the server sends Access-Control-Allow-Origin: *. What is the fix?"
+    options:
+      - "Add mode: 'no-cors' to the fetch call on the client"
+      - "Keep * and also send Access-Control-Allow-Headers: *"
+      - "Remove the Vary header from the server's responses"
+      - "Echo the exact origin and allow credentials explicitly"
+    answer: 3
+    explanation: "Credentialed requests cannot use the * wildcard; the server must name the origin (adding Vary: Origin) and send Access-Control-Allow-Credentials: true."
+  - stem: "A developer 'fixes' a CORS error by adding mode: 'no-cors' to fetch. What happens?"
+    options:
+      - "The request succeeds and the JSON body can be read"
+      - "The response is opaque: status 0 and unreadable body"
+      - "The browser stops applying CORS checks to that origin"
+      - "The preflight result is cached for future requests"
+    answer: 1
+    explanation: "no-cors only allows simple requests and returns an opaque response that scripts cannot inspect; it hides the error instead of fixing it."
+  - stem: "Every PATCH from your SPA to api.example.com is preceded by an OPTIONS request, doubling latency. What reduces this?"
+    options:
+      - "Send Access-Control-Expose-Headers listing more headers"
+      - "Use mode: 'no-cors' for the PATCH requests from the SPA"
+      - "Cache preflights with Access-Control-Max-Age, or go same-origin"
+      - "Set Access-Control-Allow-Methods to * on every response"
+    answer: 2
+    explanation: "Max-Age lets the browser reuse a preflight result for a while (browsers cap it), and a same-origin proxy removes preflights entirely; Expose-Headers only controls readable response headers."

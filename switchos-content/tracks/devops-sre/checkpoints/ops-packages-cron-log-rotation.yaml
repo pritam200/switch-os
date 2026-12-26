@@ -1,0 +1,42 @@
+topic: ops-packages-cron-log-rotation
+questions:
+  - stem: "How often does a cron entry beginning with */15 * * * * run?"
+    options:
+      - "At minute 15 of every hour"
+      - "Every 15 hours"
+      - "Every 15 minutes"
+      - "On the 15th of every month"
+    answer: 2
+    explanation: "*/15 in the minute field means every 15th minute: 0, 15, 30 and 45."
+  - stem: "On Ubuntu, what does apt update do?"
+    options:
+      - "Refreshes the package lists without installing anything"
+      - "Upgrades all installed packages to their newest versions"
+      - "Upgrades the distribution to the next release"
+      - "Removes packages that are no longer needed"
+    answer: 0
+    explanation: "apt update only downloads fresh package lists; apt upgrade actually installs newer versions."
+  - stem: "A backup script works when run by hand but fails from cron with command not found. What is the most likely cause?"
+    options:
+      - "cron does not allow shell scripts, only compiled binaries"
+      - "The script must be owned by root to run from any crontab"
+      - "cron runs jobs only when a user is logged in"
+      - "cron has a minimal PATH; use absolute paths or set PATH"
+    answer: 3
+    explanation: "cron does not load your interactive shell profile, so commands outside its default PATH are not found."
+  - stem: "After logrotate runs, app.log is new and empty but the app keeps writing to app.log.1. What is the fix?"
+    options:
+      - "Run logrotate more often so the file stays small"
+      - "Signal the app to reopen its log, or use copytruncate"
+      - "Compress app.log.1 immediately so the app cannot write to it"
+      - "Make app.log immutable so it cannot be renamed"
+    answer: 1
+    explanation: "The app holds the open file handle to the renamed file; it must reopen the path or logrotate must copy and truncate in place."
+  - stem: "What does the cron schedule 0 0 1 * 1 do?"
+    options:
+      - "Runs at midnight only when the 1st of the month falls on a Monday"
+      - "Runs at midnight on the 1st of every month and also every Monday"
+      - "Runs every Monday in January only"
+      - "Never runs, because the expression is invalid"
+    answer: 1
+    explanation: "When both day-of-month and day-of-week are restricted, cron runs when either matches."

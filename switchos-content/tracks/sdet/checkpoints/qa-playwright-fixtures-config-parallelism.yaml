@@ -1,0 +1,42 @@
+topic: qa-playwright-fixtures-config-parallelism
+questions:
+  - stem: "By default in Playwright Test, how are tests scheduled across workers?"
+    options:
+      - "Every test runs in parallel, even within a file"
+      - "Files are spread across workers; tests in one file run in order"
+      - "All tests run serially in a single worker unless --workers is passed on the CLI"
+      - "Each test gets its own browser and runs fully parallel"
+    answer: 1
+    explanation: "Without fullyParallel, Playwright parallelises at the file level and runs the tests within a file sequentially in the same worker."
+  - stem: "In a custom fixture `async ({ page }, use) => { const p = new LoginPage(page); await use(p); await cleanup(); }`, when does `cleanup()` run?"
+    options:
+      - "Before the test starts, right after the page object is created"
+      - "Only if the test fails"
+      - "Once per worker, after all tests in that worker finish"
+      - "After the test that used the fixture finishes, as teardown"
+    answer: 3
+    explanation: "Code after `await use()` is teardown; for a default test-scoped fixture it runs after each test that used it, pass or fail."
+  - stem: "A test fails on its first attempt and passes on the retry (retries: 2). How does Playwright report it?"
+    options:
+      - "As flaky"
+      - "As passed, with no distinction from other passes"
+      - "As failed, because the first attempt failed"
+      - "Skipped"
+    answer: 0
+    explanation: "Playwright marks tests that fail and then pass on retry as flaky, so they stay visible instead of being hidden as plain passes."
+  - stem: "You need the same suite to run on Chromium, Firefox and WebKit, plus a mobile viewport, from one command. What is the idiomatic approach?"
+    options:
+      - "Write a loop inside each test that launches each browser in turn and repeats the steps"
+      - "Create four separate config files and run them one after another in the CI pipeline"
+      - "Define one project per browser or device in the config"
+      - "Run the suite four times with a BROWSER env var"
+    answer: 2
+    explanation: "Projects let one config run the same tests under different browsers and device settings in a single invocation."
+  - stem: "A fixture declared with `{ scope: 'worker' }` seeds a database. The suite runs with 4 workers and one test fails mid-run. Which statement is most accurate?"
+    options:
+      - "It runs exactly once for the whole suite and its value is shared across all four workers"
+      - "Once per worker process, and again in any replacement worker after a failure"
+      - "Before every test, with the value cached"
+      - "Once per test file, whatever the worker count"
+    answer: 1
+    explanation: "Worker fixtures are set up once per worker; after a test failure Playwright replaces the worker, so the new worker sets the fixture up again."

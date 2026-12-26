@@ -1,0 +1,42 @@
+topic: fe-mc-autocomplete
+questions:
+  - stem: "function debounce(fn, ms) {\n  let t;\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\n}\nconst log = debounce(console.log, 300);\nlog('a'); log('b'); log('c');\nWhat is printed?"
+    options:
+      - "a, b and c, 300 ms apart"
+      - "Only a, right away"
+      - "Only c, after about 300 ms"
+      - "Nothing at all"
+    answer: 2
+    explanation: "Each call clears the pending timer, so only the last call's timer survives and fires once."
+  - stem: "Inside a component body: const debounced = debounce(search, 300); and the input calls debounced on change. Requests still fire on every keystroke. Why?"
+    options:
+      - "Each render creates a new debounced function with its own timer"
+      - "debounce only works when the wrapped function is async"
+      - "setTimeout callbacks never run inside React components"
+      - "It must be created in useLayoutEffect to see the latest input"
+    answer: 0
+    explanation: "Each keystroke re-renders and creates a fresh closure with its own timer; keep one instance with useMemo or useRef, and clear it on unmount."
+  - stem: "With n suggestions and highlighted index i, which expression moves the highlight up and wraps from the first item to the last?"
+    options:
+      - "(i - 1) % n"
+      - "Math.max(i - 1, 0)"
+      - "i - 1 || n"
+      - "(i - 1 + n) % n"
+    answer: 3
+    explanation: "In JavaScript -1 % n is -1, so add n before taking the remainder; Math.max stops at 0 instead of wrapping."
+  - stem: "The results cache is declared as const cache = new Map() inside the component body, and it is always empty. What is the best fix?"
+    options:
+      - "Keep the Map in useState and mutate it in place"
+      - "Hold it in useRef(new Map()) or at module level"
+      - "Declare it with let instead of const so it persists"
+      - "Store results only in sessionStorage from now on"
+    answer: 1
+    explanation: "Locals are recreated every render; a ref persists without triggering re-renders, and mutating state in place does not notify React."
+  - stem: "Clicking a suggestion does nothing, because the input's onBlur closes the dropdown before the option's onClick fires. What is a clean fix?"
+    options:
+      - "Raise the dropdown's z-index above the text input"
+      - "Call stopPropagation in the option's click handler"
+      - "Select on mousedown with preventDefault, before blur"
+      - "Remove the blur handler so the list never closes"
+    answer: 2
+    explanation: "mousedown fires before the input loses focus, and preventDefault keeps focus in the input; z-index and stopPropagation do not change event order."

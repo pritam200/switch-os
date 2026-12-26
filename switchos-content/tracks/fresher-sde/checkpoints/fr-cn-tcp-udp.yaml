@@ -1,0 +1,42 @@
+topic: fr-cn-tcp-udp
+questions:
+  - stem: "Which of these typically runs over UDP?"
+    options:
+      - "Loading a page over HTTP/1.1"
+      - "An SSH session"
+      - "An FTP file transfer"
+      - "A DNS query"
+    answer: 3
+    explanation: "A DNS query is a small single request and response where low latency matters more than a connection; the others need reliable streams over TCP."
+  - stem: "What is the correct order of the TCP three-way handshake?"
+    options:
+      - "SYN, ACK, SYN-ACK"
+      - "ACK, SYN, SYN-ACK"
+      - "SYN, SYN, ACK"
+      - "SYN, SYN-ACK, ACK"
+    answer: 3
+    explanation: "The client sends SYN, the server replies SYN-ACK, and the client confirms with ACK."
+  - stem: "The client's SYN has seq = 100. The server's SYN-ACK has seq = 300. What ack numbers appear in the SYN-ACK and in the client's final ACK?"
+    options:
+      - "SYN-ACK ack = 100; final ACK ack = 300"
+      - "SYN-ACK ack = 101; final ACK ack = 301"
+      - "SYN-ACK ack = 101; final ACK ack = 300"
+      - "SYN-ACK ack = 100; final ACK ack = 301"
+    answer: 1
+    explanation: "A SYN uses one sequence number, so each side acknowledges the other's ISN + 1."
+  - stem: "Why does TCP use a three-way handshake instead of two messages?"
+    options:
+      - "The third message carries the encryption keys for TLS"
+      - "Two messages cannot fit within a single IP packet"
+      - "Both sides must confirm the other's initial sequence number"
+      - "The extra message lets the server choose the port number"
+    answer: 2
+    explanation: "The final ACK confirms that the client got the server's ISN, and it protects against old duplicate SYNs opening bogus connections."
+  - stem: "A sender transmits 4 segments of 250 bytes starting at seq 5000 (5000, 5250, 5500, 5750). The segment at 5250 is lost; the others arrive. What ACK number does the receiver send after getting the segment at 5750?"
+    options:
+      - "5250"
+      - "6000"
+      - "5500"
+      - "5000"
+    answer: 0
+    explanation: "TCP ACKs are cumulative and name the next byte expected. Bytes from 5250 are missing, so it keeps sending duplicate ACK 5250."

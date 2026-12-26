@@ -1,0 +1,42 @@
+topic: fe-js-event-emitter-custom-promise
+questions:
+  - stem: "How is emitter.once(event, fn) usually implemented?"
+    options:
+      - "Register a wrapper that calls off() on itself, then fn"
+      - "Set a global flag that disables the event after one emit"
+      - "Delete the whole event key from the map after one emit"
+      - "Call fn inside setTimeout so it only runs one time"
+    answer: 0
+    explanation: "The wrapper unsubscribes itself before running fn, so only that listener is affected. Implementations also usually let off(event, fn) remove the wrapper."
+  - stem: "emitter.on('x', () => log());\nemitter.off('x', () => log());\nWhat happens?"
+    options:
+      - "The listener is removed, since both functions have identical source"
+      - "The listener stays, since the arrows are different objects"
+      - "All listeners for 'x' are removed as a fallback"
+      - "off throws, since the function was never registered"
+    answer: 1
+    explanation: "off finds listeners by reference; two identical-looking arrows are separate objects. Keep a reference to the function you registered."
+  - stem: "During emit, a listener calls off() on itself, and the next listener in the list is skipped. Best fix?"
+    options:
+      - "Use a for...in loop instead of forEach"
+      - "Sort the listeners by insertion time before emitting"
+      - "Iterate over a copy of the listeners array"
+      - "Wrap each listener call in try/catch"
+    answer: 2
+    explanation: "Removing from an array while iterating it shifts indexes; iterating a snapshot keeps the emit stable."
+  - stem: "Your MyPromise calls onFulfilled synchronously when then() is called on an already-resolved promise. What differs from native promises?"
+    options:
+      - "Nothing observable; the timing is identical"
+      - "Rejections thrown in handlers are no longer caught"
+      - "then() no longer returns a new promise, so chaining stops working"
+      - "Code after .then() runs later than the callback, not earlier"
+    answer: 3
+    explanation: "Native promises always run handlers asynchronously as microtasks, giving consistent ordering; a correct implementation queues them with queueMicrotask."
+  - stem: "new MyPromise(r => r(Promise.resolve(5))).then(v => console.log(v)) logs a Promise object instead of 5. What is missing?"
+    options:
+      - "resolve must detect thenables and adopt their state"
+      - "then must be declared as an async function"
+      - "The executor function passed to MyPromise must be declared async"
+      - "resolve must JSON-serialise the value first"
+    answer: 0
+    explanation: "Per the spec, resolving with a thenable makes the outer promise follow it; without that step the inner promise is treated as a plain value."

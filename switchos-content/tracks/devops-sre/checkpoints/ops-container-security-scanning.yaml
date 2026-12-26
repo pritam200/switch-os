@@ -1,0 +1,42 @@
+topic: ops-container-security-scanning
+questions:
+  - stem: "Why is running a containerised app as a non-root user recommended even though containers are isolated?"
+    options:
+      - "Non-root containers start faster because they skip capability checks"
+      - "Kubernetes refuses to schedule any image whose USER is root"
+      - "A compromise or escape gives the attacker far fewer privileges"
+      - "Root inside a container can never write to mounted volumes"
+    answer: 2
+    explanation: "Container isolation is not perfect; running as non-root limits what an attacker can do after exploiting the app or a runtime escape."
+  - stem: "What is the main security benefit of a distroless base image?"
+    options:
+      - "Smaller attack surface: no shell, no package manager, fewer CVEs"
+      - "It runs a hardened kernel inside the image, isolated from the host"
+      - "It encrypts the filesystem layers so secrets cannot be extracted"
+      - "It removes the need to scan the image for vulnerabilities at all"
+    answer: 0
+    explanation: "Distroless images ship only the app and its runtime dependencies, so there is less to exploit and fewer vulnerable packages to patch."
+  - stem: "Trivy reports a critical CVE in the openssl library from your base image. Your code never calls openssl directly. What is the best fix?"
+    options:
+      - "Ignore it permanently, since your code never calls openssl directly"
+      - "Delete the openssl files in a later RUN layer of the Dockerfile"
+      - "Pin the current image digest so the scan result stays stable between builds"
+      - "Rebuild on an updated or slimmer base image that ships a patched library"
+    answer: 3
+    explanation: "Rebuilding on a patched base removes the vulnerable package; deleting it in a later layer leaves it in the earlier layer, and transitive use is common."
+  - stem: "A Dockerfile does COPY .env /app/.env and then, in the next instruction, RUN rm /app/.env. Is the secret exposed in the pushed image?"
+    options:
+      - "No, because the final filesystem does not contain the file"
+      - "Yes, it remains in the earlier layer and can be extracted from the image"
+      - "No, because the registry squashes all layers on push"
+      - "Only if the image is run with the privileged flag"
+    answer: 1
+    explanation: "Each instruction creates an immutable layer, so the file is still present in the COPY layer; use build secrets or multi-stage builds instead."
+  - stem: "An image passed a Trivy scan in CI three months ago and has not changed since. What should your process assume?"
+    options:
+      - "It is still clean, since an unchanged digest cannot gain vulnerabilities"
+      - "It needs a rescan only if its tag was moved to a new digest"
+      - "It is safe as long as it runs as non-root with a read-only filesystem"
+      - "It may now have known CVEs, so stored and running images need periodic rescans"
+    answer: 3
+    explanation: "New CVEs are disclosed against existing package versions all the time, so a clean scan is only a point-in-time result."

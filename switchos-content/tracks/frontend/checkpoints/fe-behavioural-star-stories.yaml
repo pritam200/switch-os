@@ -1,0 +1,42 @@
+topic: fe-behavioural-star-stories
+questions:
+  - stem: "In a two-minute STAR answer, where should most of the time go?"
+    options:
+      - "Situation"
+      - "Task"
+      - "Action"
+      - "Result"
+    answer: 2
+    explanation: "Interviewers assess what you did and why; keep the setup short, spend most time on your actions, and close with a measurable result."
+  - stem: "A candidate says 'we' throughout a story about a project migration. What is the best adjustment?"
+    options:
+      - "Say what you personally did, while crediting the team"
+      - "Leave the team out entirely to look more impressive"
+      - "Say 'I' for everything, including others' contributions"
+      - "Stay vague about roles so you seem like a team player"
+    answer: 0
+    explanation: "Interviewers need to judge your contribution; clarity about your role plus fair credit shows ownership and honesty."
+  - stem: "A backend engineer at a services company is asked, 'Why switch to frontend?' Which answer works best?"
+    options:
+      - "'My current company is badly run and I need to get out.'"
+      - "A specific pull towards frontend, backed by UI work shipped"
+      - "'Frontend roles pay more than backend ones right now.'"
+      - "'Frontend seemed easier to learn than backend systems.'"
+    answer: 1
+    explanation: "A positive reason with evidence (projects, contributions, impact) shows motivation and readiness, while negativity or pay-only answers raise flags."
+  - stem: "Which conflict story is strongest for a behavioural round?"
+    options:
+      - "You were right, they were wrong, and you proved it"
+      - "You avoided conflict by always agreeing with seniors"
+      - "You escalated to your manager as soon as it began"
+      - "You used data to reach a shared decision, and learned"
+    answer: 3
+    explanation: "Good conflict stories show respect, evidence-based persuasion, a resolution and self-reflection, not winning or avoiding."
+  - stem: "Asked 'Tell me about a mistake you made,' which answer best shows ownership?"
+    options:
+      - "A fake weakness, such as being too much of a perfectionist"
+      - "How unclear requirements from others caused the problem"
+      - "Saying you cannot recall making any notable mistakes"
+      - "A real mistake, its impact, your fix and the process change"
+    answer: 3
+    explanation: "Ownership means admitting a real error, fixing it and preventing a repeat; blaming others or dodging the question signals the opposite."

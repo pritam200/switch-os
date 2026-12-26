@@ -1,0 +1,42 @@
+topic: qa-test-pyramid-automation-roi
+questions:
+  - stem: "In a healthy test pyramid, where should most of the automated tests sit?"
+    options:
+      - "Unit tests at the base"
+      - "End-to-end UI tests at the base"
+      - "Manual exploratory tests at the base"
+      - "Equally split across every layer"
+    answer: 0
+    explanation: "Unit tests are fast, cheap and stable, so they form the wide base; slow, brittle UI tests should be the narrow top."
+  - stem: "Which of these is the weakest candidate for automation?"
+    options:
+      - "A login smoke test that runs on every single build"
+      - "API contract checks for a stable, versioned service"
+      - "A one-off check of a screen redesigned next week"
+      - "Data-driven validation of 200 stable tax rules"
+    answer: 2
+    explanation: "Automation pays back through repeated runs; a screen about to change would need rework before the script ever earns its cost."
+  - stem: "Manual regression takes 10 hours per run. Automating it costs 60 hours up front plus 2 hours of maintenance per run. After roughly how many runs does automation break even?"
+    options:
+      - "About 3 runs"
+      - "About 6 runs"
+      - "About 30 runs"
+      - "About 8 runs"
+    answer: 3
+    explanation: "Each run saves 10 - 2 = 8 hours, so 60 / 8 = 7.5, meaning the investment is recovered around the eighth run."
+  - stem: "A team has 800 UI end-to-end tests and 50 unit tests. The suite takes three hours and fails randomly. What is the best long-term move?"
+    options:
+      - "Add automatic retries to every UI test in the suite"
+      - "Move most checks to API and unit level, keep key UI flows"
+      - "Run the full UI suite only once a month to save time"
+      - "Replace UI assertions with full-page screenshot comparisons"
+    answer: 1
+    explanation: "This is an inverted pyramid; moving coverage to faster, more stable layers cuts runtime and flakiness while keeping key journeys covered end to end."
+  - stem: "Your suite has 200 independent tests, each of which fails randomly 2 percent of the time with no real bug. Roughly how often will a full run be fully green?"
+    options:
+      - "About 98 percent of runs"
+      - "About 60 percent of runs"
+      - "About 2 percent of runs"
+      - "About 18 percent of runs"
+    answer: 2
+    explanation: "The chance all pass is 0.98 to the power 200, about 0.018, so small per-test flakiness makes nearly every run red and erodes trust in the suite."

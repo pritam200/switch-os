@@ -1,0 +1,42 @@
+topic: fr-mock-interviews-revision
+questions:
+  - stem: "In a coding interview, what should you do right after hearing the problem?"
+    options:
+      - "Start coding the most optimal solution you can recall"
+      - "Stay silent until you have the full solution worked out"
+      - "Clarify inputs and edge cases, then state a brute-force idea"
+      - "Ask the interviewer to share the expected final answer"
+    answer: 2
+    explanation: "Clarifying first avoids solving the wrong problem, and a brute force gives a baseline to optimise from while you think aloud."
+  - stem: "What is the time complexity of binary search on a sorted array of n elements?"
+    options:
+      - "O(n)"
+      - "O(log n)"
+      - "O(n log n)"
+      - "O(1)"
+    answer: 1
+    explanation: "Each comparison halves the search range."
+  - stem: "What does f(6) return?\nint f(int n) {\n  if (n <= 1) return n;\n  return f(n - 1) + f(n - 2);\n}"
+    options:
+      - "13"
+      - "5"
+      - "6"
+      - "8"
+    answer: 3
+    explanation: "f computes Fibonacci numbers with f(0) = 0 and f(1) = 1: 0, 1, 1, 2, 3, 5, 8, so f(6) = 8."
+  - stem: "You are stuck midway through a mock interview problem. What is the best thing to do?"
+    options:
+      - "Think aloud, try a small example, and ask for a hint if needed"
+      - "Go quiet and keep trying until the solution comes to mind"
+      - "Switch languages, hoping the solution becomes easier"
+      - "Ask to skip to the next question without explaining why"
+    answer: 0
+    explanation: "Interviewers assess your reasoning; showing your process and using hints well scores better than silence."
+  - stem: "n = 10^5 with a 1-second limit (assume about 10^8 simple operations per second). Which time complexity will comfortably pass?"
+    options:
+      - "O(n^2)"
+      - "O(n^2 log n)"
+      - "O(n^3)"
+      - "O(n log n)"
+    answer: 3
+    explanation: "n log n is about 1.7 x 10^6 operations, while n^2 = 10^10 is already about 100 times too slow."

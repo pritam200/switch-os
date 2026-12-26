@@ -1,0 +1,42 @@
+topic: qa-api-auth
+questions:
+  - stem: "Why must Basic authentication always be used over HTTPS?"
+    options:
+      - "Base64 is an encoding, trivially reversed by anyone who sees it"
+      - "Servers reject Basic auth headers that are sent over plain HTTP connections"
+      - "HTTPS compresses the header to fit size limits"
+      - "Base64 encoding of credentials only works together with TLS certificates"
+    answer: 0
+    explanation: "Base64 is an encoding, not encryption, so anyone who sees the header can recover the username and password."
+  - stem: "A tester decodes a JWT and sees the user's role in plain text. What does this indicate?"
+    options:
+      - "The token is broken, because JWT payloads are always encrypted by default"
+      - "The signing key has been leaked"
+      - "Nothing unusual: signed JWT payloads are encoded, not encrypted"
+      - "The token was issued without a signature"
+    answer: 2
+    explanation: "Standard signed JWTs protect integrity, not confidentiality; the payload is readable by anyone holding the token."
+  - stem: "A security test changes a valid JWT's payload from `role: user` to `role: admin` without re-signing, then calls an admin endpoint. What is the correct expected result?"
+    options:
+      - "200 OK, since the payload now says admin"
+      - "401, because signature verification fails"
+      - "403 Forbidden, because the database still says user"
+      - "201 Created, with a freshly issued admin token"
+    answer: 1
+    explanation: "Altering the payload invalidates the signature, so the server must reject the token as unauthenticated."
+  - stem: "A nightly test job with no human user must call a partner API protected by OAuth 2.0. Which grant type fits?"
+    options:
+      - "Authorization Code with PKCE"
+      - "Implicit grant"
+      - "Resource Owner Password Credentials"
+      - "Client Credentials"
+    answer: 3
+    explanation: "Client Credentials is designed for machine-to-machine access where the application acts on its own behalf."
+  - stem: "Why is PKCE recommended with the Authorization Code flow for mobile and single-page apps?"
+    options:
+      - "An intercepted authorization code cannot be redeemed without the verifier"
+      - "It removes the need for HTTPS on the redirect URI for mobile and SPA clients"
+      - "It lets the client skip the consent screen"
+      - "It makes access tokens never expire, so refresh tokens are no longer needed"
+    answer: 0
+    explanation: "Public clients cannot keep a client secret, so PKCE's per-request verifier stops an attacker from redeeming a stolen authorization code."

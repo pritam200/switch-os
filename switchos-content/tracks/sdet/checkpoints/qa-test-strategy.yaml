@@ -1,0 +1,42 @@
+topic: qa-test-strategy
+questions:
+  - stem: "In risk-based testing, how are features usually prioritised?"
+    options:
+      - "Alphabetically, so that no feature is accidentally missed"
+      - "By how easy each feature is to automate with current tools"
+      - "By likelihood of failure times business impact"
+      - "By the order features were finished"
+    answer: 2
+    explanation: "Risk is roughly likelihood times impact, so effort goes first where failures are both probable and costly."
+  - stem: "Following the test pyramid, where should most automated tests live?"
+    options:
+      - "Unit and API levels, with fewer end-to-end UI tests"
+      - "End-to-end UI tests, because they reflect what real users do"
+      - "Manual exploratory testing"
+      - "Performance and load tests run against production-like data"
+    answer: 0
+    explanation: "Lower-level tests are faster and more stable, so the pyramid puts most coverage there and keeps UI tests few."
+  - stem: "Which item does NOT usually belong in a test strategy document?"
+    options:
+      - "Scope and explicitly out-of-scope areas"
+      - "Test environments and the test data approach"
+      - "Entry and exit criteria"
+      - "The full source code of every automated test"
+    answer: 3
+    explanation: "A strategy describes approach, scope, environments, data and criteria; test code lives in the repository."
+  - stem: "The team wants to copy production data into QA for realistic testing. What should the strategy require?"
+    options:
+      - "Copy it as is, because realism matters most for finding bugs"
+      - "Mask personal data or use realistic synthetic data"
+      - "Copy only the data created in the last hour to limit exposure"
+      - "Give testers production read access"
+    answer: 1
+    explanation: "Personal data must be protected outside production, so masking or synthetic data keeps realism without privacy risk."
+  - stem: "Two days before release you can run only part of the regression suite. This sprint touched payment retries and some marketing page copy. What do you prioritise?"
+    options:
+      - "The marketing pages first, because they are the most visible to users"
+      - "The oldest tests in the suite first, since they cover core functionality"
+      - "A random sample across all areas"
+      - "Payment flows and integrations, then a broad smoke pass"
+    answer: 3
+    explanation: "Payments combine a recent change with high business impact, so they carry the most risk; a smoke pass covers the rest."

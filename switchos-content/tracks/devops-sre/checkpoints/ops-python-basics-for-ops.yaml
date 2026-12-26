@@ -1,0 +1,42 @@
+topic: ops-python-basics-for-ops
+questions:
+  - stem: "Why create a virtual environment for an ops script?"
+    options:
+      - "It makes the script start and run noticeably faster"
+      - "It compiles the script into a binary"
+      - "It isolates the script's packages from system Python"
+      - "It is required before Python can read or write any files"
+    answer: 2
+    explanation: "A venv gives each project its own packages and versions without touching the system install."
+  - stem: "What is the main benefit of with open(\"app.log\") as f: over calling open() alone?"
+    options:
+      - "It reads the file faster by buffering it all in memory"
+      - "The file is closed automatically, even on an exception"
+      - "It locks the file so other processes cannot write to it"
+      - "It opens the file in binary mode"
+    answer: 1
+    explanation: "The context manager guarantees cleanup when the block exits for any reason."
+  - stem: "def add(h, hosts=[]): hosts.append(h); return hosts. After add(\"a\"), what does print(add(\"b\")) show?"
+    options:
+      - "['b']"
+      - "['a']"
+      - "An error, because hosts is not defined"
+      - "['a', 'b']"
+    answer: 3
+    explanation: "Default values are evaluated once, so the same list is reused across calls; use None and create the list inside."
+  - stem: "A config loader is wrapped in try: ... except Exception: pass. What is the best improvement?"
+    options:
+      - "Catch specific errors like FileNotFoundError and log them"
+      - "Replace pass with a bare except to catch more errors"
+      - "Remove the try block and wrap the whole program in one instead"
+      - "Retry the load in an infinite loop until it eventually succeeds"
+    answer: 0
+    explanation: "Swallowing every exception hides real failures; handle what you expect and surface the rest."
+  - stem: "You need to scan a 20 GB log file for error lines on a box with 4 GB RAM. Which approach is right?"
+    options:
+      - "Load everything with f.read() and then split it into lines"
+      - "Iterate with for line in f: and process one line at a time"
+      - "Call f.readlines() and filter the resulting list"
+      - "Copy the file into a Python dict keyed by line number"
+    answer: 1
+    explanation: "Iterating a file object streams it line by line with constant memory; the others load the whole file."

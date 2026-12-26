@@ -1,0 +1,42 @@
+topic: qa-rest-assured-basics
+questions:
+  - stem: "In Rest Assured's given/when/then style, where do you normally set `.queryParam(\"page\", 2)` and headers?"
+    options:
+      - "then()"
+      - "when()"
+      - "extract()"
+      - "given()"
+    answer: 3
+    explanation: "given() holds the request setup such as headers, params and body; when() sends it and then() asserts."
+  - stem: "What does `.then().body(\"data.size()\", equalTo(6))` assert?"
+    options:
+      - "The response body is exactly 6 bytes long"
+      - "The `data` array has 6 elements"
+      - "The `data` field equals the string \"6\""
+      - "It took under 6 seconds"
+    answer: 1
+    explanation: "The GPath expression data.size() returns the number of elements in the data array."
+  - stem: "Fifty tests repeat the same base URI, auth header and content type. What is the cleanest Rest Assured approach?"
+    options:
+      - "Copy the setup into each test so that every test stays fully independent"
+      - "Set static fields on RestAssured at the start of every single test method"
+      - "Build a shared RequestSpecification and apply it with spec()"
+      - "Add missing headers in a try/catch"
+    answer: 2
+    explanation: "A reusable request specification removes duplication and keeps common settings in one place."
+  - stem: "You want full request and response details in CI logs only when an assertion fails. Which logging setup fits?"
+    options:
+      - "log().ifValidationFails(), per request or globally"
+      - "log().all() on every request, then filter the CI output"
+      - "System.out.println of the response in a finally block"
+      - "Disable logging and rely on the HTML report instead"
+    answer: 0
+    explanation: "ifValidationFails logs the details only for failing validations, keeping logs useful without noise."
+  - stem: "The response is `{\"data\": {\"id\": 2, \"name\": \"Asha\"}}`. What happens with `.body(\"data.id\", equalTo(\"2\"))`?"
+    options:
+      - "Passes, because Rest Assured converts both sides to strings before comparing"
+      - "Passes only if Content-Type is text/plain"
+      - "Fails: JsonPath returns Integer 2, which is not the String \"2\""
+      - "Compile error: equalTo needs an int"
+    answer: 2
+    explanation: "JSON numbers are parsed as Java numbers, and Hamcrest's equalTo compares types too, so Integer 2 does not match \"2\"."

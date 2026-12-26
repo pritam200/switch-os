@@ -1,0 +1,42 @@
+topic: ops-grafana-alertmanager-alert-design
+questions:
+  - stem: "Which alert is most worth paging an on-call engineer at 3 a.m.?"
+    options:
+      - "Checkout errors are burning the SLO error budget fast"
+      - "A single node's CPU has been above 80% for 5 minutes"
+      - "A pod restarted once in a 20-replica Deployment"
+      - "Disk usage on a log volume reached 60%"
+    answer: 0
+    explanation: "Pages should fire on user-facing symptoms that need urgent human action; the others are causes or noise better suited to dashboards or tickets."
+  - stem: "What does Alertmanager do that Prometheus itself does not?"
+    options:
+      - "Evaluates PromQL alerting rules on a schedule against stored series"
+      - "Groups, deduplicates, silences and routes alerts to receivers"
+      - "Scrapes metrics from exporters"
+      - "Stores long-term metric data for historical dashboard queries"
+    answer: 1
+    explanation: "Prometheus evaluates rules and sends firing alerts; Alertmanager handles grouping, inhibition, silences and routing to Slack, PagerDuty and others."
+  - stem: "An alert rule has expr: error_ratio > 0.05 and for: 10m. The ratio stays above 0.05 for 6 minutes, then drops. What happens?"
+    options:
+      - "The alert fires after 6 minutes"
+      - "The alert fires and then resolves immediately"
+      - "Alertmanager receives it as a warning only"
+      - "It goes into pending but never fires"
+    answer: 3
+    explanation: "The for clause requires the condition to hold continuously for the full duration; until then the alert stays pending."
+  - stem: "When a whole cluster's network fails, on-call receives 300 alerts for every service. Which Alertmanager feature best cuts the noise?"
+    options:
+      - "Silences created manually for each service"
+      - "Shorter scrape and rule evaluation intervals"
+      - "Grouping plus inhibition by a cluster-down alert"
+      - "Sending all alerts to email instead of paging"
+    answer: 2
+    explanation: "Grouping batches related alerts into one notification, and inhibition suppresses downstream alerts while a root-cause alert is firing."
+  - stem: "An alert pages about 20 times a week, and on-call acknowledges it and does nothing each time. What is the best action?"
+    options:
+      - "Keep it, since more alerts means better coverage"
+      - "Add a second receiver so that two people get paged every time"
+      - "Retune it, make it a ticket, or delete it if no action is needed"
+      - "Raise the for duration to 24 hours on every alert rule"
+    answer: 2
+    explanation: "Every page should require action; non-actionable pages cause alert fatigue and make people miss real incidents."

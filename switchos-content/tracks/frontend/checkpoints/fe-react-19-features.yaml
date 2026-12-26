@@ -1,0 +1,42 @@
+topic: fe-react-19-features
+questions:
+  - stem: "In React 19, how does a function component receive a ref from its parent?"
+    options:
+      - "It must be wrapped in forwardRef"
+      - "Refs cannot be passed to function components"
+      - "As a regular prop named ref"
+      - "Through useImperativeHandle only"
+    answer: 2
+    explanation: "React 19 lets function components accept ref as a prop; forwardRef is no longer necessary for new code."
+  - stem: "What is useOptimistic used for?"
+    options:
+      - "Showing an expected result while an action is pending"
+      - "Prefetching data before a navigation starts"
+      - "Skipping re-renders when a component's props are unchanged"
+      - "Retrying failed requests automatically"
+    answer: 0
+    explanation: "The optimistic value displays while the action is pending; when it finishes or fails, the UI falls back to the actual state."
+  - stem: "With const [state, formAction, isPending] = useActionState(saveAction, initialState), what arguments does saveAction receive when the form submits?"
+    options:
+      - "(event)"
+      - "(formData) only"
+      - "(state, dispatch)"
+      - "(previousState, formData)"
+    answer: 3
+    explanation: "The action gets the previous state and the submitted payload (FormData for forms), and its return value becomes the new state."
+  - stem: "A client component does const data = use(fetch(url).then(r => r.json())); and keeps suspending. Why?"
+    options:
+      - "use() cannot read promises at all"
+      - "A new promise is created every render"
+      - "use() must be called at module top level"
+      - "fetch is not allowed in client components"
+    answer: 1
+    explanation: "use() expects a stable promise, typically created in a Server Component or cached outside render; recreating it each render restarts the suspension."
+  - stem: "Tabs are rendered as <Activity mode={tab === 'a' ? 'visible' : 'hidden'}><TabA /></Activity>. What happens to TabA when it is hidden?"
+    options:
+      - "It unmounts and its state is lost"
+      - "It stays fully active and mounted, with its effects still running"
+      - "It is hidden, keeps state, and its effects are cleaned up"
+      - "It moves into a Web Worker until shown"
+    answer: 2
+    explanation: "Activity (stable in React 19.2) preserves state and DOM for hidden content but unmounts effects and deprioritises updates, unlike conditional rendering which discards state."

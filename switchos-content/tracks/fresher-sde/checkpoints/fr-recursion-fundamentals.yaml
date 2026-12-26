@@ -1,0 +1,42 @@
+topic: fr-recursion-fundamentals
+questions:
+  - stem: "What does this Python code print?\n\ndef f(n):\n    if n == 0:\n        return 0\n    return n + f(n - 1)\n\nprint(f(4))"
+    options:
+      - "10"
+      - "4"
+      - "24"
+      - "9"
+    answer: 0
+    explanation: "f(4) = 4 + 3 + 2 + 1 + 0 = 10."
+  - stem: "A recursive function has no base case that is ever reached. What normally happens when you run it?"
+    options:
+      - "It returns 0"
+      - "It runs out of stack space (stack overflow, or RecursionError in Python)"
+      - "The compiler rejects it"
+      - "It quietly loops forever without using memory"
+    answer: 1
+    explanation: "Every call adds a stack frame. Without a base case the frames pile up until the stack limit is hit."
+  - stem: "What does this Python code print?\n\ndef f(n):\n    if n == 0:\n        return\n    f(n - 1)\n    print(n, end=\" \")\n\nf(3)"
+    options:
+      - "3 2 1"
+      - "3 2 1 0"
+      - "1 2 3"
+      - "0 1 2 3"
+    answer: 2
+    explanation: "The print comes after the recursive call, so values are printed as the calls return, from the deepest (1) back up to 3."
+  - stem: "Naive fib(n) returns n when n <= 1 and otherwise calls fib(n-1) + fib(n-2). How many calls in total does fib(5) make, counting the first one?"
+    options:
+      - "8"
+      - "9"
+      - "32"
+      - "15"
+    answer: 3
+    explanation: "C(n) = 1 + C(n-1) + C(n-2), with C(0) = C(1) = 1. That gives C(2) = 3, C(3) = 5, C(4) = 9 and C(5) = 15."
+  - stem: "What are the time complexity and maximum stack depth of this function?\n\ndef g(n):\n    if n <= 1:\n        return 1\n    return g(n // 2) + g(n // 2)"
+    options:
+      - "O(log n) time, O(log n) depth"
+      - "O(2^n) time, O(n) depth"
+      - "O(n log n) time, O(n) depth"
+      - "O(n) time, O(log n) depth"
+    answer: 3
+    explanation: "T(n) = 2T(n/2) + O(1) solves to O(n), because the recursion tree has about n nodes. Any single chain of calls is only log n deep."

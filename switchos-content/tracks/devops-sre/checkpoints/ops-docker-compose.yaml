@@ -1,0 +1,42 @@
+topic: ops-docker-compose
+questions:
+  - stem: "Two services, api and db, are defined in the same Compose project with default networking. How should api connect to db?"
+    options:
+      - "By the container's IP address, which Compose pins at startup"
+      - "By the service name db, via Docker's embedded DNS"
+      - "Only through a port published to the host with a ports: entry"
+      - "Through localhost, since all services share one network namespace"
+    answer: 1
+    explanation: "Compose puts services on a shared project network where each service name resolves via Docker's embedded DNS, so api reaches db at db:<port>."
+  - stem: "api has depends_on: [db] with no condition. db runs Postgres, which takes 20 seconds to initialise. What does Compose do?"
+    options:
+      - "Waits until Postgres accepts connections before starting api"
+      - "Starts both in parallel and ignores the depends_on order"
+      - "Restarts api automatically until db's healthcheck passes"
+      - "Starts the db container first but does not wait for it to be ready"
+    answer: 3
+    explanation: "Plain depends_on only controls start order; it does not wait for the dependency to be ready unless a condition such as service_healthy is used."
+  - stem: "Your API container crashes on boot because Postgres is still initialising. What is the most robust Compose-level fix?"
+    options:
+      - "Add a healthcheck to db and use depends_on with condition: service_healthy"
+      - "Add a fixed sleep 30 to the API's entrypoint script before the server starts"
+      - "Set restart: no on the db service so that it starts faster"
+      - "Move db into a separate compose file and start it a minute before the API"
+    answer: 0
+    explanation: "A healthcheck plus condition: service_healthy makes Compose wait until db reports healthy, instead of guessing with fixed sleeps."
+  - stem: "Postgres data lives in a named volume pgdata. You run docker compose down and then docker compose up. What happens to the data?"
+    options:
+      - "It is lost, because down removes every resource the project created"
+      - "It is lost unless the volume was declared as external"
+      - "It survives; named volumes are kept unless you ask to remove them"
+      - "It survives only if the container image was not rebuilt"
+    answer: 2
+    explanation: "down removes containers and networks but keeps named volumes unless you explicitly ask for volumes to be removed."
+  - stem: "A repo has compose.yaml and compose.override.yaml. A developer runs docker compose up with no file arguments. What configuration is used?"
+    options:
+      - "Only compose.yaml; override files must always be named explicitly"
+      - "Both files, with the override merged on top of the base file"
+      - "Only compose.override.yaml, since it takes precedence"
+      - "Both files, but the base file wins on any conflicting key"
+    answer: 1
+    explanation: "Compose automatically loads compose.override.yaml alongside the base file and merges it on top, which is why it is used for local dev tweaks."

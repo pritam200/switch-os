@@ -1,0 +1,42 @@
+topic: fr-project-1
+questions:
+  - stem: "How should your CRUD app store user passwords?"
+    options:
+      - "As a salted hash using a slow algorithm such as bcrypt"
+      - "Encrypted with AES so the server can decrypt them later"
+      - "In plain text inside a table with restricted access"
+      - "As a single fast SHA-256 hash with no salt added"
+    answer: 0
+    explanation: "Slow salted hashes resist offline brute force if the database leaks; the server never needs the original password."
+  - stem: "Which endpoint best follows REST conventions for partly updating todo 7?"
+    options:
+      - "POST /updateTodo?id=7"
+      - "PATCH /todos/7"
+      - "GET /todos/7/update"
+      - "POST /todos"
+    answer: 1
+    explanation: "REST uses the resource URL plus the HTTP verb; PATCH on /todos/7 expresses a partial update, and GET must never change data."
+  - stem: "Your app issues a JWT after login. Which statement is true?"
+    options:
+      - "The payload is encrypted, so storing secrets in it is safe"
+      - "The server must store every issued token to validate it"
+      - "Anyone can decode the payload; the signature stops edits"
+      - "A JWT can be revoked instantly by changing its payload"
+    answer: 2
+    explanation: "A standard signed JWT is only base64url-encoded, so anyone can read it. The signature lets the server detect tampering without storing the token."
+  - stem: "GET /notes/:id checks that the user is logged in, then returns the note with that id. A user changes the id in the URL and reads another user's note. What is the fix?"
+    options:
+      - "Fetch the note by id AND owner = current user ID"
+      - "Switch the note ids from numbers to random strings only"
+      - "Move the note id from the URL into the request body"
+      - "Put a rate limit on the endpoint to slow down guessing"
+    answer: 0
+    explanation: "This is an IDOR (missing authorization) bug. The server must check ownership on every access; hiding or obscuring ids does not fix it."
+  - stem: "Your React app on localhost:3000 calls your API on localhost:5000. The browser shows a CORS error, but the same request works in Postman. Why?"
+    options:
+      - "Postman sends a different HTTP method from the one the browser sends"
+      - "The API server blocks every request that comes from localhost"
+      - "CORS errors occur only when the API is called using plain HTTP"
+      - "Browsers enforce CORS, so the API must send Allow-Origin headers"
+    answer: 3
+    explanation: "CORS is a browser-side check on cross-origin responses (different port means different origin); tools like Postman do not apply it."

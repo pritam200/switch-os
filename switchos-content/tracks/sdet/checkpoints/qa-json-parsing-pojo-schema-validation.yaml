@@ -1,0 +1,42 @@
+topic: qa-json-parsing-pojo-schema-validation
+questions:
+  - stem: "Given `{\"items\":[{\"sku\":\"A1\",\"qty\":2},{\"sku\":\"B7\",\"qty\":5}]}`, what does the Rest Assured JsonPath expression `items[1].sku` return?"
+    options:
+      - "\"A1\""
+      - "\"B7\""
+      - "5"
+      - "The list [\"A1\", \"B7\"]"
+    answer: 1
+    explanation: "Indexes are zero-based, so items[1] is the second object, whose sku is B7."
+  - stem: "You deserialise a response into a POJO with Jackson's default ObjectMapper. The API adds a new field your POJO does not have. What happens by default?"
+    options:
+      - "The extra field is silently ignored and the rest maps normally"
+      - "Jackson adds the field to the class"
+      - "The unknown field is stored in a catch-all map automatically"
+      - "It fails with an unrecognised-property exception"
+    answer: 3
+    explanation: "FAIL_ON_UNKNOWN_PROPERTIES is on by default; you opt out with @JsonIgnoreProperties(ignoreUnknown = true) or mapper configuration."
+  - stem: "Your tests assert a few values in a large response. What does adding JSON Schema validation mainly add?"
+    options:
+      - "Checks of the whole payload's shape: required fields and types"
+      - "Verification that every value is correct according to the business rules"
+      - "A faster response time, because the API validates its own output"
+      - "A full replacement for asserting on the HTTP status codes"
+    answer: 0
+    explanation: "A schema guards the contract shape of the entire response, which spot-checking individual values cannot do."
+  - stem: "For `{\"items\":[{\"sku\":\"A1\",\"qty\":2},{\"sku\":\"B7\",\"qty\":5}]}`, what does `items.findAll { it.qty > 1 }.sku` return in Rest Assured JsonPath?"
+    options:
+      - "\"B7\""
+      - "\"A1\""
+      - "[\"A1\", \"B7\"]"
+      - "An empty list"
+    answer: 2
+    explanation: "Both items have qty greater than 1, so findAll keeps both and .sku collects their skus into a list."
+  - stem: "A JSON Schema declares `\"properties\": {\"id\": {\"type\": \"integer\"}}` with no `required` keyword. What happens when `{}` is validated against it?"
+    options:
+      - "Fails, because id is declared under properties and is therefore mandatory"
+      - "Passes, because fields are optional unless listed in required"
+      - "Fails, because an empty object can never match a schema of type object"
+      - "Passes only if additionalProperties is false"
+    answer: 1
+    explanation: "properties only constrains a field if it is present; you must list fields in required to make them mandatory."

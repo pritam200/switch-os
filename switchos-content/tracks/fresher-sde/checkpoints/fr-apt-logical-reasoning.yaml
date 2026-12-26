@@ -1,0 +1,42 @@
+topic: fr-apt-logical-reasoning
+questions:
+  - stem: "Find the next term: 2, 6, 12, 20, 30, ?"
+    options:
+      - "42"
+      - "40"
+      - "36"
+      - "44"
+    answer: 0
+    explanation: "The terms are n(n+1): 1x2, 2x3, 3x4, 4x5, 5x6, so the next is 6x7 = 42 (the differences 4, 6, 8, 10, 12 also confirm it)."
+  - stem: "In a code, CAT is written as DBU. How is DOG written?"
+    options:
+      - "CNF"
+      - "EPG"
+      - "EPH"
+      - "FQI"
+    answer: 2
+    explanation: "Each letter moves forward by one: D to E, O to P, G to H."
+  - stem: "Pointing to a man, Riya says, \"He is the son of my grandfather's only son.\" How is the man related to Riya?"
+    options:
+      - "Cousin"
+      - "Brother"
+      - "Father"
+      - "Uncle"
+    answer: 1
+    explanation: "Her grandfather's only son must be Riya's father, and her father's son is her brother."
+  - stem: "Arjun walks 5 km north, turns right and walks 3 km, then turns right again and walks 9 km. How far is he from the start, and in which direction?"
+    options:
+      - "5 km north-east"
+      - "17 km south"
+      - "4 km south"
+      - "5 km south-east"
+    answer: 3
+    explanation: "The net displacement is 3 km east and 4 km south (9 - 5), so the distance is sqrt(9 + 16) = 5 km, towards the south-east."
+  - stem: "Statements: All coders are learners. Some learners are teachers.\nConclusions: I. Some coders are teachers. II. Some teachers are learners.\nWhich conclusions follow?"
+    options:
+      - "Only II follows"
+      - "Only I follows"
+      - "Both I and II follow"
+      - "Neither follows"
+    answer: 0
+    explanation: "II is just the converse of 'some learners are teachers'. I does not follow, because the learners who are teachers need not include any coders."

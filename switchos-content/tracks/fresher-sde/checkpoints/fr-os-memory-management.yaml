@@ -1,0 +1,42 @@
+topic: fr-os-memory-management
+questions:
+  - stem: "A system has 32-bit logical addresses and 4 KB pages. How many entries does a single-level page table need?"
+    options:
+      - "2^12"
+      - "2^32"
+      - "2^20"
+      - "2^10"
+    answer: 2
+    explanation: "4 KB = 2^12 bytes uses 12 offset bits, leaving 32 - 12 = 20 bits for the page number, so 2^20 entries."
+  - stem: "Which best describes thrashing?"
+    options:
+      - "A process is killed for accessing an invalid address"
+      - "The CPU is idle because every process is waiting on disk"
+      - "Pages are swapped out only when memory is completely full"
+      - "The system spends most of its time paging, not running"
+    answer: 3
+    explanation: "When processes have too few frames for their working sets, page faults happen constantly and CPU utilisation collapses."
+  - stem: "FIFO page replacement with 3 frames (initially empty). Reference string: 7, 0, 1, 2, 0, 3, 0, 4. How many page faults occur?"
+    options:
+      - "6"
+      - "5"
+      - "8"
+      - "7"
+    answer: 3
+    explanation: "Faults on 7, 0, 1, then 2 (evicts 7), 0 hits, 3 (evicts 0), 0 (evicts 1), 4 (evicts 2): 7 faults. LRU would give 6."
+  - stem: "TLB lookup takes 20 ns and a memory access takes 100 ns. TLB hit ratio is 80% with a single-level page table. What is the effective access time?"
+    options:
+      - "120 ns"
+      - "140 ns"
+      - "220 ns"
+      - "116 ns"
+    answer: 1
+    explanation: "A hit costs 20 + 100 = 120 ns and a miss costs 20 + 100 + 100 = 220 ns, so 0.8 x 120 + 0.2 x 220 = 140 ns."
+  - stem: "Reference string 1,2,3,4,1,2,5,1,2,3,4,5 under FIFO causes 9 faults with 3 frames. How many faults with 4 frames?"
+    options:
+      - "10"
+      - "8"
+      - "9"
+      - "6"
+    answer: 0
+    explanation: "Tracing FIFO with 4 frames gives 4 initial faults plus 6 more, 10 in total. More frames causing more faults is Belady's anomaly."

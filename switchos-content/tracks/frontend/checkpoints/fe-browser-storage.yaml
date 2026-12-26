@@ -1,0 +1,42 @@
+topic: fe-browser-storage
+questions:
+  - stem: "A user opens your app in two tabs. Data saved to sessionStorage in tab A is..."
+    options:
+      - "Not visible in tab B; it is per tab"
+      - "Visible in tab B immediately"
+      - "Sent to the server with each request"
+      - "Shared across every origin"
+    answer: 0
+    explanation: "sessionStorage is scoped to one top-level browsing context (tab) and origin; localStorage is shared across tabs of the same origin."
+  - stem: "Why is storing a long-lived auth token in localStorage considered risky?"
+    options:
+      - "localStorage is cleared on every reload"
+      - "It is attached to every outgoing request, including cross-site ones"
+      - "localStorage has no size limit at all"
+      - "Any script on the page, including XSS, can read it"
+    answer: 3
+    explanation: "localStorage is fully accessible from JavaScript, so an XSS bug can exfiltrate the token."
+  - stem: "localStorage.setItem('u', { a: 1 });\nconsole.log(localStorage.getItem('u'));\nWhat is logged?"
+    options:
+      - "{ a: 1 }"
+      - "'[object Object]'"
+      - "null"
+      - "'{\"a\":1}'"
+    answer: 1
+    explanation: "Web Storage stores strings only, so the object is converted with toString. Use JSON.stringify and JSON.parse."
+  - stem: "An offline-first app must store about 200 MB of structured records and query them without blocking the UI. Which storage fits?"
+    options:
+      - "localStorage"
+      - "Cookies"
+      - "IndexedDB"
+      - "sessionStorage"
+    answer: 2
+    explanation: "IndexedDB is asynchronous, supports indexes and large quotas; localStorage is synchronous and typically limited to around 5 MB."
+  - stem: "Your session cookie has SameSite=Lax. Another site auto-submits a cross-site POST form to your API. Is the cookie sent?"
+    options:
+      - "Yes, Lax cookies go with every request"
+      - "No, Lax blocks cross-site POST requests"
+      - "Only if the cookie is also HttpOnly"
+      - "Only over plain HTTP, not HTTPS"
+    answer: 1
+    explanation: "Lax blocks cookies on cross-site subrequests and unsafe methods such as POST, which mitigates many CSRF attacks; Strict would also block cross-site GET navigations."

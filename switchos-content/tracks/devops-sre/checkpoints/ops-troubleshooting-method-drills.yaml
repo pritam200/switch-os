@@ -1,0 +1,42 @@
+topic: ops-troubleshooting-method-drills
+questions:
+  - stem: "You are paged because users report the site is slow. What should you do first?"
+    options:
+      - "Restart every application server to clear any bad state"
+      - "Roll back the last three deploys at once to be safe"
+      - "Start reading the application source code for slow paths"
+      - "Confirm impact and scope on dashboards before changing anything"
+    answer: 3
+    explanation: "Establishing what is affected, since when and how badly guides every later step and avoids making things worse."
+  - stem: "A service that ran fine for months starts failing at 14:05. Which question usually narrows the search fastest?"
+    options:
+      - "Which language is the service written in?"
+      - "Who wrote the original code, and are they still on the team?"
+      - "What changed around 14:05, such as deploys, config or traffic?"
+      - "How many unit tests does the repo have, and do they pass?"
+    answer: 2
+    explanation: "Most incidents follow a change, so correlating the start time with deploys, config pushes, traffic shifts and dependency events is the quickest lead."
+  - stem: "df shows / at 100%, but du across all directories adds up to far less. What is a likely cause?"
+    options:
+      - "The filesystem is corrupted and needs fsck immediately"
+      - "A process still holds a deleted large file open"
+      - "du counts only files owned by root"
+      - "Inodes are exhausted, which df reports as used space"
+    answer: 1
+    explanation: "Space from a deleted file is released only when the last open handle closes; finding the process, for example with lsof, and restarting it frees the space."
+  - stem: "A Linux host shows a load average of 30 on 8 cores, but the CPUs are 90% idle. What is the most likely explanation?"
+    options:
+      - "Many tasks are blocked in uninterruptible I/O wait, e.g. on a slow disk"
+      - "The kernel miscounts load average because hyper-threading doubles the cores"
+      - "Too many processes are sleeping on timers"
+      - "The cloud provider is throttling the CPUs"
+    answer: 0
+    explanation: "Linux load average includes tasks in uninterruptible sleep, so high load with idle CPU points at blocked I/O."
+  - stem: "Requests from app pods to an external API time out, while the same call works from your laptop. Which order of checks is most efficient?"
+    options:
+      - "From inside a pod, test DNS, then TCP connect, then HTTP"
+      - "Rewrite the client code to use a different HTTP library"
+      - "Increase the client timeout until the errors stop appearing"
+      - "Restart the cluster's control plane nodes"
+    answer: 0
+    explanation: "Testing layer by layer from the failing location isolates whether the problem is resolution, egress or NAT or policy, or the application protocol."

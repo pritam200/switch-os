@@ -1,0 +1,42 @@
+topic: fr-heaps-priority-queue
+questions:
+  - stem: "What is the time complexity of building a binary heap from an unsorted array of n elements using bottom-up heapify?"
+    options:
+      - "O(n log n)"
+      - "O(n)"
+      - "O(log n)"
+      - "O(n^2)"
+    answer: 1
+    explanation: "Most nodes are near the bottom and sift down only a short distance. The sum of all sift distances is bounded by O(n)."
+  - stem: "To find the k largest of n numbers, you keep a min-heap of size k. What is the time complexity?"
+    options:
+      - "O(n log n)"
+      - "O(k log n)"
+      - "O(n log k)"
+      - "O(n * k)"
+    answer: 2
+    explanation: "Each of the n elements costs at most one push or pop on a heap of size k, which is O(log k)."
+  - stem: "You insert 2 into the min-heap stored as the array [1, 3, 6, 5, 9, 8]. What is the array after sift-up?"
+    options:
+      - "[1, 2, 3, 5, 9, 8, 6]"
+      - "[1, 3, 6, 5, 9, 8, 2]"
+      - "[1, 2, 6, 5, 9, 8, 3]"
+      - "[1, 3, 2, 5, 9, 8, 6]"
+    answer: 3
+    explanation: "2 goes in at index 6, whose parent at index 2 holds 6, so they swap. The new parent at index 0 holds 1 < 2, so it stops."
+  - stem: "What is the tightest time bound for merging k sorted linked lists with N nodes in total, using a min-heap of list heads?"
+    options:
+      - "O(N log k)"
+      - "O(N * k)"
+      - "O(k log N)"
+      - "O(N + k)"
+    answer: 0
+    explanation: "The heap never holds more than k nodes, and each of the N nodes is pushed and popped once, at O(log k) each."
+  - stem: "For a running median, you keep a max-heap for the lower half and a min-heap for the upper half. After inserting 5, 15, 1, 3, what is the median and what are the heap tops?"
+    options:
+      - "Median 5; max-heap top 5, min-heap top 15"
+      - "Median 3; max-heap top 3, min-heap top 5"
+      - "Median 4; max-heap top 3, min-heap top 5"
+      - "Median 4; max-heap top 5, min-heap top 3"
+    answer: 2
+    explanation: "Sorted, the values are 1, 3, 5, 15. The lower half {1, 3} has top 3, the upper half {5, 15} has top 5, and the median is (3 + 5) / 2 = 4."

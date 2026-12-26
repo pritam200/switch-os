@@ -1,0 +1,42 @@
+topic: fe-net-http-caching
+questions:
+  - stem: "Your build outputs content-hashed files such as app.3f9a1c.js. Which Cache-Control header suits them best?"
+    options:
+      - "no-store, must-revalidate"
+      - "no-cache, max-age=31536000"
+      - "max-age=31536000, immutable"
+      - "max-age=0, must-revalidate"
+    answer: 2
+    explanation: "A hashed filename changes whenever the content changes, so each URL can be cached for a year without revalidation; immutable also skips revalidation on reload."
+  - stem: "What does Cache-Control: no-cache actually mean?"
+    options:
+      - "The response must never be written to any cache"
+      - "It may be stored but must be revalidated before reuse"
+      - "Only shared caches like CDNs may store it, not browsers"
+      - "It is cached for zero seconds and then deleted at once"
+    answer: 1
+    explanation: "no-cache allows storing but requires revalidation (e.g. via ETag) every time; no-store is the directive that forbids storing."
+  - stem: "A browser has a cached response with ETag \"v42\" that is now stale. It revalidates and the resource has not changed. What happens?"
+    options:
+      - "The server sends 304 Not Modified with no body; the cache is reused"
+      - "The server sends 200 with the full body again and the same ETag"
+      - "The server sends 302 Found, pointing the browser back to its cache"
+      - "The server sends 204 No Content and the browser drops the entry"
+    answer: 0
+    explanation: "The browser sends If-None-Match: \"v42\"; if it still matches, the server returns a bodiless 304 and the browser refreshes the entry's freshness."
+  - stem: "You want a CDN to cache an HTML page for 60 seconds, but browsers should revalidate every time. Which header achieves this?"
+    options:
+      - "Cache-Control: private, max-age=60"
+      - "Cache-Control: no-store, s-maxage=60"
+      - "Cache-Control: private, s-maxage=60"
+      - "Cache-Control: max-age=0, s-maxage=60"
+    answer: 3
+    explanation: "s-maxage applies only to shared caches such as CDNs while max-age=0 makes browsers revalidate; private would stop the CDN from storing it, and no-store forbids everyone."
+  - stem: "Users report seeing another person's account name. You find GET /api/me was cached by the CDN. What is the right fix for that endpoint?"
+    options:
+      - "Add an ETag header so the CDN can revalidate the response"
+      - "Add Vary: Accept-Encoding so each user gets a separate entry"
+      - "Send Cache-Control: private so shared caches never store it"
+      - "Raise max-age so the CDN refetches it from origin less often"
+    answer: 2
+    explanation: "Personalised responses must not sit in shared caches; private (or no-store) limits caching to the user's own browser. ETag and Vary: Accept-Encoding still let one user's response reach others."

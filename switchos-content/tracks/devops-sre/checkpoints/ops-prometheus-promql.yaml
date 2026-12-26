@@ -1,0 +1,42 @@
+topic: ops-prometheus-promql
+questions:
+  - stem: "How does Prometheus normally collect metrics from a service?"
+    options:
+      - "Services push metrics to Prometheus over UDP"
+      - "Prometheus tails the service's log files"
+      - "An agent writes metrics directly into Prometheus's TSDB files"
+      - "It scrapes an HTTP metrics endpoint on each target at an interval"
+    answer: 3
+    explanation: "Prometheus is pull-based: it discovers targets and scrapes their /metrics endpoints on a schedule; Pushgateway exists only for special cases like batch jobs."
+  - stem: "Why would you run node_exporter on a Linux host?"
+    options:
+      - "To ship the host's logs to Loki"
+      - "To push alerts to Alertmanager"
+      - "To expose host metrics like CPU, memory and disk for scraping"
+      - "To trace the system calls made by running processes on the host"
+    answer: 2
+    explanation: "Exporters translate a system's internal stats into Prometheus format; node_exporter covers host-level hardware and OS metrics."
+  - stem: "http_requests_total is a counter. Which query gives the per-second request rate averaged over the last 5 minutes?"
+    options:
+      - "http_requests_total[5m]"
+      - "rate(http_requests_total[5m])"
+      - "sum(http_requests_total)"
+      - "avg_over_time(http_requests_total[5m])"
+    answer: 1
+    explanation: "rate() computes the per-second increase of a counter over the range and handles counter resets; the raw counter only ever grows."
+  - stem: "Which of these metrics should be a gauge rather than a counter?"
+    options:
+      - "Current number of items in a queue"
+      - "Total HTTP requests served"
+      - "Total bytes sent since process start"
+      - "Total errors returned"
+    answer: 0
+    explanation: "Gauges represent values that go up and down, like queue depth; counters only increase and are used with rate()."
+  - stem: "Which expression correctly computes p99 latency across all pods from a classic histogram?"
+    options:
+      - "histogram_quantile(0.99, sum by (le) (rate(req_duration_seconds_bucket[5m])))"
+      - "avg(histogram_quantile(0.99, rate(req_duration_seconds_bucket[5m])))"
+      - "quantile(0.99, req_duration_seconds_sum)"
+      - "histogram_quantile(0.99, sum without (le) (rate(req_duration_seconds_bucket[5m])))"
+    answer: 0
+    explanation: "Bucket rates must be summed across pods while keeping the le label; averaging per-pod quantiles is mathematically wrong and dropping le breaks the calculation."

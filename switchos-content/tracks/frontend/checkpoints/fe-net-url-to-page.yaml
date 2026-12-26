@@ -1,0 +1,42 @@
+topic: fe-net-url-to-page
+questions:
+  - stem: "For a first visit to https://shop.example.in, in what order do these steps happen before the HTML arrives?"
+    options:
+      - "TLS handshake, DNS lookup, TCP handshake, HTTP request"
+      - "TCP handshake, DNS lookup, TLS handshake, HTTP request"
+      - "DNS lookup, TLS handshake, TCP handshake, HTTP request"
+      - "DNS lookup, TCP handshake, TLS handshake, HTTP request"
+    answer: 3
+    explanation: "The browser needs an IP address (DNS), then a TCP connection, then TLS on top of it, and only then sends the request. HTTP/3 merges transport and TLS setup over QUIC."
+  - stem: "Your origin server is in us-east and most users are in Chennai. How does putting a CDN in front mainly help them?"
+    options:
+      - "It makes the origin's CPU handle each request faster"
+      - "It serves cached content from an edge near the user"
+      - "It removes the DNS lookup from the page load entirely"
+      - "It adds encryption, which the origin cannot do itself"
+    answer: 1
+    explanation: "A nearby edge terminates connections and serves cached responses, so each round trip is much shorter; DNS and TLS still happen."
+  - stem: "Your CSS references a web font on a third-party origin, so the browser discovers it late. Which hint best saves the connection setup time for that origin?"
+    options:
+      - "<link rel='preconnect' href='https://fonts.cdn.example' crossorigin>"
+      - "<link rel='dns-prefetch' href='https://fonts.cdn.example'> alone"
+      - "<link rel='prefetch' href='/styles.css'> for the stylesheet"
+      - "<link rel='stylesheet' href='/styles.css' async> on the CSS"
+    answer: 0
+    explanation: "preconnect performs DNS, TCP and TLS early (crossorigin is needed because fonts use CORS mode); dns-prefetch only resolves the name, and async does nothing on a stylesheet link."
+  - stem: "A classic script in <head> blocks HTML parsing. Which attribute downloads it in parallel and runs it after parsing, in document order with other such scripts?"
+    options:
+      - "async"
+      - "crossorigin"
+      - "nomodule"
+      - "defer"
+    answer: 3
+    explanation: "defer scripts download in parallel and run in order after parsing; async scripts run as soon as each finishes downloading, in no guaranteed order."
+  - stem: "Round-trip time is 100 ms and DNS is cached. The browser opens a fresh HTTP/2 connection (TCP + TLS 1.3) and sends a GET. Ignoring server time and bandwidth, roughly when does the first response byte arrive?"
+    options:
+      - "100 ms"
+      - "200 ms"
+      - "300 ms"
+      - "400 ms"
+    answer: 2
+    explanation: "TCP takes 1 RTT, a full TLS 1.3 handshake 1 RTT, and the request and response 1 RTT, so about 300 ms; TLS 1.2 would add another RTT."

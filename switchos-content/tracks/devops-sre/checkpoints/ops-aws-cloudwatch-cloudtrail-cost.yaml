@@ -1,0 +1,42 @@
+topic: ops-aws-cloudwatch-cloudtrail-cost
+questions:
+  - stem: "You need to find out who deleted a security group yesterday. Which service do you check?"
+    options:
+      - "CloudWatch Metrics"
+      - "VPC Flow Logs"
+      - "CloudTrail"
+      - "AWS Config Rules only"
+    answer: 2
+    explanation: "CloudTrail records API calls, including the identity, time and source IP of each call."
+  - stem: "Your EC2 dashboard shows CPU but no memory utilisation metric. Why?"
+    options:
+      - "Memory is an OS-level metric that needs the CloudWatch agent"
+      - "Memory metrics are only for Windows instances"
+      - "Memory metrics require detailed monitoring to be switched on"
+      - "Memory metrics only appear after 24 hours"
+    answer: 0
+    explanation: "The hypervisor cannot see guest memory usage, so an agent inside the instance must publish it."
+  - stem: "A CloudWatch alarm on CPU above 80% for one 1-minute datapoint flaps and pages people all night. What is the best change?"
+    options:
+      - "Delete the alarm and rely on user reports"
+      - "Raise the threshold to 99% so only extreme spikes alarm"
+      - "Switch to 1-second high-resolution metrics"
+      - "Require several breaching datapoints, e.g. 3 of 5"
+    answer: 3
+    explanation: "M-of-N evaluation filters short spikes while still catching sustained problems."
+  - stem: "Resources carry a team tag, but Cost Explorer cannot group spend by it. What is missing?"
+    options:
+      - "The tag key must be written in upper case to be recognised"
+      - "It must first be activated as a cost allocation tag"
+      - "Cost Explorer can only group spend by service and region"
+      - "Tags work only on EC2 resources"
+    answer: 1
+    explanation: "User-defined tags appear in billing data only after activation, and not retroactively."
+  - stem: "CloudWatch Logs costs keep rising month after month for the same traffic. What is the most likely cause?"
+    options:
+      - "Log groups are archived to Glacier automatically"
+      - "Metric filters are charged per log line that they scan"
+      - "Log groups never expire by default, so stored data grows"
+      - "CloudTrail copies every application log line into CloudWatch"
+    answer: 2
+    explanation: "Without a retention policy, logs accumulate forever; set retention and reduce verbose logging."

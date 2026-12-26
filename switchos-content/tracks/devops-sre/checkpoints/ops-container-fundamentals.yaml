@@ -1,0 +1,42 @@
+topic: ops-container-fundamentals
+questions:
+  - stem: "What is the relationship between an image and a container?"
+    options:
+      - "An image is a read-only template; a container runs from it"
+      - "A container is a template; an image is a running instance"
+      - "They are the same thing, named differently by Docker and Podman"
+      - "An image is a virtual machine; a container is its snapshot"
+    answer: 0
+    explanation: "Many containers can be started from one image, each with its own thin writable layer."
+  - stem: "Which Linux kernel feature limits how much CPU and memory a container can use?"
+    options:
+      - "Namespaces"
+      - "SELinux"
+      - "cgroups"
+      - "chroot"
+    answer: 2
+    explanation: "cgroups enforce resource limits; namespaces control what a process can see."
+  - stem: "A container exits with code 137 and its status shows it was OOM killed. What happened?"
+    options:
+      - "The app called exit(137) itself after a fatal error"
+      - "It hit its memory limit and the kernel killed it"
+      - "Docker ran out of disk space on the host volume"
+      - "The image was corrupted during the pull"
+    answer: 1
+    explanation: "137 is 128 plus 9 (SIGKILL); with an OOM flag it means the memory cgroup limit was hit."
+  - stem: "Files the app wrote inside a container are gone after the container is removed and recreated. Why?"
+    options:
+      - "Containers encrypt their data and discard the key on exit"
+      - "The image was rebuilt automatically when the container restarted"
+      - "The host's tmpfs was cleared"
+      - "They were in the container's writable layer, removed with it"
+    answer: 3
+    explanation: "Data that must persist belongs in a volume or bind mount, not the container's layer."
+  - stem: "docker stop takes 10 seconds and then kills the app. The Dockerfile uses CMD in shell form: CMD node server.js. What is the likely cause?"
+    options:
+      - "A shell is PID 1 and does not forward SIGTERM to the app"
+      - "docker stop always waits a fixed 10 seconds by design"
+      - "Node.js cannot run correctly inside containers as PID 1"
+      - "The image is missing a HEALTHCHECK"
+    answer: 0
+    explanation: "Shell form wraps the command in sh, which may not pass on signals; use exec form or an init such as tini so the app gets SIGTERM."

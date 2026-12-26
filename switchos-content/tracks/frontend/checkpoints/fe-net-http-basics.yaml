@@ -1,0 +1,42 @@
+topic: fe-net-http-basics
+questions:
+  - stem: "A POST /api/orders request successfully creates a new order. Which response is most appropriate?"
+    options:
+      - "200 OK, always with an empty response body"
+      - "204 No Content, since the client already has the data"
+      - "201 Created, often with a Location header"
+      - "302 Found, redirecting to the order list page"
+    answer: 2
+    explanation: "201 Created signals a new resource and Location can point to it; 204 means success with nothing to return."
+  - stem: "Which HTTP method is idempotent but NOT safe?"
+    options:
+      - "PUT"
+      - "GET"
+      - "POST"
+      - "PATCH"
+    answer: 0
+    explanation: "PUT replaces a resource, so repeating it has the same effect (idempotent) but it still changes state (not safe); GET is safe, and POST and PATCH are not guaranteed idempotent."
+  - stem: "On a lossy mobile network, a page loading many small assets over HTTP/2 stalls whenever a single packet is lost. Why does HTTP/3 help?"
+    options:
+      - "It adds header compression, which HTTP/2 lacks, so packets are smaller"
+      - "It allows more than six parallel TCP connections to each origin"
+      - "It skips TLS entirely, which removes the handshake round trips"
+      - "It runs over QUIC on UDP, so a lost packet only stalls its own stream"
+    answer: 3
+    explanation: "HTTP/2 multiplexes over one TCP connection, so any lost packet blocks every stream (TCP head-of-line blocking); QUIC recovers loss per stream. HTTP/2 already has HPACK and HTTP/3 still uses TLS 1.3."
+  - stem: "A logged-in user calls DELETE /api/projects/7, but only admins may delete projects. The server knows who the user is. Which status code is correct?"
+    options:
+      - "401 Unauthorized"
+      - "403 Forbidden"
+      - "407 Proxy Authentication Required"
+      - "400 Bad Request"
+    answer: 1
+    explanation: "403 means the server knows the identity but refuses the action; 401 means credentials are missing or invalid."
+  - stem: "An app still serves assets from static1/static2/static3 subdomains (domain sharding) from its HTTP/1.1 days, but now runs on HTTP/2. What is the likely effect?"
+    options:
+      - "It still helps, because it gets past the six-connections-per-host limit"
+      - "It has no effect at all, because HTTP/2 ignores the hostname"
+      - "It now tends to hurt, adding connection setups and splitting multiplexing"
+      - "It is required so that HTTP/2 can prioritise requests correctly"
+    answer: 2
+    explanation: "HTTP/2 multiplexes many requests over one connection, so extra hostnames add DNS, TCP and TLS cost and split prioritisation; sharding was a workaround for HTTP/1.1 limits."

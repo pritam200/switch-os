@@ -1,0 +1,42 @@
+topic: ops-bash-for-ops
+questions:
+  - stem: "What does this print? awk '$9 >= 500 {c++} END {print c}' access.log  (field 9 is the HTTP status)"
+    options:
+      - "The number of requests with status 500 or higher"
+      - "Every line whose status is 500 or higher, printed in full"
+      - "The sum of all status codes"
+      - "The total number of lines in the log"
+    answer: 0
+    explanation: "The pattern increments a counter for each matching line and END prints the count; it prints an empty line if nothing matched."
+  - stem: "A script runs rm -rf \"$BUILD_DIR\"/* and BUILD_DIR is unset. Which setting would make the script stop with an error instead?"
+    options:
+      - "set -x"
+      - "set -e alone"
+      - "set -o noclobber"
+      - "set -u"
+    answer: 3
+    explanation: "set -u treats expansion of an unset variable as an error, preventing the path from collapsing to /*."
+  - stem: "A script uses set -e but not pipefail. The line curl -s \"$URL\" | jq . fails inside curl. What happens?"
+    options:
+      - "The script exits immediately because curl returned an error"
+      - "It continues; the pipeline status comes from jq"
+      - "The script retries curl automatically"
+      - "The script hangs waiting on curl"
+    answer: 1
+    explanation: "Without pipefail a pipeline's status is its last command's; pipefail makes any failing stage fail the pipeline."
+  - stem: "A script creates a temp file and sets trap 'rm -f \"$tmp\"' EXIT. When does the cleanup run?"
+    options:
+      - "Only if the script runs to the end and finishes successfully"
+      - "Only if the user presses Ctrl+C"
+      - "Whenever the script exits, including exits caused by set -e"
+      - "Only after the next reboot"
+    answer: 2
+    explanation: "An EXIT trap fires on any shell exit, whether normal or due to an error."
+  - stem: "A cron job runs every 5 minutes, but some runs take 8 minutes and overlapping runs corrupt data. What is the best fix?"
+    options:
+      - "Wrap the job in a lock such as flock to stop overlapping runs"
+      - "Change the schedule to every 4 minutes so runs finish sooner"
+      - "Add sleep 300 at the end of the script so runs are spaced out"
+      - "Run the job twice per interval to catch up"
+    answer: 0
+    explanation: "A lock file guarantees only one instance runs at a time, regardless of duration."

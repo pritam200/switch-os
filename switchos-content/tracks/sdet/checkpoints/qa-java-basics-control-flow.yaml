@@ -1,0 +1,42 @@
+topic: qa-java-basics-control-flow
+questions:
+  - stem: "What does this print?\nint x = 7 / 2;\nSystem.out.println(x);"
+    options:
+      - "3"
+      - "3.5"
+      - "4"
+      - "Compile error"
+    answer: 0
+    explanation: "Both operands are int, so integer division truncates toward zero, giving 3."
+  - stem: "What does this print?\nint d = 2;\nswitch (d) {\n  case 1: System.out.print(\"A\");\n  case 2: System.out.print(\"B\");\n  case 3: System.out.print(\"C\");\n  default: System.out.print(\"D\");\n}"
+    options:
+      - "B"
+      - "BC"
+      - "BCD"
+      - "BD"
+    answer: 2
+    explanation: "Classic switch cases fall through without break, so execution starts at case 2 and continues through case 3 and default."
+  - stem: "What is the value of j?\nint i = 5;\nint j = i++ + ++i;"
+    options:
+      - "10"
+      - "11"
+      - "13"
+      - "12"
+    answer: 3
+    explanation: "i++ yields 5 and makes i 6; ++i then makes i 7 and yields 7, so j is 5 + 7 = 12."
+  - stem: "What does this print?\nInteger a = 127, b = 127;\nInteger c = 128, d = 128;\nSystem.out.println((a == b) + \" \" + (c == d));"
+    options:
+      - "true true"
+      - "false false"
+      - "true false"
+      - "false true"
+    answer: 2
+    explanation: "Autoboxing caches Integer values from -128 to 127, so a and b share one object, while c and d are separate objects and == compares references."
+  - stem: "A helper receives a String s that can be null. Which condition throws a NullPointerException when s is null?"
+    options:
+      - "s != null && s.length() > 0"
+      - "s != null & s.length() > 0"
+      - "s == null || s.length() == 0"
+      - "s != null && !s.isEmpty()"
+    answer: 1
+    explanation: "The single & evaluates both sides even when the left side is false, so s.length() is called on null; && and || short-circuit and avoid it."

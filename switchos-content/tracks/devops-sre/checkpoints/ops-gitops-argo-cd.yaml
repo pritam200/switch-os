@@ -1,0 +1,42 @@
+topic: ops-gitops-argo-cd
+questions:
+  - stem: "What is the core idea of GitOps?"
+    options:
+      - "CI pipelines push manifests to the cluster with kubectl after each build"
+      - "Git holds desired state and an in-cluster agent continuously reconciles to it"
+      - "Developers commit directly to production branches without review"
+      - "Cluster state is exported to Git every night as a backup"
+    answer: 1
+    explanation: "In GitOps the declarative desired state lives in Git, and a controller like Argo CD pulls and converges the cluster to match it."
+  - stem: "Argo CD shows an Application as OutOfSync. What does that mean?"
+    options:
+      - "The application's pods are crashing"
+      - "The Git repository is unreachable"
+      - "The cluster's API server version is unsupported"
+      - "Live resources differ from the manifests in Git"
+    answer: 3
+    explanation: "Sync status compares live state with desired state in Git; health status, a separate field, reports whether pods are working."
+  - stem: "With automated sync and self-heal enabled, an engineer scales a Deployment with kubectl during an incident. What happens?"
+    options:
+      - "Argo CD reverts it to the replica count defined in Git"
+      - "Argo CD commits the new replica count back to Git"
+      - "The change sticks until the next image build"
+      - "Argo CD deletes the Deployment for drifting"
+    answer: 0
+    explanation: "Self-heal treats live drift as something to correct, so manual changes are undone; durable changes must go through Git."
+  - stem: "You delete a manifest from Git. Automated sync is on but pruning is disabled. What happens to the resource?"
+    options:
+      - "It is deleted from the cluster on the next sync"
+      - "Argo CD restores the file to Git"
+      - "It stays in the cluster and is flagged as needing pruning"
+      - "The Application is marked Degraded and stops syncing"
+    answer: 2
+    explanation: "Without prune, Argo CD will not delete resources that disappeared from Git; it shows them as out of sync and requiring pruning."
+  - stem: "Why is pull-based GitOps often considered more secure than a CI pipeline that runs kubectl apply?"
+    options:
+      - "Pull-based tools encrypt all manifests at rest in the Git repository"
+      - "CI no longer holds cluster credentials; the cluster pulls from Git"
+      - "It removes the need for any RBAC configuration inside the cluster itself"
+      - "Git hosting providers scan manifests for vulnerabilities"
+    answer: 1
+    explanation: "Credentials to change the cluster stay inside it, so a compromised CI system cannot directly push to production clusters."

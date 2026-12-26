@@ -1,0 +1,42 @@
+topic: ops-k8s-architecture
+questions:
+  - stem: "Which component is the cluster's source of truth for all Kubernetes object state?"
+    options:
+      - "kube-scheduler"
+      - "kubelet"
+      - "kube-controller-manager"
+      - "etcd"
+    answer: 3
+    explanation: "All API objects are persisted in etcd via the API server; other components are stateless and read state through the API."
+  - stem: "Which component on each node makes sure the containers for pods assigned to that node are actually running?"
+    options:
+      - "kube-proxy"
+      - "kube-scheduler"
+      - "kubelet"
+      - "kube-apiserver"
+    answer: 2
+    explanation: "The kubelet watches for pods bound to its node and drives the container runtime to start, stop and health-check them."
+  - stem: "You kubectl apply a new Deployment. Which sequence best describes what happens next?"
+    options:
+      - "kubectl writes the object straight to etcd; kubelets read etcd and start pods; the scheduler then records placement"
+      - "The API server persists it; controllers create a ReplicaSet and pods; the scheduler binds pods; kubelets start them"
+      - "The scheduler receives the request, picks nodes, then asks the API server to store the Deployment"
+      - "The API server forwards the Deployment to every kubelet, and each one decides locally whether to run a replica"
+    answer: 1
+    explanation: "Everything goes through the API server; the Deployment and ReplicaSet controllers create pod objects, the scheduler assigns nodes, and kubelets run them."
+  - stem: "The API server becomes unavailable for 10 minutes. What happens to workloads that are already running?"
+    options:
+      - "They keep running, but scheduling, scaling and controller reconciliation stop"
+      - "All pods are terminated by kubelets once the node lease expires"
+      - "Pods keep running and controllers keep reconciling from cached etcd data"
+      - "Pods are restarted on every node once the kubelet loses its connection"
+    answer: 0
+    explanation: "Kubelets keep existing containers running, but nothing new can be scheduled or reconciled until the control plane is back."
+  - stem: "A teammate proposes letting a custom controller read and write etcd directly for speed. Why is this a bad idea?"
+    options:
+      - "It skips API server authn, authz, admission and validation that everything relies on"
+      - "etcd only accepts connections from kubelets, so the controller cannot connect at all"
+      - "etcd keeps data only in memory, so direct writes are lost on every restart"
+      - "etcd rejects writes to any key that was not originally created by the scheduler"
+    answer: 0
+    explanation: "The API server is the only sanctioned gateway to etcd; bypassing it skips security checks, schema validation and the watch semantics other components depend on."

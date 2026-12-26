@@ -1,0 +1,42 @@
+topic: ops-linux-network-tooling
+questions:
+  - stem: "Which tool shows listening TCP sockets along with the processes that own them?"
+    options:
+      - "ip route"
+      - "ss"
+      - "dig"
+      - "ping"
+    answer: 1
+    explanation: "ss lists sockets and can show the owning process; ip route shows routing and dig queries DNS."
+  - stem: "ip route prints: default via 10.0.0.1 dev eth0. What does that mean?"
+    options:
+      - "Unmatched traffic goes to gateway 10.0.0.1 via eth0"
+      - "Only traffic addressed to 10.0.0.1 may leave through eth0"
+      - "eth0 is configured with the IP address 10.0.0.1"
+      - "10.0.0.1 is the DNS server for the host"
+    answer: 0
+    explanation: "The default route is the catch-all next hop for destinations not covered by other routes."
+  - stem: "ss shows your service listening on 127.0.0.1:8080. Remote clients cannot connect, but curl on the host works. Why?"
+    options:
+      - "The host firewall allows only UDP traffic on port 8080"
+      - "The service crashed after starting"
+      - "Port 8080 needs root privileges to bind on external interfaces"
+      - "It is bound to loopback, so only local clients can connect"
+    answer: 3
+    explanation: "A socket bound to 127.0.0.1 accepts only local connections."
+  - stem: "curl -v shows the TCP connection and TLS handshake succeed, then the request hangs with no response. Where should you look next?"
+    options:
+      - "DNS configuration and resolver cache on the client"
+      - "The routing table and default gateway on the client"
+      - "The application or its dependencies on the server"
+      - "The NIC driver on the client"
+    answer: 2
+    explanation: "Connection and TLS completing proves the network path works; the hang is in request processing."
+  - stem: "An INPUT chain ends with a rule that drops all traffic. You then append a rule accepting TCP port 22. Can SSH connect?"
+    options:
+      - "Yes, accept rules always take priority over drop rules in iptables"
+      - "No, rules are checked in order and the earlier drop matches first"
+      - "Yes, but only after the firewall service restarts"
+      - "No, because port 22 cannot be opened with iptables"
+    answer: 1
+    explanation: "First match wins; an appended rule sits after the drop and is never reached, so insert it before."

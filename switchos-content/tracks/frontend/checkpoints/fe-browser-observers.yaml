@@ -1,0 +1,42 @@
+topic: fe-browser-observers
+questions:
+  - stem: "You want to lazy-load images as they approach the viewport without hurting scroll performance. What is the best approach?"
+    options:
+      - "A scroll listener that calls getBoundingClientRect() on every image"
+      - "An IntersectionObserver on each image with a rootMargin like '200px'"
+      - "A MutationObserver on document.body that rechecks image positions"
+      - "A ResizeObserver on each image that loads it once its size is non-zero"
+    answer: 1
+    explanation: "IntersectionObserver computes visibility off the scroll path and rootMargin lets loading start early; layout reads inside a scroll handler cause jank."
+  - stem: "A card component must switch to a compact layout when its own container gets narrower than 320px, even if the window does not change size (e.g. a sidebar opens). Which API fits best?"
+    options:
+      - "A window 'resize' event listener that reads the card's width"
+      - "A matchMedia query that watches the viewport width"
+      - "An IntersectionObserver with a threshold array on the card"
+      - "A ResizeObserver on the container element"
+    answer: 3
+    explanation: "ResizeObserver reports size changes of a specific element whatever the cause; window resize and media queries only track the viewport. CSS container queries are the pure-CSS alternative."
+  - stem: "const mo = new MutationObserver(recs => console.log(recs.length));\nmo.observe(list, { childList: true });\nfor (let i = 0; i < 3; i++) list.appendChild(document.createElement('li'));\nHow is the callback invoked?"
+    options:
+      - "Once, as a microtask after the loop, with 3 records"
+      - "Three times, synchronously, once after each appendChild"
+      - "Once on the next animation frame, with 1 merged record"
+      - "Never, because subtree: true is also required here"
+    answer: 0
+    explanation: "MutationObserver batches records and delivers them in a microtask after the current script; subtree is only needed to watch deeper descendants."
+  - stem: "useEffect(() => {\n  const io = new IntersectionObserver(onHit);\n  io.observe(ref.current);\n}, [onHit]);\nonHit is an inline arrow function defined in the component body. What is the main bug?"
+    options:
+      - "observe() must be called in useLayoutEffect, or the element is not yet attached"
+      - "ref.current is always null inside useEffect, so nothing is ever observed"
+      - "A new observer is created every render and the old ones are never disconnected"
+      - "IntersectionObserver cannot observe elements that were obtained through refs"
+    answer: 2
+    explanation: "onHit changes identity each render, so the effect reruns and adds another observer while earlier ones keep firing; return a cleanup that calls io.disconnect() and stabilise the callback."
+  - stem: "Your console shows 'ResizeObserver loop completed with undelivered notifications'. The callback sets state that changes the observed element's height. What is the best fix?"
+    options:
+      - "Replace it with a window resize listener, which never triggers this loop"
+      - "Act only on real size changes and avoid resizing the observed element itself"
+      - "Wrap the whole callback body in try/catch so the error is swallowed"
+      - "Watch the element's style attribute with a MutationObserver instead"
+    answer: 1
+    explanation: "The warning appears when a callback resizes observed elements again in the same frame; skipping no-op updates and not feeding size back into the observed element (or deferring with requestAnimationFrame) breaks the loop."

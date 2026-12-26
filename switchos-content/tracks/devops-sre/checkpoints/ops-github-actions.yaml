@@ -1,0 +1,42 @@
+topic: ops-github-actions
+questions:
+  - stem: "A workflow has two jobs, build and test, with no needs keys. How do they run?"
+    options:
+      - "Sequentially, in the order they appear in the file"
+      - "test runs only after build succeeds"
+      - "In parallel, on separate runners"
+      - "On the same runner, sharing one filesystem"
+    answer: 2
+    explanation: "Jobs run in parallel by default; use needs to create dependencies between them."
+  - stem: "A workflow triggered by pull_request from a fork tries to read a repository secret. What happens?"
+    options:
+      - "Secrets are not passed to the run, so the value is empty"
+      - "The secret is available to the run but masked in logs"
+      - "Each step is blocked until an admin approves it"
+      - "The fork automatically receives its own copy of the secret"
+    answer: 0
+    explanation: "To stop untrusted code exfiltrating credentials, repository secrets are not provided to pull_request runs from forks and the token is read-only."
+  - stem: "A job's matrix has os: [ubuntu-latest, windows-latest] and node: [20, 22, 24], with no include or exclude. How many jobs run?"
+    options:
+      - "3 jobs"
+      - "5 jobs"
+      - "2 jobs"
+      - "6 jobs"
+    answer: 3
+    explanation: "A matrix creates one job per combination of values: 2 operating systems times 3 Node versions gives 6."
+  - stem: "Job build produces a dist folder. Job deploy has needs: build and runs on a fresh hosted runner. How should deploy get the files?"
+    options:
+      - "Read them from the same workspace path, since the runner is shared"
+      - "Upload them as an artifact in build and download it in deploy"
+      - "Use the cache action keyed on the commit, which guarantees a hit"
+      - "Commit dist back to the repository from the build job"
+    answer: 1
+    explanation: "Each hosted job gets a clean VM, so outputs must be passed explicitly; artifacts are meant for this, while caches are best-effort."
+  - stem: "What is the main advantage of using GitHub Actions OIDC to deploy to AWS instead of storing an access key as a secret?"
+    options:
+      - "OIDC lets workflows deploy without any IAM role at all"
+      - "It makes deploys faster by skipping AWS API authentication"
+      - "It encrypts the stored access key with a stronger algorithm than repository secrets"
+      - "The job gets short-lived credentials, so no long-lived key exists to leak"
+    answer: 3
+    explanation: "The workflow exchanges a signed identity token for temporary role credentials, and the role's trust policy can restrict which repo and branch may assume it."

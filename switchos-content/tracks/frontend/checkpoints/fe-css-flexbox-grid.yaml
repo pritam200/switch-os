@@ -1,0 +1,42 @@
+topic: fe-css-flexbox-grid
+questions:
+  - stem: "What is the simplest way to centre a child both horizontally and vertically inside a container?"
+    options:
+      - "display: flex; justify-content: center; align-items: center;"
+      - "display: flex; text-align: center; vertical-align: middle;"
+      - "display: block; margin: auto; align-items: center;"
+      - "display: inline; justify-content: center;"
+    answer: 0
+    explanation: "In a flex row, justify-content aligns along the main axis and align-items along the cross axis. vertical-align and align-items do nothing on blocks."
+  - stem: "In grid-template-columns: repeat(3, 1fr), what does 1fr mean?"
+    options:
+      - "One unit relative to the font size of the grid container"
+      - "A share of the free space left in the container"
+      - "A fixed column width equal to 1rem"
+      - "The column's minimum content width"
+    answer: 1
+    explanation: "fr distributes remaining space after fixed tracks; three 1fr tracks share it equally (subject to their min-content size)."
+  - stem: "A flex item containing a long unbroken URL overflows its container instead of shrinking. Best fix?"
+    options:
+      - "Set flex-shrink: 2"
+      - "Change it to display: block"
+      - "Set min-width: 0 on the flex item"
+      - "Set width: 100%"
+    answer: 2
+    explanation: "Flex items default to min-width: auto, which stops them shrinking below their content size; min-width: 0 lets them shrink (pair with overflow-wrap if needed)."
+  - stem: "You want as many 200px-or-wider cards per row as fit, stretching to fill the row, without media queries. Which declaration?"
+    options:
+      - "grid-template-columns: repeat(4, minmax(200px, 1fr))"
+      - "display: flex; flex-wrap: nowrap; min-width: 200px"
+      - "grid-template-columns: 200px repeat(3, 1fr)"
+      - "grid-template-columns: repeat(auto-fill, minmax(200px, 1fr))"
+    answer: 3
+    explanation: "auto-fill creates as many tracks as fit, and minmax lets each grow from 200px to an equal share of the row."
+  - stem: "Two flex items both have flex: 1, but one holds much more text (it can wrap). How are their widths set?"
+    options:
+      - "Equal widths, since flex: 1 sets flex-basis to 0"
+      - "In proportion to their content length"
+      - "The longer one takes all the free space, and the shorter shrinks"
+      - "It varies by browser"
+    answer: 0
+    explanation: "flex: 1 means 1 1 0%, so all space is shared equally from a zero basis. flex: auto (basis auto) would make widths depend on content."

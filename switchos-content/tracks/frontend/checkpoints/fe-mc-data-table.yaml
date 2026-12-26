@@ -1,0 +1,42 @@
+topic: fe-mc-data-table
+questions:
+  - stem: "A table has rows (from props) and a filter text in state. Where should the filtered rows come from?"
+    options:
+      - "Another useState, synced by a useEffect on filter change"
+      - "Computed during render, with useMemo if it is expensive"
+      - "A module-level variable that onChange keeps up to date"
+      - "A ref that gets mutated on every keystroke in the input"
+    answer: 1
+    explanation: "Derived data should be computed, not stored; syncing it through an effect adds an extra render and a chance of stale data."
+  - stem: "A column sort does props.rows.sort((a, b) => a.age - b.age). What is wrong with it?"
+    options:
+      - "sort is asynchronous, so the order is not ready yet"
+      - "sort always returns undefined instead of the array"
+      - "sort only works on strings, so numbers break it"
+      - "It mutates the parent's array; use toSorted() or a copy"
+    answer: 3
+    explanation: "Array.prototype.sort sorts in place, mutating parent data; ES2023 toSorted() or [...rows].sort() returns a new array."
+  - stem: "console.log([10, 9, 1, 100].sort());\nWhat is printed?"
+    options:
+      - "[1, 10, 100, 9]"
+      - "[1, 9, 10, 100]"
+      - "[100, 10, 9, 1]"
+      - "[10, 9, 1, 100]"
+    answer: 0
+    explanation: "Without a comparator, sort converts elements to strings and compares them, so '100' comes before '9'."
+  - stem: "The user is on page 5, then types a filter that leaves only 2 pages, and the table shows no rows. What is the best fix?"
+    options:
+      - "Hide the pagination bar whenever results are empty"
+      - "Keep page 5 and show a 'No results' message instead"
+      - "Reset or clamp the page when filter or sort changes"
+      - "Fetch page 5 again from the server with the filter"
+    answer: 2
+    explanation: "The current page must stay valid for the filtered data; resetting or clamping it avoids an empty view."
+  - stem: "Typing in the filter box lags on a 20,000-row client-side table. Which React change most directly keeps the input responsive?"
+    options:
+      - "useDeferredValue(query), with a memoised filter"
+      - "Filter inside a useEffect wrapped in setTimeout(0)"
+      - "Move the filtering into a useLayoutEffect call"
+      - "Keep the rows in a useRef instead of in props"
+    answer: 0
+    explanation: "useDeferredValue lets the input update urgently while the expensive table render happens at lower priority; useLayoutEffect would block painting even more."

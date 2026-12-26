@@ -1,0 +1,42 @@
+topic: fr-apt-number-system
+questions:
+  - stem: "What is the LCM of 36 and 84?"
+    options:
+      - "12"
+      - "252"
+      - "3024"
+      - "504"
+    answer: 1
+    explanation: "36 = 2^2 x 3^2 and 84 = 2^2 x 3 x 7, so the LCM is 2^2 x 3^2 x 7 = 252 (the HCF is 12)."
+  - stem: "What is the unit digit of 7^95?"
+    options:
+      - "7"
+      - "9"
+      - "1"
+      - "3"
+    answer: 3
+    explanation: "Unit digits of powers of 7 repeat 7, 9, 3, 1. Since 95 mod 4 = 3, the unit digit is the third in the cycle, 3."
+  - stem: "What is the smallest number greater than 4 that leaves remainder 4 when divided by each of 6, 8 and 12?"
+    options:
+      - "24"
+      - "52"
+      - "20"
+      - "28"
+    answer: 3
+    explanation: "LCM(6, 8, 12) = 24, so the numbers are 24k + 4; the smallest above 4 is 28."
+  - stem: "How many trailing zeros does 100! have?"
+    options:
+      - "20"
+      - "25"
+      - "24"
+      - "22"
+    answer: 2
+    explanation: "Count the factors of 5: floor(100/5) + floor(100/25) = 20 + 4 = 24."
+  - stem: "What is the remainder when 2^100 is divided by 7?"
+    options:
+      - "2"
+      - "4"
+      - "1"
+      - "3"
+    answer: 0
+    explanation: "2^3 = 8 leaves remainder 1 mod 7, and 100 = 3 x 33 + 1, so 2^100 leaves the same remainder as 2^1, which is 2."

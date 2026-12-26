@@ -1,0 +1,42 @@
+topic: fr-oop-polymorphism
+questions:
+  - stem: "Which of these is runtime (dynamic) polymorphism?"
+    options:
+      - "Method overloading"
+      - "Method overriding"
+      - "Operator overloading"
+      - "Constructor overloading"
+    answer: 1
+    explanation: "The overriding method is chosen at runtime from the object's actual type, while overloads are resolved at compile time."
+  - stem: "What does this C++ code print?\nstruct Base { void show() { cout << \"Base\"; } };\nstruct Derived : Base { void show() { cout << \"Derived\"; } };\n// in main:\nBase* p = new Derived();\np->show();"
+    options:
+      - "Base"
+      - "Derived"
+      - "BaseDerived"
+      - "Compilation error"
+    answer: 0
+    explanation: "show() is not virtual, so the call is bound at compile time to the pointer's static type, Base."
+  - stem: "What does this Java code print?\nclass A { static void f() { System.out.print(\"A\"); } }\nclass B extends A { static void f() { System.out.print(\"B\"); } }\n// in main:\nA o = new B();\no.f();"
+    options:
+      - "B"
+      - "AB"
+      - "A"
+      - "Compilation error"
+    answer: 2
+    explanation: "Static methods are hidden, not overridden; the call is resolved from the reference type A."
+  - stem: "In Java 8 and later, which statement about abstract classes and interfaces is true?"
+    options:
+      - "An interface can never contain any method with a body"
+      - "A class can extend several abstract classes at once"
+      - "Only an abstract class can have instance fields and constructors"
+      - "An abstract class cannot contain any concrete methods"
+    answer: 2
+    explanation: "Interface fields are implicitly public static final and interfaces have no constructors. Interfaces can have default and static methods, and a class extends only one class."
+  - stem: "Which overload does f(5) call in Java?\nstatic void f(long x) { System.out.print(\"long\"); }\nstatic void f(Integer x) { System.out.print(\"Integer\"); }"
+    options:
+      - "f(Integer), printing Integer"
+      - "Neither; compile error for ambiguity"
+      - "Neither; a runtime error occurs"
+      - "f(long), printing long"
+    answer: 3
+    explanation: "Java's overload resolution tries primitive widening (int to long) before boxing (int to Integer)."

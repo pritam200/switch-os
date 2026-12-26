@@ -1,0 +1,42 @@
+topic: fr-dbms-er-model-keys
+questions:
+  - stem: "Student(roll_no, email, aadhaar_no, name): roll_no, email and aadhaar_no are each unique and non-null on their own; name can repeat. How many candidate keys are there?"
+    options:
+      - "1"
+      - "4"
+      - "3"
+      - "2"
+    answer: 2
+    explanation: "Each of roll_no, email and aadhaar_no is a minimal unique identifier, so all three are candidate keys; one of them is chosen as the primary key."
+  - stem: "Orders.customer_id is a foreign key referencing Customers.id. What happens when you insert an order with customer_id = 99 and no customer 99 exists?"
+    options:
+      - "The insert is rejected to keep referential integrity"
+      - "The order is inserted with customer_id set to NULL"
+      - "A blank customer row with id 99 is created automatically"
+      - "The order is inserted and later fixed by the optimizer"
+    answer: 0
+    explanation: "A foreign key requires every referencing value to exist in the referenced table, so the DBMS rejects the row."
+  - stem: "In an ER diagram, Student and Course have a many-to-many Enrolls relationship. How is it usually mapped to tables?"
+    options:
+      - "Add a course_id column to the Student table only"
+      - "A separate Enrolls table with both keys as a composite PK"
+      - "Add a student_id column to the Course table only"
+      - "Merge Student and Course into one combined table"
+    answer: 1
+    explanation: "A single foreign key column cannot hold many values, so M:N relationships need a junction table keyed by (student_id, course_id)."
+  - stem: "Relation R(A, B, C) has A as its ONLY candidate key. How many superkeys does R have?"
+    options:
+      - "3"
+      - "8"
+      - "7"
+      - "4"
+    answer: 3
+    explanation: "Every superset of {A} is a superkey: A, AB, AC, ABC, which is 2^(3-1) = 4."
+  - stem: "R(A, B, C, D) with functional dependencies AB -> C, C -> D, D -> A. How many candidate keys does R have?"
+    options:
+      - "3"
+      - "1"
+      - "2"
+      - "4"
+    answer: 0
+    explanation: "B never appears on a right side, so it must be in every key. B alone is not enough, but AB, BC and BD each determine all attributes, so there are 3 keys."

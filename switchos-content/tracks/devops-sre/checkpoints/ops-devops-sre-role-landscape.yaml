@@ -1,0 +1,42 @@
+topic: ops-devops-sre-role-landscape
+questions:
+  - stem: "Which statement best captures the SRE approach as Google originally described it?"
+    options:
+      - "A rebrand of the classic sysadmin role focused on handling tickets by hand"
+      - "Using software engineering on operations, with SLOs and error budgets"
+      - "A QA function that must sign off every release before it reaches production"
+      - "A team that owns only the CI/CD pipelines and build servers for developers"
+    answer: 1
+    explanation: "SRE treats operations as a software problem and uses SLOs and error budgets to balance reliability against release velocity."
+  - stem: "A service has a 99.9% monthly availability SLO. Roughly how much downtime does the error budget allow in a 30-day month?"
+    options:
+      - "About 43 seconds"
+      - "About 4.3 minutes"
+      - "About 43 minutes"
+      - "About 7.2 hours"
+    answer: 2
+    explanation: "0.1% of 30 days (43,200 minutes) is about 43.2 minutes."
+  - stem: "Halfway through the month, a team has burned its entire error budget. What does typical SRE practice recommend?"
+    options:
+      - "Pause risky releases and prioritise reliability work until it recovers"
+      - "Lower the SLO target for the rest of the month so releases can continue"
+      - "Keep shipping features, since the budget resets automatically next month"
+      - "Disable alerting so that on-call engineers are not overloaded"
+    answer: 0
+    explanation: "An exhausted error budget is the agreed signal to slow change and invest in reliability; moving the goalposts defeats the purpose."
+  - stem: "Which of these activities is the clearest example of toil?"
+    options:
+      - "Designing a new SLO-based alerting strategy for the payments team"
+      - "Writing a blameless postmortem after an outage"
+      - "Building a deployment pipeline for a new internal billing service"
+      - "Manually restarting a leaky service every night after an alert"
+    answer: 3
+    explanation: "Toil is manual, repetitive, automatable work with no enduring value; a nightly manual restart fits all of those."
+  - stem: "Two Bengaluru job posts: a DevOps Engineer role lists Kubernetes, Terraform, CI/CD and on-call; an SRE role adds SLOs, incident command and capacity planning. What is the most accurate takeaway?"
+    options:
+      - "SRE roles never involve writing infrastructure-as-code"
+      - "DevOps roles never involve being on call for production"
+      - "Titles overlap, so read the duties; SRE posts often stress reliability"
+      - "The two titles map to identical job ladders and pay bands at every company"
+    answer: 2
+    explanation: "In India and elsewhere the titles are used loosely; responsibilities, not the title, tell you what the role really involves."

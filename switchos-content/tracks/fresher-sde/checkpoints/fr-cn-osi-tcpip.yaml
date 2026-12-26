@@ -1,0 +1,42 @@
+topic: fr-cn-osi-tcpip
+questions:
+  - stem: "At which OSI layer does a router mainly operate when forwarding packets?"
+    options:
+      - "Data link layer"
+      - "Transport layer"
+      - "Network layer"
+      - "Physical layer"
+    answer: 2
+    explanation: "Routers forward packets using IP addresses, which belong to layer 3 (network)."
+  - stem: "The Application layer of the TCP/IP model covers which OSI layers?"
+    options:
+      - "Application and Transport only"
+      - "Application, Presentation and Session"
+      - "Application only"
+      - "Session, Transport and Network"
+    answer: 1
+    explanation: "TCP/IP folds the top three OSI layers into a single Application layer."
+  - stem: "ping 8.8.8.8 works, but opening https://google.com fails with \"server not found\". What is the most likely cause?"
+    options:
+      - "The network cable is unplugged"
+      - "The default gateway is unreachable"
+      - "TCP is blocked on all ports"
+      - "DNS resolution is failing"
+    answer: 3
+    explanation: "Reaching an IP address proves layers 1 to 3 work; failing on a name points to the DNS lookup (an application-layer service)."
+  - stem: "A packet travels from a laptop through two routers to a web server, with no NAT. Which header fields change at each hop?"
+    options:
+      - "Source and destination MAC change; the IPs stay the same"
+      - "Source and destination IP change; the MACs stay the same"
+      - "Both the IP addresses and the MAC addresses stay the same"
+      - "Only the TCP port numbers change at each router hop"
+    answer: 0
+    explanation: "Each link has its own layer-2 frame, so MAC addresses are rewritten at every router, while end-to-end IP addresses stay the same (TTL also decreases)."
+  - stem: "Host A (192.168.1.10/24) sends an IP packet to 10.0.0.5. Which MAC address does A put in the destination MAC field?"
+    options:
+      - "The MAC of host 10.0.0.5"
+      - "The broadcast MAC FF:FF:FF:FF:FF:FF"
+      - "The MAC of A's default gateway"
+      - "A's own MAC address"
+    answer: 2
+    explanation: "10.0.0.5 is outside A's subnet, so A sends the frame to its router; it ARPs for the gateway's MAC, not the remote host's."

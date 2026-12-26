@@ -1,0 +1,42 @@
+topic: fr-stack-queue
+questions:
+  - stem: "Which bracket string is balanced?"
+    options:
+      - "([]{})"
+      - "([)]"
+      - "(()"
+      - "{[}]"
+    answer: 0
+    explanation: "With a stack, every closing bracket in \"([]{})\" matches the most recent unmatched opening bracket. In \"([)]\" the ')' meets '[' instead."
+  - stem: "On an empty stack you run: push 1, push 2, pop, push 3, push 4, pop, pop. In what order are values popped?"
+    options:
+      - "2 3 4"
+      - "2 4 3"
+      - "4 3 2"
+      - "1 4 3"
+    answer: 1
+    explanation: "The first pop removes 2. After pushing 3 and 4, the next two pops remove 4 and then 3 (last in, first out)."
+  - stem: "A queue is built from two stacks, with an in-stack and an out-stack. Dequeue pops from out, and refills out from in only when out is empty. What is the cost per operation?"
+    options:
+      - "O(n) per dequeue, always"
+      - "O(log n) amortized"
+      - "O(n^2) total over n operations"
+      - "O(1) amortized per operation"
+    answer: 3
+    explanation: "Each element is pushed and popped at most twice in total (once on each stack), so n operations cost O(n) and each one is O(1) amortized."
+  - stem: "What is the value of the postfix expression \"2 3 1 * + 9 -\"?"
+    options:
+      - "4"
+      - "14"
+      - "-4"
+      - "-10"
+    answer: 2
+    explanation: "3 * 1 = 3, then 2 + 3 = 5, then 5 - 9 = -4. The second operand popped is the left-hand side of the operator."
+  - stem: "A min-stack stores each value together with the minimum so far. After push 5, push 2, push 7, pop, push 1, pop, what does getMin() return?"
+    options:
+      - "2"
+      - "1"
+      - "5"
+      - "7"
+    answer: 0
+    explanation: "After the pops the stack holds 5 (min 5) and 2 (min 2). The top entry's stored minimum is 2."

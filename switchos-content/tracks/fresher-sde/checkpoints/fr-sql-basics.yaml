@@ -1,0 +1,42 @@
+topic: fr-sql-basics
+questions:
+  - stem: "Why does this fail?\nSELECT dept, COUNT(*) FROM emp\nWHERE COUNT(*) > 5\nGROUP BY dept;"
+    options:
+      - "Aggregates are not allowed in WHERE; use HAVING"
+      - "GROUP BY must appear before the WHERE clause"
+      - "COUNT(*) needs a column name such as COUNT(dept)"
+      - "dept must be wrapped in an aggregate function"
+    answer: 0
+    explanation: "WHERE filters individual rows before grouping, so group-level conditions like COUNT(*) > 5 belong in HAVING."
+  - stem: "Table emp has salaries 100, 200, NULL, 300 (4 rows). What does SELECT COUNT(*), COUNT(salary) FROM emp return?"
+    options:
+      - "4, 4"
+      - "3, 3"
+      - "3, 4"
+      - "4, 3"
+    answer: 3
+    explanation: "COUNT(*) counts rows, while COUNT(salary) skips NULLs."
+  - stem: "Same table (salaries 100, 200, NULL, 300). What does SELECT AVG(salary) FROM emp return?"
+    options:
+      - "200"
+      - "150"
+      - "NULL"
+      - "250"
+    answer: 0
+    explanation: "AVG ignores NULLs: (100 + 200 + 300) / 3 = 200. Dividing by 4 rows to get 150 is the common mistake."
+  - stem: "sales(region, amount): (N,10), (N,20), (S,5), (S,5), (E,50). What is the output?\nSELECT region, SUM(amount) FROM sales\nGROUP BY region\nHAVING SUM(amount) > 10\nORDER BY SUM(amount) DESC;"
+    options:
+      - "E 50, N 30, then S 10"
+      - "E 50, then N 30"
+      - "N 30, then E 50"
+      - "Only E 50"
+    answer: 1
+    explanation: "Sums are N = 30, S = 10, E = 50. HAVING > 10 removes S (10 is not > 10), and descending order puts E first."
+  - stem: "Table emp has salaries 100, 200, NULL, 300. What does SELECT COUNT(*) FROM emp WHERE salary <> 200 return?"
+    options:
+      - "3"
+      - "4"
+      - "2"
+      - "1"
+    answer: 2
+    explanation: "NULL <> 200 evaluates to UNKNOWN, not TRUE, so the NULL row is filtered out; only 100 and 300 remain."

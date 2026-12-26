@@ -1,0 +1,42 @@
+topic: qa-java-streams-lambdas
+questions:
+  - stem: "What does this produce?\nList.of(1, 2, 3, 4).stream()\n  .filter(n -> n % 2 == 0)\n  .map(n -> n * 10)\n  .collect(Collectors.toList());"
+    options:
+      - "[20, 40]"
+      - "[10, 30]"
+      - "[2, 4]"
+      - "[10, 20, 30, 40]"
+    answer: 0
+    explanation: "filter keeps the even numbers 2 and 4, then map multiplies each by 10."
+  - stem: "What does Optional.ofNullable(null).orElse(\"default\") return?"
+    options:
+      - "null"
+      - "It throws NoSuchElementException"
+      - "It throws NullPointerException"
+      - "\"default\""
+    answer: 3
+    explanation: "ofNullable(null) gives an empty Optional, and orElse returns the fallback when the Optional is empty."
+  - stem: "What is printed by this statement on its own?\nStream.of(\"a\", \"b\", \"c\")\n  .peek(System.out::print)\n  .filter(s -> s.equals(\"b\"));"
+    options:
+      - "abc"
+      - "b"
+      - "Nothing is printed"
+      - "a, b and c on separate lines"
+    answer: 2
+    explanation: "Intermediate operations are lazy; with no terminal operation such as collect or count, the pipeline never runs."
+  - stem: "You build a Map from product name to price using Collectors.toMap on rows of a web table. It throws IllegalStateException when the table has two rows with the same name. What fixes it?"
+    options:
+      - "Collect to a List first and convert it to a Map later"
+      - "Pass a merge function as the third argument to toMap"
+      - "Call distinct() on the stream of prices before collecting"
+      - "Switch to a parallel stream so the keys are split up"
+    answer: 1
+    explanation: "toMap throws on duplicate keys unless you supply a merge function that decides which value to keep."
+  - stem: "What happens with this code?\nint count = 0;\nlist.forEach(x -> count++);"
+    options:
+      - "Compile error: captured locals must be effectively final"
+      - "It compiles, and count ends up equal to list.size()"
+      - "It compiles, but count stays 0 because lambdas copy it"
+      - "It compiles, then throws ConcurrentModificationException"
+    answer: 0
+    explanation: "Lambdas can only capture local variables that are effectively final; use a stream count() or an AtomicInteger instead."

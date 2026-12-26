@@ -1,0 +1,42 @@
+topic: fr-binary-search-trees
+questions:
+  - stem: "You insert 50, 30, 70, 20, 40, 60, 80 in that order into an empty BST. What is its preorder traversal?"
+    options:
+      - "20 30 40 50 60 70 80"
+      - "20 40 30 60 80 70 50"
+      - "50 30 20 40 70 60 80"
+      - "50 30 70 20 40 60 80"
+    answer: 2
+    explanation: "The tree is balanced, with 50 at the root, 30 (children 20 and 40) on the left and 70 (children 60 and 80) on the right. Preorder visits node, left, right."
+  - stem: "You insert 1, 2, 3, ..., n in order into a plain (unbalanced) BST, then search for n. What is the time complexity?"
+    options:
+      - "O(n)"
+      - "O(log n)"
+      - "O(1)"
+      - "O(n log n)"
+    answer: 0
+    explanation: "Inserting sorted keys makes every node a right child, so the tree is effectively a linked list of height n."
+  - stem: "In the BST built from 50, 30, 70, 20, 40, 60, 80, you delete the root and replace it with its inorder successor. What is the new root?"
+    options:
+      - "40"
+      - "70"
+      - "80"
+      - "60"
+    answer: 3
+    explanation: "The inorder successor is the smallest key in the right subtree, which is 60. (40, the predecessor, would also be valid, but it is not what the question asks.)"
+  - stem: "Which method correctly checks whether a binary tree is a valid BST?"
+    options:
+      - "At each node, check left.val < node.val < right.val"
+      - "Recurse with an allowed (low, high) range and narrow it at each step"
+      - "Check that the level-order traversal is sorted"
+      - "Check that the tree is height-balanced"
+    answer: 1
+    explanation: "Checking only a node's direct children misses cases like a 4 sitting in the right subtree of 5. Passing down bounds enforces the BST property for every ancestor."
+  - stem: "In the BST built from 50, 30, 70, 20, 40, 60, 80, what is the 3rd smallest key?"
+    options:
+      - "40"
+      - "30"
+      - "50"
+      - "60"
+    answer: 0
+    explanation: "An inorder traversal gives keys in sorted order: 20, 30, 40, ... So the 3rd is 40."

@@ -1,0 +1,42 @@
+topic: fe-mc-nested-comments-file-explorer
+questions:
+  - stem: "Comments can be nested to any depth. How should you render them?"
+    options:
+      - "A component that renders itself for each child"
+      - "Hard-coded nested map calls for up to five levels"
+      - "A useEffect that appends DOM nodes by hand"
+      - "A single flat map with no depth information"
+    answer: 0
+    explanation: "Recursion mirrors the data shape: each node renders its children with the same component until there are none."
+  - stem: "What should you use as the key for each node in the recursive list?"
+    options:
+      - "The array index"
+      - "Math.random() each render"
+      - "The node's stable ID"
+      - "The node's text content"
+    answer: 2
+    explanation: "Stable IDs keep state (such as a collapsed folder) attached to the right node when siblings are added or removed."
+  - stem: "You add a reply deep in a comment tree held in state. Which approach is correct and keeps unchanged subtrees' references for memoisation?"
+    options:
+      - "Find the node by DFS, push the reply, then setTree(tree)"
+      - "Copy only the nodes on the path; reuse all other nodes"
+      - "Deep-clone the whole tree via JSON, then mutate the clone"
+      - "Keep the tree in a ref and call a forceUpdate afterwards"
+    answer: 1
+    explanation: "Path copying creates new objects only for the changed node and its ancestors; in-place mutation is missed by React, and deep cloning breaks memoisation everywhere."
+  - stem: "A file explorer holds 50,000 nested nodes, and renaming a deep file is slow because it walks the whole tree. What is a better data model?"
+    options:
+      - "Store the whole tree as a single JSON string"
+      - "Nest folders deeper so each level is smaller"
+      - "Keep a path array and search it on each rename"
+      - "A map by ID, each node with parentId and childIds"
+    answer: 3
+    explanation: "A normalised map gives direct lookup and update of any node, and the tree can still be rendered from the root using childIds."
+  - stem: "const count = n => n.children\n  ? n.children.reduce((s, c) => s + count(c), 0)\n  : 1;\ncount({ name: 'root', children: [\n  { name: 'a' },\n  { name: 'src', children: [{ name: 'b' }, { name: 'c' }] },\n  { name: 'empty', children: [] }\n]});\nWhat does it return?"
+    options:
+      - "4"
+      - "3"
+      - "5"
+      - "6"
+    answer: 1
+    explanation: "Only nodes without a children property count as 1 (a, b, c); the empty folder has an empty array, so reduce returns its initial value 0."

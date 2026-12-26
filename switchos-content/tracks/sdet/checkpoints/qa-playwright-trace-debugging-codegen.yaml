@@ -1,0 +1,42 @@
+topic: qa-playwright-trace-debugging-codegen
+questions:
+  - stem: "With `trace: 'on-first-retry'` in the config, when is a trace recorded?"
+    options:
+      - "For every test on every run, pass or fail"
+      - "Only when a test passes on its first attempt"
+      - "Only for tests that are run in headed mode"
+      - "When a failing test gets its first retry"
+    answer: 3
+    explanation: "This setting records a trace only on the first retry of a failing test, which keeps CI cheap while capturing evidence for failures."
+  - stem: "What does the Playwright trace viewer show for a recorded test?"
+    options:
+      - "Only a video recording of the run, without any network or console information"
+      - "Action timeline with DOM snapshots, network, console and source"
+      - "The CPU and memory profile of the browser process during the test run"
+      - "Only the final screenshot at the moment of failure"
+    answer: 1
+    explanation: "A trace bundles per-action DOM snapshots with network, console and source information so you can step through what happened."
+  - stem: "A junior engineer wants to commit codegen recordings directly as the regression suite. What is the best guidance?"
+    options:
+      - "Commit it as is; codegen output is production-ready and needs no further review at all"
+      - "Codegen cannot be used; it only emits CSS selectors"
+      - "Use it to bootstrap steps, then refactor and add real assertions"
+      - "Re-record the affected flows whenever a test fails instead of editing the generated code"
+    answer: 2
+    explanation: "Codegen gives good starting locators but no structure or business assertions, so recordings need refactoring before they are maintainable tests."
+  - stem: "You want to browse all tests, rerun one on file save and time-travel through each step's DOM snapshot locally. Which tool fits best?"
+    options:
+      - "UI mode (`npx playwright test --ui`)"
+      - "The HTML reporter opened after the run"
+      - "`--reporter=line` with verbose logging"
+      - "Running headless with `--workers=1`"
+    answer: 0
+    explanation: "UI mode combines a test explorer, watch mode and trace-style time travel for fast local iteration."
+  - stem: "A CI-only failure: a click times out. The trace snapshot at the click shows a loading overlay intercepting pointer events. What is the best fix?"
+    options:
+      - "Add `{ force: true }` to the click"
+      - "Add `page.waitForTimeout(3000)` before the click to give the app time to load"
+      - "Assert the overlay is hidden with a web-first assertion, then click"
+      - "Raise the global test timeout to 120 seconds"
+    answer: 2
+    explanation: "Waiting for the real condition (overlay hidden) fixes the race; force clicks bypass what a user experiences and fixed sleeps stay flaky."

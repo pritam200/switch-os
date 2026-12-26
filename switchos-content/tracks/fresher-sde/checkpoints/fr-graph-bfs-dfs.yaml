@@ -1,0 +1,42 @@
+topic: fr-graph-bfs-dfs
+questions:
+  - stem: "How much space does a graph with V vertices and E edges need as an adjacency list, compared with an adjacency matrix?"
+    options:
+      - "O(V + E) for the list, O(V^2) for the matrix"
+      - "O(V^2) for both"
+      - "O(E) for the list, O(V + E) for the matrix"
+      - "O(V * E) for the list, O(V^2) for the matrix"
+    answer: 0
+    explanation: "A list stores each vertex once plus one entry per edge end. A matrix always has V * V cells."
+  - stem: "Which traversal finds a path with the fewest edges between two nodes in an unweighted graph?"
+    options:
+      - "DFS"
+      - "BFS"
+      - "Either one always does"
+      - "Neither; you need Dijkstra"
+    answer: 1
+    explanation: "BFS visits nodes in increasing order of distance in edges, so the first time it reaches a node, it has done so by a shortest path."
+  - stem: "An undirected graph has edges 0-1, 0-2, 1-3, 2-3, 3-4, and each adjacency list is in increasing order. What is the recursive DFS order starting from 0?"
+    options:
+      - "0 1 2 3 4"
+      - "0 1 3 4 2"
+      - "0 1 3 2 4"
+      - "0 2 3 1 4"
+    answer: 2
+    explanation: "From 0 you go to 1, then 3, then 2 (3's first unvisited neighbour). 2 has nothing new, so you return to 3 and then visit 4."
+  - stem: "What is the time complexity of BFS when the graph is stored as an adjacency matrix?"
+    options:
+      - "O(V + E)"
+      - "O(E log V)"
+      - "O(V * E)"
+      - "O(V^2)"
+    answer: 3
+    explanation: "For each of the V vertices you scan a full row of V entries to find its neighbours, whatever E is."
+  - stem: "In BFS, what goes wrong if you mark a node as visited when you dequeue it instead of when you enqueue it?"
+    options:
+      - "The same node can be enqueued many times, which wastes time and memory"
+      - "BFS turns into DFS"
+      - "Shortest distances come out one too large"
+      - "Nodes that are not connected to the start get visited"
+    answer: 0
+    explanation: "Until a node is dequeued, other neighbours can still add it, so the queue can grow far beyond V entries."

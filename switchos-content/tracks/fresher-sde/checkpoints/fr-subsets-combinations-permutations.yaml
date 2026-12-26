@@ -1,0 +1,42 @@
+topic: fr-subsets-combinations-permutations
+questions:
+  - stem: "How many subsets, including the empty set, does a set of 4 distinct elements have?"
+    options:
+      - "8"
+      - "24"
+      - "16"
+      - "15"
+    answer: 2
+    explanation: "Each element is either in or out, which gives 2^4 = 16 subsets."
+  - stem: "How many distinct permutations does the string \"AABB\" have?"
+    options:
+      - "24"
+      - "6"
+      - "12"
+      - "4"
+    answer: 1
+    explanation: "Divide 4! by the arrangements of the repeated letters: 4! / (2! * 2!) = 24 / 4 = 6."
+  - stem: "With nums = [1, 2], what does res contain after bt(0, [])?\n\ndef bt(i, cur):\n    if i == len(nums):\n        res.append(cur[:])\n        return\n    cur.append(nums[i])\n    bt(i + 1, cur)\n    cur.pop()\n    bt(i + 1, cur)"
+    options:
+      - "[[1, 2], [1], [2], []]"
+      - "[[], [1], [2], [1, 2]]"
+      - "[[1], [2], [1, 2], []]"
+      - "[[1, 2], [2], [1], []]"
+    answer: 0
+    explanation: "The include branch is explored before the exclude branch at every level, so the order is {1,2}, {1}, {2}, {}."
+  - stem: "In the same subsets code, suppose res.append(cur[:]) is changed to res.append(cur). What does res hold for nums = [1, 2] once the call finishes?"
+    options:
+      - "[[1, 2], [1], [2], []]"
+      - "[[1, 2], [1, 2], [1, 2], [1, 2]]"
+      - "It raises an error"
+      - "[[], [], [], []]"
+    answer: 3
+    explanation: "All four entries refer to the same list object, and it is empty once backtracking has popped everything."
+  - stem: "Generating every permutation of n distinct elements and copying each one into the result list takes what time?"
+    options:
+      - "O(2^n)"
+      - "O(n^2 * 2^n)"
+      - "O(n * n!)"
+      - "O(n^n)"
+    answer: 2
+    explanation: "There are n! permutations and copying each costs O(n), so the total is O(n * n!)."

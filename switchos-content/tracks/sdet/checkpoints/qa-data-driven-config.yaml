@@ -1,0 +1,42 @@
+topic: qa-data-driven-config
+questions:
+  - stem: "A TestNG @DataProvider returns 4 rows of `{username, password}`. How many times does the linked @Test method run?"
+    options:
+      - "Once, with all 4 rows passed as an array"
+      - "Twice, once per column"
+      - "8 times, once per value"
+      - "4 times, once per row"
+    answer: 3
+    explanation: "Each row of the Object[][] becomes one invocation of the test method with that row's values as arguments."
+  - stem: "The same suite must run against dev, QA and staging. What is the most maintainable way to switch environments?"
+    options:
+      - "Edit the base URL constant in the code before each run"
+      - "Per-environment config files, picked via a system property or env var"
+      - "Keep a separate copy of the whole test project for each environment"
+      - "Comment out the URLs for the environments that are not currently needed"
+    answer: 1
+    explanation: "Externalised per-environment config selected at runtime lets one codebase target any environment without edits."
+  - stem: "Reading Excel with Apache POI, a phone number column comes back as `9.87654321E9`. What is the usual fix?"
+    options:
+      - "Switch the workbook from .xlsx to the older .xls format"
+      - "Call getStringCellValue() directly on the numeric cell"
+      - "Read it with DataFormatter to get the displayed text"
+      - "Multiply the value by 1.0 before converting it to text"
+    answer: 2
+    explanation: "Numeric cells are stored as doubles; DataFormatter returns the value as Excel displays it, while getStringCellValue throws on numeric cells."
+  - stem: "Where should the staging admin password used by the test suite live?"
+    options:
+      - "The CI secret store, injected as an environment variable"
+      - "config/staging.properties, committed to the repo with the other settings"
+      - "An obfuscated constants class"
+      - "The Excel test-data file, next to the other inputs the tests read"
+    answer: 0
+    explanation: "Secrets belong in a secret manager and are injected at runtime so they never land in source control."
+  - stem: "A team keeps test data in .xlsx files and hits merge conflicts and unreadable diffs in pull requests. What is the most reasonable change?"
+    options:
+      - "Lock the Excel files so that only one person can edit them at any time"
+      - "Hardcode the data in the test code"
+      - "Store it as JSON or CSV, which diff and merge cleanly"
+      - "Convert the files to the older .xls format for better tool compatibility"
+    answer: 2
+    explanation: "Binary spreadsheets do not diff or merge; text formats keep data reviewable and version-control friendly."

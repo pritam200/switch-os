@@ -31,6 +31,12 @@ Needs a checkout of `switchos-app` next to this repo:
 
 ## Current state
 
-| Track | Status | Topics | Hours | Gaps |
-| --- | --- | --- | --- | --- |
-| Java Backend | draft | 80 | 329 | 20 topics need a primary Learn resource; all 112 problems need link verification |
+| Track | Status | Topics | Hours | Checkpoints | Gaps |
+| --- | --- | --- | --- | --- | --- |
+| Java Backend | draft | 80 | 329 (313 must) | 74 | 20 curation warnings |
+| Frontend (React) | early_access | 85 | 222 (188.5 must) | 71 | 37 curation warnings |
+| DevOps / SRE | early_access | 72 | 246 (232 must) | 66 | 10 curation warnings |
+| SDET | early_access | 58 | 214 (189 must) | 48 | 12 curation warnings |
+| Fresher SDE | early_access | 76 | 434 (363 must) | 64 | 10 curation warnings |
+
+All 251 practice problems are `verified: false` until someone opens each link (research prompt B). Resources marked `verified: false` need one click-through each (prompts A and D). No company profiles yet (prompt C). Research prompts and their attachments are in `research/`; `research/staging/` holds the per-track files that were merged into `shared/`.

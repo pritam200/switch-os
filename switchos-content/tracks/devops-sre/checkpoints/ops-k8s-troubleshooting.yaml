@@ -1,0 +1,42 @@
+topic: ops-k8s-troubleshooting
+questions:
+  - stem: "A pod is in CrashLoopBackOff. What is the most useful first step?"
+    options:
+      - "Read the previous container's logs and the exit reason in describe"
+      - "Delete the node that the pod is running on"
+      - "Increase the replica count so that at least some copies survive"
+      - "Restart CoreDNS, since crash loops usually come from DNS failures"
+    answer: 0
+    explanation: "The previous container's logs and the termination reason and exit code usually show why the process keeps dying."
+  - stem: "A new pod is Pending and its events say 0/6 nodes are available: Insufficient cpu. What does this mean?"
+    options:
+      - "The pod's containers are already using too much CPU at runtime"
+      - "No node has enough unrequested CPU for the pod's requests"
+      - "The image is too large to pull onto any node"
+      - "The node CPUs are throttled by the cloud provider"
+    answer: 1
+    explanation: "Scheduling is based on requests versus allocatable capacity, not live usage; lower the requests or add capacity."
+  - stem: "kubectl describe shows Last State: Terminated, Reason: OOMKilled, Exit Code: 137. What is the best next step?"
+    options:
+      - "Raise the CPU limit, since the pod was starved of CPU"
+      - "Add a readiness probe so traffic stops before the crash"
+      - "Change the pod's restart policy to Never"
+      - "Profile memory, then raise the limit or fix the leak"
+    answer: 3
+    explanation: "OOMKilled means the container exceeded its memory limit; either the limit is too low for real usage or the app leaks memory."
+  - stem: "From a pod, curl to a Service's ClusterIP works but curl to its DNS name fails. Where should you look first?"
+    options:
+      - "The Service's selector, its endpoints and the target port mapping"
+      - "The application's liveness probe settings"
+      - "CoreDNS pod health and whether port 53 traffic is allowed"
+      - "The node's container runtime version"
+    answer: 2
+    explanation: "Since the IP path works, routing is fine and the failure is in name resolution: CoreDNS health, the pod's resolv.conf, or a policy blocking DNS."
+  - stem: "A node has shown NotReady for 10 minutes. Several Deployment pods were running on it. What should you expect, and where should you look?"
+    options:
+      - "Its pods stay bound to that node and nothing is rescheduled anywhere"
+      - "The control plane reboots the node automatically"
+      - "Pods are recreated elsewhere; check the kubelet and node conditions"
+      - "The Deployment is scaled down to zero until the failed node recovers"
+    answer: 2
+    explanation: "After the default not-ready toleration (about 5 minutes) pods are evicted and recreated elsewhere; the node's kubelet, disk or memory pressure, and network are the usual suspects."

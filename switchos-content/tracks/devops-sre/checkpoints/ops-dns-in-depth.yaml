@@ -1,0 +1,42 @@
+topic: ops-dns-in-depth
+questions:
+  - stem: "Which DNS record type maps a name to an IPv6 address?"
+    options:
+      - "AAAA"
+      - "A"
+      - "PTR"
+      - "CNAME"
+    answer: 0
+    explanation: "A records hold IPv4 addresses and AAAA records hold IPv6 addresses."
+  - stem: "You changed an A record whose TTL was 3600. Some users reach the old IP for up to an hour. Why?"
+    options:
+      - "The registrar takes about an hour to publish any record change"
+      - "Resolvers cached the old answer until the TTL expires"
+      - "Browsers ignore DNS changes until they restart"
+      - "A records always take one hour regardless of TTL"
+    answer: 1
+    explanation: "Caching resolvers honour the TTL they received; lower the TTL ahead of planned changes."
+  - stem: "Why can't you put a CNAME on the zone apex, such as example.com itself?"
+    options:
+      - "CNAMEs can only point at hostnames that resolve to IPv6 addresses"
+      - "The apex can only hold MX and TXT records by DNS rules"
+      - "CNAMEs are limited to names with three or more labels, like www.x.com"
+      - "A CNAME cannot coexist with other records, such as apex SOA and NS"
+    answer: 3
+    explanation: "A CNAME must be the only record at its name, which conflicts with the required apex records; providers offer ALIAS or flattening instead."
+  - stem: "dig against a public resolver returns the new IP, but your laptop still resolves the old one. What is the most likely reason?"
+    options:
+      - "The authoritative server is returning different answers at random"
+      - "The record type was changed from A to CNAME"
+      - "Your local or corporate resolver still has the old record cached"
+      - "dig uses TCP while the laptop uses UDP"
+    answer: 2
+    explanation: "Different resolvers cache independently; yours will refresh when its cached TTL runs out."
+  - stem: "With an empty cache, which servers does a recursive resolver query to resolve api.example.in, and in what order?"
+    options:
+      - "Root, then .in TLD servers, then example.in's authoritative servers"
+      - "example.in's authoritative servers first, then the root, then the .in TLD"
+      - "The .in TLD servers only, since they hold all records"
+      - "The root servers only, since they hold every zone"
+    answer: 0
+    explanation: "Resolution walks down the hierarchy via referrals: root to TLD to the zone's authoritative servers."

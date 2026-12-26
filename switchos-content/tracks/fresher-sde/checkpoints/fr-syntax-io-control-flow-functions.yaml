@@ -1,0 +1,42 @@
+topic: fr-syntax-io-control-flow-functions
+questions:
+  - stem: "What does this Python code print?\n\nfor i in range(1, 10, 3):\n    print(i, end=\" \")"
+    options:
+      - "1 4 7"
+      - "1 4 7 10"
+      - "1 3 5 7 9"
+      - "0 3 6 9"
+    answer: 0
+    explanation: "range(1, 10, 3) starts at 1 and steps by 3 while staying below 10, giving 1, 4, 7."
+  - stem: "What does this C++ snippet print?\n\nint a = 7, b = 2;\ncout << a / b << \" \" << a % b;"
+    options:
+      - "3.5 1"
+      - "3 1"
+      - "4 1"
+      - "3 0"
+    answer: 1
+    explanation: "Both operands are int, so / does integer division (truncates to 3) and % gives the remainder 1."
+  - stem: "What does this C++ snippet print?\n\nint x = 5;\nif (x > 3)\n    if (x > 10) cout << \"A\";\nelse cout << \"B\";"
+    options:
+      - "A"
+      - "Nothing"
+      - "B"
+      - "AB"
+    answer: 2
+    explanation: "An else binds to the nearest unmatched if (the inner one), regardless of indentation. x > 3 is true and x > 10 is false, so B is printed."
+  - stem: "What happens when this Java code runs?\n\nint i = 0;\nif (i != 0 && 10 / i > 1) System.out.print(\"X\");\nelse System.out.print(\"Y\");"
+    options:
+      - "It throws ArithmeticException"
+      - "It prints X"
+      - "It fails to compile"
+      - "It prints Y"
+    answer: 3
+    explanation: "&& short-circuits: since i != 0 is false, 10 / i is never evaluated, so the else branch prints Y."
+  - stem: "What does this Python code print?\n\ndef add(x, lst=[]):\n    lst.append(x)\n    return lst\n\nadd(1)\nprint(add(2))"
+    options:
+      - "[2]"
+      - "TypeError"
+      - "[1]"
+      - "[1, 2]"
+    answer: 3
+    explanation: "A default argument is evaluated once when the function is defined, so both calls share the same list, which holds [1, 2] after the second call."

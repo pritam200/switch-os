@@ -1,0 +1,42 @@
+topic: fe-react-rendering-reconciliation
+questions:
+  - stem: "A parent's state changes. By default, what happens to its child components?"
+    options:
+      - "Only children whose props changed re-render"
+      - "Children never re-render unless they own state"
+      - "All of them re-render, unless they are memoized"
+      - "Children re-render only after a timeout"
+    answer: 2
+    explanation: "Rendering a component renders its whole subtree by default; memo is the opt-out when props are unchanged."
+  - stem: "A todo list uses key={index}. When a new item is inserted at the top, typed text in each row's input appears next to the wrong todo. Best fix?"
+    options:
+      - "Use a stable unique id from the data"
+      - "Use key={Math.random()} on each row"
+      - "Remove the key prop and let React decide"
+      - "Wrap each row in React.memo"
+    answer: 0
+    explanation: "With index keys, React matches rows by position, so state shifts. Stable ids keep each row's state attached to the right item; random keys remount every render."
+  - stem: "{flag ? <div><Counter /></div> : <section><Counter /></section>}\nToggling flag resets Counter's state. Why?"
+    options:
+      - "Conditional rendering always resets the state of any child component"
+      - "The parent's element type changed, so React rebuilt it"
+      - "Counter is missing a key prop"
+      - "Counter is not wrapped in React.memo"
+    answer: 1
+    explanation: "Reconciliation compares types at each position; a different type (div vs section) unmounts the old subtree including Counter."
+  - stem: "When switching from one user's profile to another, the edit form keeps the previous user's draft text. Cleanest fix?"
+    options:
+      - "Reset every field in a useEffect on userId"
+      - "Store the draft in a shared context"
+      - "Call a forceUpdate after the user changes"
+      - "Render <ProfileForm key={userId} />"
+    answer: 3
+    explanation: "Changing a key tells React it is a different component instance, which resets all its state without extra effects."
+  - stem: "Conceptually, which statement about React's Fiber architecture is accurate?"
+    options:
+      - "Rendering can pause and restart; committing is synchronous"
+      - "Both phases can be interrupted, even midway through DOM updates"
+      - "Fiber moves diffing into a Web Worker"
+      - "Fiber makes keys unnecessary in lists"
+    answer: 0
+    explanation: "Fiber breaks rendering into units of work that can be prioritised or discarded; committing is atomic so users never see a half-updated DOM."

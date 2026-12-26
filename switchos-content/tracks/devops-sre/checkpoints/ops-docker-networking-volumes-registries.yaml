@@ -1,0 +1,42 @@
+topic: ops-docker-networking-volumes-registries
+questions:
+  - stem: "Two containers are attached to the same user-defined bridge network. How can the web container reach the db container?"
+    options:
+      - "Only by the db container's IP address, which changes on restart"
+      - "Only through a port published on the host"
+      - "By using the container name db, resolved by Docker's DNS"
+      - "They cannot talk unless both use host networking"
+    answer: 2
+    explanation: "User-defined networks provide built-in DNS for container names; the default bridge does not."
+  - stem: "What does publishing a port with -p 8080:80 do?"
+    options:
+      - "Maps host port 8080 to container port 80"
+      - "Maps container port 8080 to host port 80"
+      - "Opens both ports inside the container"
+      - "Forwards port 80 to 8080 within the container"
+    answer: 0
+    explanation: "The format is host:container, so traffic to the host on 8080 reaches the app on 80."
+  - stem: "A Postgres container was removed and recreated, and all the data disappeared. No volumes were configured. What is the right fix?"
+    options:
+      - "Use docker commit after every write"
+      - "Run the container with the restart policy set to always"
+      - "Increase the container's memory limit"
+      - "Mount a named volume at Postgres's data directory"
+    answer: 3
+    explanation: "Without a volume the data lived in the container's writable layer; a named volume survives container replacement."
+  - stem: "Production pulled myapp:latest and got a different build than staging tested. What is the best fix?"
+    options:
+      - "Pull images more often so latest always stays current"
+      - "Deploy using an immutable version tag or image digest"
+      - "Delete old images from the registry every night"
+      - "Rename the latest tag to stable"
+    answer: 1
+    explanation: "Tags like latest can move; a digest always identifies exactly the same image."
+  - stem: "An app container connects to its database at localhost:5432, but Postgres runs in a separate container on the same network. The connection is refused. Why?"
+    options:
+      - "Postgres does not support connections from other containers"
+      - "Port 5432 must be published on the host before others can use it"
+      - "localhost is the app container itself; use the db service name"
+      - "The containers need to share the same image"
+    answer: 2
+    explanation: "Each container has its own network namespace; reach other containers by name on the shared network."

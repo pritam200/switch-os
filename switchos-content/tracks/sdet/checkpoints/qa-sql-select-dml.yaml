@@ -1,0 +1,42 @@
+topic: qa-sql-select-dml
+questions:
+  - stem: "Which query returns the three highest-paid employees?"
+    options:
+      - "SELECT * FROM employees LIMIT 3 ORDER BY salary DESC;"
+      - "SELECT TOP salary FROM employees WHERE salary > 3;"
+      - "SELECT * FROM employees ORDER BY salary LIMIT 3;"
+      - "SELECT * FROM employees ORDER BY salary DESC LIMIT 3;"
+    answer: 3
+    explanation: "ORDER BY must come before LIMIT, and DESC puts the highest salaries first."
+  - stem: "A tester runs `UPDATE orders SET status = 'CANCELLED';` on a shared QA database. What happens?"
+    options:
+      - "Only the most recent order is updated"
+      - "Every row in orders gets status CANCELLED"
+      - "The database rejects it because WHERE is mandatory"
+      - "Only rows with a NULL status are updated"
+    answer: 1
+    explanation: "Without a WHERE clause an UPDATE applies to every row in the table."
+  - stem: "`SELECT name FROM users WHERE city = 'Pune' OR city = 'Delhi' AND age > 30;` Which rows are returned?"
+    options:
+      - "Users from Pune or Delhi, as long as they are all over 30"
+      - "Only users over 30, regardless of which city they live in"
+      - "All Pune users of any age, plus Delhi users over 30"
+      - "No rows, because OR and AND cannot be mixed without brackets"
+    answer: 2
+    explanation: "AND binds tighter than OR, so the condition is city = 'Pune' OR (city = 'Delhi' AND age > 30); use parentheses to change that."
+  - stem: "Automation creates users whose emails start with `autotest`. Which statement removes only those rows?"
+    options:
+      - "DELETE FROM users WHERE email LIKE 'autotest%';"
+      - "TRUNCATE TABLE users WHERE email LIKE 'autotest%';"
+      - "DELETE FROM users WHERE email = 'autotest%';"
+      - "DELETE FROM users WHERE email LIKE '%autotest';"
+    answer: 0
+    explanation: "LIKE with a trailing % matches the prefix; TRUNCATE takes no WHERE and = treats % literally."
+  - stem: "A DB check uses `SELECT id FROM orders ORDER BY created_date LIMIT 1` and expects a specific id. It fails intermittently in CI, where several orders share the same created_date. Why?"
+    options:
+      - "LIMIT is applied before ORDER BY, so the row is picked before sorting happens"
+      - "created_date cannot be used in ORDER BY"
+      - "Ties have no guaranteed order; add a unique tiebreaker like id"
+      - "CI databases sort in descending order by default unless ASC is written explicitly"
+    answer: 2
+    explanation: "SQL only guarantees order on the listed keys; ties can come back in any order unless you add a unique column to ORDER BY."

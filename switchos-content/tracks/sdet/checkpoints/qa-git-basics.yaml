@@ -1,0 +1,42 @@
+topic: qa-git-basics
+questions:
+  - stem: "You committed your new tests locally, but your teammate cannot see them on the remote branch. What is the most likely reason?"
+    options:
+      - "Commits are only visible after a merge to main"
+      - "You have not pushed the commits to the remote"
+      - "Git hides commits until a PR is approved"
+      - "Your teammate needs to run git init"
+    answer: 1
+    explanation: "Commits live in your local repository until you git push them to the remote."
+  - stem: "In a merge conflict, what is between the <<<<<<< HEAD marker and the ======= line?"
+    options:
+      - "Your current branch's version of the lines"
+      - "The incoming branch's version of the lines"
+      - "The common ancestor's version"
+      - "Git's suggested resolution"
+    answer: 0
+    explanation: "HEAD refers to the branch you are on; the section after ======= up to >>>>>>> shows the incoming changes."
+  - stem: "You rebased your already-pushed feature branch onto the latest main, and git push is now rejected. What is happening, and what is the safe fix for your own branch?"
+    options:
+      - "The remote server is down, so retry the push later"
+      - "The rebase deleted your commits, so recreate them"
+      - "You must merge main into the branch again before pushing"
+      - "History was rewritten; push with --force-with-lease"
+    answer: 3
+    explanation: "Rebasing creates new commit IDs, so the remote sees diverged history; --force-with-lease overwrites only if nobody else pushed meanwhile. Avoid this on shared branches."
+  - stem: "What is the difference between git fetch and git pull?"
+    options:
+      - "fetch uploads your commits while pull downloads others'"
+      - "They are aliases that run exactly the same command"
+      - "fetch only downloads changes; pull also integrates them"
+      - "pull works only on main while fetch works on any branch"
+    answer: 2
+    explanation: "git fetch updates remote-tracking branches without touching your work; git pull is fetch followed by a merge or rebase."
+  - stem: "A bad commit was pushed to the shared main branch and others have pulled it. What is the safest way to undo it?"
+    options:
+      - "git revert the commit, adding a new commit that undoes it"
+      - "git reset --hard to the previous commit and force push"
+      - "Delete the main branch and recreate it"
+      - "Amend the bad commit and force push"
+    answer: 0
+    explanation: "Revert undoes the change without rewriting shared history; reset plus force push would break everyone who already pulled."

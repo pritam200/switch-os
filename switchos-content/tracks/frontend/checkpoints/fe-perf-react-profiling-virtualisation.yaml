@@ -1,0 +1,42 @@
+topic: fe-perf-react-profiling-virtualisation
+questions:
+  - stem: "Typing in a search box feels laggy. What is the best first tool to see which components re-render on each keystroke and how long they take?"
+    options:
+      - "React DevTools Profiler"
+      - "A Lighthouse audit"
+      - "The Network tab"
+      - "console.log everywhere"
+    answer: 0
+    explanation: "The Profiler records each commit, shows which components rendered and how long they took, and can show why they rendered."
+  - stem: "A list renders 10,000 rows and scrolling is janky. Which approach most directly fixes it?"
+    options:
+      - "Wrap each row in React.memo and keep all rows mounted"
+      - "Render only rows near the viewport plus a small buffer"
+      - "Use the array index as the key for every list row"
+      - "Hide off-screen rows with display: none in the CSS"
+    answer: 1
+    explanation: "Windowing keeps the DOM small whatever the list length; memo and display:none still leave thousands of nodes mounted."
+  - stem: "const Row = memo(RowImpl);\n// in Parent:\n<Row style={{ color: 'red' }} onClick={() => select(id)} />\nRow still re-renders every time Parent renders. Why?"
+    options:
+      - "memo only works with class components, not function ones"
+      - "memo needs an explicit key prop to compare the props"
+      - "style and onClick get new references on every render"
+      - "React re-renders memoised components in production"
+    answer: 2
+    explanation: "memo compares props by reference and inline objects and functions are recreated each render; hoist or memoise them (useMemo, useCallback) or let React Compiler do it."
+  - stem: "A virtualised feed has rows of varying height, but the list uses a fixed itemSize of 50, so rows overlap and the scrollbar jumps. What is the fix?"
+    options:
+      - "Set overflow: hidden on each row so content cannot spill"
+      - "Turn off overscan so fewer rows are measured at a time"
+      - "Use the array index as each row's key to keep order"
+      - "Measure rows as they render and estimate the rest"
+    answer: 3
+    explanation: "Dynamic-height virtualisation measures each row once rendered (e.g. with ResizeObserver) and uses an estimate for unrendered rows, correcting offsets as it goes."
+  - stem: "Which is a genuine downside of list virtualisation?"
+    options:
+      - "It increases the total number of DOM nodes on the page"
+      - "Find-in-page and some screen readers miss unrendered rows"
+      - "It stops row components from being memoised by React"
+      - "It disables keyboard scrolling of the list completely"
+    answer: 1
+    explanation: "Off-screen rows do not exist in the DOM, so Ctrl+F and assistive tech miss them; mitigations include in-app search and ARIA attributes like aria-rowcount."

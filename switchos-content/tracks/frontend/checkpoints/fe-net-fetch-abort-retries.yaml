@@ -1,0 +1,42 @@
+topic: fe-net-fetch-abort-retries
+questions:
+  - stem: "const res = await fetch('/api/missing'); // server returns 404\nWhat happens?"
+    options:
+      - "The promise rejects with a TypeError for the 404"
+      - "It resolves; res.ok is false and res.status is 404"
+      - "It resolves with res.ok true, since a reply arrived"
+      - "It throws an AbortError because the URL is invalid"
+    answer: 1
+    explanation: "fetch only rejects on network failures or aborts; HTTP error statuses resolve normally, so you must check res.ok yourself."
+  - stem: "In a search box, each keystroke fires a fetch. You want the previous in-flight request cancelled when a new one starts. What is the right tool?"
+    options:
+      - "Promise.race, which cancels the slower of the two requests"
+      - "A setTimeout that ignores any response after five seconds"
+      - "Calling response.body.cancel() before the response arrives"
+      - "An AbortController per request, aborting the previous one"
+    answer: 3
+    explanation: "AbortController actually cancels the request; Promise.race only ignores the loser, which keeps downloading."
+  - stem: "You call controller.abort() with no argument on an in-flight fetch. In the catch block, how do you avoid showing a 'Network error' toast for this intentional cancel?"
+    options:
+      - "Check err.name === 'AbortError' and ignore it"
+      - "Check res.status === 0 inside the catch block"
+      - "Nothing, since aborted fetches resolve undefined"
+      - "Check navigator.onLine before showing the toast"
+    answer: 0
+    explanation: "Aborting rejects the fetch with a DOMException named 'AbortError' (a custom reason passed to abort() is used instead, and AbortSignal.timeout gives 'TimeoutError')."
+  - stem: "Which retry policy is most sensible for a frontend API client?"
+    options:
+      - "Retry idempotent calls on network errors, 5xx and 429, with backoff and jitter"
+      - "Retry every failed request immediately, up to ten times, to hide flakiness"
+      - "Retry 400 and 422 responses, since the server may accept them a bit later"
+      - "Retry payment POSTs automatically on timeout, without an idempotency key"
+    answer: 0
+    explanation: "Transient failures are worth retrying with spaced-out attempts; 4xx validation errors will fail again, and retrying non-idempotent writes risks duplicates unless the server supports idempotency keys."
+  - stem: "const inflight = new Map();\nfunction get(url) {\n  if (inflight.has(url)) return inflight.get(url);\n  const p = fetch(url).then(r => r.json());\n  inflight.set(url, p);\n  p.finally(() => inflight.delete(url));\n  return p;\n}\nThis dedups concurrent calls. What subtle problem does it have?"
+    options:
+      - "Concurrent callers each receive a different promise, so dedup fails"
+      - "Map keys cannot be strings, so inflight.has() always returns false"
+      - "If the fetch rejects, the promise from p.finally() rejects unhandled"
+      - "finally runs before then, so the entry is deleted before it resolves"
+    answer: 2
+    explanation: "finally() returns a new promise that mirrors the rejection and nobody handles it, so you get an unhandled-rejection warning even if callers handle p; attach a catch to that chain or delete inside then/catch."

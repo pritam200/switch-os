@@ -1,0 +1,42 @@
+topic: ops-http-tls-certificates
+questions:
+  - stem: "Nginx in front of an app returns 502 Bad Gateway. What does that usually mean?"
+    options:
+      - "The client sent a malformed request that the proxy could not parse"
+      - "The user is not authenticated"
+      - "The upstream gave the proxy a bad response or no connection"
+      - "The requested URL does not exist on the proxy or the backend"
+    answer: 2
+    explanation: "502 is the proxy reporting a failure talking to the backend; a slow backend typically gives 504 instead."
+  - stem: "An authenticated user requests a resource they are not allowed to access. Which status code fits?"
+    options:
+      - "401"
+      - "403"
+      - "404"
+      - "407"
+    answer: 1
+    explanation: "403 Forbidden means the identity is known but lacks permission; 401 means authentication is missing or invalid."
+  - stem: "Browsers load your site fine, but curl and a Java client fail with unable to get local issuer certificate. What is the most likely cause?"
+    options:
+      - "The certificate has expired"
+      - "The site uses TLS 1.3, which curl and Java clients cannot negotiate"
+      - "The private key does not match the certificate"
+      - "The server is not sending the intermediate certificate chain"
+    answer: 3
+    explanation: "Browsers often fill in missing intermediates from cache; strict clients need the full chain sent by the server."
+  - stem: "What is SNI used for in a TLS handshake?"
+    options:
+      - "The client names the host so the server picks the matching cert"
+      - "It encrypts the HTTP body after the handshake has completed"
+      - "It lets the server verify the client's identity with a certificate"
+      - "It negotiates which HTTP version, such as HTTP/2, the connection uses"
+    answer: 0
+    explanation: "Server Name Indication lets one IP serve many TLS sites by telling the server which hostname the client wants."
+  - stem: "A certificate is issued for *.example.com. Which names does it cover?"
+    options:
+      - "example.com itself and every subdomain at any depth below it"
+      - "Only example.com"
+      - "a.example.com and a.b.example.com, but not example.com"
+      - "a.example.com, but neither example.com nor a.b.example.com"
+    answer: 3
+    explanation: "A wildcard matches exactly one label, so the apex and deeper subdomains need their own names in the certificate."

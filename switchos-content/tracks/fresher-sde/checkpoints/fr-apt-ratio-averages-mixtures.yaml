@@ -1,0 +1,42 @@
+topic: fr-apt-ratio-averages-mixtures
+questions:
+  - stem: "If A : B = 2 : 3 and B : C = 4 : 5, what is A : B : C?"
+    options:
+      - "2 : 3 : 5"
+      - "2 : 12 : 5"
+      - "8 : 12 : 20"
+      - "8 : 12 : 15"
+    answer: 3
+    explanation: "Make B the same in both ratios (LCM of 3 and 4 is 12): A : B = 8 : 12 and B : C = 12 : 15."
+  - stem: "The average of 5 numbers is 20. After one number is removed, the average of the remaining 4 is 18. What number was removed?"
+    options:
+      - "28"
+      - "2"
+      - "22"
+      - "38"
+    answer: 0
+    explanation: "The total drops from 100 to 4 x 18 = 72, so the removed number is 28."
+  - stem: "Rice at Rs 40/kg is mixed with rice at Rs 60/kg to get a mixture worth Rs 45/kg. In what ratio are they mixed?"
+    options:
+      - "1 : 3"
+      - "2 : 3"
+      - "3 : 1"
+      - "3 : 2"
+    answer: 2
+    explanation: "By alligation, (60 - 45) : (45 - 40) = 15 : 5 = 3 : 1 for the cheaper to the dearer rice."
+  - stem: "A father is now 3 times as old as his son. In 10 years he will be twice as old as his son. What is the son's present age?"
+    options:
+      - "15"
+      - "10"
+      - "20"
+      - "5"
+    answer: 1
+    explanation: "3s + 10 = 2(s + 10) gives s = 10 (the father is 30; in 10 years they are 40 and 20)."
+  - stem: "A invests Rs 6000 for the full year. B joins after 6 months with Rs 8000. The year's profit is Rs 7000. What is A's share?"
+    options:
+      - "Rs 3000"
+      - "Rs 4200"
+      - "Rs 2800"
+      - "Rs 3500"
+    answer: 1
+    explanation: "Shares are in the ratio capital x time: 6000 x 12 : 8000 x 6 = 72000 : 48000 = 3 : 2, so A gets 3/5 of 7000 = 4200."

@@ -1,0 +1,42 @@
+topic: fe-sec-csrf-cookies
+questions:
+  - stem: "Why does CSRF work against apps that use cookie-based sessions?"
+    options:
+      - "The attacker's script can read the victim's session cookie"
+      - "The attacker can brute-force guess the session identifier"
+      - "The browser attaches cookies to cross-site triggered requests"
+      - "HTTPS does not encrypt cookies sent in request headers"
+    answer: 2
+    explanation: "CSRF needs no cookie theft: the victim's browser sends credentials automatically, subject to the cookie's SameSite setting."
+  - stem: "A session cookie is SameSite=Lax. evil.example auto-submits a hidden POST form to your bank's site. Is the cookie sent?"
+    options:
+      - "Yes, cookies always go with form submissions"
+      - "No, Lax withholds cookies on cross-site POSTs"
+      - "Only if the bank's site is served over HTTPS"
+      - "Yes, but only on the user's very first visit"
+    answer: 1
+    explanation: "Lax cookies go with top-level cross-site GET navigations but not with cross-site POSTs or subresource requests, which blocks classic form-based CSRF."
+  - stem: "An SPA stores its access token in localStorage and sends it in an Authorization header. What is the trade-off?"
+    options:
+      - "CSRF-resistant, but any XSS can read and steal the token"
+      - "Immune to both XSS and CSRF because it is not a cookie"
+      - "Vulnerable to CSRF but fully protected against XSS"
+      - "Safe, because browsers encrypt everything in localStorage"
+    answer: 0
+    explanation: "Headers you attach manually cannot be forged cross-site, but script-readable storage means one XSS bug leaks the token; HttpOnly cookies flip that trade-off."
+  - stem: "Which attribute set is the most sensible default for a session cookie?"
+    options:
+      - "SameSite=None, without the Secure flag set"
+      - "Secure only, so scripts can copy it to headers"
+      - "Domain set wide so every subdomain shares it"
+      - "HttpOnly; Secure; SameSite=Lax"
+    answer: 3
+    explanation: "HttpOnly stops scripts reading it, Secure keeps it on HTTPS, and Lax blocks most cross-site sends; SameSite=None requires Secure and gives no CSRF protection."
+  - stem: "Your session cookie is SameSite=Strict. An attacker can host pages on user-content.example.com, a sibling of app.example.com. Is CSRF still possible?"
+    options:
+      - "Yes: a sibling subdomain is same-site, so add CSRF tokens"
+      - "No, because Strict blocks requests from any other origin"
+      - "No, because both of these sites are served over HTTPS"
+      - "Only if the session cookie is missing the HttpOnly flag"
+    answer: 0
+    explanation: "SameSite is based on the registrable domain, not the origin, so sibling subdomains count as same-site; a CSRF token or strict Origin check is still needed."

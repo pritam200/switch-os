@@ -1,0 +1,42 @@
+topic: qa-page-object-model
+questions:
+  - stem: "The login button's locator changes. In a well-built Page Object Model suite, how many places need updating?"
+    options:
+      - "One: the page object that owns that locator"
+      - "Every test that logs in"
+      - "Every test file plus the config"
+      - "None, because POM finds locators automatically"
+    answer: 0
+    explanation: "POM centralises locators in the page object, so a UI change is fixed in one place."
+  - stem: "In a POM, what does `loginPage.loginAs(user)` commonly return after a successful login?"
+    options:
+      - "A boolean indicating whether the login succeeded"
+      - "The raw WebDriver instance so tests can keep navigating"
+      - "The next page's object, such as DashboardPage"
+      - "Nothing; tests should call driver.get to open the next page"
+    answer: 2
+    explanation: "Returning the next page object models navigation and lets tests chain actions fluently."
+  - stem: "Why do many teams avoid Selenium's PageFactory (@FindBy with initElements) in new frameworks?"
+    options:
+      - "It cannot locate elements by CSS selector"
+      - "Lazy proxies can go stale and hide when lookups happen"
+      - "It only works with Firefox and needs a separate adapter for Chromium browsers"
+      - "It forces every test class to run serially because of its shared static cache"
+    answer: 1
+    explanation: "PageFactory proxies hide when elements are looked up, which complicates waiting and dynamic pages; plain By locators are more predictable."
+  - stem: "The same search bar and user menu appear on 12 pages. What is the best way to model them?"
+    options:
+      - "Duplicate the search bar and menu locators in all 12 page objects"
+      - "Put them in the base test class"
+      - "Build a deep inheritance chain so every page extends the previous one"
+      - "Use component objects composed into the relevant pages"
+    answer: 3
+    explanation: "Component objects capture reusable UI pieces once and are composed where needed, avoiding duplication and brittle inheritance."
+  - stem: "A page object exposes `public WebElement submitBtn` and tests call `page.submitBtn.click()` directly. What is the main design problem?"
+    options:
+      - "Tests couple to UI structure instead of user intent"
+      - "Public fields make tests slower"
+      - "A WebElement cannot be stored in a field and must be looked up inside each method"
+      - "It rules out explicit waits"
+    answer: 0
+    explanation: "Page objects should expose intent-level methods like submit(); leaking elements couples tests to implementation details."

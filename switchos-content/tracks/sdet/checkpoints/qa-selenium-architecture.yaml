@@ -1,0 +1,42 @@
+topic: qa-selenium-architecture
+questions:
+  - stem: "In Selenium 4, how do your Java test commands reach the browser?"
+    options:
+      - "They are injected as JavaScript into the page"
+      - "They call the browser's internal C++ APIs directly"
+      - "They go through the operating system's accessibility layer"
+      - "As W3C WebDriver HTTP requests to a browser driver"
+    answer: 3
+    explanation: "Client bindings send W3C WebDriver protocol requests over HTTP to a driver such as chromedriver, which controls the browser."
+  - stem: "A new machine has Chrome installed but no chromedriver on PATH. You run new ChromeDriver() with Selenium 4.x. What typically happens?"
+    options:
+      - "Selenium Manager fetches a matching driver automatically"
+      - "The test fails at once with a missing-driver error"
+      - "Selenium silently falls back to launching Firefox instead"
+      - "Selenium starts Chrome directly with no driver involved"
+    answer: 0
+    explanation: "Selenium Manager, bundled since 4.6, detects the browser version and obtains a compatible driver when none is configured."
+  - stem: "Your tests pass locally with ChromeDriver. To run them on a Selenium Grid, what change is needed?"
+    options:
+      - "Rewrite the tests using Grid-specific commands and waits"
+      - "Bundle a chromedriver binary inside every test class"
+      - "Use RemoteWebDriver with the Grid URL and options"
+      - "Convert the tests into TestNG XML suites for the Grid"
+    answer: 2
+    explanation: "RemoteWebDriver speaks the same WebDriver protocol to the Grid, which routes the session to a node; test logic stays the same."
+  - stem: "You need to react to browser console errors and network events as they happen during a test. Which Selenium capability is designed for this?"
+    options:
+      - "Implicit waits configured with a short polling interval"
+      - "WebDriver BiDi, which streams browser events"
+      - "The Actions class, which records low-level input events"
+      - "Classic WebDriver commands polled in a loop for new logs"
+    answer: 1
+    explanation: "Classic WebDriver only answers requests; BiDi adds a bidirectional channel so the browser can push events like logs and network activity."
+  - stem: "Two TestNG threads share one WebDriver instance and their commands interleave in the same window. What architectural fact explains this?"
+    options:
+      - "Selenium Manager permits only one driver per machine"
+      - "The browser driver queues commands per test class name"
+      - "The W3C WebDriver spec forbids any parallel execution"
+      - "One WebDriver is one session and is not thread-safe"
+    answer: 3
+    explanation: "Every driver object maps to a single session; parallel tests need one driver per thread, for example via ThreadLocal."

@@ -1,0 +1,42 @@
+topic: fe-react-usestate-batching
+questions:
+  - stem: "count is 0. A click handler runs:\nsetCount(count + 1);\nsetCount(count + 1);\nsetCount(count + 1);\nWhat is count after the re-render?"
+    options:
+      - "3"
+      - "1"
+      - "0"
+      - "2"
+    answer: 1
+    explanation: "State is a snapshot for the render: each call computes 0 + 1, so the final queued value is 1."
+  - stem: "Which change makes the handler above add 3?"
+    options:
+      - "Wrap the three calls in flushSync"
+      - "Store count in a ref instead of state"
+      - "Call setCount(count + 3) in a timeout"
+      - "Use setCount(c => c + 1) for each call"
+    answer: 3
+    explanation: "Updater functions receive the latest pending state, so the three updates chain to 3."
+  - stem: "name is 'A'.\nfunction onClick() { setName('B'); console.log(name); }\nWhat is logged?"
+    options:
+      - "'A'"
+      - "'B'"
+      - "undefined"
+      - "It depends on batching"
+    answer: 0
+    explanation: "Setting state schedules a re-render; the current render's name variable stays 'A' inside this handler."
+  - stem: "In React 18 and later, a fetch().then() callback calls setLoading(false) and setData(d). How many re-renders occur?"
+    options:
+      - "Two, because promise callbacks are not batched"
+      - "Zero until the next user event"
+      - "One, thanks to automatic batching"
+      - "It depends on StrictMode"
+    answer: 2
+    explanation: "Since React 18, updates are batched automatically everywhere, including promises, timeouts and native event handlers."
+  - stem: "const [user, setUser] = useState({ name: 'A' });\nfunction rename() { user.name = 'B'; setUser(user); }\nWhat happens?"
+    options:
+      - "The UI updates to show B"
+      - "Likely no re-render, since it is the same object"
+      - "React throws an error about mutating state"
+      - "React deep-compares the object and re-renders"
+    answer: 1
+    explanation: "React bails out when the new state is the same reference. Create a new object: setUser({ ...user, name: 'B' })."

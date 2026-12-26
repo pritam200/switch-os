@@ -1,0 +1,42 @@
+topic: fr-dp-knapsack
+questions:
+  - stem: "In the 1D-array version of 0/1 knapsack, why is the capacity loop run from W down to w[i] instead of upward?"
+    options:
+      - "It reduces the time complexity to O(W)"
+      - "Upward iteration causes negative array indices"
+      - "So each item is counted at most once per capacity"
+      - "It is needed only when weights are not sorted"
+    answer: 2
+    explanation: "Going downward means dp[c - w[i]] still holds the value from before item i, so item i cannot be reused; going upward gives unbounded knapsack."
+  - stem: "Coins {1, 2, 5} with unlimited supply. In how many ways (order does not matter) can you make amount 5?"
+    options:
+      - "3"
+      - "5"
+      - "6"
+      - "4"
+    answer: 3
+    explanation: "The combinations are 5, 2+2+1, 2+1+1+1 and 1+1+1+1+1, which gives 4."
+  - stem: "Coins {1, 3, 4}, amount 6. A greedy algorithm always takes the largest coin that fits. How many coins do greedy and the optimal DP solution use?"
+    options:
+      - "Greedy 2, optimal 2"
+      - "Greedy 3, optimal 2"
+      - "Greedy 3, optimal 3"
+      - "Greedy 4, optimal 2"
+    answer: 1
+    explanation: "Greedy picks 4 + 1 + 1 (3 coins), but 3 + 3 uses only 2, which is why coin change needs DP for arbitrary denominations."
+  - stem: "0/1 knapsack with capacity 5 and items (weight, value): (2, 3), (3, 4), (4, 5), (5, 6). What is the maximum value?"
+    options:
+      - "6"
+      - "7"
+      - "8"
+      - "9"
+    answer: 1
+    explanation: "Weights 2 + 3 = 5 give value 3 + 4 = 7; no other subset fits and does better (the single items give at most 6)."
+  - stem: "Subset sum via DP runs in O(n * S), where S is the target. Why is this called pseudo-polynomial rather than polynomial?"
+    options:
+      - "It is polynomial in the value S but exponential in the bits of S"
+      - "It uses recursion with memoization instead of loops"
+      - "It only works when all numbers are positive integers"
+      - "Its worst case degrades to O(2^n) for small targets"
+    answer: 0
+    explanation: "Input size counts the bits needed to write S (about log S), so O(n * S) is exponential in input length even though it looks polynomial."

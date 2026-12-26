@@ -1,0 +1,42 @@
+topic: ops-toil-capacity-planning
+questions:
+  - stem: "Which task is the clearest example of toil?"
+    options:
+      - "Designing a new multi-region architecture for the payments service"
+      - "Writing a postmortem for a novel outage"
+      - "Reviewing a teammate's Terraform module"
+      - "Manually restarting the same stuck worker every night"
+    answer: 3
+    explanation: "Toil is manual, repetitive, automatable work with no lasting value that grows with the service."
+  - stem: "Why do SRE teams cap the share of time spent on toil, often at around 50%?"
+    options:
+      - "Toil is billable to customers only up to that limit"
+      - "Toil beyond that threshold breaches most employment contracts"
+      - "Unbounded toil grows with the service and crowds out engineering"
+      - "Automation always takes exactly half of the team's time"
+    answer: 2
+    explanation: "Without a cap, operational load scales with growth and leaves no time for the automation that would reduce it."
+  - stem: "Task A takes 2 hours once a year, B takes 10 minutes 20 times a day, and C takes 1 hour monthly. Which should you automate first?"
+    options:
+      - "A, because it takes the longest each time"
+      - "B, because its total time and interruptions are the largest"
+      - "C, because monthly tasks are the easiest to forget"
+      - "None, since automation is only worth it for yearly tasks"
+    answer: 1
+    explanation: "B costs over 3 hours a day plus constant context switching, far more than A or C in total."
+  - stem: "A service runs at 70% CPU at peak across 3 instances, one per zone. Why might that be unsafe?"
+    options:
+      - "Losing one zone would push the remaining two past 100%"
+      - "CPU above 50% always triggers autoscaling bugs"
+      - "Cloud providers throttle instances that stay above 60% CPU"
+      - "70% CPU means the instances lack enough memory"
+    answer: 0
+    explanation: "The load of 3 x 70% spread over 2 instances is 105%, so the design cannot survive a zone failure; capacity plans must include N+1 headroom."
+  - stem: "Peak traffic grows 8% month over month, compounding, and you currently use 60% of capacity at peak. Roughly when will you hit capacity?"
+    options:
+      - "In about 6 to 7 months"
+      - "In about 2 months"
+      - "In exactly 5 months"
+      - "In about 18 months"
+    answer: 0
+    explanation: "You need growth of 1/0.6, about 1.67x, and 1.08 compounded reaches that after roughly 6.6 months; 5 months comes from wrongly treating growth as linear."

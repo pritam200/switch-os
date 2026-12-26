@@ -1,0 +1,42 @@
+topic: fe-dsa-stack-queue
+questions:
+  - stem: "Which data structure checks balanced brackets, and is '([)]' valid?"
+    options:
+      - "Queue; valid"
+      - "Stack; valid"
+      - "Stack; invalid"
+      - "Queue; invalid"
+    answer: 2
+    explanation: "A stack matches each closer with the most recent opener; ')' arrives while '[' is on top, so the string is invalid."
+  - stem: "A browser's Back and Forward history is most naturally modelled with:"
+    options:
+      - "Two stacks"
+      - "A single queue"
+      - "A min-heap"
+      - "A hash set"
+    answer: 0
+    explanation: "Visiting a page pushes to the back stack and clears forward; Back pops into the forward stack and Forward does the reverse."
+  - stem: "A BFS over a million nodes uses queue.shift() on a JS array and is very slow. Why?"
+    options:
+      - "shift() is asynchronous and waits for the event loop"
+      - "shift() can be O(n), since it reindexes what remains"
+      - "Arrays cannot hold more than 65,535 items efficiently"
+      - "BFS needs a stack, so the traversal order is wrong"
+    answer: 1
+    explanation: "Removing from the front shifts every remaining element; a head index or a linked-list queue gives O(1) dequeues."
+  - stem: "console.log(1);\nsetTimeout(() => console.log(2));\nPromise.resolve().then(() => console.log(3));\nconsole.log(4);\nWhat is the output order?"
+    options:
+      - "1 2 3 4"
+      - "1 3 4 2"
+      - "1 4 2 3"
+      - "1 4 3 2"
+    answer: 3
+    explanation: "Synchronous code runs first (1, 4), then the microtask queue is drained (3) before the next task from the task queue (2)."
+  - stem: "Using a monotonic stack, what is the 'next greater element' result for [2, 1, 2, 4, 3]? (Use -1 if none.)"
+    options:
+      - "[4, 4, 4, -1, -1]"
+      - "[4, 2, 4, -1, -1]"
+      - "[2, 2, 4, -1, -1]"
+      - "[4, 2, 4, -1, 3]"
+    answer: 1
+    explanation: "For each value take the first strictly greater value to its right: 2 gives 4, 1 gives 2, 2 gives 4, and 4 and 3 have none; the stack makes this O(n)."

@@ -1,0 +1,42 @@
+topic: fe-perf-images-fonts-resource-hints
+questions:
+  - stem: "A 2400px-wide hero is downloaded on 400px-wide phones. Which change lets the browser pick a smaller file?"
+    options:
+      - "Set width: 100% on the image in CSS"
+      - "Add loading='eager' to the image tag"
+      - "Use srcset with w descriptors and sizes"
+      - "Preload every image size in the head"
+    answer: 2
+    explanation: "srcset lists candidate files and sizes tells the browser the rendered width, so it can download the smallest suitable one; CSS only scales the same large file."
+  - stem: "What does font-display: swap do?"
+    options:
+      - "Hides text until the web font has finished loading"
+      - "Shows fallback text at once, then swaps the font in"
+      - "Skips the web font if the page has already painted"
+      - "Preloads the font file at the highest network priority"
+    answer: 1
+    explanation: "swap avoids invisible text at the cost of a possible layout shift when the font arrives; matching fallback metrics (size-adjust) reduces that shift."
+  - stem: "Analytics shows most users go from the cart page to checkout. Which hint suits checkout's JavaScript while on the cart page?"
+    options:
+      - "<link rel='prefetch'> for the checkout chunk"
+      - "<link rel='preload'> for the checkout chunk"
+      - "<link rel='preconnect'> to your own origin"
+      - "<link rel='modulepreload' fetchpriority='high'>"
+    answer: 0
+    explanation: "prefetch fetches likely next-navigation resources at low priority; preload and high-priority modulepreload are for the current page and would compete with its critical resources."
+  - stem: "<link rel='preload' href='/inter.woff2' as='font' type='font/woff2'>\nDevTools shows the font downloaded twice. What is the fix?"
+    options:
+      - "Change as='font' to as='style' on the link"
+      - "Switch rel='preload' to rel='prefetch' instead"
+      - "Remove the type attribute from the preload"
+      - "Add the crossorigin attribute to the preload"
+    answer: 3
+    explanation: "Fonts are always fetched in CORS mode; a preload without crossorigin is a different request, so it is not reused and the font is fetched again."
+  - stem: "Which change is most likely to make LCP worse?"
+    options:
+      - "Adding width and height attributes to every image"
+      - "Serving AVIF images with a WebP fallback source"
+      - "Adding fetchpriority='high' to the hero image"
+      - "Adding loading='lazy' to the above-the-fold hero"
+    answer: 3
+    explanation: "Lazy loading defers the fetch until layout confirms the image is near the viewport, which delays the very element LCP measures."

@@ -1,0 +1,42 @@
+topic: fr-two-pointers
+questions:
+  - stem: "You run sorted two-sum with pointers at both ends on [1, 2, 4, 7, 11, 15] and target 15. Which pair is found?"
+    options:
+      - "(1, 15)"
+      - "(2, 11)"
+      - "(4, 11)"
+      - "(7, 11)"
+    answer: 2
+    explanation: "1 + 15 = 16 is too big, so r moves to 11. Then 1 + 11 and 2 + 11 are too small, so l moves up until 4 + 11 = 15."
+  - stem: "Removing duplicates in place from the sorted array [0, 0, 1, 1, 1, 2, 2, 3] with a slow/fast pointer, what length k is returned?"
+    options:
+      - "3"
+      - "5"
+      - "8"
+      - "4"
+    answer: 3
+    explanation: "The distinct values are 0, 1, 2 and 3, so the slow pointer writes 4 elements and returns k = 4."
+  - stem: "In sorted two-sum with pointers l and r, if a[l] + a[r] > target you decrement r. Why is it safe to drop index r?"
+    options:
+      - "Every pair (l', r) with l' >= l has sum >= a[l] + a[r] > target"
+      - "Because the array is guaranteed to have no duplicates"
+      - "Because r must always move before l does"
+      - "Because target is always smaller than the largest element"
+    answer: 0
+    explanation: "Indices below l were already ruled out, and pairing r with any l' >= l gives an even larger sum. So r cannot be in any remaining answer."
+  - stem: "To find all unique triplets that sum to zero, you sort the array, fix one element, and run two pointers on the rest. What is the time complexity?"
+    options:
+      - "O(n^3)"
+      - "O(n^2)"
+      - "O(n log n)"
+      - "O(n^2 log n)"
+    answer: 1
+    explanation: "Sorting is O(n log n). For each of the n fixed elements the two-pointer scan is O(n), so the total is O(n^2)."
+  - stem: "Container With Most Water: you move the pointer at the shorter line inward. What is the maximum area for heights [1, 8, 6, 2, 5, 4, 8, 3, 7]?"
+    options:
+      - "56"
+      - "40"
+      - "64"
+      - "49"
+    answer: 3
+    explanation: "The best pair is height 8 at index 1 and height 7 at index 8: min(8, 7) * (8 - 1) = 49."

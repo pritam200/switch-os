@@ -1,0 +1,42 @@
+topic: fe-fsd-autocomplete
+questions:
+  - stem: "Why debounce the input in an autocomplete?"
+    options:
+      - "To make sure the first typed letter is always searched"
+      - "To sort the returned suggestions alphabetically"
+      - "To send fewer requests by waiting for a pause in typing"
+      - "To keep cached results available across page reloads"
+    answer: 2
+    explanation: "Debouncing sends a request only after the user pauses, avoiding one request per keystroke."
+  - stem: "A user types 'ap' then 'app'. The 'ap' response arrives last and overwrites the 'app' results. What is the fix?"
+    options:
+      - "Cancel or ignore responses that are not for the latest query"
+      - "Increase the debounce delay to two seconds so it cannot happen"
+      - "Sort incoming responses by query length before rendering them"
+      - "Send the search as POST instead of GET so it is not cached"
+    answer: 0
+    explanation: "Out-of-order responses are a race condition; aborting stale requests or checking that a response matches the current query fixes it, while a longer debounce only makes it rarer."
+  - stem: "Users often backspace and retype the same queries. Which client-side optimisation is best?"
+    options:
+      - "Save every response to localStorage and keep it forever"
+      - "A bounded in-memory cache keyed by normalised query, with TTL"
+      - "Refetch on every keystroke so results are always the freshest"
+      - "Cache just the first query of the session and nothing else"
+    answer: 1
+    explanation: "A bounded in-memory cache answers repeat queries instantly without growing forever or serving very stale data."
+  - stem: "Which ARIA pattern should the autocomplete use?"
+    options:
+      - "role='menu' on the input with role='menuitem' on each suggestion"
+      - "aria-hidden='true' on the list so it is not read out twice"
+      - "tabindex='0' on every option, moving real focus into the list"
+      - "A combobox input with aria-activedescendant into a listbox"
+    answer: 3
+    explanation: "The combobox pattern (with aria-expanded and aria-controls) keeps focus in the input while aria-activedescendant announces the highlighted option; menu roles are for action menus."
+  - stem: "Results for 'iph' are cached and the user types 'ipho'. Which optimisation improves perceived latency?"
+    options:
+      - "Show nothing until the server has responded for 'ipho'"
+      - "Show a full-screen spinner while the request is running"
+      - "Filter cached 'iph' results locally, then use the server's"
+      - "Send the shorter 'iph' query to the server once again"
+    answer: 2
+    explanation: "Narrowing a cached superset gives instant feedback; the server response still replaces it because the cached list was top-N limited and may miss matches."

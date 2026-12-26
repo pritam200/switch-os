@@ -1,0 +1,42 @@
+topic: fe-perf-bundle-optimisation
+questions:
+  - stem: "Which line makes the bundler put Settings into a separate chunk loaded on demand?"
+    options:
+      - "const Settings = lazy(() => import('./Settings'));"
+      - "import Settings from './Settings'; // at file top"
+      - "const Settings = require('./Settings'); // in body"
+      - "export { default as Settings } from './Settings';"
+    answer: 0
+    explanation: "A dynamic import() is a split point and React.lazy with Suspense renders it once the chunk loads; static imports, require and re-exports are bundled into the importing chunk."
+  - stem: "import _ from 'lodash'; then using only _.debounce adds about 70 KB. Why does switching to import debounce from 'lodash-es/debounce' shrink it?"
+    options:
+      - "Default imports run slower than named imports, so bundlers add polyfills"
+      - "lodash-es ships pre-minified files while the lodash package does not"
+      - "lodash is CommonJS, so a whole-library import cannot be tree-shaken"
+      - "There is no real difference; the size change is a measurement error"
+    answer: 2
+    explanation: "Tree shaking relies on static ES module imports and exports; a CommonJS default import pulls in the entire library."
+  - stem: "An app imports one component from a UI library's barrel file, but the bundle contains all 50 components. What is a likely cause?"
+    options:
+      - "The app uses named imports, which disables tree shaking"
+      - "The library is not marked 'sideEffects': false, so all stay"
+      - "Minification is switched off in the production build"
+      - "Tree shaking only runs in development mode builds"
+    answer: 1
+    explanation: "If the bundler cannot prove modules are side-effect free, it keeps everything a barrel re-exports; the sideEffects flag tells it unused modules are safe to drop."
+  - stem: "A lazily loaded route feels slow because its chunk only starts downloading on click. What is the simplest improvement?"
+    options:
+      - "Remove code splitting so the route ships in the main bundle"
+      - "Wrap the lazy component in useMemo so it is cached sooner"
+      - "Show a longer, more detailed Suspense fallback on the route"
+      - "Call the same import() on link hover or focus to warm it"
+    answer: 3
+    explanation: "Triggering the dynamic import early starts the download before the click, and the module cache makes the later lazy() call resolve instantly."
+  - stem: "A team lazy-loads every small component, including buttons and icons. What is the likely result?"
+    options:
+      - "Often slower, due to extra requests, weaker compression and waterfalls"
+      - "Always faster, because far less JavaScript is downloaded upfront"
+      - "No change, because the bundler merges tiny chunks back together"
+      - "A runtime error, because React cannot lazy-load small components"
+    answer: 0
+    explanation: "Code splitting pays off at route or heavy-feature boundaries; splitting tiny, always-needed pieces adds requests, flicker and Suspense waterfalls."

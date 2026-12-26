@@ -1,0 +1,42 @@
+topic: ops-git-team-workflow
+questions:
+  - stem: "A library at version 2.4.1 ships a backward-incompatible API change. Under semantic versioning, what is the next version?"
+    options:
+      - "2.4.2"
+      - "2.5.0"
+      - "3.0.0"
+      - "2.4.1-breaking"
+    answer: 2
+    explanation: "Breaking changes bump MAJOR and reset MINOR and PATCH."
+  - stem: "Which practice is central to trunk-based development?"
+    options:
+      - "Small, short-lived branches merged to main often, using feature flags"
+      - "Long-lived develop and release branches that are merged monthly"
+      - "A separate branch per environment, such as dev, qa and prod"
+      - "Each developer keeps a personal fork that is merged only at release time"
+    answer: 0
+    explanation: "Trunk-based development keeps integration continuous by merging small changes to main frequently."
+  - stem: "Why are annotated tags usually preferred over lightweight tags for releases?"
+    options:
+      - "Lightweight tags cannot be pushed to a remote"
+      - "Annotated tags automatically trigger CI pipelines on every push"
+      - "Lightweight tags are deleted on the next git garbage collection run"
+      - "Annotated tags record tagger, date and message, and can be signed"
+    answer: 3
+    explanation: "Annotated tags are full git objects with metadata, which suits auditable releases."
+  - stem: "Two PRs each passed CI and were merged one after the other, but main is now broken. What process change best prevents this?"
+    options:
+      - "Require at least three approving reviewers on every PR"
+      - "Test each PR against the latest main, e.g. with a merge queue"
+      - "Run CI only after merging to main, not on pull requests"
+      - "Ban rebasing anywhere in the repository to keep history linear"
+    answer: 1
+    explanation: "Each PR was tested against an older main; testing the combined result before merge catches the interaction."
+  - stem: "A team deploys to production many times a day and wants to cut lead time. Which branching approach fits best?"
+    options:
+      - "GitFlow with develop, release and hotfix branches"
+      - "A release branch cut every sprint and merged back at its end"
+      - "Trunk-based development with small, frequent merges to main"
+      - "Permanent environment branches promoted by merging"
+    answer: 2
+    explanation: "Long-lived GitFlow branches add merge delay and batching; trunk-based flow suits continuous delivery."

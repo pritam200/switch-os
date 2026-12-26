@@ -1,0 +1,42 @@
+topic: ops-terraform-state
+questions:
+  - stem: "Why do teams keep Terraform state in a remote backend such as S3 or GCS instead of locally?"
+    options:
+      - "Remote state lets terraform plan skip all API calls"
+      - "Local state cannot track more than 100 resources"
+      - "Remote backends remove the need for provider credentials"
+      - "It is shared, durable and supports locking across the team"
+    answer: 3
+    explanation: "A remote backend gives everyone and CI the same state, protects it from laptop loss, and enables locking against concurrent runs."
+  - stem: "Two engineers run terraform apply against the same state at once, with locking enabled. What happens?"
+    options:
+      - "Both applies run and the last writer wins"
+      - "Terraform merges both sets of changes together into one state"
+      - "The second run fails to acquire the lock and waits or exits"
+      - "The state file is duplicated, one copy per engineer"
+    answer: 2
+    explanation: "State locking ensures only one operation writes state at a time, preventing corruption and conflicting changes."
+  - stem: "Why must the state bucket be encrypted and access-restricted even if your .tf files contain no secrets?"
+    options:
+      - "State files contain the provider's source code"
+      - "State can hold sensitive values, like generated passwords, in plain text"
+      - "Anyone who can read the state can run apply without any cloud credentials"
+      - "Encryption is required for state locking to work"
+    answer: 1
+    explanation: "Terraform records resource attributes in state, including secrets like database passwords, even when they are marked sensitive in output."
+  - stem: "An S3 bucket was created by hand in the console. You want Terraform to manage it without recreating it. What do you do?"
+    options:
+      - "Write the resource block and import the existing bucket into state"
+      - "Add the resource block and apply; Terraform will adopt it automatically"
+      - "Delete the bucket and let Terraform create a fresh one"
+      - "Copy the bucket's settings into outputs"
+    answer: 0
+    explanation: "Import (via the import command or an import block) links the real object to a resource address in state, so later plans manage it in place."
+  - stem: "Someone added an inbound rule to a Terraform-managed security group in the console. The next plan proposes removing it. What is the right response?"
+    options:
+      - "Decide if the rule is needed; if so add it to code, otherwise let apply remove it"
+      - "Always apply immediately, since any console change must be malicious or accidental"
+      - "Delete the state file so that Terraform rereads everything"
+      - "Edit the state file by hand so it includes the new rule"
+    answer: 0
+    explanation: "Drift should be resolved deliberately: codify legitimate changes, revert unwanted ones, and never hand-edit or delete state."

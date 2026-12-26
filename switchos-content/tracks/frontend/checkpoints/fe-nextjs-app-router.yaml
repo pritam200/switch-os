@@ -1,0 +1,42 @@
+topic: fe-nextjs-app-router
+questions:
+  - stem: "In the Next.js App Router, where should a shared navigation bar go if it must keep its state when navigating between child routes?"
+    options:
+      - "In layout.tsx for that segment"
+      - "In each page.tsx of the segment"
+      - "In template.tsx for that segment"
+      - "In middleware for those routes"
+    answer: 0
+    explanation: "Layouts persist across navigations between their children and do not remount; templates remount on each navigation."
+  - stem: "What does adding loading.tsx to a route segment do?"
+    options:
+      - "It prefetches every link on the page"
+      - "It replaces the segment's error page"
+      - "It adds a Suspense fallback for the segment"
+      - "It disables streaming for the route"
+    answer: 2
+    explanation: "loading.tsx is a convention for an instant loading state backed by Suspense, so the layout stays interactive while content streams in."
+  - stem: "In Next.js 15 and later, how should a page component read the dynamic [id] segment?"
+    options:
+      - "From useRouter().query.id"
+      - "From window.location.pathname inside the Server Component"
+      - "From getServerSideProps"
+      - "const { id } = await params, since params is a promise"
+    answer: 3
+    explanation: "From Next.js 15, params and searchParams are asynchronous and must be awaited; the router query object belongs to the older Pages Router."
+  - stem: "A route was statically prerendered, but after a page starts calling cookies() it is rendered on every request. Why?"
+    options:
+      - "cookies() requires a database connection"
+      - "Request-time APIs like cookies() make it dynamic"
+      - "Static pages cannot contain Server Components"
+      - "cookies() disables caching for the whole app"
+    answer: 1
+    explanation: "These APIs depend on the incoming request, so the output cannot be computed at build time."
+  - stem: "A Server Action creates a post, but the /posts list still shows old data afterwards. What is the usual fix?"
+    options:
+      - "Call revalidatePath or revalidateTag in the action"
+      - "Add 'use client' to the list page"
+      - "Call window.location.reload() at the end of the server action"
+      - "Move the action into a useEffect"
+    answer: 0
+    explanation: "Revalidation tells Next.js to discard the cached data or route output so the next render reflects the change."

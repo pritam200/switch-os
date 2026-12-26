@@ -1,0 +1,42 @@
+topic: fe-fsd-chat
+questions:
+  - stem: "Which transport fits a chat app that needs low-latency messages in both directions?"
+    options:
+      - "Short polling every five seconds"
+      - "Server-Sent Events for both ways"
+      - "A WebSocket connection"
+      - "HTTP/1.1 request pipelining"
+    answer: 2
+    explanation: "WebSockets give a persistent bidirectional channel; SSE is server-to-client only, and polling adds latency and overhead."
+  - stem: "Messages appear in different orders on different devices because they are sorted by the sender's Date.now(). What is the fix?"
+    options:
+      - "Order by a server-assigned sequence per chat"
+      - "Break ties by sorting on message length"
+      - "Ask every user to sync their device clock"
+      - "Sort messages alphabetically by sender"
+    answer: 0
+    explanation: "Client clocks drift and can be wrong, so the server should be the single source of ordering."
+  - stem: "After a timeout, the client retries sending and the recipient sees the message twice. What is the best fix?"
+    options:
+      - "Never retry a send once it has timed out"
+      - "Send a client message ID so the server dedups"
+      - "Wait ten seconds before attempting any retry"
+      - "Delete the local message after any timeout"
+    answer: 1
+    explanation: "A client-generated ID makes sends idempotent: the server recognises a retry, and the client can match its optimistic message to the server ack."
+  - stem: "Users write messages while offline and expect them to send after reconnecting, even if they reload the page. Where should pending messages live?"
+    options:
+      - "Only in React component state"
+      - "In cookies sent with each request"
+      - "In sessionStorage for the tab"
+      - "In an IndexedDB outbox"
+    answer: 3
+    explanation: "IndexedDB persists across reloads and stores structured data asynchronously, so an outbox can be flushed on reconnect; React state is lost on reload and cookies are tiny and sent everywhere."
+  - stem: "The typing indicator sends one socket event per keystroke and floods the server. What is the best design?"
+    options:
+      - "Throttle the events, keep them ephemeral, expire them on receipt"
+      - "Persist every typing event to the database for later analytics"
+      - "Send each typing event as its own HTTP POST instead of the socket"
+      - "Remove the typing indicator feature to protect the server load"
+    answer: 0
+    explanation: "Typing status is transient; sending at most every few seconds and letting it time out on the receiver cuts traffic without losing the feature."

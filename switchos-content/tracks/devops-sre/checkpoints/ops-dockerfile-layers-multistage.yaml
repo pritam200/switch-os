@@ -1,0 +1,42 @@
+topic: ops-dockerfile-layers-multistage
+questions:
+  - stem: "Every code change makes the npm install step rerun. How should the Dockerfile be ordered for better caching?"
+    options:
+      - "Copy all of the source first, then run npm install once"
+      - "Copy the package files, run npm install, then copy the source"
+      - "Run npm install in the final CMD instead"
+      - "Put npm install in a separate container started at runtime"
+    answer: 1
+    explanation: "A layer's cache is reused only if its inputs are unchanged; dependency manifests change far less often than code."
+  - stem: "What is the main benefit of a multi-stage build?"
+    options:
+      - "It builds images for several architectures at once"
+      - "It runs containers in several stages at startup"
+      - "It encrypts each image layer separately with its own key"
+      - "The final image has only runtime files, not build tools"
+    answer: 3
+    explanation: "Build in one stage, then copy only the outputs into a slim runtime stage."
+  - stem: "You add RUN rm -rf /tmp/build as the last Dockerfile line, but the image size does not shrink. Why?"
+    options:
+      - "rm does not work inside docker build unless run as root"
+      - "The /tmp directory is never part of an image"
+      - "Earlier layers keep the files; a later rm only hides them"
+      - "Docker compresses images, so the reported size never changes"
+    answer: 2
+    explanation: "Layers are additive; clean up in the same RUN that created the files, or use multi-stage."
+  - stem: "Builds are slow, and the COPY . . layer is invalidated even when no source files changed. What is the most likely fix?"
+    options:
+      - "Add a .dockerignore for .git, node_modules and local files"
+      - "Switch the base image to a larger one with more tools cached"
+      - "Run the build on a machine with more CPUs and memory"
+      - "Add more COPY instructions for each file"
+    answer: 0
+    explanation: "Without .dockerignore, changes in .git or local folders alter the build context and bust the cache."
+  - stem: "A Dockerfile passes a private registry token as a build ARG, uses it in a RUN, then unsets it. What is the problem and the better approach?"
+    options:
+      - "No problem; unsetting it removes every trace from the final image"
+      - "It can leak via image history; use a BuildKit secret mount"
+      - "ARGs cannot be used in RUN steps, so the build fails outright"
+      - "The token is fine but slows the build; cache it in a layer"
+    answer: 1
+    explanation: "Build args can be recorded in image metadata; secret mounts expose the value only during that RUN, never in a layer."

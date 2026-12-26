@@ -1,0 +1,42 @@
+topic: ops-ip-subnets-cidr-routing-nat
+questions:
+  - stem: "Using traditional subnetting rules, how many usable host addresses does a /24 provide?"
+    options:
+      - "256"
+      - "255"
+      - "128"
+      - "254"
+    answer: 3
+    explanation: "A /24 has 256 addresses; the network and broadcast addresses are reserved, leaving 254."
+  - stem: "Which of these is a private RFC 1918 address?"
+    options:
+      - "172.20.5.10"
+      - "172.32.1.1"
+      - "192.169.1.1"
+      - "11.0.0.5"
+    answer: 0
+    explanation: "Private ranges are 10.0.0.0/8, 172.16.0.0/12 (172.16 to 172.31) and 192.168.0.0/16."
+  - stem: "Instances in a private subnet reach the internet through a NAT gateway. What source IP does an external server see?"
+    options:
+      - "Each instance's private IP"
+      - "The VPC's primary CIDR block"
+      - "The NAT gateway's public IP"
+      - "The DNS resolver's IP"
+    answer: 2
+    explanation: "Source NAT rewrites outbound packets to the NAT device's public address."
+  - stem: "Is 10.0.1.200 inside 10.0.1.128/26?"
+    options:
+      - "Yes, a /26 here covers .128 to .255"
+      - "No, a /26 here covers .128 to .191"
+      - "Yes, any 10.0.1.x address is included"
+      - "No, a /26 always covers .0 to .63"
+    answer: 1
+    explanation: "A /26 is 64 addresses, so 10.0.1.128/26 spans .128 to .191."
+  - stem: "A route table has 0.0.0.0/0 to the internet gateway, 10.0.0.0/16 local, and 10.0.5.0/24 to a VPN. Where does a packet to 10.0.5.9 go?"
+    options:
+      - "The internet gateway, since the default route matches everything"
+      - "Local, because 10.0.0.0/16 is listed first"
+      - "The VPN, because the most specific matching prefix wins"
+      - "It is dropped because several routes match"
+    answer: 2
+    explanation: "Routing uses longest prefix match; /24 is more specific than /16 or /0."

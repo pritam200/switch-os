@@ -1,0 +1,42 @@
+topic: qa-test-design-techniques
+questions:
+  - stem: "An age field accepts 18 to 60 inclusive. Which set best applies two-value boundary value analysis?"
+    options:
+      - "18, 39, 60"
+      - "0, 18, 60, 100"
+      - "17, 18, 60, 61"
+      - "19, 59"
+    answer: 2
+    explanation: "Boundary value analysis tests each edge and the value just outside it: 17 and 18 at the lower edge, 60 and 61 at the upper edge."
+  - stem: "Using equivalence partitioning on the same 18 to 60 age field, what is the minimum number of test values to cover the numeric partitions?"
+    options:
+      - "3: one below, one inside, one above the range"
+      - "1: any single valid age such as 30"
+      - "2: one valid age and one invalid age"
+      - "43: one test for every valid age value"
+    answer: 0
+    explanation: "There are three partitions: below 18, 18 to 60, and above 60; one representative from each covers them."
+  - stem: "A discount rule depends on three independent yes/no conditions. How many rules does a complete decision table have before simplification?"
+    options:
+      - "3"
+      - "6"
+      - "9"
+      - "8"
+    answer: 3
+    explanation: "Each boolean condition doubles the combinations, so 2 x 2 x 2 = 8 rules."
+  - stem: "An ATM locks the card after three wrong PINs. Which test best targets an invalid transition in a state-transition model?"
+    options:
+      - "Enter the correct PIN on the first attempt and get access"
+      - "After lockout, enter the correct PIN and expect refusal"
+      - "Enter two wrong PINs, then the correct PIN on the third try"
+      - "Verify the welcome screen text shown before PIN entry"
+    answer: 1
+    explanation: "Once in the Locked state, a correct PIN should not move the system to Authenticated; testing that checks a transition that must not happen."
+  - stem: "A form has 4 parameters with 3 values each. Exhaustive testing needs 81 combinations. Roughly how many does a pairwise set need, and why does that work?"
+    options:
+      - "About 27, because each value must appear in three tests"
+      - "About 9, because every value pair appears at least once"
+      - "About 12, because each parameter is varied on its own"
+      - "About 4, because one test per parameter is sufficient"
+    answer: 1
+    explanation: "Pairwise covers every combination of values for any two parameters; for this shape 9 tests suffice, and most defects involve one or two interacting parameters."

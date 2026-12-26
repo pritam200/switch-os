@@ -1,0 +1,42 @@
+topic: fe-mc-star-rating-accordion-tabs
+questions:
+  - stem: "A star rating keeps rating (saved) and hover (0 when not hovering). Star i (1 to 5) should appear filled when:"
+    options:
+      - "i < rating"
+      - "i <= (hover || rating)"
+      - "i === hover"
+      - "i <= rating && i <= hover"
+    answer: 1
+    explanation: "While hovering, the preview uses hover; otherwise hover is 0 and the expression falls back to the saved rating."
+  - stem: "An accordion must allow only one panel open at a time. What state design is cleanest?"
+    options:
+      - "Each panel keeps its own isOpen boolean in useState"
+      - "A ref holding the DOM node of the currently open panel"
+      - "An array of booleans copied into every panel's props"
+      - "One openId in the parent, reset to null on a second click"
+    answer: 3
+    explanation: "Lifting a single value to the parent enforces the single-open rule by design; independent panel states cannot coordinate."
+  - stem: "Following the WAI-ARIA tabs pattern, what keyboard behaviour is expected?"
+    options:
+      - "Arrow keys move between tabs; Tab moves into the panel"
+      - "Tab moves through each tab; arrow keys do nothing"
+      - "Only Enter works, and only on the first tab in the list"
+      - "Space scrolls the page while a tab has keyboard focus"
+    answer: 0
+    explanation: "Tabs use roving tabindex: the tab list is one Tab stop, arrow keys move between tabs, and Tab continues into the panel."
+  - stem: "Stars are built as <span onClick={() => setRating(i)}>. What is the main problem?"
+    options:
+      - "Spans render more slowly than buttons in React"
+      - "onClick on a span never fires in mobile browsers"
+      - "They cannot be focused or announced by screen readers"
+      - "Spans are not allowed to contain SVG star icons"
+    answer: 2
+    explanation: "Keyboard and screen reader users cannot reach or understand plain spans; native radios or buttons with labels like '3 stars' fix both."
+  - stem: "A user types into a form in Tab A, switches to Tab B, then back, and the input is empty. Panels render as {active === 'A' && <PanelA />}. What explains it?"
+    options:
+      - "A React bug that resets controlled inputs on re-render"
+      - "PanelA unmounts on switch, discarding its local state"
+      - "Each panel needs a key prop or React reuses its state"
+      - "A useEffect inside React clears inputs on every render"
+    answer: 1
+    explanation: "Conditional rendering unmounts the component, so its state is lost; hiding it (the hidden attribute or React's Activity component) or lifting the state preserves it."

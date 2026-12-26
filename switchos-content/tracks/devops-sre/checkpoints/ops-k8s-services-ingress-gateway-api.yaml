@@ -1,0 +1,42 @@
+topic: ops-k8s-services-ingress-gateway-api
+questions:
+  - stem: "A pod calls http://web.shop.svc.cluster.local, which points at a normal ClusterIP Service. What does that name resolve to?"
+    options:
+      - "A list of all pod IPs, from which the client picks one"
+      - "The Service's stable virtual IP, which is load balanced to ready pods"
+      - "The IP of the node where the first matching pod runs"
+      - "The external load balancer address for the namespace"
+    answer: 1
+    explanation: "Cluster DNS returns the Service's ClusterIP; kube-proxy or an eBPF dataplane then forwards traffic to one of the ready endpoints."
+  - stem: "A Service exists, but it has no endpoints even though its pods are Running and Ready. What is the most likely cause?"
+    options:
+      - "kube-proxy is not installed on the control plane nodes"
+      - "The Service type should be LoadBalancer instead of ClusterIP"
+      - "CoreDNS has not yet cached the Service name"
+      - "The Service selector does not match the pods' labels"
+    answer: 3
+    explanation: "Endpoints are built from pods whose labels match the Service selector; a typo in a label or selector leaves the Service with no backends."
+  - stem: "You have 15 HTTP services that need public URLs by host and path. Why use Ingress or Gateway API instead of 15 LoadBalancer Services?"
+    options:
+      - "One L7 entry point can route by host and path, avoiding 15 cloud load balancers"
+      - "LoadBalancer Services cannot carry HTTP traffic at all, only raw TCP streams"
+      - "Ingress encrypts pod-to-pod traffic, which LoadBalancer Services do not"
+      - "LoadBalancer Services only work for pods running on the same node"
+    answer: 0
+    explanation: "A single L7 proxy can fan out to many Services by host and path, saving the cost and sprawl of one cloud load balancer per Service."
+  - stem: "You create an Ingress resource in a fresh cluster, but nothing gets routed and it never gets an address. Why?"
+    options:
+      - "The Ingress needs a matching NetworkPolicy before it activates"
+      - "Ingress resources take effect only after kube-proxy restarts"
+      - "No Ingress controller is running to act on the resource"
+      - "The backing Service must be of type NodePort first"
+    answer: 2
+    explanation: "An Ingress is just configuration; an Ingress controller such as an NGINX, Envoy or cloud controller must be installed to implement it."
+  - stem: "Why are platform teams moving from Ingress to the Gateway API?"
+    options:
+      - "Gateway API replaces Services entirely, so kube-proxy and ClusterIPs are no longer needed"
+      - "It splits infra and app ownership and standardises features like weighted routing"
+      - "It is the only way to terminate TLS inside a Kubernetes cluster"
+      - "The Ingress API was removed from Kubernetes in 1.30, so every cluster must migrate now"
+    answer: 1
+    explanation: "GatewayClass, Gateway and HTTPRoute separate platform and app responsibilities, and features that needed vendor annotations on Ingress are portable fields in Gateway API."

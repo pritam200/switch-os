@@ -1,0 +1,42 @@
+topic: fe-ts-typing-react
+questions:
+  - stem: "What is the right type for e in <input onChange={e => setName(e.target.value)} /> when the handler is declared separately?"
+    options:
+      - "React.MouseEvent<HTMLInputElement>"
+      - "Event"
+      - "React.KeyboardEvent<HTMLInputElement>"
+      - "React.ChangeEvent<HTMLInputElement>"
+    answer: 3
+    explanation: "React wraps native events; change events on inputs are React.ChangeEvent<HTMLInputElement>, which types e.target.value as string."
+  - stem: "Why write useState<User | null>(null) instead of useState(null)?"
+    options:
+      - "Otherwise state is typed as null and setUser(user) fails"
+      - "Every useState call requires an explicit generic"
+      - "The generic makes the state object immutable"
+      - "The generic opts this piece of state into automatic batching"
+    answer: 0
+    explanation: "TypeScript infers the state type from the initial value; null alone gives a type that cannot later hold a User."
+  - stem: "Wrapper declares children: JSX.Element, and <Wrapper>Hello</Wrapper> fails to compile. Best fix?"
+    options:
+      - "children: any"
+      - "children: React.ReactNode"
+      - "children: string"
+      - "children: React.FC"
+    answer: 1
+    explanation: "ReactNode covers elements, strings, numbers, null, arrays and more; JSX.Element only allows a single element. any throws away type safety."
+  - stem: "In a .tsx file, why is a generic arrow component written as const List = <T,>(props: ListProps<T>) => ...?"
+    options:
+      - "The comma marks T as an optional type parameter"
+      - "The comma constrains T to object types only"
+      - "Without it, <T> may be parsed as a JSX tag"
+      - "React 19 requires the comma on all generics"
+    answer: 2
+    explanation: "In TSX, <T> alone is ambiguous with a JSX tag; the trailing comma (or <T extends unknown>) tells the parser it is a type parameter."
+  - stem: "type Action = { type: 'add'; item: Item } | { type: 'remove'; id: string };\nInside case 'remove' of a reducer switch on action.type, you read action.item. What happens?"
+    options:
+      - "It compiles; item is just optional"
+      - "Compile error: item does not exist on the narrowed type"
+      - "It compiles, and action.item is simply undefined at runtime"
+      - "item is typed as any"
+    answer: 1
+    explanation: "Switching on the discriminant narrows action to the 'remove' member, which has no item property."

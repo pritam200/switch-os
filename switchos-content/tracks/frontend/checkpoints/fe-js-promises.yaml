@@ -1,0 +1,42 @@
+topic: fe-js-promises
+questions:
+  - stem: "What is logged?\nPromise.resolve(1)\n  .then(x => { throw new Error('e'); })\n  .then(() => console.log('a'))\n  .catch(() => console.log('b'))\n  .then(() => console.log('c'));"
+    options:
+      - "a c"
+      - "b"
+      - "b c"
+      - "a b c"
+    answer: 2
+    explanation: "The throw rejects the chain, skipping the 'a' handler; catch handles it and returns a fulfilled promise, so the next then logs 'c'."
+  - stem: "What does posts contain?\nfetchUser()\n  .then(u => { fetchPosts(u.id); })\n  .then(posts => console.log(posts));"
+    options:
+      - "The posts array, because then() waits for fetchPosts to resolve"
+      - "A pending Promise from fetchPosts"
+      - "It throws because posts is not awaited"
+      - "undefined, because the first callback returns nothing"
+    answer: 3
+    explanation: "A block-bodied arrow without return yields undefined, so the next then receives undefined and does not wait for fetchPosts."
+  - stem: "What is logged?\nnew Promise((res, rej) => {\n  res(1);\n  rej(new Error('x'));\n  res(2);\n}).then(console.log);"
+    options:
+      - "1"
+      - "2"
+      - "An uncaught Error"
+      - "1, followed by an unhandled rejection"
+    answer: 0
+    explanation: "A promise settles only once; the first res(1) wins and later calls are ignored."
+  - stem: "What happens?\ntry {\n  Promise.reject(new Error('x'));\n} catch (e) {\n  console.log('caught');\n}"
+    options:
+      - "'caught' is logged"
+      - "Nothing is logged and the error is silently swallowed"
+      - "A SyntaxError is raised"
+      - "'caught' is not logged; the rejection goes unhandled"
+    answer: 3
+    explanation: "try/catch only sees synchronous throws. The rejection is asynchronous and needs .catch() or an await inside the try."
+  - stem: "In p.then(handleSuccess, handleError), handleSuccess throws. What happens?"
+    options:
+      - "handleError is called with the thrown error"
+      - "handleError is skipped; the returned promise rejects instead"
+      - "The error is swallowed silently and the returned promise fulfils"
+      - "p itself becomes rejected with the error"
+    answer: 1
+    explanation: "The second argument only handles rejection of p. Errors thrown in the success handler reject the new promise, which is why .then().catch() is usually safer."

@@ -1,0 +1,42 @@
+topic: fr-basic-maths-for-dsa
+questions:
+  - stem: "What is s after this C++ code runs?\n\nint n = 4096, s = 0;\nwhile (n > 0) { s += n % 10; n /= 10; }"
+    options:
+      - "19"
+      - "4096"
+      - "21"
+      - "18"
+    answer: 0
+    explanation: "The loop takes off one digit at a time from the right and adds it: 6 + 9 + 0 + 4 = 19."
+  - stem: "Using lcm(a, b) = a * b / gcd(a, b), what is lcm(12, 18)?"
+    options:
+      - "216"
+      - "6"
+      - "36"
+      - "72"
+    answer: 2
+    explanation: "gcd(12, 18) = 6, so lcm = 12 * 18 / 6 = 36."
+  - stem: "What is the time complexity of the Sieve of Eratosthenes for finding all primes up to n?"
+    options:
+      - "O(n sqrt n)"
+      - "O(n log log n)"
+      - "O(n^2)"
+      - "O(sqrt n)"
+    answer: 1
+    explanation: "Each prime p crosses off about n/p multiples. Summing n/p over all primes up to n gives O(n log log n)."
+  - stem: "A primality check loops for (i = 2; i * i <= n; i++) and tests n % i. How many times does the loop body run for n = 97, which is prime?"
+    options:
+      - "96"
+      - "48"
+      - "9"
+      - "8"
+    answer: 3
+    explanation: "The loop runs for i = 2 through 9, because 9 * 9 = 81 <= 97 and 10 * 10 = 100 > 97. That is 8 iterations."
+  - stem: "In C++, with int a = 3, b = 5, M = 7, what do (a - b) % M and ((a - b) % M + M) % M evaluate to?"
+    options:
+      - "5 and 5"
+      - "2 and 5"
+      - "-2 and -2"
+      - "-2 and 5"
+    answer: 3
+    explanation: "In C++ the result of % takes the sign of the dividend, so -2 % 7 is -2. Adding M and taking % again gives the non-negative residue 5."

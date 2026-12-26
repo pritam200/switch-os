@@ -1,0 +1,42 @@
+topic: ops-aws-vpc
+questions:
+  - stem: "What makes a subnet public in a VPC?"
+    options:
+      - "Its CIDR block comes from a publicly routable IP range"
+      - "It contains a NAT gateway"
+      - "Its route table sends 0.0.0.0/0 to an internet gateway"
+      - "Its security groups allow inbound HTTP from anywhere"
+    answer: 2
+    explanation: "Public is defined by routing: a default route to an internet gateway."
+  - stem: "Which of these is stateful, so return traffic for allowed connections is automatically permitted?"
+    options:
+      - "Network ACLs"
+      - "Security groups"
+      - "Route tables"
+      - "Internet gateways"
+    answer: 1
+    explanation: "Security groups track connections; NACLs evaluate each direction independently."
+  - stem: "A NACL allows inbound 443 and outbound traffic only to port 443. HTTPS clients cannot load the site. Why?"
+    options:
+      - "NACLs do not apply to HTTPS traffic, only to plain HTTP"
+      - "Security groups override NACL rules for traffic on port 443"
+      - "The internet gateway blocks inbound port 443 unless it is told otherwise"
+      - "NACLs are stateless; replies to ephemeral ports are not allowed out"
+    answer: 3
+    explanation: "Return traffic uses high-numbered client ports, so stateless NACLs must allow them explicitly."
+  - stem: "Instances in a private subnet need outbound internet for OS updates but must not accept inbound connections from the internet. What do you set up?"
+    options:
+      - "A NAT gateway in a public subnet as the private default route"
+      - "An internet gateway route in the private subnet's route table"
+      - "Public IP addresses assigned directly to the private instances"
+      - "A VPC peering connection to another VPC"
+    answer: 0
+    explanation: "NAT allows outbound-initiated connections while keeping instances unreachable from outside."
+  - stem: "Private-subnet instances pull terabytes from S3 through a NAT gateway and the data-processing bill is high. What is the best fix?"
+    options:
+      - "Move the instances into a public subnet with public IPs"
+      - "Add a second NAT gateway in another AZ to share the load"
+      - "Add an S3 gateway endpoint to the private route tables"
+      - "Enable S3 Transfer Acceleration"
+    answer: 2
+    explanation: "Gateway endpoints route S3 traffic privately without NAT processing charges."

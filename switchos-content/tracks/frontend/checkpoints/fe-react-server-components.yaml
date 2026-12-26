@@ -1,0 +1,42 @@
+topic: fe-react-server-components
+questions:
+  - stem: "Which of these can a React Server Component do?"
+    options:
+      - "Use useState for a counter"
+      - "Read from a database or the file system directly"
+      - "Attach an onClick handler"
+      - "Use useEffect to subscribe to window resize events"
+    answer: 1
+    explanation: "Server Components run only on the server, so they can access server resources but cannot use state, effects or browser event handlers."
+  - stem: "What does 'use client' at the top of a file do?"
+    options:
+      - "Makes the component render only in the browser, with no server prerender at all"
+      - "Turns every function in the file into an API endpoint"
+      - "Disables hydration for the file"
+      - "Marks a client boundary: this module and its imports join the client bundle"
+    answer: 3
+    explanation: "'use client' declares the server-to-client boundary. Client components are still prerendered to HTML on the server, then hydrated."
+  - stem: "A Server Component renders <Picker onSelect={id => console.log(id)} />, where Picker is a client component. What happens?"
+    options:
+      - "An error, since a plain function is not serializable"
+      - "It works; functions are serialized as strings and re-created"
+      - "onSelect runs on the server when clicked"
+      - "The prop is dropped silently with no error"
+    answer: 0
+    explanation: "Only serializable values (and Server Functions marked 'use server') can be passed from server to client components."
+  - stem: "A Server Function marked 'use server' deletes a post by id. What must it do itself?"
+    options:
+      - "Nothing; only your own components can call it"
+      - "Use a GET request so it is idempotent"
+      - "Check auth and validate its arguments itself"
+      - "Return JSX so the client can re-render"
+    answer: 2
+    explanation: "Server Functions are exposed as network endpoints that anyone can call with arbitrary arguments, so treat them like API routes."
+  - stem: "A client component needs to display a Server Component inside it. What is the correct pattern?"
+    options:
+      - "Import the Server Component in the client file"
+      - "Call it as a function inside useEffect"
+      - "Add 'use server' to the client component"
+      - "Pass it as children from a server parent"
+    answer: 3
+    explanation: "Importing it in a client module would make it client code; passing rendered JSX as props lets the server output slot into the client tree."

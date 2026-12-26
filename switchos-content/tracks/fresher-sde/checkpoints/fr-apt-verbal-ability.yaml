@@ -1,0 +1,42 @@
+topic: fr-apt-verbal-ability
+questions:
+  - stem: "Spot the part with an error: \"Each of the students / have submitted / their assignment on time.\""
+    options:
+      - "Each of the students"
+      - "have submitted"
+      - "their assignment on time"
+      - "No error"
+    answer: 1
+    explanation: "The subject is 'Each', which is singular, so the verb should be 'has submitted'."
+  - stem: "Choose the word that best fits: \"Despite the ______ evidence, the jury remained unconvinced.\""
+    options:
+      - "scant"
+      - "insufficient"
+      - "overwhelming"
+      - "missing"
+    answer: 2
+    explanation: "'Despite' signals a contrast; being unconvinced is only surprising if the evidence was strong."
+  - stem: "Arrange into a coherent paragraph:\nP: She saved her pocket money for months.\nQ: Riya had always wanted a bicycle of her own.\nR: On her birthday, she finally walked into the cycle shop.\nS: The shopkeeper smiled and wheeled out the red one she had pointed at for weeks."
+    options:
+      - "PQRS"
+      - "QRPS"
+      - "RQPS"
+      - "QPRS"
+    answer: 3
+    explanation: "Q introduces the desire, P shows the effort, R is the payoff moment and S concludes it."
+  - stem: "Passage: \"Many startups now hire freshers through take-home projects instead of written aptitude tests. Founders say a project reveals how a candidate breaks down an unfamiliar problem, while a test mostly shows how quickly someone recalls formulas.\"\nWhich can be inferred?"
+    options:
+      - "These founders value problem decomposition above formula recall"
+      - "Written aptitude tests have now been banned for fresher hiring"
+      - "Freshers themselves prefer projects to written aptitude tests"
+      - "Every company has replaced aptitude tests with take-home projects"
+    answer: 0
+    explanation: "The founders' stated reason implies they prefer what projects reveal; the passage says nothing about bans, candidate preferences or every company."
+  - stem: "Which sentence is grammatically correct?"
+    options:
+      - "Neither the manager nor the interns was told about the change."
+      - "Neither the manager nor the interns were told about the change."
+      - "Neither the manager or the interns were told about the change."
+      - "Neither the manager nor the interns has been told of the change."
+    answer: 1
+    explanation: "With 'neither...nor' the verb agrees with the nearer subject ('interns', plural), and 'neither' pairs with 'nor', not 'or'."

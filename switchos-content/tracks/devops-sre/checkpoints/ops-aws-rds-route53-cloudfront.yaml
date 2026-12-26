@@ -1,0 +1,42 @@
+topic: ops-aws-rds-route53-cloudfront
+questions:
+  - stem: "What is the primary purpose of a classic RDS Multi-AZ deployment with one standby?"
+    options:
+      - "Serving read traffic from the standby to scale reads"
+      - "Automatic failover to a standby for high availability"
+      - "Cutting storage costs in half by sharing volumes"
+      - "Replicating data to another region for disaster recovery"
+    answer: 1
+    explanation: "The standby takes over on failure; in classic Multi-AZ it does not serve reads."
+  - stem: "What does CloudFront mainly provide?"
+    options:
+      - "A managed relational database with read replicas"
+      - "A private network link to on-premises"
+      - "Server-side encryption for objects stored in S3"
+      - "Caching content at edge locations near users"
+    answer: 3
+    explanation: "CloudFront is a CDN that serves cached content from edge locations to reduce latency."
+  - stem: "Heavy reporting queries slow down the primary RDS database. What is the usual fix?"
+    options:
+      - "Send reporting queries to a read replica"
+      - "Enable Multi-AZ so the standby handles reports"
+      - "Increase the backup retention period"
+      - "Move the database into a public subnet"
+    answer: 0
+    explanation: "Read replicas offload read traffic, accepting some replication lag."
+  - stem: "You replaced app.js in an S3 origin, but CloudFront users still get the old file. What is the best long-term fix?"
+    options:
+      - "Delete and recreate the distribution after every deploy"
+      - "Make the S3 bucket public so edges always fetch fresh files"
+      - "Use versioned asset file names, and invalidate when needed"
+      - "Turn off CloudFront caching completely"
+    answer: 2
+    explanation: "Edges serve cached objects until TTL expiry; versioned names avoid stale caches without repeated invalidations."
+  - stem: "You want the apex example.com to point at an Application Load Balancer whose IPs change over time. What should you use in Route 53?"
+    options:
+      - "An A record with the ALB's current IPs"
+      - "An alias record targeting the ALB"
+      - "A CNAME record at the apex"
+      - "An MX record pointing to the ALB"
+    answer: 1
+    explanation: "Alias records resolve to the target's current IPs and are allowed at the zone apex, unlike CNAMEs."

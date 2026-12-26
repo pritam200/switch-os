@@ -1,0 +1,42 @@
+topic: ops-k8s-cluster-ops-etcd
+questions:
+  - stem: "For a kubeadm cluster, which backup lets you recover all Kubernetes objects after losing the control plane?"
+    options:
+      - "A tarball of /var/lib/kubelet on each worker node"
+      - "An export of the container images in the registry"
+      - "A copy of every node's kubeconfig file and kubelet config"
+      - "An etcd snapshot plus the cluster PKI certificates"
+    answer: 3
+    explanation: "etcd holds all cluster state, and the PKI is needed to bring the restored control plane back with valid certificates."
+  - stem: "You need to upgrade a kubeadm cluster from 1.32 to 1.34. What is the correct approach?"
+    options:
+      - "Upgrade the workers to 1.34 first, then the control plane"
+      - "Upgrade everything straight to 1.34 in a single step"
+      - "Go through 1.33 then 1.34, control plane before workers each time"
+      - "Rebuild the cluster on 1.34, since in-place upgrades are unsupported"
+    answer: 2
+    explanation: "kubeadm upgrades one minor version at a time, and the control plane must never be older than the kubelets."
+  - stem: "Before upgrading the kubelet on a worker node, why do you drain it?"
+    options:
+      - "Draining deletes the node object so it can rejoin with new certificates"
+      - "It cordons the node and evicts pods gracefully so they reschedule elsewhere"
+      - "It flushes pending etcd writes so the node's state is consistent"
+      - "It pauses all Deployments cluster-wide during the upgrade"
+    answer: 1
+    explanation: "Drain marks the node unschedulable and evicts pods while respecting PodDisruptionBudgets, so workloads move before the kubelet restarts."
+  - stem: "A 3-member etcd cluster loses two members. What is the state?"
+    options:
+      - "Quorum is lost, so etcd cannot accept writes and the API server stalls"
+      - "The remaining member becomes leader and runs normally"
+      - "etcd keeps serving reads and writes on the survivor until the others return"
+      - "Nothing changes, since etcd only needs one healthy member"
+    answer: 0
+    explanation: "etcd needs a majority (2 of 3) to commit writes; with one member left the cluster cannot make progress."
+  - stem: "Why is a 4-member etcd cluster generally no better than a 3-member one?"
+    options:
+      - "Both tolerate only one failure, and 4 adds write latency and failure points"
+      - "etcd refuses to start at all when configured with an even number of members"
+      - "With 4 members, two leaders can be elected at the same time"
+      - "Snapshots cannot be taken from an even-sized etcd cluster"
+    answer: 0
+    explanation: "Quorum for 4 is 3, so it still survives only one failure while needing more nodes to agree on each write."

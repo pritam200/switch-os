@@ -1,0 +1,42 @@
+topic: ops-bash-scripting-fundamentals
+questions:
+  - stem: "What does this print? name=world; echo 'Hello $name'"
+    options:
+      - "Hello world"
+      - "Hello"
+      - "Hello $name"
+      - "An unbound variable error"
+    answer: 2
+    explanation: "Single quotes prevent variable expansion; use double quotes to expand $name."
+  - stem: "grep -q foo file.txt runs and foo is not present. What is $? right afterwards?"
+    options:
+      - "0"
+      - "1"
+      - "2"
+      - "127"
+    answer: 1
+    explanation: "grep returns 0 on a match, 1 when nothing matches and 2 on errors."
+  - stem: "f=\"my file.txt\"; rm $f   What does rm try to remove?"
+    options:
+      - "Two files named my and file.txt"
+      - "The single file my file.txt"
+      - "Nothing, because the variable is empty"
+      - "Every file in the directory"
+    answer: 0
+    explanation: "Unquoted expansion is split on spaces; write rm \"$f\" to keep it one argument."
+  - stem: "for f in *.log; do echo \"$f\"; done   runs in a directory with no .log files and default shell options. What is printed?"
+    options:
+      - "Nothing, the loop body never runs"
+      - "An error saying no files found"
+      - "Every file in the directory"
+      - "The literal text *.log once"
+    answer: 3
+    explanation: "Without nullglob, an unmatched glob stays as the literal pattern, so guard with a file-exists test."
+  - stem: "What does this print? get(){ echo 42; return 3; }; v=$(get); echo \"$v $?\""
+    options:
+      - "42 0"
+      - "3 42"
+      - "42 3"
+      - "3 0"
+    answer: 2
+    explanation: "The function's stdout is captured in v, and the assignment's exit status equals that of the command substitution, which is 3."

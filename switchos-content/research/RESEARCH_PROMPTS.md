@@ -14,7 +14,7 @@ Ground rules for every prompt (these are already inside each prompt):
 | A | Primary resources for 20 Java Backend topics | "20 topics have no main learning resource" | `research/java-backend-topics.txt` (optional) |
 | B | Verify the 112 practice problems | "112 problems not checked" | `shared/problems.yaml` |
 | C | Company interview data | "No company data, sprints show coming soon" | `research/java-backend-topics.txt` |
-| D | Verify links for the other 4 tracks | Resource links for Frontend, DevOps/SRE, SDET, Fresher SDE | `research/urls-to-verify.txt` |
+| D | Verify every unverified resource link | Resource links still marked verified: false (all tracks) | `research/urls-to-verify.txt` |
 | E | Expert review of checkpoint quizzes (after I write them) | Quiz correctness | the checkpoint YAML files I send |
 
 ---
@@ -156,7 +156,7 @@ unmapped:
 
 ## Prompt D: verify resource links for Frontend, DevOps/SRE, SDET and Fresher SDE
 
-Attach `research/urls-to-verify.txt` (178 links from the earlier track research). Split it into 2–4 agent runs if needed.
+Attach `research/urls-to-verify.txt` (every resource still marked verified: false, as id | url). Split it into 2–4 agent runs if needed.
 
 ```text
 Attached is a list of URLs grouped by career track (frontend, devops-sre, sdet, fresher-sde). They are candidate learning resources for an Indian job-switch prep product that LINKS to resources and never copies them.

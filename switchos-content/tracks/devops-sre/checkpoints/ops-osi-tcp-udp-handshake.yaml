@@ -1,0 +1,42 @@
+topic: ops-osi-tcp-udp-handshake
+questions:
+  - stem: "What is the order of packets in the TCP three-way handshake?"
+    options:
+      - "ACK, SYN, SYN-ACK"
+      - "SYN, ACK, FIN"
+      - "SYN, SYN-ACK, ACK"
+      - "SYN-ACK, SYN, ACK"
+    answer: 2
+    explanation: "The client sends SYN, the server answers SYN-ACK, and the client confirms with ACK."
+  - stem: "When is UDP usually a better choice than TCP?"
+    options:
+      - "When every byte must arrive exactly once and in the right order"
+      - "For loss-tolerant, low-latency traffic like live voice or DNS"
+      - "When you need built-in congestion control and retransmission"
+      - "When transferring large files over unreliable links"
+    answer: 1
+    explanation: "UDP avoids connection setup and retransmission delays, which suits real-time and small request-response traffic."
+  - stem: "curl to 10.0.1.5:8080 fails instantly with connection refused. What is most likely?"
+    options:
+      - "Nothing is listening on port 8080 on that host"
+      - "A firewall is silently dropping the packets"
+      - "The host is powered off"
+      - "DNS could not resolve the hostname for that address"
+    answer: 0
+    explanation: "An immediate refusal means a TCP RST came back; silent drops cause timeouts instead."
+  - stem: "A client making many short HTTP connections shows thousands of sockets in TIME_WAIT. What is the best response?"
+    options:
+      - "Reboot the client regularly to clear the stuck sockets"
+      - "Block FIN packets at the firewall"
+      - "Switch the client from TCP to UDP to avoid connection state"
+      - "Treat it as normal and reuse connections with keep-alive"
+    answer: 3
+    explanation: "TIME_WAIT is expected for the side that closes first; connection reuse cuts the churn."
+  - stem: "SSH connects fine, but large file transfers over a VPN hang partway. Small transfers work. What is a likely cause?"
+    options:
+      - "The server's disk fills up partway through each transfer"
+      - "A path MTU black hole: ICMP is blocked, so big packets vanish"
+      - "The TCP handshake is failing intermittently under load"
+      - "UDP is being used instead of TCP"
+    answer: 1
+    explanation: "If ICMP needed-fragmentation messages are blocked, oversized packets vanish while small ones pass, a classic PMTU black hole."

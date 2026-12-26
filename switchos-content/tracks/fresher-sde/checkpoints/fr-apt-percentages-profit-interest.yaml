@@ -1,0 +1,42 @@
+topic: fr-apt-percentages-profit-interest
+questions:
+  - stem: "A price is increased by 20% and then decreased by 20%. What is the net change?"
+    options:
+      - "No change"
+      - "4% increase"
+      - "2% decrease"
+      - "4% decrease"
+    answer: 3
+    explanation: "1.2 x 0.8 = 0.96, so the final price is 4% below the original."
+  - stem: "An item bought for Rs 400 is sold for Rs 500. What is the profit percentage?"
+    options:
+      - "20%"
+      - "100%"
+      - "25%"
+      - "80%"
+    answer: 2
+    explanation: "Profit is 100 on a cost price of 400, which is 25%. Profit percentage is always on CP, not SP (on SP it would be 20%)."
+  - stem: "Rs 10,000 at 10% per annum for 2 years. What is the difference between compound interest (compounded annually) and simple interest?"
+    options:
+      - "Rs 200"
+      - "Rs 100"
+      - "Rs 0"
+      - "Rs 210"
+    answer: 1
+    explanation: "SI = 2000 and CI = 10000 x 1.21 - 10000 = 2100; the extra 100 is interest earned on the first year's interest."
+  - stem: "A shopkeeper marks goods 25% above cost price and then gives a 10% discount. What is the profit percentage?"
+    options:
+      - "12.5%"
+      - "15%"
+      - "10%"
+      - "13.5%"
+    answer: 0
+    explanation: "SP = 1.25 x 0.9 = 1.125 times CP, which is a 12.5% profit."
+  - stem: "A dealer claims to sell at cost price but uses a 900 g weight in place of 1 kg. What is his gain percentage?"
+    options:
+      - "11.11%"
+      - "10%"
+      - "9.09%"
+      - "11%"
+    answer: 0
+    explanation: "He gives 900 g but charges for 1000 g, so the gain is 100 / 900 = 11.11% of what he actually gives."

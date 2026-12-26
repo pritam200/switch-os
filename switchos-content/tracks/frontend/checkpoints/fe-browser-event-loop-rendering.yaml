@@ -1,0 +1,42 @@
+topic: fe-browser-event-loop-rendering
+questions:
+  - stem: "When does a requestAnimationFrame callback run?"
+    options:
+      - "Immediately after the current script, like a microtask"
+      - "Before the next repaint, about once per frame"
+      - "After all pending timers have finished"
+      - "Only when the main thread is idle"
+    answer: 1
+    explanation: "rAF callbacks run in the rendering step just before style, layout and paint, in sync with the display refresh."
+  - stem: "What counts as a 'long task' in browser performance tooling?"
+    options:
+      - "Any network request taking over 1 second"
+      - "Any task that runs inside a Web Worker"
+      - "An animation lasting longer than 300ms"
+      - "A main-thread task running over 50ms"
+    answer: 3
+    explanation: "Tasks over 50ms block input handling and rendering, which hurts responsiveness metrics such as INP."
+  - stem: "Why is requestAnimationFrame preferred over setTimeout(fn, 16) for JavaScript-driven animations?"
+    options:
+      - "It syncs with the refresh and pauses when hidden"
+      - "It runs on a separate compositor thread"
+      - "It guarantees exactly 60 frames per second on every display"
+      - "It skips layout and paint entirely"
+    answer: 0
+    explanation: "Timers drift and can fire mid-frame, causing dropped or doubled frames; rAF matches the actual refresh rate and saves work when hidden."
+  - stem: "You process 10,000 items in chunks to keep the page responsive. Which await between chunks actually lets the browser render and handle input?"
+    options:
+      - "await Promise.resolve()"
+      - "await new Promise(r => queueMicrotask(r))"
+      - "await new Promise(r => setTimeout(r, 0))"
+      - "await null"
+    answer: 2
+    explanation: "Promise-based awaits resume as microtasks, which run before rendering; a timer task yields back to the event loop. scheduler.yield() serves the same purpose where supported."
+  - stem: "el.style.transform = 'translateX(0)';\nel.style.transition = 'transform 300ms';\nel.style.transform = 'translateX(100px)';\nAll in one task: the box jumps instead of animating. Why?"
+    options:
+      - "The transition property must be declared in a stylesheet, not inline"
+      - "The writes are batched, so no start value is seen"
+      - "transform is not a transitionable property"
+      - "300ms is below the minimum duration"
+    answer: 1
+    explanation: "Without a style recalculation between the writes, only the final value is seen. Forcing a reflow or applying the end value in a later frame fixes it."

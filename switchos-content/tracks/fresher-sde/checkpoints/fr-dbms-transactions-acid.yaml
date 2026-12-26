@@ -1,0 +1,42 @@
+topic: fr-dbms-transactions-acid
+questions:
+  - stem: "A transfer debits account X, then the server crashes before crediting Y. After recovery the debit is undone. Which ACID property is this?"
+    options:
+      - "Consistency"
+      - "Isolation"
+      - "Durability"
+      - "Atomicity"
+    answer: 3
+    explanation: "Atomicity means a transaction is all or nothing, so a partially applied transfer is rolled back."
+  - stem: "T1 reads a row's balance (500). T2 updates it to 700 and commits. T1 reads the same row again and gets 700. What anomaly is this?"
+    options:
+      - "Non-repeatable read"
+      - "Dirty read"
+      - "Phantom read"
+      - "Lost update"
+    answer: 0
+    explanation: "The same row read twice in one transaction returned different committed values, which is a non-repeatable read."
+  - stem: "Which is the WEAKEST standard isolation level that prevents dirty reads?"
+    options:
+      - "Read Uncommitted"
+      - "Repeatable Read"
+      - "Read Committed"
+      - "Serializable"
+    answer: 2
+    explanation: "Read Committed only lets a transaction see committed data, which blocks dirty reads; the stronger levels also do this but are not the weakest."
+  - stem: "T1 runs SELECT COUNT(*) FROM emp WHERE salary > 50000 twice. Between the two runs, T2 inserts a new employee with salary 60000 and commits. T1's counts differ. What anomaly is this?"
+    options:
+      - "Dirty read"
+      - "Phantom read"
+      - "Non-repeatable read"
+      - "Lost update"
+    answer: 1
+    explanation: "A new row appearing in the result set of a repeated range query is a phantom; no existing row was changed."
+  - stem: "Is this schedule conflict serializable?\nr1(A), r2(A), w1(A), w2(A)"
+    options:
+      - "Yes, it is conflict-equivalent to the serial order T1, T2"
+      - "Yes, it is conflict-equivalent to the serial order T2, T1"
+      - "No, the precedence graph has a cycle between T1 and T2"
+      - "No, because two transactions read A before any write"
+    answer: 2
+    explanation: "r1(A) before w2(A) gives the edge T1 -> T2, and r2(A) before w1(A) gives T2 -> T1. The cycle means it is not conflict serializable (it is a lost update)."

@@ -1,0 +1,42 @@
+topic: qa-selenium-locators
+questions:
+  - stem: "A button has id=\"j_idt45:submit\" (generated per build) and data-test=\"submit-order\". Which locator is most reliable?"
+    options:
+      - "By.id(\"j_idt45:submit\") since IDs are always unique"
+      - "By.cssSelector(\"[data-test='submit-order']\")"
+      - "An absolute XPath starting from /html/body"
+      - "By.xpath(\"//button[3]\") based on position"
+    answer: 1
+    explanation: "A dedicated test attribute is stable across builds, unlike generated IDs or position-based paths."
+  - stem: "What does the CSS selector #login .btn select?"
+    options:
+      - "The element with id login that has class btn"
+      - "Elements with class btn that are direct children of #login only"
+      - "Elements with id btn inside class login"
+      - "Elements with class btn anywhere inside the element with id login"
+    answer: 3
+    explanation: "A space is the descendant combinator, so it matches .btn elements at any depth under #login; > would restrict to direct children."
+  - stem: "You need the input that follows the label Email in the same container. Which XPath expresses that?"
+    options:
+      - "//label[text()='Email']/following-sibling::input"
+      - "//input[text()='Email'] matching the input's own text"
+      - "//label[text()='Email']/parent::input"
+      - "//label[@for]/preceding::input[1]"
+    answer: 0
+    explanation: "following-sibling selects later siblings of the matched label, which is where its input sits."
+  - stem: "//div[contains(@class,'active')] unexpectedly matches a div with class=\"inactive\". Why, and what is a better choice?"
+    options:
+      - "XPath is case-insensitive; use translate()"
+      - "contains() matches only the first class; use starts-with()"
+      - "contains() matches substrings; use the CSS selector div.active"
+      - "The class attribute is unsupported in XPath"
+    answer: 2
+    explanation: "contains() is a substring test, so inactive matches; CSS class selectors match whole class names."
+  - stem: "You use Selenium 4 relative locators to find the input below the username field. It works on desktop but fails at a narrow mobile width. Why?"
+    options:
+      - "Relative locators are only supported in Firefox"
+      - "Relative locators work only when combined with XPath"
+      - "Relative locators skip elements outside the viewport"
+      - "They use rendered positions, which shift on reflow"
+    answer: 3
+    explanation: "Relative locators compare element bounding boxes, so a layout that reflows at small widths changes what counts as below or near."

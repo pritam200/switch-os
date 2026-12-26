@@ -1,0 +1,42 @@
+topic: fe-react-jsx-components-props
+questions:
+  - stem: "What renders when count is 0?\n<div>{count && <Badge count={count} />}</div>"
+    options:
+      - "Nothing"
+      - "The text 0"
+      - "The text false"
+      - "The Badge"
+    answer: 1
+    explanation: "&& returns its left operand when it is falsy, and React renders the number 0. Use count > 0 && ... instead."
+  - stem: "A child component needs to change a value that its parent passed down as a prop. What is the correct pattern?"
+    options:
+      - "Mutate the prop object directly in the child"
+      - "Copy the prop into the child's own state and update that copy instead"
+      - "Keep the state in the parent and pass a callback that updates it"
+      - "Use a global variable shared by both"
+    answer: 2
+    explanation: "Props are read-only; the owner of the state updates it, and the child requests changes through a callback prop."
+  - stem: "function Parent() {\n  const [q, setQ] = useState('');\n  function Field() { return <input value={q} onChange={e => setQ(e.target.value)} />; }\n  return <Field />;\n}\nThe input loses focus after every keystroke. Why?"
+    options:
+      - "Field is a new component type each render, so it remounts"
+      - "The input needs a stable key prop, or it cannot keep focus"
+      - "setQ is asynchronous, so the value arrives late"
+      - "Controlled inputs always lose focus on change"
+    answer: 0
+    explanation: "Defining a component inside another creates a new function identity every render; React sees a different type and remounts. Define Field outside Parent."
+  - stem: "A form stores firstName, lastName and also fullName in state, updating fullName in each change handler. What does 'thinking in React' recommend?"
+    options:
+      - "Keep fullName in sync with a useEffect"
+      - "Store fullName in a ref to avoid renders"
+      - "Lift all three values into context"
+      - "Derive fullName during render instead"
+    answer: 3
+    explanation: "Keep state minimal; anything derivable from existing state or props should be calculated during render to avoid getting out of sync."
+  - stem: "const myButton = () => <button>Hi</button>;\nWhat does <myButton /> render?"
+    options:
+      - "The Hi button, as a normal component"
+      - "A compile error from the JSX transform"
+      - "An unknown DOM element, not your component"
+      - "Nothing, and no warning is shown"
+    answer: 2
+    explanation: "JSX treats lowercase tag names as DOM element strings; component names must start with a capital letter."

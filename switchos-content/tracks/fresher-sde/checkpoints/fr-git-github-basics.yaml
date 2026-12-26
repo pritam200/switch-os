@@ -1,0 +1,42 @@
+topic: fr-git-github-basics
+questions:
+  - stem: "You edit a file Git already tracks, then run git commit -m \"fix\" without running git add first. What happens to your edit?"
+    options:
+      - "It is committed, because the file is tracked"
+      - "It is not committed, because it was never staged"
+      - "Git stages and commits it, then warns you"
+      - "Git removes the file from the index"
+    answer: 1
+    explanation: "A commit records only what is in the staging area. Unstaged edits stay in the working directory unless you use git add or git commit -a."
+  - stem: "By default, git pull is equivalent to which sequence?"
+    options:
+      - "git fetch followed by git merge"
+      - "git push followed by git fetch"
+      - "git clone into the current folder"
+      - "git commit followed by git push"
+    answer: 0
+    explanation: "git pull downloads new commits from the remote (fetch) and then merges the upstream branch into your current branch (or rebases, if configured)."
+  - stem: "You made a local commit that you have not pushed yet. You want to undo the commit but keep its changes staged. Which command does that?"
+    options:
+      - "git reset --hard HEAD~1"
+      - "git revert HEAD"
+      - "git reset --soft HEAD~1"
+      - "git checkout HEAD~1"
+    answer: 2
+    explanation: "--soft moves the branch pointer back one commit but leaves the index and working tree alone, so the changes stay staged."
+  - stem: "A buggy commit has already been pushed to a shared main branch that teammates have pulled. What is the safest way to undo it?"
+    options:
+      - "git reset --hard HEAD~1, then git push --force"
+      - "Delete the branch on GitHub and push it again"
+      - "git commit --amend, then push"
+      - "git revert <commit>, then push"
+    answer: 3
+    explanation: "git revert adds a new commit that reverses the changes without rewriting history, so teammates' clones stay consistent."
+  - stem: "You are on a feature branch, and main has 3 new commits. What does running git rebase main do?"
+    options:
+      - "Creates a merge commit with two parents"
+      - "Squashes all feature commits into one automatically"
+      - "Moves main's commits onto feature and deletes main"
+      - "Replays feature's commits on top of main, giving them new hashes"
+    answer: 3
+    explanation: "A rebase re-applies each feature commit on top of main's tip. They become new commits with new hashes, and history stays linear."

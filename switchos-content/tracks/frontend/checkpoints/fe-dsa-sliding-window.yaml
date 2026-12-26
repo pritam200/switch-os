@@ -1,0 +1,42 @@
+topic: fe-dsa-sliding-window
+questions:
+  - stem: "What is the time complexity of finding the maximum sum of any k consecutive elements with a fixed-size sliding window?"
+    options:
+      - "O(n * k)"
+      - "O(n log n)"
+      - "O(n)"
+      - "O(k)"
+    answer: 2
+    explanation: "Each step adds the incoming element and subtracts the outgoing one, so every element is handled a constant number of times."
+  - stem: "Which problem is a natural fit for a sliding window?"
+    options:
+      - "Longest substring without repeating characters"
+      - "Two numbers in an unsorted array that sum to k"
+      - "Shortest path through a grid with obstacles"
+      - "Counting inversions in an array of integers"
+    answer: 0
+    explanation: "Sliding windows suit questions about contiguous subarrays or substrings with a condition you can maintain as the window moves."
+  - stem: "Using the longest-substring-without-repeating-characters algorithm, what is the answer for 'pwwkew'?"
+    options:
+      - "2"
+      - "3"
+      - "4"
+      - "6"
+    answer: 1
+    explanation: "The longest window without repeats is 'wke' (length 3); 'pwke' is not contiguous."
+  - stem: "Minimum-length subarray with sum >= target, all numbers positive. When does the left pointer move?"
+    options:
+      - "Only while the window sum is below the target"
+      - "On every iteration, whatever the current sum is"
+      - "Only once the right pointer reaches the end"
+      - "While the sum is >= target, after recording length"
+    answer: 3
+    explanation: "Once the window is valid you shrink it to look for a shorter valid one, then grow right again; positive numbers guarantee shrinking only lowers the sum."
+  - stem: "Why does the shrink-and-grow sliding window fail for 'count subarrays with sum exactly k' when the array has negative numbers?"
+    options:
+      - "The sum no longer moves one way as the window changes"
+      - "It still works, as long as the window is kept small"
+      - "The array has to be sorted first for it to work"
+      - "It needs binary search on the window size instead"
+    answer: 0
+    explanation: "The window technique relies on sums rising when you grow and falling when you shrink; prefix sums with a hash map of earlier prefix counts solve it in O(n)."

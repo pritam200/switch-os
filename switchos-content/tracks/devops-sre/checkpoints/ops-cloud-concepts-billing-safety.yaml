@@ -1,0 +1,42 @@
+topic: ops-cloud-concepts-billing-safety
+questions:
+  - stem: "What is an Availability Zone in AWS?"
+    options:
+      - "A separate AWS account created automatically for each region"
+      - "One or more isolated data centres within a region"
+      - "A global edge location used for caching"
+      - "A billing boundary that groups services"
+    answer: 1
+    explanation: "A region contains multiple AZs, each with independent power, cooling and networking."
+  - stem: "Under the shared responsibility model, who patches the guest operating system on an EC2 instance?"
+    options:
+      - "AWS, as part of the EC2 service"
+      - "Nobody, because EC2 patches itself"
+      - "AWS for Linux, the customer for Windows"
+      - "The customer"
+    answer: 3
+    explanation: "AWS secures the infrastructure; the customer manages the OS, apps and data on EC2."
+  - stem: "What is the standard way to make a web tier resilient to a data-centre failure within one region?"
+    options:
+      - "Run instances across multiple AZs behind a load balancer"
+      - "Run one large instance with more vCPUs"
+      - "Take nightly snapshots of the instance and its EBS volumes"
+      - "Put all instances in the same placement group"
+    answer: 0
+    explanation: "Spreading across AZs means one AZ failing leaves healthy capacity elsewhere."
+  - stem: "You set a 10 USD AWS Budgets alert on a learning account. The next bill is 60 USD. What is true?"
+    options:
+      - "The budget should have shut everything down at 10 USD"
+      - "AWS automatically refunds any spend above a configured budget"
+      - "Budgets only notify; they stop nothing unless actions are set"
+      - "Budgets only work on accounts that have a paid support plan"
+    answer: 2
+    explanation: "Alerts are notifications; you still need to act, or configure budget actions, to stop resources."
+  - stem: "You finished a lab and terminated the EC2 instances, but charges keep accruing. What is the most likely cause?"
+    options:
+      - "Terminated instances keep billing for 30 more days by default"
+      - "Leftovers like a NAT gateway, EBS volumes or public IPs"
+      - "The root account is billed a fixed daily fee while it exists"
+      - "CloudTrail charges for every terminated instance"
+    answer: 1
+    explanation: "Many resources bill independently of instances; tear down the whole stack and check Cost Explorer by service."

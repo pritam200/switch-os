@@ -1,0 +1,42 @@
+topic: ops-load-balancers-reverse-proxy-nginx
+questions:
+  - stem: "You need to send /api requests to one server pool and /static to another. What kind of load balancer is required?"
+    options:
+      - "A Layer 7 load balancer"
+      - "A Layer 4 load balancer"
+      - "A DNS round-robin setup"
+      - "A Layer 2 switch"
+    answer: 0
+    explanation: "Routing by URL path requires parsing HTTP, which is Layer 7."
+  - stem: "Behind an Nginx reverse proxy, the app logs show every request coming from the proxy's IP. How does the app learn the real client IP?"
+    options:
+      - "Enable TCP keep-alive between proxy and app"
+      - "Run the app on the same port as Nginx so it sees the client"
+      - "Turn off TLS on the proxy so the client address is preserved"
+      - "Have the proxy pass it in a header such as X-Forwarded-For"
+    answer: 3
+    explanation: "The proxy opens its own connection, so the client IP must be passed in a header that the app reads from trusted proxies."
+  - stem: "Why is reloading Nginx usually preferred over restarting it after a config change?"
+    options:
+      - "Reload skips config validation entirely, so it finishes faster"
+      - "Reload swaps in new workers while old ones finish their requests"
+      - "Restart cannot apply changes made to server or location blocks"
+      - "Reload clears all caches, while restart keeps them"
+    answer: 1
+    explanation: "A reload is graceful; a restart drops in-flight connections."
+  - stem: "Config: location /api/ { proxy_pass http://backend/; }. A client requests /api/users. What path does the backend receive?"
+    options:
+      - "/api/users"
+      - "/api/api/users"
+      - "/users"
+      - "/backend/users"
+    answer: 2
+    explanation: "When proxy_pass has a URI part (the trailing slash), the matched location prefix is replaced by it."
+  - stem: "Users behind a load balancer with three app servers are randomly logged out. Sessions are stored in each server's memory. What is the best fix?"
+    options:
+      - "Move sessions to a shared store like Redis, or use stateless tokens"
+      - "Switch the load balancer algorithm to least connections or round robin"
+      - "Add a fourth app server to spread the load"
+      - "Increase the session timeout on every app server to several hours"
+    answer: 0
+    explanation: "Requests land on different servers; a shared or stateless session design removes the dependency on one server. Sticky sessions only mask it."

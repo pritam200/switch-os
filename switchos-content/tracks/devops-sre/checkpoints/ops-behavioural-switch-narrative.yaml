@@ -1,0 +1,42 @@
+topic: ops-behavioural-switch-narrative
+questions:
+  - stem: "In a STAR answer, which part should get the most detail?"
+    options:
+      - "Situation, to give the full company and team background"
+      - "Action, describing what you specifically did and why"
+      - "Task, listing every team member's role"
+      - "Result, stated without explaining how you got there"
+    answer: 1
+    explanation: "Interviewers assess your decisions and skills, which live in the Action; keep the Situation and Task brief and finish with a measurable Result."
+  - stem: "A support engineer moving into SRE is asked why they want to switch. Which answer is strongest?"
+    options:
+      - "My current job is boring and pays less than DevOps roles"
+      - "I heard DevOps roles have the highest salaries right now"
+      - "I want to stop dealing with production issues altogether"
+      - "I already automate recurring incident fixes and want that full time"
+    answer: 3
+    explanation: "A strong switch narrative shows the move is a natural continuation of work you already do, backed by evidence, not an escape or a salary chase."
+  - stem: "Which rewrite best turns a sysadmin task into a DevOps-style story?"
+    options:
+      - "Automated patching with Ansible: 6 hours a month down to 20 minutes"
+      - "Patched 50 production servers by hand every month without any complaints"
+      - "Was responsible for many servers and many different tasks"
+      - "Used lots of tools every day, including Linux, Windows, Bash and more"
+    answer: 0
+    explanation: "It names the automation tool, the outcome and a measurable impact, which is what DevOps interviewers listen for."
+  - stem: "Asked to describe an outage you handled, you keep saying we fixed it. Why is that a problem?"
+    options:
+      - "Interviewers dislike hearing about outages"
+      - "Saying we sounds too modest for a senior role"
+      - "They cannot tell what you personally did or decided"
+      - "Outage stories should be avoided in behavioural rounds"
+    answer: 2
+    explanation: "Teamwork matters, but the interviewer is hiring you, so make your own actions and decisions explicit while crediting the team."
+  - stem: "Asked about a time you caused a production issue, which approach lands best?"
+    options:
+      - "Say you have never caused one, to show reliability"
+      - "Own it briefly, explain the fix and the safeguard you added after"
+      - "Explain that a teammate's unclear documentation was really to blame"
+      - "Pick a trivial issue so that the answer stays positive"
+    answer: 1
+    explanation: "Ownership plus a systemic improvement shows maturity and a blameless mindset, which SRE teams value highly."

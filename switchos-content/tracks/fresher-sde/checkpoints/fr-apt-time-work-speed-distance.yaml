@@ -1,0 +1,42 @@
+topic: fr-apt-time-work-speed-distance
+questions:
+  - stem: "A can finish a job in 10 days and B in 15 days. How long do they take working together?"
+    options:
+      - "6 days"
+      - "12.5 days"
+      - "5 days"
+      - "25 days"
+    answer: 0
+    explanation: "Their combined rate is 1/10 + 1/15 = 1/6 of the job per day."
+  - stem: "A 150 m train runs at 54 km/h. How long does it take to pass a pole?"
+    options:
+      - "2.8 seconds"
+      - "15 seconds"
+      - "10 seconds"
+      - "36 seconds"
+    answer: 2
+    explanation: "54 km/h = 15 m/s, and the train covers its own length: 150 / 15 = 10 s."
+  - stem: "Pipe A fills a tank in 12 hours; pipe B empties it in 18 hours. Both are opened together on an empty tank. How long until it is full?"
+    options:
+      - "7.2 hours"
+      - "6 hours"
+      - "36 hours"
+      - "30 hours"
+    answer: 2
+    explanation: "The net rate is 1/12 - 1/18 = 1/36 tank per hour."
+  - stem: "A boat moves at 10 km/h in still water and the stream flows at 2 km/h. How long does it take to go 24 km downstream and come back?"
+    options:
+      - "4.8 hours"
+      - "4 hours"
+      - "6 hours"
+      - "5 hours"
+    answer: 3
+    explanation: "Downstream 24/12 = 2 h and upstream 24/8 = 3 h, 5 h in total. 4.8 h wrongly ignores the stream."
+  - stem: "Trains of 120 m and 180 m run on parallel tracks in the SAME direction at 50 km/h and 40 km/h. How long does the faster one take to completely pass the slower one?"
+    options:
+      - "12 seconds"
+      - "108 seconds"
+      - "54 seconds"
+      - "120 seconds"
+    answer: 1
+    explanation: "The relative speed is 10 km/h = 25/9 m/s and the distance is 120 + 180 = 300 m, so 300 / (25/9) = 108 s (12 s would be opposite directions)."

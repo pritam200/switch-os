@@ -1,0 +1,42 @@
+topic: fe-test-unit-component
+questions:
+  - stem: "Which React Testing Library query is the best way to find a Submit button?"
+    options:
+      - "container.querySelector('.btn-submit')"
+      - "screen.getByTestId('submit-button')"
+      - "getByRole('button', { name: /submit/i })"
+      - "screen.getByClassName('btn-submit')"
+    answer: 2
+    explanation: "Role queries match how users and assistive tech find elements and double as an accessibility check; test IDs are a last resort and getByClassName does not exist."
+  - stem: "How do you assert that an error message is NOT shown?"
+    options:
+      - "expect(screen.getByText('Error')).toBeNull()"
+      - "expect(queryByText('Error')).not.toBeInTheDocument()"
+      - "expect(await screen.findByText('Error')).toBeFalsy()"
+      - "screen.debug() and then read through the output"
+    answer: 1
+    explanation: "queryBy returns null when nothing matches, while getBy throws before the assertion runs and findBy rejects when the element never appears."
+  - stem: "A test calls getByText('Riya') right after render, but the name appears only after a mocked fetch resolves, so the test fails. What is the best fix?"
+    options:
+      - "expect(await screen.findByText('Riya')).toBeInTheDocument()"
+      - "await a 1000 ms setTimeout before calling getByText('Riya')"
+      - "Call getAllByText('Riya') so multiple matches are allowed"
+      - "Turn on fake timers and keep the same getByText assertion"
+    answer: 0
+    explanation: "findBy queries retry until the element appears or the timeout passes, handling async updates; fixed sleeps are slow and flaky."
+  - stem: "Why is user-event (await user.type(input, 'hi')) usually preferred over fireEvent.change?"
+    options:
+      - "It runs much faster than fireEvent in large test suites"
+      - "It works without any DOM environment such as jsdom"
+      - "It automatically mocks fetch calls made by the component"
+      - "It fires the realistic chain: focus, key events and input"
+    answer: 3
+    explanation: "user-event simulates the sequence of events a real user causes, catching bugs that a single synthetic change event would miss."
+  - stem: "Tests mock a custom useUser hook. After refactoring it to use a data-fetching library, many tests break although the UI behaves the same. What is the better approach?"
+    options:
+      - "Mock even more internal hooks so each test stays isolated"
+      - "Replace the behavioural assertions with snapshot tests"
+      - "Assert on the component's internal state values instead"
+      - "Mock the network (e.g. MSW) and assert on rendered output"
+    answer: 3
+    explanation: "Mocking at the HTTP boundary lets real hooks run, so tests check behaviour rather than implementation details and survive refactors."

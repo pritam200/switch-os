@@ -1,0 +1,42 @@
+topic: ops-git-fundamentals
+questions:
+  - stem: "You edit a.txt and b.txt, run git add a.txt, then git commit. What does the commit contain?"
+    options:
+      - "Only the changes to a.txt"
+      - "Changes to both files"
+      - "Nothing, because b.txt is unstaged"
+      - "Only the changes to b.txt"
+    answer: 0
+    explanation: "A commit records what is staged in the index; b.txt's changes stay in the working tree."
+  - stem: "What is a key difference between merging and rebasing a feature branch onto main?"
+    options:
+      - "Merging rewrites the feature commits so they get brand-new hashes"
+      - "Rebasing creates a merge commit with two parents"
+      - "Both produce exactly the same history and commit hashes in the end"
+      - "Rebasing replays the commits onto the new base with new hashes"
+    answer: 3
+    explanation: "Rebase rewrites commits to sit on top of the target; merge keeps them and adds a merge commit."
+  - stem: "You rebased a feature branch that a teammate has also pulled and built on. What is the right practice?"
+    options:
+      - "Rebase as often as you like; git reconciles shared history automatically"
+      - "Delete the remote branch and push a new one with the same name"
+      - "Avoid rewriting shared history, or coordinate and use force-with-lease"
+      - "Use git push without any force so the server merges it"
+    answer: 2
+    explanation: "Rewriting published commits makes others' history diverge; if you must, coordinate and use a safe force push."
+  - stem: "During a merge conflict, what appears between <<<<<<< HEAD and =======?"
+    options:
+      - "The version from the branch being merged in"
+      - "The version from your current branch"
+      - "The common ancestor version"
+      - "Git's suggested resolution"
+    answer: 1
+    explanation: "HEAD is the branch you are on; the incoming branch's version appears after =======."
+  - stem: "You ran git reset --hard HEAD~1 and lost a commit you needed. It was never pushed. How do you recover it?"
+    options:
+      - "Find the commit hash in git reflog and reset or branch to it"
+      - "It is gone permanently, because reset --hard deletes objects"
+      - "Run git revert HEAD to restore it"
+      - "Run git fetch to download it again"
+    answer: 0
+    explanation: "The reflog records where HEAD has been, and the orphaned commit remains until garbage collection."

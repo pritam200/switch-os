@@ -1,0 +1,42 @@
+topic: ops-terraform-modules-environments
+questions:
+  - stem: "What is a Terraform module?"
+    options:
+      - "A reusable set of resources with input variables and outputs"
+      - "A plugin binary that talks to a cloud provider's API on your behalf"
+      - "A separate state backend for each team"
+      - "A CLI command that runs plan across many folders"
+    answer: 0
+    explanation: "A module is a directory of Terraform configuration that is called with inputs and exposes outputs, enabling reuse."
+  - stem: "What is OpenTofu in relation to Terraform?"
+    options:
+      - "A paid enterprise edition of Terraform sold by HashiCorp with extra providers"
+      - "An open-source fork of Terraform under the Linux Foundation, largely compatible"
+      - "A linter that checks Terraform code for security issues"
+      - "A replacement runtime for Terraform providers, written in Rust instead of Go"
+    answer: 1
+    explanation: "OpenTofu forked from Terraform after the 2023 licence change and remains largely compatible with Terraform configurations and providers."
+  - stem: "Several environments use a shared module from a Git repo without any version reference. What is the risk and the fix?"
+    options:
+      - "No risk, since Terraform caches modules forever after the first init"
+      - "Modules from Git cannot be used in production at all"
+      - "Each environment must copy the module locally instead"
+      - "A new commit can silently change every environment; pin a tag"
+    answer: 3
+    explanation: "An unpinned source follows the default branch, so the next init can pull breaking changes into prod; pin to a tag and promote versions deliberately."
+  - stem: "Why do many teams prefer separate root configurations per environment over CLI workspaces for dev and prod?"
+    options:
+      - "Workspaces cannot be used with remote backends"
+      - "Workspaces do not support input variables"
+      - "Workspaces share code and backend config, weakening prod isolation and access control"
+      - "Separate directories make plans run noticeably faster"
+    answer: 2
+    explanation: "Workspaces in one backend usually share credentials and code paths, making it easy to apply to the wrong environment and hard to restrict prod access."
+  - stem: "Module app needs the VPC ID created inside module network, both called from the same root. What is the right way?"
+    options:
+      - "Read network's state file from app with a remote state data source"
+      - "Hardcode the VPC ID after the first apply"
+      - "Expose it as an output of network and pass module.network.vpc_id into app"
+      - "Nest app inside network so it inherits all of network's locals"
+    answer: 2
+    explanation: "Module outputs passed as inputs create an implicit dependency, so Terraform builds the VPC first and wires the value automatically."

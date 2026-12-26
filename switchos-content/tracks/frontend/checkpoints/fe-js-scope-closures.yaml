@@ -1,0 +1,42 @@
+topic: fe-js-scope-closures
+questions:
+  - stem: "What does this log?\nfor (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i));\n}"
+    options:
+      - "0 1 2"
+      - "2 2 2"
+      - "3 3 3"
+      - "undefined undefined undefined"
+    answer: 2
+    explanation: "var is function-scoped, so all three callbacks close over the same i, which is 3 by the time the timers fire."
+  - stem: "For the loop above, what is the simplest fix to log 0 1 2?"
+    options:
+      - "Pass a 100ms delay so the loop finishes first"
+      - "Move console.log outside of the setTimeout callback entirely"
+      - "Use const instead of var in the for header"
+      - "Change var to let, giving each iteration its own binding"
+    answer: 3
+    explanation: "let creates a new binding per loop iteration, so each callback captures its own value. const fails because i++ reassigns it."
+  - stem: "What does this log?\nfunction makeCounter() { let c = 0; return () => ++c; }\nconst a = makeCounter(), b = makeCounter();\na(); a(); b();\nconsole.log(a(), b());"
+    options:
+      - "2 1"
+      - "4 4"
+      - "3 1"
+      - "3 2"
+    answer: 3
+    explanation: "Each makeCounter call creates its own c. a has been called twice before, so a() returns 3; b once before, so b() returns 2."
+  - stem: "What does this log?\nconst x = 'global';\nfunction f() { console.log(x); }\nfunction g() { const x = 'local'; f(); }\ng();"
+    options:
+      - "'local'"
+      - "'global'"
+      - "undefined"
+      - "ReferenceError"
+    answer: 1
+    explanation: "JavaScript uses lexical scope: f resolves x where it was defined, not where it is called, so it sees the outer 'global'."
+  - stem: "A module builds a 50 MB array `data`, then runs window.addEventListener('resize', () => console.log(data.length)). When can the array be garbage collected?"
+    options:
+      - "As soon as the module finishes executing"
+      - "At the next GC cycle, since closures only hold weak references to outer variables"
+      - "Only once the listener is removed and nothing else references the closure"
+      - "Never, because closures always leak"
+    answer: 2
+    explanation: "The listener keeps the arrow function reachable, and the function keeps its captured scope (including data) alive; removing the listener breaks that chain."

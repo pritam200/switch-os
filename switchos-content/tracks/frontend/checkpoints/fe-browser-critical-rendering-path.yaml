@@ -1,0 +1,42 @@
+topic: fe-browser-critical-rendering-path
+questions:
+  - stem: "Which order best describes how the browser turns HTML and CSS into pixels?"
+    options:
+      - "Paint, layout, style, composite"
+      - "Layout, parse, paint, style"
+      - "DOM/CSSOM, style, layout, paint, composite"
+      - "Parse HTML, paint, then compute layout, style and composite"
+    answer: 2
+    explanation: "Parsing yields the DOM and CSSOM, style calculation combines them, layout computes geometry, paint fills pixels into layers, and compositing assembles them."
+  - stem: "A <script src='app.js'> in the <head> delays first render. The script needs the full DOM and order does not matter much. Best fix?"
+    options:
+      - "Move it inline"
+      - "Add defer"
+      - "Add type='module' async with document.write"
+      - "Wrap the code in setTimeout"
+    answer: 1
+    explanation: "defer downloads in parallel without blocking the parser and runs after the document is parsed, before DOMContentLoaded."
+  - stem: "An animation moves a box by changing left every frame and stutters. Which change is likely the biggest win?"
+    options:
+      - "Animate transform: translateX() instead"
+      - "Animate margin-left instead of left"
+      - "Use a longer setInterval delay"
+      - "Add will-change: left to the box"
+    answer: 0
+    explanation: "transform and opacity can be handled by the compositor; left triggers layout and paint every frame."
+  - stem: "for (const el of items) {\n  el.style.height = el.offsetHeight + 10 + 'px';\n}\nThis loop is very slow on long lists. Why?"
+    options:
+      - "style.height updates asynchronously"
+      - "offsetHeight returns a stale cached value"
+      - "The loop allocates too many closures"
+      - "Interleaved reads and writes force layouts"
+    answer: 3
+    explanation: "Writing a style invalidates layout, and reading a geometry property forces the browser to recompute it immediately, once per iteration."
+  - stem: "a.js is large, b.js depends on a.js, and neither should block HTML parsing. Which attribute guarantees a runs before b?"
+    options:
+      - "async on both"
+      - "No attribute; put both at the top of the head"
+      - "defer on both"
+      - "async on a.js and defer on b.js"
+    answer: 2
+    explanation: "Deferred scripts execute in document order after parsing; async scripts run as soon as each finishes downloading, in any order."

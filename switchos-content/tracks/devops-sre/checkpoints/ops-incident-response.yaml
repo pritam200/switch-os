@@ -1,0 +1,42 @@
+topic: ops-incident-response
+questions:
+  - stem: "What is the incident commander's main job during a major incident?"
+    options:
+      - "Coordinate the response, assign roles and drive decisions"
+      - "Personally debug the system and fix the root cause quickly"
+      - "Write the postmortem while the incident runs"
+      - "Answer every customer support ticket"
+    answer: 0
+    explanation: "The IC keeps the response organised and focused; hands-on debugging is delegated to operations leads so coordination does not lapse."
+  - stem: "Errors spiked right after a deploy 10 minutes ago, and the root cause is unclear. What should the team do first?"
+    options:
+      - "Keep debugging until the root cause is fully understood"
+      - "Roll back the deploy to mitigate, then investigate"
+      - "Wait for the next scheduled release to fix it"
+      - "Scale the database, since errors usually come from load"
+    answer: 1
+    explanation: "Mitigation comes before diagnosis; a recent deploy is the prime suspect and rolling back is usually the fastest, safest way to restore service."
+  - stem: "Which situation most clearly warrants the highest severity level?"
+    options:
+      - "An internal dashboard loads slowly for one team"
+      - "A batch report is delayed by an hour with no user impact"
+      - "A non-production environment is down"
+      - "Payments are failing for a large share of customers"
+    answer: 3
+    explanation: "Severity is driven by customer and business impact; broad payment failure is the most severe of these."
+  - stem: "During a long outage, what is the best practice for stakeholder communication?"
+    options:
+      - "Stay silent until the fix is confirmed, to avoid confusion"
+      - "Let every engineer post updates as they find things"
+      - "A comms lead posts updates on a fixed cadence, even with no news"
+      - "Share updates only in the engineers' debugging channel"
+    answer: 2
+    explanation: "A single comms owner with a predictable cadence keeps stakeholders informed and stops them from interrupting responders."
+  - stem: "Two senior engineers have argued over two competing fixes in the war room for 20 minutes. As IC, what do you do?"
+    options:
+      - "Let them keep debating until the two of them reach consensus"
+      - "Escalate to the CTO and wait for them to make the decision"
+      - "Timebox it, pick the safer reversible fix, assign an owner"
+      - "Apply both fixes at once to save time"
+    answer: 2
+    explanation: "The IC is empowered to decide; picking a low-risk, reversible action with a clear owner keeps the incident moving, and the other option can follow."

@@ -1,0 +1,42 @@
+topic: qa-playwright-network-mocking
+questions:
+  - stem: "`await page.route('**/api/users', r => r.fulfill({ status: 200, json: [] }))` - what happens when the page requests /api/users?"
+    options:
+      - "The page gets an empty JSON array; the server is never called"
+      - "The request reaches the server and only the response body is replaced afterwards"
+      - "The request is blocked and the page receives a network error instead of data"
+      - "Playwright logs the request but leaves it unchanged"
+    answer: 0
+    explanation: "route.fulfill answers the request directly from the test with the given status and body."
+  - stem: "Which route action best simulates the backend being unreachable, so you can check the app's offline error banner?"
+    options:
+      - "route.continue() with a modified URL"
+      - "route.fulfill() with status 200"
+      - "route.abort()"
+      - "route.fallback()"
+    answer: 2
+    explanation: "route.abort fails the request at the network level, which is how an unreachable server looks to the app."
+  - stem: "You want the real API response but with one field changed, for example `isPremium: true`. Which approach fits?"
+    options:
+      - "Use route.abort() and then inject the data into the page with page.evaluate"
+      - "route.fetch() the real response, patch the JSON, then route.fulfill() it"
+      - "Use page.waitForResponse() and edit the response object that it returns"
+      - "Use route.continue() and pass a new response body to it as an override"
+    answer: 1
+    explanation: "route.fetch performs the real request inside the handler, so you can patch its JSON and fulfill with the modified version; continue only changes the outgoing request."
+  - stem: "A test calls `page.goto('/dashboard')` and only then registers `page.route('**/api/stats', ...)`. The mock is ignored on the first load. Why?"
+    options:
+      - "Route patterns must be full absolute URLs; glob patterns are matched only in headed mode"
+      - "page.route ignores requests made with fetch()"
+      - "Mocks registered after a navigation apply only to the next test in the same file"
+      - "The route was registered after navigation had already sent that request"
+    answer: 3
+    explanation: "Routes only affect requests made after they are registered, so mocks must be set up before the navigation that triggers the call."
+  - stem: "Your UI suite mocks every backend call. The backend renames a field, production breaks, and the UI suite stays green. What is the most appropriate mitigation?"
+    options:
+      - "Add contract tests or a thin unmocked E2E layer that checks the real API"
+      - "Remove all mocks and hit the real backend everywhere"
+      - "Add retries to the mocked tests"
+      - "Switch from page.route to context.route so the mocks apply to every page in the test"
+    answer: 0
+    explanation: "Mocks can drift from reality; contract tests or a small set of real end-to-end tests catch shape changes while keeping most UI tests fast."

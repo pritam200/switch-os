@@ -1,0 +1,42 @@
+topic: fe-mc-modal-focus-trap
+questions:
+  - stem: "Why render a modal through createPortal into document.body?"
+    options:
+      - "Portals make the modal mount and render faster"
+      - "Portals stop events bubbling up to React parents"
+      - "It escapes ancestors' overflow and stacking contexts"
+      - "React needs a portal for useState inside a modal"
+    answer: 2
+    explanation: "A modal nested in an overflow:hidden or low z-index stacking context gets clipped or hidden; a portal moves the DOM node to the body while keeping it in the React tree."
+  - stem: "When a modal closes, where should keyboard focus go?"
+    options:
+      - "Back to the element that opened it"
+      - "To document.body, resetting focus"
+      - "To the first link at the top of the page"
+      - "Wherever it last was inside the modal"
+    answer: 0
+    explanation: "Returning focus to the trigger keeps keyboard and screen reader users in place instead of sending them to the top of the page."
+  - stem: "<div onClick={() => console.log('parent')}>\n  <Modal />  {/* rendered via createPortal into body */}\n</div>\nThe user clicks a button inside the modal. What happens?"
+    options:
+      - "Nothing logs, because the modal's DOM sits outside the div"
+      - "'parent' logs, because React events follow the React tree"
+      - "'parent' logs only in development, not in production"
+      - "React throws, because portals cannot be nested in a div"
+    answer: 1
+    explanation: "React's synthetic events bubble through the component tree, not the DOM tree, so clicks in a portal reach React ancestors; call stopPropagation if that is unwanted."
+  - stem: "What is the most robust modern way to make a modal keep the rest of the page out of keyboard reach?"
+    options:
+      - "Manually set tabindex='-1' on every other focusable element"
+      - "Give the modal z-index: 9999 so it sits above everything"
+      - "Put autoFocus on the close button and nothing more"
+      - "Use a native <dialog> element opened with showModal()"
+    answer: 3
+    explanation: "showModal() renders in the top layer, makes the rest of the page inert and closes on Escape; z-index and autoFocus do not stop Tab reaching background content."
+  - stem: "function Modal({ onClose }) {\n  useEffect(() => {\n    document.addEventListener('keydown', e => e.key === 'Escape' && onClose());\n  }, []);\n  ...\n}\nThe modal is opened and closed three times (it unmounts when closed), then opened again (production build, no StrictMode). How many times does the handler run when Escape is pressed?"
+    options:
+      - "Once"
+      - "Zero times"
+      - "It throws an error"
+      - "Four times"
+    answer: 3
+    explanation: "Each mount adds a listener and none are removed, so four listeners run; return a cleanup that calls removeEventListener with the same function."

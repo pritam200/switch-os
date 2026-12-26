@@ -1,0 +1,42 @@
+topic: fe-react-error-boundaries-suspense
+questions:
+  - stem: "A button's onClick handler throws an error. Does the nearest error boundary catch it?"
+    options:
+      - "Yes, boundaries catch every error below them"
+      - "Only in development builds"
+      - "Only if the handler is async"
+      - "No, event handler errors are not caught"
+    answer: 3
+    explanation: "Event handler errors do not happen during rendering; catch them with try/catch and set error state if needed."
+  - stem: "What does a Suspense boundary display while a React.lazy component's code is still loading?"
+    options:
+      - "Nothing, until the whole page is ready"
+      - "The previous route's content"
+      - "An error boundary fallback"
+      - "Its fallback prop"
+    answer: 3
+    explanation: "lazy components suspend while their module loads, and the nearest Suspense boundary shows its fallback until it is ready."
+  - stem: "How do you create an error boundary in React 19 without a library?"
+    options:
+      - "A class component with getDerivedStateFromError"
+      - "Call React's built-in useErrorBoundary hook"
+      - "Wrap the tree in Suspense with an onError prop"
+      - "Put try/catch around the returned JSX"
+    answer: 0
+    explanation: "React still has no built-in hook for error boundaries; libraries that offer one wrap a class component internally."
+  - stem: "A modal is rendered with createPortal into document.body, but in the React tree it sits inside a <div onClick={handle}>. A click inside the modal happens. Does handle run?"
+    options:
+      - "No, because the modal is outside that div in the DOM"
+      - "Only if the portal target is that same div"
+      - "Yes, since React events follow the React tree"
+      - "Only for capture-phase listeners on the div"
+    answer: 2
+    explanation: "Portals change where nodes go in the DOM, but context and synthetic event propagation follow the React component hierarchy."
+  - stem: "A dashboard has three lazily loaded widgets under one Suspense boundary at the page root. One slow widget blanks the whole page. Best fix?"
+    options:
+      - "Replace Suspense with useEffect-based loading"
+      - "Give each widget its own Suspense boundary"
+      - "Increase the network timeout for the widget"
+      - "Wrap the whole page in an error boundary"
+    answer: 1
+    explanation: "Each boundary reveals its content independently, so fast widgets can show while the slow one displays its own placeholder."

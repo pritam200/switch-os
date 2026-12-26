@@ -1,0 +1,42 @@
+topic: qa-playwright-api-testing
+questions:
+  - stem: "What is Playwright's `request` fixture in a test?"
+    options:
+      - "An APIRequestContext for HTTP calls without opening a page"
+      - "A list of all the network requests the current page has made so far"
+      - "A way to mock browser requests"
+      - "A helper that records HAR files of browser traffic for later replay"
+    answer: 0
+    explanation: "The request fixture gives an API client that honours config such as baseURL, independent of any browser page."
+  - stem: "What does `await expect(response).toBeOK()` check for an APIResponse?"
+    options:
+      - "The status is exactly 200"
+      - "The body is valid JSON"
+      - "The status is in the 200-299 range"
+      - "The response arrived within the timeout"
+    answer: 2
+    explanation: "toBeOK passes for any 2xx status, matching the response's ok() flag."
+  - stem: "After logging in through the UI, you call `page.request.get('/api/me')`. Why does it return the logged-in user?"
+    options:
+      - "Playwright automatically adds the stored password to API calls"
+      - "page.request shares the browser context's cookie storage"
+      - "The API ignores authentication in test mode"
+      - "It replays the page's last XHR instead of sending a new request"
+    answer: 1
+    explanation: "page.request (and context.request) share cookies with the browser context, so the UI session authenticates the API call."
+  - stem: "Which hybrid design gives the best balance of speed and coverage for a 'rename project' feature?"
+    options:
+      - "Do every step, including setup and the final verification, through the UI"
+      - "Do everything through the API"
+      - "Rename and verify, both via the API"
+      - "Create via API, rename in the UI, verify the name via API"
+    answer: 3
+    explanation: "API setup and verification are fast and precise, while the UI step still exercises the user-facing feature under test."
+  - stem: "The config has `use: { baseURL: 'https://staging.example.com', extraHTTPHeaders: { Authorization: 'Bearer ...' } }`. A test calls `request.post('/api/orders', { data: { qty: 1 } })`. Which is true?"
+    options:
+      - "It posts to staging with the header, sending the object as JSON"
+      - "It fails: request calls need an absolute URL"
+      - "The extra headers apply only to page navigations, not to the request fixture"
+      - "The data object is sent as form-urlencoded fields unless a header says otherwise"
+    answer: 0
+    explanation: "The request fixture inherits baseURL and extraHTTPHeaders, and a plain object passed as data is serialised as JSON."

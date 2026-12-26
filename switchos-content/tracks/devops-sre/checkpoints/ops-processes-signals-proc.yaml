@@ -1,0 +1,42 @@
+topic: ops-processes-signals-proc
+questions:
+  - stem: "You run kill 1234 without specifying a signal. What happens?"
+    options:
+      - "SIGTERM is sent, and the process may catch it to clean up"
+      - "SIGKILL is sent, and the process stops instantly with no cleanup"
+      - "SIGHUP is sent, and the process reloads its config"
+      - "SIGSTOP is sent, and the process is paused"
+    answer: 0
+    explanation: "kill sends SIGTERM by default, which a process can handle for a graceful shutdown."
+  - stem: "Which signal can a process neither catch nor ignore?"
+    options:
+      - "SIGTERM"
+      - "SIGHUP"
+      - "SIGKILL"
+      - "SIGINT"
+    answer: 2
+    explanation: "SIGKILL (and SIGSTOP) are handled by the kernel and cannot be trapped."
+  - stem: "ps shows several processes in state Z. kill -9 on them does nothing. What is the right approach?"
+    options:
+      - "Reboot, since zombies hold memory until restart"
+      - "Send SIGCONT so they finish their work"
+      - "Delete their entries under /proc manually"
+      - "Fix or restart the parent so it reaps them"
+    answer: 3
+    explanation: "Zombies have exited and only wait for the parent to call wait(); if the parent dies, init adopts and reaps them."
+  - stem: "You start a long job over SSH, press Ctrl+Z, run bg, then close the SSH session. What most likely happens?"
+    options:
+      - "The job keeps running because it is in the background"
+      - "It gets SIGHUP when the session ends and usually exits"
+      - "The job is paused and resumes when you next log in again"
+      - "The job is converted into a systemd service"
+    answer: 1
+    explanation: "Background jobs are still tied to the terminal; use nohup, disown, tmux or a service to survive logout."
+  - stem: "A process with PID 4321 is close to its open-file limit. Without extra tools, where do you look?"
+    options:
+      - "/proc/4321/status for open files and /etc/fstab for the limit"
+      - "/proc/4321/cmdline for open files and /proc/meminfo for the limit"
+      - "/proc/4321/fd for descriptors and /proc/4321/limits for the limit"
+      - "/var/log/syslog for open files and /etc/passwd for the user's limit"
+    answer: 2
+    explanation: "/proc/PID/fd lists each open descriptor and /proc/PID/limits shows the effective soft and hard limits."

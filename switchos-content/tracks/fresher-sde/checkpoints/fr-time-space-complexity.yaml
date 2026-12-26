@@ -1,0 +1,42 @@
+topic: fr-time-space-complexity
+questions:
+  - stem: "What is the time complexity of this loop?\n\nfor (int i = 1; i < n; i *= 2) cnt++;"
+    options:
+      - "O(n)"
+      - "O(log n)"
+      - "O(n/2)"
+      - "O(sqrt n)"
+    answer: 1
+    explanation: "i doubles every iteration, so it goes past n after about log2(n) steps."
+  - stem: "What is the time complexity?\n\nfor (int i = 0; i < n; i++)\n    for (int j = i; j < n; j++)\n        cnt++;"
+    options:
+      - "O(n log n)"
+      - "O(n)"
+      - "O(n^2)"
+      - "O(n^3)"
+    answer: 2
+    explanation: "The inner loop runs n, n-1, ..., 1 times, which adds up to n(n+1)/2, which is O(n^2)."
+  - stem: "What is the time complexity?\n\nfor (int i = 1; i <= n; i++)\n    for (int j = 1; j <= n; j += i)\n        cnt++;"
+    options:
+      - "O(n^2)"
+      - "O(n)"
+      - "O(n sqrt n)"
+      - "O(n log n)"
+    answer: 3
+    explanation: "For each i the inner loop runs about n/i times. Summing n/1 + n/2 + ... + n/n gives n times the harmonic series, which is O(n log n)."
+  - stem: "What are the time and auxiliary space of naive recursive Fibonacci, fib(n) = fib(n-1) + fib(n-2), with no memoization?"
+    options:
+      - "O(2^n) time, O(n) space"
+      - "O(2^n) time, O(2^n) space"
+      - "O(n) time, O(n) space"
+      - "O(n^2) time, O(1) space"
+    answer: 0
+    explanation: "The number of calls grows exponentially, but at any moment only one root-to-leaf chain of calls is on the stack, which is at most n deep."
+  - stem: "What is the time complexity?\n\nint i = n;\nwhile (i > 0) {\n    for (int j = 0; j < i; j++) cnt++;\n    i /= 2;\n}"
+    options:
+      - "O(n log n)"
+      - "O(n^2)"
+      - "O(log n)"
+      - "O(n)"
+    answer: 3
+    explanation: "The inner loop runs n + n/2 + n/4 + ... times, a geometric series that adds up to less than 2n, so the total is O(n)."

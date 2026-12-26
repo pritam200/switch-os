@@ -1,0 +1,42 @@
+topic: ops-aws-ec2-asg-elb
+questions:
+  - stem: "What happens to data on an instance store volume when you stop and start the instance?"
+    options:
+      - "It is preserved, like an EBS volume"
+      - "It is moved to an EBS snapshot automatically"
+      - "It is preserved only for Linux instances, not for Windows"
+      - "It is lost, because instance storage is ephemeral"
+    answer: 3
+    explanation: "Instance store lives on the host; a stop/start may move the instance to another host, so the data does not survive."
+  - stem: "What does an AMI provide?"
+    options:
+      - "A live copy of a running instance's memory and processes"
+      - "A template with a root volume snapshot and launch settings"
+      - "A firewall configuration for instances"
+      - "A billing plan that reserves capacity for one or three years"
+    answer: 1
+    explanation: "An AMI packages the OS image and block device mapping used to launch new instances."
+  - stem: "You changed an instance's user data script and rebooted, but the script did not run again. Why?"
+    options:
+      - "By default, user data scripts run only on the first boot"
+      - "User data runs only on Windows instances"
+      - "User data requires the instance to be in a public subnet"
+      - "The instance must be terminated before user data is read"
+    answer: 0
+    explanation: "cloud-init executes user data scripts once per instance unless configured to run on every boot."
+  - stem: "An Auto Scaling group using ELB health checks keeps terminating new instances a few minutes after launch. What is the most likely cause?"
+    options:
+      - "The ASG's maximum size is set too high, so it trims extra instances"
+      - "The load balancer was created in a different region from the ASG"
+      - "Health checks fail, e.g. a wrong path or too short a grace period"
+      - "The instances have too much memory for the chosen instance type"
+    answer: 2
+    explanation: "Instances marked unhealthy by the target group are replaced; check the health check path, port and grace period."
+  - stem: "Target tracking on 50% CPU scales out during spikes, but new instances take 6 minutes to boot and users see errors meanwhile. What is the best fix?"
+    options:
+      - "Lower the CPU target to 10% so it scales out almost constantly"
+      - "Bake dependencies into the AMI and use warm pools"
+      - "Disable health checks during spikes so new instances get traffic"
+      - "Switch to a single much larger instance that never needs scaling"
+    answer: 1
+    explanation: "Shortening time to serve traffic addresses the root cause; a very low target just wastes money."

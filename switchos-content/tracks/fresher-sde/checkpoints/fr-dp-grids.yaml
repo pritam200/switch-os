@@ -1,0 +1,42 @@
+topic: fr-dp-grids
+questions:
+  - stem: "A robot starts at the top-left cell of a 3x3 grid and may move only right or down. How many distinct paths reach the bottom-right cell?"
+    options:
+      - "6"
+      - "9"
+      - "4"
+      - "8"
+    answer: 0
+    explanation: "Any path is 2 rights and 2 downs in some order, so the count is C(4,2) = 6."
+  - stem: "For minimum path sum on a grid (moves right or down only), which recurrence is correct for an interior cell?"
+    options:
+      - "dp[i][j] = grid[i][j] + max(dp[i-1][j], dp[i][j-1])"
+      - "dp[i][j] = grid[i][j] + dp[i-1][j-1]"
+      - "dp[i][j] = grid[i][j] + min(dp[i-1][j], dp[i][j-1])"
+      - "dp[i][j] = min(dp[i-1][j], dp[i][j-1])"
+    answer: 2
+    explanation: "A cell can only be entered from above or from the left, so take the cheaper of those two and add the cell's own cost."
+  - stem: "Grid (rows):\n1 3 1\n1 5 1\n4 2 1\nMoving only right or down from top-left to bottom-right, what is the minimum path sum (including both end cells)?"
+    options:
+      - "8"
+      - "7"
+      - "6"
+      - "9"
+    answer: 1
+    explanation: "The path 1 -> 3 -> 1 -> 1 -> 1 costs 7; every path through the 5 or through the bottom-left 4 costs at least 9."
+  - stem: "In a 3x3 grid (right/down moves only) the centre cell is blocked. How many paths go from top-left to bottom-right?"
+    options:
+      - "2"
+      - "3"
+      - "4"
+      - "6"
+    answer: 0
+    explanation: "There are 6 paths in total and 2 x 2 = 4 of them pass through the centre, leaving 6 - 4 = 2 (along the outer edges)."
+  - stem: "Using dp[i][j] = 1 + min(top, left, top-left) for cells containing 1, what is the AREA of the largest all-1 square in this matrix?\n1 1 1\n1 1 1\n0 1 1"
+    options:
+      - "9"
+      - "2"
+      - "6"
+      - "4"
+    answer: 3
+    explanation: "The dp table peaks at 2 (for example at row 1, col 1 and row 2, col 2), so the largest square has side 2 and area 4; the 0 rules out a 3x3 square."

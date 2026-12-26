@@ -1,0 +1,42 @@
+topic: ops-aws-s3
+questions:
+  - stem: "You need the cheapest S3 storage for compliance archives that are rarely read, and retrieval in hours is acceptable. Which class fits?"
+    options:
+      - "S3 Glacier Deep Archive"
+      - "S3 Standard"
+      - "S3 One Zone-IA"
+      - "S3 Glacier Instant Retrieval"
+    answer: 0
+    explanation: "Deep Archive has the lowest storage cost, with retrieval times measured in hours."
+  - stem: "You overwrite an existing S3 object with a PUT and immediately GET it. What do you receive?"
+    options:
+      - "Possibly the old version for a few seconds"
+      - "An error until replication across AZs finishes"
+      - "The new version, since S3 is strongly consistent"
+      - "The old version until the cache TTL expires"
+    answer: 2
+    explanation: "S3 has provided strong read-after-write consistency for all operations since late 2020."
+  - stem: "A bucket has versioning enabled. You delete an object without specifying a version ID. What happens?"
+    options:
+      - "The object and all versions are permanently deleted"
+      - "The request fails because versioned objects cannot be deleted"
+      - "Only the newest version is permanently removed"
+      - "A delete marker becomes current and older versions remain"
+    answer: 3
+    explanation: "Deleting without a version ID adds a delete marker; removing the marker restores the object."
+  - stem: "A bucket policy grants public s3:GetObject, but anonymous requests still get 403 Access Denied. What is the most likely reason?"
+    options:
+      - "Bucket policies need 24 hours to take effect"
+      - "S3 Block Public Access is on and overrides the policy"
+      - "Public objects must use the Glacier storage class"
+      - "Versioning on the bucket blocks anonymous public reads"
+    answer: 1
+    explanation: "Block Public Access settings, on by default for new buckets, override policies that would grant public access."
+  - stem: "A versioned bucket has a lifecycle rule expiring current objects after 30 days, yet storage costs keep rising. What is missing?"
+    options:
+      - "Expiring noncurrent versions and stale multipart uploads"
+      - "Turning on server-side encryption to compress stored objects"
+      - "Moving the bucket to a cheaper region such as ap-south-1"
+      - "Enabling S3 Transfer Acceleration"
+    answer: 0
+    explanation: "Expiring a current version just adds a delete marker; old versions remain and bill until a noncurrent-version rule removes them."

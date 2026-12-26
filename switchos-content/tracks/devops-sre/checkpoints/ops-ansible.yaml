@@ -1,0 +1,42 @@
+topic: ops-ansible
+questions:
+  - stem: "How does Ansible typically reach and configure Linux hosts?"
+    options:
+      - "An agent on each host polls a central server every few minutes"
+      - "Over SSH from the control node, with no permanent agent on the host"
+      - "Through a kernel module installed during provisioning"
+      - "By pushing container images to each host"
+    answer: 1
+    explanation: "Ansible is agentless: it connects over SSH, copies small modules, runs them and removes them."
+  - stem: "What does an Ansible inventory define?"
+    options:
+      - "The order in which tasks run within a play"
+      - "The variables passed to Jinja2 templates only"
+      - "The list of modules installed on the control node"
+      - "The hosts and groups that plays can target"
+    answer: 3
+    explanation: "The inventory lists managed hosts, organises them into groups and can attach host and group variables."
+  - stem: "A task uses the shell module to run: echo 'line' >> /etc/app.conf. What happens when the playbook runs three times?"
+    options:
+      - "It is appended three times; lineinfile would be idempotent"
+      - "Ansible detects the duplicate and appends it only once"
+      - "The second run fails because the file has changed"
+      - "The task is skipped automatically after the first run"
+    answer: 0
+    explanation: "shell and command run unconditionally, so the append repeats; state-based modules like lineinfile check before changing."
+  - stem: "A play changes nginx.conf and should restart nginx only when the file actually changed. What is the idiomatic way?"
+    options:
+      - "Add a restart task at the end of every play"
+      - "Use a cron job to restart nginx every hour"
+      - "Notify a handler from the template task"
+      - "Run the restart task with ignore_errors set"
+    answer: 2
+    explanation: "Handlers run only when a notifying task reports changed, and they run once at the end of the play even if notified several times."
+  - stem: "A playbook runs against 200 hosts with default settings, and one task fails on 3 of them. What happens?"
+    options:
+      - "The whole play stops for all 200 hosts immediately"
+      - "The 3 hosts drop out of the play while the others continue"
+      - "Ansible retries the task on the 3 hosts until it passes"
+      - "The failure is ignored and the 3 hosts run the remaining tasks"
+    answer: 1
+    explanation: "By default failed hosts are removed from the rest of the play; options like any_errors_fatal or max_fail_percentage change this."
