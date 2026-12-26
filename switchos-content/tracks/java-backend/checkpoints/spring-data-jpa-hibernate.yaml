@@ -1,0 +1,42 @@
+topic: spring-data-jpa-hibernate
+questions:
+  - stem: "Loading 100 orders and then accessing order.getItems() for each one issues 101 queries. What is this and a common fix?"
+    options:
+      - "A cartesian product; fix with DISTINCT"
+      - "Second-level cache miss; fix by enabling caching"
+      - "The N+1 problem; fix with a fetch join, @EntityGraph or batch fetching"
+      - "Dirty checking; fix with readOnly"
+    answer: 2
+    explanation: "Each lazy collection is loaded separately; fetching the association in the query or with batch size collapses the extra queries."
+  - stem: "Inside a transaction you load an entity, change a field, and never call save(). What happens at commit?"
+    options:
+      - "Nothing, because save() was not called"
+      - "Hibernate's dirty checking detects the change on the managed entity and flushes an UPDATE"
+      - "An exception is thrown"
+      - "The change is written only if the entity is versioned"
+    answer: 1
+    explanation: "Managed entities in the persistence context are dirty-checked at flush; save() is not needed for updates to managed entities."
+  - stem: "Why is FetchType.EAGER on @ManyToOne/@OneToMany often discouraged?"
+    options:
+      - "It loads associations on every query even when unused and can cause extra queries you cannot turn off per use case"
+      - "EAGER is not supported in Hibernate 6"
+      - "It forces the entity to be read-only"
+      - "It disables transactions"
+    answer: 0
+    explanation: "Eager fetching is a static global decision; lazy by default with explicit fetching per query gives control."
+  - stem: "You need only id and name from a wide table for a listing page. What is the best approach?"
+    options:
+      - "Load full entities and map in Java"
+      - "Use native SQL with SELECT *"
+      - "Use EAGER fetching to load faster"
+      - "Use an interface or DTO/record projection so only the needed columns are selected"
+    answer: 3
+    explanation: "Projections select fewer columns and skip persistence-context management overhead for read-only views."
+  - stem: "You get LazyInitializationException after a service method returns. What is the root cause?"
+    options:
+      - "The database connection pool is full"
+      - "The entity has no @Id"
+      - "A lazy association was accessed after the persistence context (session) closed"
+      - "Jackson is misconfigured"
+    answer: 2
+    explanation: "Lazy proxies need an open session; fetch what you need inside the transaction rather than relying on open-session-in-view."

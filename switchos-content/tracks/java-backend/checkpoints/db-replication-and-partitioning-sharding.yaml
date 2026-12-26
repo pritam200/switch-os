@@ -1,0 +1,42 @@
+topic: db-replication-and-partitioning-sharding
+questions:
+  - stem: "A user updates their profile and immediately reloads, but sees old data. Reads go to async replicas. What is this and a fix?"
+    options:
+      - "A deadlock; add retries"
+      - "Replication lag violating read-your-writes; route that user's reads to the primary for a short window"
+      - "A cache stampede; add jitter"
+      - "A split-brain; add more replicas"
+    answer: 1
+    explanation: "Async replicas trail the primary; read-your-writes can be achieved by reading from primary after writes or tracking replication position."
+  - stem: "What is the main risk of choosing created_date as the shard key?"
+    options:
+      - "Dates cannot be hashed"
+      - "Queries become slower on all shards equally"
+      - "All new writes land on the newest shard, creating a hotspot"
+      - "It prevents replication"
+    answer: 2
+    explanation: "Monotonic keys concentrate traffic; a high-cardinality, evenly distributed key like user_id spreads load."
+  - stem: "Why is consistent hashing used for distributing keys across nodes?"
+    options:
+      - "It encrypts keys"
+      - "It guarantees perfectly even distribution with no virtual nodes"
+      - "It removes the need for replication"
+      - "Adding or removing a node moves only a small fraction of keys instead of reshuffling almost everything"
+    answer: 3
+    explanation: "With modulo hashing, changing N remaps most keys; consistent hashing limits movement to neighbouring ranges."
+  - stem: "After sharding by user_id, what becomes hard?"
+    options:
+      - "Queries and transactions that span many users, such as global reports or cross-user transfers"
+      - "Looking up a single user's data"
+      - "Writing a new user"
+      - "Indexing within a shard"
+    answer: 0
+    explanation: "Cross-shard queries scatter-gather and cross-shard transactions need coordination, so pick a key that keeps common operations local."
+  - stem: "What is the trade-off of synchronous replication compared with asynchronous?"
+    options:
+      - "Synchronous loses data on failover"
+      - "Synchronous avoids losing acknowledged writes on primary failure but adds write latency and can block if replicas are down"
+      - "Asynchronous is always consistent"
+      - "There is no trade-off"
+    answer: 1
+    explanation: "Waiting for replicas improves durability at the cost of latency and availability; async is faster but may lose recent writes."

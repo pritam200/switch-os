@@ -1,0 +1,42 @@
+topic: java-concurrency-fundamentals
+questions:
+  - stem: "A counter field is declared volatile and incremented with count++ from several threads. Is it thread-safe?"
+    options:
+      - "Yes, volatile makes all operations on the field atomic"
+      - "No, count++ is a read-modify-write, so updates can be lost; volatile only guarantees visibility"
+      - "Yes, but only on 64-bit JVMs"
+      - "No, because volatile fields cannot be modified after construction"
+    answer: 1
+    explanation: "volatile gives visibility and ordering, not atomicity of compound actions; use AtomicInteger, LongAdder or a lock."
+  - stem: "Thread A writes x = 1 and then releases a monitor; thread B later acquires the same monitor and reads x. What does the Java Memory Model guarantee?"
+    options:
+      - "Nothing, because x is not volatile"
+      - "B sees 1 only if x is a long"
+      - "B sees 1 only if both threads run on the same CPU core"
+      - "B sees 1, because unlock happens-before a subsequent lock of the same monitor"
+    answer: 3
+    explanation: "An unlock happens-before every later lock on the same monitor, so all writes before the unlock are visible to the thread that acquires it."
+  - stem: "Why should wait() be called inside a while loop that re-checks the condition rather than an if?"
+    options:
+      - "Spurious wakeups and other threads changing state mean the condition may not hold when the thread resumes"
+      - "wait() only works inside loops"
+      - "An if statement would release the lock twice"
+      - "It is needed only for virtual threads"
+    answer: 0
+    explanation: "A woken thread must re-acquire the lock and the condition may have changed or the wakeup may be spurious, so it must re-test before proceeding."
+  - stem: "Two threads lock resources A and B in opposite orders and the application hangs. What is the standard prevention?"
+    options:
+      - "Make both fields volatile"
+      - "Call Thread.yield() between the two locks"
+      - "Always acquire locks in a single global order (or use tryLock with timeout)"
+      - "Increase the thread pool size"
+    answer: 2
+    explanation: "Deadlock needs a cycle of waits; a consistent lock ordering removes the cycle, and tryLock with a timeout lets a thread back off."
+  - stem: "In double-checked locking for a lazy singleton, why must the instance field be volatile?"
+    options:
+      - "To make the getter faster"
+      - "Without it, another thread may see a non-null reference to a partially constructed object due to reordering"
+      - "So the garbage collector does not collect the singleton"
+      - "volatile is not needed if the constructor is private"
+    answer: 1
+    explanation: "Without volatile the reference write can be reordered before the constructor's writes; volatile publication prevents unsafe publication."

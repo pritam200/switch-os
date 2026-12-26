@@ -1,0 +1,616 @@
+topics:
+  - slug: qa-java-setup-ide-maven
+    title: "Java setup: IntelliJ, JDK 21/25, Maven basics"
+    unit: Programming foundations (Java)
+    competency: programming
+    hours: 3
+    importance: 2
+    must: true
+    learn:
+      primary: qa-tutorialspoint-java-for-testers
+      alternates: [dev-java-learn]
+  - slug: qa-java-basics-control-flow
+    title: "Variables, data types, operators, control flow"
+    unit: Programming foundations (Java)
+    competency: programming
+    hours: 5
+    importance: 3
+    must: true
+    requires: [qa-java-setup-ide-maven]
+    learn:
+      primary: qa-tutorialspoint-java-for-testers
+      alternates: [dev-java-learn]
+  - slug: qa-java-strings
+    title: "Strings and StringBuilder: immutability, common methods, classic string programs"
+    unit: Programming foundations (Java)
+    competency: programming
+    hours: 4
+    importance: 5
+    must: true
+    requires: [qa-java-basics-control-flow]
+    learn:
+      primary: qa-tutorialspoint-java-for-testers
+      alternates: [dev-java-learn]
+    practice:
+      core: ["leetcode:344", "leetcode:125", "leetcode:242", "leetcode:387", "leetcode:14", "leetcode:58"]
+  - slug: qa-java-arrays-classic-programs
+    title: "Arrays and loops: classic programs (reverse, duplicates, max/min)"
+    unit: Programming foundations (Java)
+    competency: programming
+    hours: 5
+    importance: 5
+    must: true
+    requires: [qa-java-basics-control-flow]
+    learn:
+      primary: qa-tutorialspoint-java-for-testers
+      alternates: [dev-java-learn]
+    practice:
+      core: ["leetcode:1", "leetcode:217", "leetcode:283", "leetcode:26", "leetcode:88", "leetcode:169", "leetcode:1480"]
+  - slug: qa-java-oop-classes-objects
+    title: "OOP basics: classes, objects, constructors, this/super, static"
+    unit: Programming foundations (Java)
+    competency: programming
+    hours: 6
+    importance: 5
+    must: true
+    requires: [qa-java-basics-control-flow]
+    learn:
+      primary: qa-tutorialspoint-java-for-testers
+      alternates: [dev-java-learn]
+  - slug: qa-java-oop-pillars
+    title: "OOP pillars: inheritance, polymorphism, abstraction, interfaces, encapsulation, and where each appears in a framework"
+    unit: Programming foundations (Java)
+    competency: programming
+    hours: 6
+    importance: 5
+    must: true
+    requires: [qa-java-oop-classes-objects]
+    learn:
+      primary: qa-tutorialspoint-java-for-testers
+      alternates: [dev-java-learn]
+  - slug: qa-java-collections
+    title: "Collections: List, Set, Map, HashMap internals (basic), iteration"
+    unit: Programming foundations (Java)
+    competency: programming
+    hours: 6
+    importance: 5
+    must: true
+    requires: [qa-java-oop-classes-objects]
+    learn:
+      primary: qa-tutorialspoint-java-for-testers
+      alternates: [dev-java-learn, baeldung-collections-interview]
+    practice:
+      core: ["leetcode:349", "leetcode:1"]
+      stretch: ["leetcode:347"]
+  - slug: qa-java-exceptions-file-io
+    title: "Exceptions (checked, unchecked, custom), file I/O, properties files"
+    unit: Programming foundations (Java)
+    competency: programming
+    hours: 3
+    importance: 4
+    must: true
+    requires: [qa-java-oop-classes-objects]
+    learn:
+      primary: qa-tutorialspoint-java-for-testers
+      alternates: [dev-java-learn]
+  - slug: qa-java-streams-lambdas
+    title: "Java 8+: lambdas, streams, Optional"
+    unit: Programming foundations (Java)
+    competency: programming
+    hours: 4
+    importance: 3
+    must: true
+    requires: [qa-java-collections]
+    learn:
+      primary: dev-java-learn
+      alternates: [qa-tutorialspoint-java-for-testers]
+  - slug: qa-typescript-essentials
+    title: "TypeScript essentials for testers: types, async/await, modules"
+    unit: Programming foundations (Java)
+    competency: programming
+    hours: 6
+    importance: 3
+    must: true
+    requires: [qa-java-basics-control-flow]
+    learn:
+      primary: qa-playwright-docs
+      alternates: [qa-testers-talk-playwright-ts-index]
+  - slug: qa-stlc-sdlc-agile-bug-lifecycle
+    title: "STLC, SDLC, Agile testing, bug life cycle (refresher)"
+    unit: Testing fundamentals and test design
+    competency: test-design
+    hours: 2
+    importance: 3
+    must: true
+    learn:
+      primary: qa-roadmap-sh-qa
+  - slug: qa-test-design-techniques
+    title: "Test design techniques: BVA, EP, decision table, state transition, pairwise"
+    unit: Testing fundamentals and test design
+    competency: test-design
+    hours: 4
+    importance: 4
+    must: true
+    requires: [qa-stlc-sdlc-agile-bug-lifecycle]
+  - slug: qa-test-pyramid-automation-roi
+    title: "Test pyramid, what to automate, ROI, flaky-test economics"
+    unit: Testing fundamentals and test design
+    competency: test-strategy
+    hours: 2
+    importance: 4
+    must: true
+    requires: [qa-stlc-sdlc-agile-bug-lifecycle]
+    learn:
+      primary: qa-selenium-docs
+      alternates: [qa-roadmap-sh-qa]
+  - slug: qa-automation-ready-test-cases-gherkin
+    title: "Writing automation-ready test cases and Gherkin basics"
+    unit: Testing fundamentals and test design
+    competency: test-design
+    hours: 2
+    importance: 3
+    must: false
+    requires: [qa-test-design-techniques]
+  - slug: qa-git-basics
+    title: "Git: clone, branch, commit, PR, merge conflicts, rebase basics"
+    unit: Version control and build
+    competency: ci-cd
+    hours: 4
+    importance: 4
+    must: true
+  - slug: qa-maven-npm-build
+    title: "Maven lifecycle, pom, dependencies, surefire; npm and package.json"
+    unit: Version control and build
+    competency: ci-cd
+    hours: 3
+    importance: 3
+    must: true
+    requires: [qa-java-setup-ide-maven]
+  - slug: qa-selenium-architecture
+    title: "Selenium architecture: W3C WebDriver, Selenium Manager, BiDi overview"
+    unit: UI automation with Selenium (Java)
+    competency: ui-automation
+    hours: 2
+    importance: 4
+    must: true
+    requires: [qa-java-oop-classes-objects]
+    learn:
+      primary: qa-selenium-docs
+  - slug: qa-selenium-locators
+    title: "Locators: id, CSS, XPath (axes, dynamic XPath), relative locators"
+    unit: UI automation with Selenium (Java)
+    competency: ui-automation
+    hours: 5
+    importance: 5
+    must: true
+    requires: [qa-selenium-architecture]
+    learn:
+      primary: qa-selenium-docs
+      alternates: [qa-the-internet-herokuapp, qa-rahulshetty-automation-practice]
+  - slug: qa-selenium-element-actions
+    title: "WebElement actions, dropdowns, checkboxes, radios"
+    unit: UI automation with Selenium (Java)
+    competency: ui-automation
+    hours: 3
+    importance: 4
+    must: true
+    requires: [qa-selenium-locators]
+    learn:
+      primary: qa-selenium-docs
+      alternates: [qa-the-internet-herokuapp, qa-rahulshetty-automation-practice]
+  - slug: qa-selenium-waits
+    title: "Waits: implicit vs explicit vs fluent; why Thread.sleep is wrong"
+    unit: UI automation with Selenium (Java)
+    competency: ui-automation
+    hours: 3
+    importance: 5
+    must: true
+    requires: [qa-selenium-element-actions]
+    learn:
+      primary: qa-selenium-docs
+      alternates: [qa-the-internet-herokuapp]
+  - slug: qa-selenium-alerts-frames-windows-actions
+    title: "Alerts, frames, windows and tabs, Actions class, JavaScript executor"
+    unit: UI automation with Selenium (Java)
+    competency: ui-automation
+    hours: 4
+    importance: 5
+    must: true
+    requires: [qa-selenium-waits]
+    learn:
+      primary: qa-selenium-docs
+      alternates: [qa-the-internet-herokuapp, qa-rahulshetty-automation-practice]
+  - slug: qa-selenium-tables-dynamic-elements-files
+    title: "Web tables, dynamic elements, file upload and download, screenshots"
+    unit: UI automation with Selenium (Java)
+    competency: ui-automation
+    hours: 3
+    importance: 4
+    must: true
+    requires: [qa-selenium-alerts-frames-windows-actions]
+    learn:
+      primary: qa-selenium-docs
+      alternates: [qa-the-internet-herokuapp, qa-rahulshetty-automation-practice]
+  - slug: qa-testng
+    title: "TestNG: annotations, groups, priority, dataProvider, listeners, parallel XML"
+    unit: UI automation with Selenium (Java)
+    competency: framework-design
+    hours: 5
+    importance: 5
+    must: true
+    requires: [qa-java-collections]
+  - slug: qa-selenium-grid-docker
+    title: "Selenium Grid 4 and Docker grid basics"
+    unit: UI automation with Selenium (Java)
+    competency: ui-automation
+    hours: 3
+    importance: 3
+    must: false
+    requires: [qa-testng]
+    learn:
+      primary: qa-selenium-docs
+  - slug: qa-playwright-architecture
+    title: "Playwright architecture vs Selenium: browser contexts, auto-waiting, isolation"
+    unit: UI automation with Playwright
+    competency: ui-automation
+    hours: 2
+    importance: 5
+    must: true
+    requires: [qa-typescript-essentials]
+    learn:
+      primary: qa-playwright-docs
+      alternates: [qa-playwright-java-docs]
+  - slug: qa-playwright-locators-assertions
+    title: "Playwright locators (getByRole and friends) and web-first assertions"
+    unit: UI automation with Playwright
+    competency: ui-automation
+    hours: 4
+    importance: 5
+    must: true
+    requires: [qa-playwright-architecture]
+    learn:
+      primary: qa-playwright-docs
+      alternates: [qa-testers-talk-playwright-ts-index, qa-tau-playwright-intro, qa-saucedemo]
+  - slug: qa-playwright-fixtures-config-parallelism
+    title: "Playwright fixtures, config, projects, parallelism, retries"
+    unit: UI automation with Playwright
+    competency: ui-automation
+    hours: 4
+    importance: 4
+    must: true
+    requires: [qa-playwright-locators-assertions]
+    learn:
+      primary: qa-playwright-docs
+      alternates: [qa-testers-talk-playwright-ts-index, qa-playwright-java-docs]
+  - slug: qa-playwright-auth-state
+    title: "Playwright authentication state reuse and global setup"
+    unit: UI automation with Playwright
+    competency: ui-automation
+    hours: 2
+    importance: 4
+    must: true
+    requires: [qa-playwright-fixtures-config-parallelism]
+    learn:
+      primary: qa-playwright-docs
+      alternates: [qa-testers-talk-playwright-ts-index]
+  - slug: qa-playwright-network-mocking
+    title: "Playwright network mocking and route interception"
+    unit: UI automation with Playwright
+    competency: ui-automation
+    hours: 3
+    importance: 4
+    must: true
+    requires: [qa-playwright-fixtures-config-parallelism]
+    learn:
+      primary: qa-playwright-docs
+      alternates: [qa-testers-talk-playwright-ts-index]
+  - slug: qa-playwright-trace-debugging-codegen
+    title: "Playwright trace viewer, UI mode, debugging, codegen"
+    unit: UI automation with Playwright
+    competency: debugging
+    hours: 2
+    importance: 4
+    must: true
+    requires: [qa-playwright-locators-assertions]
+    learn:
+      primary: qa-playwright-docs
+      alternates: [qa-testers-talk-playwright-ts-index, qa-tau-playwright-intro]
+  - slug: qa-playwright-visual-accessibility
+    title: "Visual comparisons and accessibility testing basics"
+    unit: UI automation with Playwright
+    competency: ui-automation
+    hours: 2
+    importance: 2
+    must: false
+    requires: [qa-playwright-fixtures-config-parallelism]
+    learn:
+      primary: qa-playwright-docs
+  - slug: qa-playwright-agents-ai-testing
+    title: "Playwright Agents and AI-assisted test generation (awareness)"
+    unit: UI automation with Playwright
+    competency: test-strategy
+    hours: 2
+    importance: 2
+    must: false
+    requires: [qa-playwright-trace-debugging-codegen]
+    learn:
+      primary: qa-playwright-docs
+      alternates: [qa-playwright-release-notes]
+  - slug: qa-http-rest-fundamentals
+    title: "HTTP and REST fundamentals: methods, status codes, headers, idempotency, JSON"
+    unit: API testing
+    competency: api-testing
+    hours: 3
+    importance: 5
+    must: true
+    learn:
+      primary: qa-tau-exploring-service-apis
+      alternates: [qa-restful-booker]
+  - slug: qa-postman-newman
+    title: "Postman: collections, environments, variables, pre-request and test scripts, Newman"
+    unit: API testing
+    competency: api-testing
+    hours: 4
+    importance: 4
+    must: true
+    requires: [qa-http-rest-fundamentals]
+    learn:
+      primary: qa-tau-postman
+      alternates: [qa-automationexercise-api-list]
+  - slug: qa-api-auth
+    title: "API auth: basic, bearer/JWT, OAuth 2.0 flows (conceptual), API keys"
+    unit: API testing
+    competency: api-testing
+    hours: 3
+    importance: 4
+    must: true
+    requires: [qa-http-rest-fundamentals]
+    learn:
+      primary: qa-rest-assured-usage
+      alternates: [qa-restful-booker]
+  - slug: qa-rest-assured-basics
+    title: "Rest Assured: given/when/then, request and response specs, logging"
+    unit: API testing
+    competency: api-testing
+    hours: 5
+    importance: 5
+    must: true
+    requires: [qa-testng, qa-http-rest-fundamentals]
+    learn:
+      primary: qa-rest-assured-usage
+      alternates: [qa-petstore-swagger, qa-restful-booker]
+  - slug: qa-json-parsing-pojo-schema-validation
+    title: "JSON parsing (JsonPath), POJO serialization (Jackson), schema validation"
+    unit: API testing
+    competency: api-testing
+    hours: 4
+    importance: 5
+    must: true
+    requires: [qa-rest-assured-basics]
+    learn:
+      primary: qa-rest-assured-usage
+      alternates: [qa-expandtesting-practice]
+  - slug: qa-api-request-chaining-crud
+    title: "Request chaining, CRUD flows, test data creation via API"
+    unit: API testing
+    competency: api-testing
+    hours: 3
+    importance: 4
+    must: true
+    requires: [qa-json-parsing-pojo-schema-validation]
+    learn:
+      primary: qa-rest-assured-usage
+      alternates: [qa-restful-booker, qa-expandtesting-practice, qa-petstore-swagger]
+  - slug: qa-playwright-api-testing
+    title: "Playwright API testing (request fixture) and hybrid UI + API tests"
+    unit: API testing
+    competency: api-testing
+    hours: 3
+    importance: 4
+    must: true
+    requires: [qa-playwright-fixtures-config-parallelism, qa-http-rest-fundamentals]
+    learn:
+      primary: qa-playwright-docs
+      alternates: [qa-practice-software-testing]
+  - slug: qa-api-mocking-contract-testing
+    title: "Mocking and contract testing awareness (WireMock, Pact)"
+    unit: API testing
+    competency: api-testing
+    hours: 2
+    importance: 2
+    must: false
+    requires: [qa-api-request-chaining-crud]
+  - slug: qa-graphql-testing
+    title: "GraphQL testing basics"
+    unit: API testing
+    competency: api-testing
+    hours: 2
+    importance: 2
+    must: false
+    requires: [qa-api-request-chaining-crud]
+  - slug: qa-sql-select-dml
+    title: "SQL: SELECT, WHERE, ORDER BY, LIMIT; DML basics"
+    unit: SQL
+    competency: sql
+    hours: 3
+    importance: 4
+    must: true
+    learn:
+      primary: qa-sqlbolt
+      alternates: [fr-leetcode-top-sql-50]
+    practice:
+      core: ["leetcode:595", "leetcode:1757", "leetcode:584"]
+  - slug: qa-sql-joins
+    title: "SQL JOINs (inner, left, self) and NULL handling"
+    unit: SQL
+    competency: sql
+    hours: 3
+    importance: 5
+    must: true
+    requires: [qa-sql-select-dml]
+    learn:
+      primary: qa-sqlbolt
+      alternates: [fr-leetcode-top-sql-50]
+    practice:
+      core: ["leetcode:175", "leetcode:181", "leetcode:183"]
+      stretch: ["leetcode:197"]
+  - slug: qa-sql-group-by-subqueries
+    title: "SQL GROUP BY and HAVING, aggregates, subqueries"
+    unit: SQL
+    competency: sql
+    hours: 3
+    importance: 5
+    must: true
+    requires: [qa-sql-joins]
+    learn:
+      primary: qa-sqlbolt
+      alternates: [fr-leetcode-top-sql-50]
+    practice:
+      core: ["leetcode:182"]
+      stretch: ["leetcode:196"]
+  - slug: qa-sql-window-functions
+    title: "Window functions (RANK, DENSE_RANK, ROW_NUMBER) for Nth-highest patterns"
+    unit: SQL
+    competency: sql
+    hours: 2
+    importance: 3
+    must: false
+    requires: [qa-sql-group-by-subqueries]
+    learn:
+      primary: fr-leetcode-top-sql-50
+      alternates: [qa-sqlbolt]
+    practice:
+      core: ["leetcode:176", "leetcode:177", "leetcode:178", "leetcode:184"]
+      stretch: ["leetcode:185", "leetcode:180"]
+  - slug: qa-jdbc-db-validation
+    title: "DB validation from Java (JDBC) in tests"
+    unit: SQL
+    competency: sql
+    hours: 2
+    importance: 3
+    must: false
+    requires: [qa-sql-group-by-subqueries, qa-java-exceptions-file-io]
+  - slug: qa-page-object-model
+    title: "Page Object Model (and PageFactory critique), component objects"
+    unit: Framework design and reporting
+    competency: framework-design
+    hours: 4
+    importance: 5
+    must: true
+    requires: [qa-selenium-tables-dynamic-elements-files]
+    learn:
+      primary: qa-selenium-docs
+      alternates: [qa-playwright-docs]
+  - slug: qa-data-driven-config
+    title: "Data-driven tests (Excel with Apache POI, JSON, CSV); config management and environments"
+    unit: Framework design and reporting
+    competency: framework-design
+    hours: 4
+    importance: 4
+    must: true
+    requires: [qa-page-object-model, qa-java-exceptions-file-io]
+  - slug: qa-framework-design-patterns
+    title: "Design patterns in frameworks: Singleton/ThreadLocal driver, Factory, Builder"
+    unit: Framework design and reporting
+    competency: framework-design
+    hours: 3
+    importance: 4
+    must: true
+    requires: [qa-java-oop-pillars, qa-page-object-model]
+    learn:
+      primary: refactoring-guru-patterns-java
+  - slug: qa-reporting-logging
+    title: "Reporting (Allure for TestNG and Playwright, ExtentReports) and logging (Log4j2)"
+    unit: Framework design and reporting
+    competency: framework-design
+    hours: 3
+    importance: 4
+    must: true
+    requires: [qa-page-object-model]
+    learn:
+      primary: qa-allure-testng
+      alternates: [qa-allure-playwright, qa-allure-playwright-java, qa-allure-3]
+  - slug: qa-bdd-cucumber
+    title: "BDD with Cucumber (features, step definitions, hooks): when it helps and when it hurts"
+    unit: Framework design and reporting
+    competency: framework-design
+    hours: 4
+    importance: 3
+    must: false
+    requires: [qa-page-object-model]
+  - slug: qa-ci-pipelines-for-tests
+    title: "GitHub Actions or Jenkins pipeline for tests; artifacts and reports"
+    unit: CI/CD, debugging and strategy
+    competency: ci-cd
+    hours: 4
+    importance: 4
+    must: true
+    requires: [qa-git-basics, qa-reporting-logging]
+    learn:
+      primary: qa-playwright-docs
+      alternates: [qa-selenium-docs]
+  - slug: qa-docker-parallel-sharding
+    title: "Docker basics for test execution; parallel runs and sharding"
+    unit: CI/CD, debugging and strategy
+    competency: ci-cd
+    hours: 3
+    importance: 3
+    must: true
+    requires: [qa-ci-pipelines-for-tests]
+    learn:
+      primary: qa-playwright-docs
+      alternates: [qa-selenium-docs]
+  - slug: qa-flaky-test-diagnosis
+    title: "Flaky test diagnosis: root-cause taxonomy, retries vs fixes, traces"
+    unit: CI/CD, debugging and strategy
+    competency: debugging
+    hours: 3
+    importance: 4
+    must: true
+    requires: [qa-selenium-waits]
+    learn:
+      primary: qa-playwright-docs
+      alternates: [qa-expandtesting-practice, qa-the-internet-herokuapp]
+  - slug: qa-test-strategy
+    title: "Test strategy document; risk-based prioritisation; test data and environments"
+    unit: CI/CD, debugging and strategy
+    competency: test-strategy
+    hours: 3
+    importance: 3
+    must: true
+    requires: [qa-test-pyramid-automation-roi]
+    learn:
+      primary: qa-tau-exploring-service-apis
+      alternates: [qa-roadmap-sh-qa]
+  - slug: qa-performance-testing-basics
+    title: "Performance testing basics: load, stress, spike, soak; first k6 or JMeter script"
+    unit: CI/CD, debugging and strategy
+    competency: performance
+    hours: 4
+    importance: 2
+    must: false
+    requires: [qa-http-rest-fundamentals]
+    learn:
+      primary: qa-k6-get-started
+      alternates: [qa-k6-test-types]
+  - slug: qa-dsa-subset
+    title: "DSA subset for SDETs: strings, arrays, hashing, two pointers, stack, basic linked list"
+    unit: DSA and interview readiness
+    competency: dsa
+    hours: 20
+    importance: 4
+    must: true
+    requires: [qa-java-collections]
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:344", "leetcode:125", "leetcode:242", "leetcode:387", "leetcode:14", "leetcode:13", "leetcode:9", "leetcode:412", "leetcode:1", "leetcode:217", "leetcode:283", "leetcode:26", "leetcode:88", "leetcode:169", "leetcode:121", "leetcode:704", "leetcode:20", "leetcode:1047", "leetcode:206", "leetcode:141", "leetcode:21"]
+      stretch: ["leetcode:151", "leetcode:3", "leetcode:49", "leetcode:238", "leetcode:347", "leetcode:56", "leetcode:15"]
+  - slug: qa-behavioural-framework-pitch
+    title: "Behavioural: switch story, STAR, explain-your-framework pitch, bug-advocacy stories"
+    unit: DSA and interview readiness
+    competency: behavioural
+    hours: 3
+    importance: 4
+    must: true
+    requires: [qa-page-object-model]

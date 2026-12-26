@@ -1,0 +1,42 @@
+topic: api-idempotency-keys-api-rate-limiting
+questions:
+  - stem: "A payment POST times out on the client, which retries. How does an Idempotency-Key header prevent a double charge?"
+    options:
+      - "The server stores the key with the result and returns the stored result for repeats instead of processing again"
+      - "The key encrypts the payload"
+      - "The server rejects every retry with 429"
+      - "The load balancer drops duplicate TCP packets"
+    answer: 0
+    explanation: "The server records the key (atomically, with a unique constraint) and replays the original response for retries with the same key."
+  - stem: "Why add jitter to exponential backoff for retries?"
+    options:
+      - "To make retries faster"
+      - "To guarantee success on the second attempt"
+      - "It is required by HTTP"
+      - "To spread retries out so many clients do not retry in synchronized waves and overwhelm the recovering service"
+    answer: 3
+    explanation: "Pure exponential backoff makes clients retry at the same moments; randomness smooths the load."
+  - stem: "Which rate-limiting algorithm allows short bursts while enforcing an average rate?"
+    options:
+      - "Fixed window counter"
+      - "Token bucket"
+      - "Round robin"
+      - "First-in-first-out queue with no limit"
+    answer: 1
+    explanation: "Tokens accumulate up to the bucket size, permitting bursts, and refill at the sustained rate."
+  - stem: "Your API runs on 10 instances behind a load balancer. Why is an in-memory per-instance rate limiter insufficient for a per-user limit?"
+    options:
+      - "In-memory counters are not thread-safe"
+      - "Load balancers do not support rate limiting"
+      - "Requests from one user spread across instances, so each sees only part of the traffic; use a shared store like Redis or the gateway"
+      - "In-memory limiters only work for GET requests"
+    answer: 2
+    explanation: "A global limit needs shared state or sticky routing; a central counter keeps the limit accurate."
+  - stem: "Which requests should a client generally not retry automatically?"
+    options:
+      - "Non-idempotent requests without an idempotency key, and 4xx errors like 400 or 422"
+      - "503 Service Unavailable"
+      - "Connection timeouts on GET"
+      - "429 with a Retry-After header"
+    answer: 0
+    explanation: "Retrying unsafe operations can duplicate effects, and client errors will fail again; transient 5xx, 429 and timeouts on safe calls are retry candidates."

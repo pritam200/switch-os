@@ -1,0 +1,42 @@
+topic: db-indexing
+questions:
+  - stem: "You have a composite index on (country, city). Which query can use it efficiently?"
+    options:
+      - "WHERE city = 'Pune'"
+      - "WHERE country = 'IN' AND city = 'Pune'"
+      - "WHERE lower(country) = 'in'"
+      - "WHERE city LIKE '%une'"
+    answer: 1
+    explanation: "B-tree composite indexes are ordered by the leftmost column first; filtering only on the second column or wrapping it in a function cannot seek."
+  - stem: "Why might the planner ignore an index on a boolean is_active column where 95% of rows are true?"
+    options:
+      - "Boolean columns cannot be indexed"
+      - "The index is corrupted"
+      - "Low selectivity: reading most of the table via the index is slower than a sequential scan"
+      - "The planner never uses indexes on small columns"
+    answer: 2
+    explanation: "Indexes help when they narrow results a lot; a partial index on the rare value is often the better design."
+  - stem: "What is a covering index?"
+    options:
+      - "An index on every column of the table"
+      - "A unique index"
+      - "An index that is automatically created for foreign keys"
+      - "An index that contains all columns a query needs, so the database can answer from the index without visiting the table"
+    answer: 3
+    explanation: "Covering indexes enable index-only scans; in Postgres you can add non-key columns with INCLUDE."
+  - stem: "What is the cost of adding many indexes to a write-heavy table?"
+    options:
+      - "Every insert, update and delete must maintain each index, slowing writes and using storage"
+      - "Reads become slower"
+      - "There is no cost; indexes only help"
+      - "Transactions stop working"
+    answer: 0
+    explanation: "Indexes trade write cost and space for read speed; unused indexes should be dropped."
+  - stem: "EXPLAIN ANALYZE shows a Seq Scan with estimated rows 10 but actual rows 500000. What should you suspect first?"
+    options:
+      - "The disk is slow"
+      - "Stale or missing statistics; run ANALYZE so the planner can estimate correctly"
+      - "The query has a syntax error"
+      - "Too many connections"
+    answer: 1
+    explanation: "Big gaps between estimated and actual rows mean bad statistics, which lead the planner to poor plans."

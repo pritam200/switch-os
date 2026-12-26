@@ -1,0 +1,12 @@
+slug: demo
+name: Demo track
+status: early_access
+variants: [service, product]
+competencies:
+  - slug: dsa
+    name: DSA
+    weight: 60
+    variant_weights: {service: 50, product: 65}
+  - slug: design
+    name: Design
+    weight: 40

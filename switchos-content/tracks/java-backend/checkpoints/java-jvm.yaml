@@ -1,0 +1,42 @@
+topic: java-jvm
+questions:
+  - stem: "A service throws OutOfMemoryError: Metaspace after many redeploys inside the same JVM. What is the most likely cause?"
+    options:
+      - "The heap -Xmx is too small"
+      - "Too many threads were created"
+      - "A classloader leak keeps old application classes from being unloaded"
+      - "String deduplication is disabled"
+    answer: 2
+    explanation: "Metaspace holds class metadata; if something still references an old classloader, its classes never unload and metaspace fills up."
+  - stem: "Why would you pick ZGC over G1 for a service?"
+    options:
+      - "It has the highest raw throughput for batch jobs"
+      - "It uses less memory than any other collector"
+      - "It is the only collector that supports heaps over 4 GB"
+      - "It keeps pause times very low (sub-millisecond target) even on large heaps"
+    answer: 3
+    explanation: "ZGC does most work concurrently to keep pauses tiny; G1 balances throughput and pause targets and remains the default."
+  - stem: "CPU is at 100% on one service instance. What is the quickest way to find the hot code?"
+    options:
+      - "Take several thread dumps (or a JFR recording) and look for threads repeatedly in the same RUNNABLE stack"
+      - "Take a heap dump"
+      - "Increase -Xmx and restart"
+      - "Enable verbose class loading"
+    answer: 0
+    explanation: "Repeated thread dumps or a JFR CPU profile show which code is running; a heap dump answers memory questions, not CPU."
+  - stem: "In the class loading parent-delegation model, what happens when an application class loader is asked to load java.lang.String?"
+    options:
+      - "It loads its own copy from the classpath first"
+      - "It delegates to its parent, so the bootstrap loader's core String is used"
+      - "It throws ClassNotFoundException"
+      - "It loads both and picks the newer one"
+    answer: 1
+    explanation: "Loaders delegate to their parent first, which keeps core classes unique and prevents applications from replacing them."
+  - stem: "Old-generation usage climbs after every full GC until the service dies. What does this pattern usually indicate?"
+    options:
+      - "Normal behaviour for G1"
+      - "The young generation is too large"
+      - "A memory leak: objects stay reachable, so analyse a heap dump for the dominating retainers"
+      - "Too few CPU cores"
+    answer: 2
+    explanation: "If live data after full GC keeps rising, something keeps references; a heap dump with a dominator tree shows what is holding them."

@@ -1,0 +1,42 @@
+topic: db-sql-querying
+questions:
+  - stem: "You LEFT JOIN customers to orders and then add WHERE orders.status = 'PAID'. What happens to customers with no orders?"
+    options:
+      - "They still appear with NULL order columns"
+      - "They are filtered out, because the WHERE condition on NULL is not true, turning it into an inner join"
+      - "The query fails"
+      - "They appear twice"
+    answer: 1
+    explanation: "Put the filter in the ON clause to keep unmatched rows; WHERE on the right table's columns removes the NULL rows."
+  - stem: "What is the difference between WHERE and HAVING?"
+    options:
+      - "They are interchangeable"
+      - "HAVING runs before grouping"
+      - "WHERE filters rows before grouping; HAVING filters groups after aggregation"
+      - "HAVING only works with joins"
+    answer: 2
+    explanation: "Aggregate conditions like COUNT(*) > 5 belong in HAVING; row-level filters belong in WHERE so fewer rows are grouped."
+  - stem: "You need each employee's salary alongside the average salary of their department, without collapsing rows. What fits best?"
+    options:
+      - "GROUP BY department"
+      - "A DISTINCT query"
+      - "A CROSS JOIN"
+      - "A window function: AVG(salary) OVER (PARTITION BY department)"
+    answer: 3
+    explanation: "Window functions compute aggregates over a partition while keeping every row, unlike GROUP BY."
+  - stem: "To get the top 3 earners per department, including ties at the boundary, which ranking function fits?"
+    options:
+      - "DENSE_RANK() or RANK() over a partition, filtered in an outer query"
+      - "ROW_NUMBER() without partition"
+      - "LIMIT 3 on the whole table"
+      - "MAX(salary) GROUP BY department"
+    answer: 0
+    explanation: "RANK/DENSE_RANK give equal ranks to ties; ROW_NUMBER would cut ties arbitrarily, and the filter must be applied outside the window."
+  - stem: "Why can NOT IN (subquery) return no rows unexpectedly?"
+    options:
+      - "NOT IN is not supported in Postgres"
+      - "Subqueries cannot return more than one row"
+      - "NOT IN always returns all rows"
+      - "If the subquery returns any NULL, the comparison becomes unknown for every row; NOT EXISTS avoids this"
+    answer: 3
+    explanation: "x NOT IN (..., NULL) is never true under three-valued logic; NOT EXISTS handles NULLs as expected."

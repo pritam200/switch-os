@@ -1,0 +1,174 @@
+resources:
+  - id: dev-java-learn
+    title: dev.java Learn (official Java tutorials)
+    url: https://dev.java/learn/
+    provider: Oracle
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: oracle-java-concurrency
+    title: "Java Core Libraries: Concurrency (JDK 21)"
+    url: https://docs.oracle.com/en/java/javase/21/core/concurrency.html
+    provider: Oracle
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jdk-25-release-notes
+    title: JDK 25 release notes
+    url: https://www.oracle.com/java/technologies/javase/25-relnote-issues.html
+    provider: Oracle
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: baeldung-hashmap-advanced
+    title: "Baeldung: HashMap under the hood"
+    url: https://www.baeldung.com/java-hashmap-advanced
+    provider: Baeldung
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: baeldung-collections-interview
+    title: "Baeldung: Java Collections interview questions"
+    url: https://www.baeldung.com/java-collections-interview-questions
+    provider: Baeldung
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: spring-boot-4-release-notes
+    title: Spring Boot 4.0 release notes
+    url: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Release-Notes
+    provider: Spring
+    type: docs
+    language: en
+    free: true
+    version_tag: boot-4
+    verified: true
+  - id: spring-security-reference-jwt
+    title: "Spring Security reference: JWT resource server"
+    url: https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html
+    provider: Spring
+    type: docs
+    language: en
+    free: true
+    version_tag: security-7
+    verified: true
+  - id: vlad-n-plus-one
+    title: "Vlad Mihalcea: the N+1 query problem"
+    url: https://vladmihalcea.com/n-plus-1-query-problem
+    provider: Vlad Mihalcea
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: use-the-index-luke
+    title: "Use The Index, Luke! (SQL indexing)"
+    url: https://use-the-index-luke.com/sql
+    provider: Markus Winand
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: confluent-kafka-101
+    title: "Confluent Developer: Apache Kafka 101"
+    url: https://developer.confluent.io/courses/apache-kafka/
+    provider: Confluent
+    type: course
+    language: en
+    free: true
+    recorded_year: 2024
+    verified: true
+  - id: microservices-io-saga
+    title: "microservices.io: Saga pattern"
+    url: https://microservices.io/patterns/data/saga
+    provider: Chris Richardson
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: refactoring-guru-patterns-java
+    title: "Refactoring.Guru: design patterns in Java"
+    url: https://refactoring.guru/design-patterns/java
+    provider: Refactoring.Guru
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: awesome-low-level-design
+    title: awesome-low-level-design (LLD problems in Java)
+    url: https://github.com/ashishps1/awesome-low-level-design
+    provider: Ashish Pratap Singh
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: algomaster-lld-course
+    title: AlgoMaster LLD course
+    url: https://algomaster.io/learn/lld/course-introduction
+    provider: AlgoMaster
+    type: course
+    language: en
+    free: true
+    recorded_year: 2025
+    verified: true
+  - id: hello-interview-sd-in-a-hurry
+    title: "Hello Interview: System Design in a Hurry"
+    url: https://www.hellointerview.com/learn/system-design/in-a-hurry
+    provider: Hello Interview
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: hello-interview-lld-in-a-hurry
+    title: "Hello Interview: Low-Level Design in a Hurry"
+    url: https://www.hellointerview.com/learn/low-level-design/in-a-hurry/introduction
+    provider: Hello Interview
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: bytebytego-system-design-101
+    title: ByteByteGo system-design-101
+    url: https://github.com/ByteByteGoHq/system-design-101
+    provider: ByteByteGo
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: system-design-primer
+    title: The System Design Primer
+    url: https://github.com/donnemartin/system-design-primer
+    provider: Donne Martin
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: arpit-bhayani-sys-design
+    title: "Arpit Bhayani: system design for beginners"
+    url: https://arpitbhayani.me/sys-design
+    provider: Arpit Bhayani
+    type: course
+    language: en
+    free: true
+    recorded_year: 2024
+    verified: true
+  - id: neetcode-150
+    title: NeetCode 150
+    url: https://neetcode.io/practice/practice/neetcode150
+    provider: NeetCode
+    type: problem_set
+    language: en
+    free: true
+    verified: true
+  - id: ddia-2e
+    title: "Designing Data-Intensive Applications, 2nd edition"
+    url: https://martin.kleppmann.com/2026/03/24/designing-data-intensive-applications-2e.html
+    provider: "O'Reilly"
+    type: book
+    language: en
+    free: false
+    verified: true

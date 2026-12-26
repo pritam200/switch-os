@@ -1,0 +1,101 @@
+slug: sdet
+name: SDET / Test Automation Engineer
+status: early_access
+variants: [service, product, startup]
+competencies:
+  - slug: programming
+    name: Programming (Java, TypeScript for Playwright)
+    weight: 16
+    variant_weights: {service: 14, product: 17, startup: 16}
+    target_depth:
+      "1-3": Core Java, strings, arrays, OOP, collections; write classic programs unaided
+      "3-6": Streams, generics, design patterns, clean code; TypeScript for Playwright
+      "6+": Reviews others' framework code; idiomatic Java and TypeScript
+  - slug: test-design
+    name: Testing fundamentals and test design
+    weight: 8
+    variant_weights: {service: 10, product: 7, startup: 6}
+    target_depth:
+      "1-3": STLC, BVA, EP, decision tables, state transition applied independently
+      "3-6": Picks techniques per feature; automation-ready test cases
+      "6+": Test design for whole features and teams
+  - slug: ui-automation
+    name: UI automation (Selenium and Playwright)
+    weight: 18
+    variant_weights: {service: 22, product: 14, startup: 14}
+    target_depth:
+      "1-3": Selenium or Playwright independently; locators, waits, frames, windows
+      "3-6": Both tools; flakiness control, parallel runs, Grid or sharding
+      "6+": Chooses tools and architecture; owns UI suite health
+  - slug: api-testing
+    name: API testing (Rest Assured, Postman, Playwright API)
+    weight: 14
+    variant_weights: {service: 13, product: 15, startup: 15}
+    target_depth:
+      "1-3": HTTP basics, Postman collections, simple Rest Assured tests
+      "3-6": Auth, schema validation, chaining, mocks, hybrid UI and API tests
+      "6+": Contract testing awareness; API test strategy across services
+  - slug: sql
+    name: SQL
+    weight: 5
+    variant_weights: {service: 6, product: 4, startup: 4}
+    target_depth:
+      "1-3": SELECT, joins, GROUP BY; second-highest-salary pattern
+      "3-6": Subqueries, window functions, DB validation in tests
+      "6+": Same as 3-6; test data design with SQL
+  - slug: framework-design
+    name: Framework design and reporting
+    weight: 12
+    variant_weights: {service: 13, product: 12, startup: 12}
+    target_depth:
+      "1-3": Uses an existing framework; explains POM and config
+      "3-6": Builds a framework from scratch with data-driven tests and reporting
+      "6+": Architects and reviews frameworks used by several teams
+  - slug: ci-cd
+    name: CI/CD for tests
+    weight: 7
+    variant_weights: {service: 6, product: 8, startup: 10}
+    target_depth:
+      "1-3": Git workflow, runs tests with Maven or npm
+      "3-6": Pipeline with parallel runs, Docker, report artifacts
+      "6+": Sharding, test infrastructure and cost
+  - slug: dsa
+    name: DSA (SDET subset)
+    weight: 7
+    variant_weights: {service: 4, product: 10, startup: 9}
+    target_depth:
+      "1-3": String and array programs
+      "3-6": LeetCode easy fluently, some mediums (hashing, two pointers, stack, linked list)
+      "6+": Same as 3-6
+  - slug: debugging
+    name: Debugging and flakiness analysis
+    weight: 5
+    variant_weights: {service: 3, product: 6, startup: 6}
+    target_depth:
+      "1-3": Reads logs and screenshots; reproduces failures
+      "3-6": Root-causes flaky tests with traces and network inspection
+      "6+": Sets flaky-test policy; real debugging stories for interviews
+  - slug: test-strategy
+    name: Test strategy and quality engineering
+    weight: 4
+    variant_weights: {service: 3, product: 5, startup: 5}
+    target_depth:
+      "1-3": Knows the test pyramid and what to automate
+      "3-6": Risk-based prioritisation, test data and environments
+      "6+": Writes strategy for whole products; shift-left
+  - slug: performance
+    name: Performance testing basics
+    weight: 2
+    variant_weights: {service: 3, product: 1, startup: 2}
+    target_depth:
+      "1-3": Knows load, stress, spike, soak
+      "3-6": Writes a first k6 or JMeter script
+      "6+": Reads results and plans a basic performance test
+  - slug: behavioural
+    name: Behavioural and communication
+    weight: 2
+    variant_weights: {service: 3, product: 1, startup: 1}
+    target_depth:
+      "1-3": Switch story, STAR, bug advocacy
+      "3-6": Explain-your-framework pitch, conflict and prioritisation stories
+      "6+": Influence, mentoring, quality advocacy across teams

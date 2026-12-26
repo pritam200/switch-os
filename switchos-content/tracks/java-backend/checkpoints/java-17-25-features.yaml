@@ -1,0 +1,42 @@
+topic: java-17-25-features
+questions:
+  - stem: "What does a record give you, and what does it not?"
+    options:
+      - "Mutable fields with generated setters"
+      - "Final fields, a canonical constructor, accessors, equals/hashCode/toString; it cannot extend another class"
+      - "Deep immutability of every field, including lists"
+      - "A JPA entity with no extra annotations"
+    answer: 1
+    explanation: "Records are shallowly immutable data carriers that implicitly extend Record; a List component can still be mutated unless you copy it."
+  - stem: "Why combine a sealed interface with a pattern-matching switch?"
+    options:
+      - "Sealed types make the switch run faster"
+      - "It allows the switch to use strings"
+      - "Sealed interfaces cannot be used with switch"
+      - "The compiler knows all permitted subtypes, so the switch can be exhaustive without a default and flags missing cases"
+    answer: 3
+    explanation: "Sealing makes the hierarchy closed, enabling exhaustive switches; adding a new subtype then breaks compilation where it is not handled."
+  - stem: "What is a pattern-matching switch with a 'when' guard used for?"
+    options:
+      - "Refining a type pattern with an extra boolean condition, e.g. case Circle c when c.r() > 10"
+      - "Running the case on a background thread"
+      - "Catching exceptions inside a case"
+      - "Repeating a case in a loop"
+    answer: 0
+    explanation: "Guards add a condition to a pattern; cases are checked in order, so more specific guarded cases must come before broader ones."
+  - stem: "Record patterns (Java 21) let you write case Point(int x, int y). What is the benefit?"
+    options:
+      - "They create a new Point object"
+      - "They make the record mutable"
+      - "They deconstruct the record in place, binding components directly and supporting nesting"
+      - "They replace the need for equals()"
+    answer: 2
+    explanation: "Record patterns destructure records, including nested ones, removing manual accessor calls in type checks."
+  - stem: "Why are text blocks preferable for embedding JSON or SQL in code?"
+    options:
+      - "They are compiled into a separate resource file"
+      - "They validate SQL syntax at compile time"
+      - "They disable string interning"
+      - "They keep multi-line content readable without escape characters, with incidental indentation stripped"
+    answer: 3
+    explanation: "Text blocks avoid concatenation and escaping; they are still ordinary strings with no syntax checking."

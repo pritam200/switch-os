@@ -1,0 +1,42 @@
+topic: spring-core
+questions:
+  - stem: "A singleton bean injects a prototype-scoped bean through its constructor. How many prototype instances does the singleton use over its lifetime?"
+    options:
+      - "A new one on every method call"
+      - "One, created once at injection time, unless you use ObjectProvider, a lookup method or a scoped proxy"
+      - "One per HTTP request"
+      - "Spring refuses to start"
+    answer: 1
+    explanation: "Injection happens once, so the singleton keeps the same prototype; to get a fresh one per use, fetch it via ObjectProvider or a lookup method."
+  - stem: "Why is constructor injection generally recommended over field injection?"
+    options:
+      - "Dependencies can be final, are explicit, and the class is easy to construct in plain unit tests"
+      - "Field injection is not supported in Spring 6"
+      - "Constructor injection makes beans lazy"
+      - "It avoids the need for a Spring context entirely"
+    answer: 0
+    explanation: "Constructor injection makes required dependencies visible and immutable and lets tests call new without reflection."
+  - stem: "An @Aspect advises a public method, but calls to it from another method in the same class are not intercepted. Why?"
+    options:
+      - "Aspects only work on interfaces"
+      - "The aspect needs @Order"
+      - "Spring AOP is proxy-based, and an internal this.method() call bypasses the proxy"
+      - "The method must be static"
+    answer: 2
+    explanation: "Proxy-based AOP only sees calls that come through the proxy; self-invocation skips advice unless you use AspectJ weaving or restructure."
+  - stem: "In what order do these run for a singleton bean: constructor, dependency injection, @PostConstruct, BeanPostProcessor after-initialization?"
+    options:
+      - "@PostConstruct, constructor, injection, post-processor"
+      - "Injection, constructor, post-processor, @PostConstruct"
+      - "Post-processor, constructor, @PostConstruct, injection"
+      - "Constructor, injection, @PostConstruct, then postProcessAfterInitialization (where proxies are often created)"
+    answer: 3
+    explanation: "Init callbacks run after injection, and after-initialization post-processors run last, which is where AOP proxies wrap the bean."
+  - stem: "Two beans implement the same interface and a class injects that interface. What is the cleanest way to resolve the ambiguity?"
+    options:
+      - "Rename one class"
+      - "Mark one @Primary or use @Qualifier at the injection point"
+      - "Make one bean prototype-scoped"
+      - "Spring picks the first one alphabetically"
+    answer: 1
+    explanation: "Spring fails with NoUniqueBeanDefinitionException; @Primary sets a default and @Qualifier selects explicitly."

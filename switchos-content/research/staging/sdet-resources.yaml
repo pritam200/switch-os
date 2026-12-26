@@ -1,0 +1,216 @@
+resources:
+  - id: qa-playwright-docs
+    title: Playwright documentation (Node.js / TypeScript)
+    url: https://playwright.dev/docs/intro
+    provider: Microsoft
+    type: docs
+    language: en
+    free: true
+    version_tag: playwright-1.66
+    verified: true
+  - id: qa-playwright-release-notes
+    title: Playwright release notes
+    url: https://playwright.dev/docs/release-notes
+    provider: Microsoft
+    type: docs
+    language: en
+    free: true
+    version_tag: playwright-1.66
+    verified: true
+  - id: qa-playwright-java-docs
+    title: Playwright for Java documentation
+    url: https://playwright.dev/java/docs/intro
+    provider: Microsoft
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qa-selenium-docs
+    title: Selenium documentation (WebDriver, Grid, Selenium Manager, test practices)
+    url: https://www.selenium.dev/documentation/
+    provider: Selenium
+    type: docs
+    language: en
+    free: true
+    version_tag: selenium-4.55
+    verified: true
+  - id: qa-rest-assured-usage
+    title: REST Assured usage guide
+    url: https://rest-assured.io/docs/usage/
+    provider: REST Assured
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qa-allure-playwright
+    title: Allure Report for Playwright
+    url: https://allurereport.org/docs/playwright
+    provider: Allure Report
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qa-allure-playwright-java
+    title: Allure Report for Playwright Java
+    url: https://allurereport.org/docs/playwright-java/
+    provider: Allure Report
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qa-allure-testng
+    title: Allure Report TestNG reference
+    url: https://allurereport.org/docs/testng-reference/
+    provider: Allure Report
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qa-allure-3
+    title: Allure Report 3 documentation
+    url: https://allurereport.org/docs/v3/
+    provider: Allure Report
+    type: docs
+    language: en
+    free: true
+    version_tag: allure-3
+    verified: true
+  - id: qa-k6-get-started
+    title: "Grafana k6: get started"
+    url: https://grafana.com/docs/k6/latest/get-started/
+    provider: Grafana Labs
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qa-k6-test-types
+    title: "Grafana k6: load test types"
+    url: https://grafana.com/docs/k6/next/testing-guides/test-types.md
+    provider: Grafana Labs
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qa-roadmap-sh-qa
+    title: "roadmap.sh: QA roadmap"
+    url: https://roadmap.sh/qa
+    provider: roadmap.sh
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qa-tau-playwright-intro
+    title: "Test Automation University: Introduction to Playwright (TypeScript)"
+    url: https://testautomationu.applitools.com/playwright-intro/
+    provider: Applitools Test Automation University
+    type: course
+    language: en
+    free: true
+    recorded_year: 2023
+    verified: true
+  - id: qa-tau-postman
+    title: "Test Automation University: API Test Automation with Postman"
+    url: https://testautomationu.applitools.com/postman-tutorial/
+    provider: Applitools Test Automation University
+    type: course
+    language: en
+    free: true
+    recorded_year: 2021
+    verified: true
+  - id: qa-tau-exploring-service-apis
+    title: "Test Automation University: Exploring Service APIs through Test Automation"
+    url: https://testautomationu.applitools.com/exploring-service-apis-through-test-automation/
+    provider: Applitools Test Automation University
+    type: course
+    language: en
+    free: true
+    recorded_year: 2019
+    verified: true
+  - id: qa-testers-talk-playwright-ts-index
+    title: "Testers Talk: Playwright with TypeScript full course index (PDF)"
+    url: https://bakkappan.github.io/Testers-Talk-Practice-Site/Playwright_TypeScript_FullCourse_By_TestersTalk.pdf
+    provider: Testers Talk
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qa-tutorialspoint-java-for-testers
+    title: "Tutorialspoint: Java for Testers"
+    url: https://www.tutorialspoint.com/java_for_testers/index.asp
+    provider: Tutorialspoint
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qa-sqlbolt
+    title: "SQLBolt: interactive SQL lessons"
+    url: https://sqlbolt.com/
+    provider: SQLBolt
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: qa-saucedemo
+    title: "SauceDemo (Swag Labs): practice e-commerce app"
+    url: https://www.saucedemo.com/
+    provider: Sauce Labs
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: qa-the-internet-herokuapp
+    title: "The Internet: UI automation practice pages"
+    url: https://the-internet.herokuapp.com/
+    provider: Dave Haeffner
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: qa-expandtesting-practice
+    title: "Expand Testing: UI practice pages and Notes API"
+    url: https://practice.expandtesting.com/
+    provider: Expand Testing
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: qa-practice-software-testing
+    title: "Practice Software Testing (Toolshop): e-commerce app with REST API"
+    url: https://practicesoftwaretesting.com/
+    provider: Practice Software Testing
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: qa-automationexercise-api-list
+    title: "Automation Exercise: practice API list"
+    url: https://automationexercise.com/api_list
+    provider: Automation Exercise
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: qa-rahulshetty-automation-practice
+    title: "Rahul Shetty Academy: automation practice page"
+    url: https://rahulshettyacademy.com/AutomationPractice/
+    provider: Rahul Shetty Academy
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: qa-restful-booker
+    title: "Restful-booker: practice booking API"
+    url: https://restful-booker.herokuapp.com/ping
+    provider: Mark Winteringham
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: qa-petstore-swagger
+    title: "Swagger Petstore v2: public practice API"
+    url: https://petstore.swagger.io/v2/pet/findByStatus?status=available
+    provider: SmartBear
+    type: lab
+    language: en
+    free: true
+    verified: true

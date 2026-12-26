@@ -1,0 +1,42 @@
+topic: db-nosql-families-and-selection
+questions:
+  - stem: "Which store fits a high-write time-series of device events, queried by device id and time range, at very large scale?"
+    options:
+      - "A wide-column store like Cassandra with partition key device_id and clustering by timestamp"
+      - "A graph database"
+      - "A single Redis instance"
+      - "A document store with ad-hoc joins"
+    answer: 0
+    explanation: "Wide-column stores handle huge write volumes and sorted range reads within a partition when the key matches the access pattern."
+  - stem: "What is the key modelling principle for Cassandra or DynamoDB compared with relational design?"
+    options:
+      - "Normalise to third normal form first"
+      - "Use joins heavily"
+      - "Rely on secondary indexes for all queries"
+      - "Design tables around query patterns, often duplicating data per query"
+    answer: 3
+    explanation: "These stores have no joins and limited ad-hoc querying, so you model one table per access pattern."
+  - stem: "When is a document database like MongoDB a natural choice?"
+    options:
+      - "Heavy multi-entity transactions with complex joins"
+      - "Aggregates read and written as a unit, with nested, varying structure, like a product catalogue entry"
+      - "Graph traversals of friends-of-friends"
+      - "Strict relational reporting across many tables"
+    answer: 1
+    explanation: "Documents fit self-contained aggregates; cross-document relationships and joins are where they get awkward."
+  - stem: "Why is Redis typically used as a cache or for ephemeral data rather than the primary system of record?"
+    options:
+      - "Redis cannot store strings"
+      - "Redis has no data types"
+      - "It is memory-bound and its persistence and replication can lose recent writes on failure"
+      - "Redis does not support TTLs"
+    answer: 2
+    explanation: "Redis is fast because it is in-memory; asynchronous persistence and replication mean durability is weaker than a primary database."
+  - stem: "A team wants NoSQL 'because it scales' for an app with relational data and strong consistency needs at modest scale. What is the best advice?"
+    options:
+      - "Use a relational database such as Postgres; it handles this scale and gives transactions and joins"
+      - "Use Cassandra for everything"
+      - "Use a key-value store and implement joins in code"
+      - "Use a graph database"
+    answer: 0
+    explanation: "Choose by data shape, access patterns and consistency needs; relational databases scale far for most products."

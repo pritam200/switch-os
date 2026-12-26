@@ -1,0 +1,42 @@
+topic: spring-boot-internals
+questions:
+  - stem: "You define your own DataSource bean. Why does Boot's DataSource auto-configuration back off?"
+    options:
+      - "Auto-configuration is disabled once any @Bean exists"
+      - "It uses @ConditionalOnMissingBean, so it only creates a DataSource when you have not"
+      - "Your bean overrides it due to alphabetical order"
+      - "It does not back off; you get two DataSources"
+    answer: 1
+    explanation: "Auto-configurations are guarded by conditions like @ConditionalOnMissingBean and @ConditionalOnClass, so user beans take precedence."
+  - stem: "In Spring Boot 3.x, where are auto-configuration classes registered for discovery?"
+    options:
+      - "META-INF/spring.factories under EnableAutoConfiguration, as in Boot 2"
+      - "In application.properties"
+      - "META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports"
+      - "They are discovered by classpath scanning of every package"
+    answer: 2
+    explanation: "Boot 3 moved auto-configuration registration to the AutoConfiguration.imports file; the spring.factories key is no longer used for it."
+  - stem: "Why prefer @ConfigurationProperties over many @Value fields?"
+    options:
+      - "It groups related settings into a typed, validatable object with relaxed binding"
+      - "@Value cannot read environment variables"
+      - "@ConfigurationProperties reloads values automatically at runtime"
+      - "@Value is deprecated"
+    answer: 0
+    explanation: "Typed property classes support validation, nesting, relaxed binding and records, and keep configuration in one place."
+  - stem: "A property is set in application.yml and also as an environment variable. Which wins by default?"
+    options:
+      - "application.yml, because it is packaged with the app"
+      - "Whichever was loaded first"
+      - "Boot fails with a conflict"
+      - "The environment variable, because OS environment has higher precedence than packaged config files"
+    answer: 3
+    explanation: "Externalised configuration lets environment variables and command-line args override packaged files, which is how deployments change settings."
+  - stem: "What is the safe default for exposing Actuator endpoints in production?"
+    options:
+      - "Expose all endpoints over HTTP so ops can debug"
+      - "Expose only health (and maybe info/metrics/prometheus) and secure the rest or keep them on a separate management port"
+      - "Disable Actuator entirely"
+      - "Expose env and heapdump publicly for monitoring tools"
+    answer: 1
+    explanation: "Endpoints like env, heapdump and configprops can leak secrets; expose the minimum and protect anything sensitive."

@@ -1,0 +1,22 @@
+topic: arrays
+questions:
+  - stem: Q1
+    options: [a, b, c, d]
+    answer: 0
+    explanation: E1
+  - stem: Q2
+    options: [a, b, c, d]
+    answer: 1
+    explanation: E2
+  - stem: Q3
+    options: [a, b, c, d]
+    answer: 2
+    explanation: E3
+  - stem: Q4
+    options: [a, b, c, d]
+    answer: 3
+    explanation: E4
+  - stem: Q5
+    options: [a, b, c, d]
+    answer: 0
+    explanation: E5

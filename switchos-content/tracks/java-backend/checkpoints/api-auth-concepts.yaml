@@ -1,0 +1,42 @@
+topic: api-auth-concepts
+questions:
+  - stem: "What is the main operational trade-off of stateless JWTs versus server-side sessions?"
+    options:
+      - "JWTs cannot carry user roles"
+      - "JWTs need a database lookup on every request"
+      - "JWTs cannot be revoked easily before expiry, so you rely on short lifetimes, refresh tokens or a deny-list"
+      - "Sessions cannot scale horizontally at all"
+    answer: 2
+    explanation: "A signed token is valid until it expires; sessions can be killed instantly but need shared storage."
+  - stem: "A single-page app or mobile app needs to log users in via OAuth2. Which flow is recommended today?"
+    options:
+      - "Implicit flow"
+      - "Resource owner password credentials"
+      - "Client credentials"
+      - "Authorization code flow with PKCE"
+    answer: 3
+    explanation: "Implicit and password grants are deprecated in OAuth 2.1 guidance; code with PKCE protects public clients that cannot hold a secret."
+  - stem: "Two backend services call each other with no user involved. Which OAuth2 grant fits?"
+    options:
+      - "Client credentials"
+      - "Authorization code with PKCE"
+      - "Device code"
+      - "Implicit"
+    answer: 0
+    explanation: "Client credentials is for machine-to-machine access where the client acts on its own behalf."
+  - stem: "A browser blocks your frontend's call to your API on another origin. What is CORS actually protecting?"
+    options:
+      - "The API server from all cross-origin requests"
+      - "The user, by stopping scripts on one origin from reading responses from another origin unless the server allows it"
+      - "The database from SQL injection"
+      - "The network from DDoS attacks"
+    answer: 1
+    explanation: "CORS is a browser-enforced read policy; servers opt in with Access-Control-Allow-* headers, and non-browser clients ignore it."
+  - stem: "Your app uses cookie-based sessions. What is the main CSRF defence?"
+    options:
+      - "Use HTTPS only"
+      - "Enable CORS for all origins"
+      - "Synchronizer or double-submit CSRF tokens on state-changing requests, plus SameSite cookies"
+      - "Hash passwords with bcrypt"
+    answer: 2
+    explanation: "Cookies are sent automatically cross-site, so a token the attacker cannot read, along with SameSite, proves the request came from your page."

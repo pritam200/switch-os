@@ -1,0 +1,39 @@
+synonyms:
+  - {term: spring boot, topic: spring-boot-internals, weight: 1.2}
+  - {term: spring, topic: spring-core, weight: 1.1}
+  - {term: hibernate, topic: spring-data-jpa-hibernate, weight: 1.3}
+  - {term: jpa, topic: spring-data-jpa-hibernate, weight: 1.3}
+  - {term: spring security, topic: spring-security, weight: 1.3}
+  - {term: oauth, topic: api-auth-concepts, weight: 1.2}
+  - {term: jwt, topic: api-auth-concepts, weight: 1.2}
+  - {term: rest, topic: api-http-and-rest-design, weight: 1.1}
+  - {term: microservices, topic: ms-monolith-vs-microservices-decomposition-ddd, weight: 1.3}
+  - {term: kafka, topic: msg-kafka-internals, weight: 1.3}
+  - {term: rabbitmq, topic: msg-messaging-fundamentals, weight: 1.2}
+  - {term: redis, topic: msg-caching, weight: 1.3}
+  - {term: caching, topic: msg-caching, weight: 1.2}
+  - {term: sql, topic: db-sql-querying, weight: 1.2}
+  - {term: postgresql, topic: db-indexing, weight: 1.1}
+  - {term: mysql, topic: db-indexing, weight: 1.1}
+  - {term: mongodb, topic: db-nosql-families-and-selection, weight: 1.2}
+  - {term: cassandra, topic: db-nosql-families-and-selection, weight: 1.2}
+  - {term: nosql, topic: db-nosql-families-and-selection, weight: 1.2}
+  - {term: docker, topic: ms-docker-kubernetes-basics-ci-cd, weight: 1.3}
+  - {term: kubernetes, topic: ms-docker-kubernetes-basics-ci-cd, weight: 1.3}
+  - {term: ci/cd, topic: ms-docker-kubernetes-basics-ci-cd, weight: 1.2}
+  - {term: multithreading, topic: java-concurrency-fundamentals, weight: 1.3}
+  - {term: concurrency, topic: java-concurrency-fundamentals, weight: 1.3}
+  - {term: system design, competency: hld, weight: 1.2}
+  - {term: distributed systems, competency: hld, weight: 1.2}
+  - {term: data structures, competency: dsa, weight: 1.1}
+  - {term: algorithms, competency: dsa, weight: 1.1}
+  - {term: low level design, competency: lld, weight: 1.2}
+  - {term: design patterns, topic: lld-behavioural-patterns, weight: 1.2}
+  - {term: observability, topic: ms-observability, weight: 1.2}
+  - {term: grpc, topic: api-grpc-and-graphql-vs-rest, weight: 1.3}
+  - {term: graphql, topic: api-grpc-and-graphql-vs-rest, weight: 1.3}
+  - {term: resilience4j, topic: ms-resilience, weight: 1.3}
+  - {term: saga, topic: ms-distributed-transactions, weight: 1.3}
+  - {term: webflux, topic: spring-reactive-webflux-basics-and-when, weight: 1.4}
+  - {term: reactive, topic: spring-reactive-webflux-basics-and-when, weight: 1.3}
+  - {term: junit, topic: spring-testing, weight: 1.2}

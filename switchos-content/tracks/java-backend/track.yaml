@@ -1,0 +1,50 @@
+slug: java-backend
+name: Java Backend Engineer
+status: draft
+variants: [service, product, startup]
+competencies:
+  - slug: dsa
+    name: DSA
+    weight: 28
+    target_depth:
+      "1-3": NeetCode 150 core, mediums in 25 min
+      "3-6": Mediums in 20 min, selected hards (heaps, graphs, DP)
+      "6+": Mediums fluently; fewer rounds but no slack
+  - slug: hld
+    name: High-level design
+    weight: 20
+    target_depth:
+      "1-3": Fundamentals + 3-4 basic cases (URL shortener, rate limiter)
+      "3-6": Fundamentals + 10-12 classic cases, can drive the interview
+      "6+": Trade-off depth, failure modes, multi-region, cost, consistency; leads the discussion
+  - slug: lld
+    name: Low-level design and machine coding
+    weight: 12
+    target_depth:
+      "1-3": SOLID + 6 patterns + parking lot/LRU
+      "3-6": 15 patterns + 8-10 classic problems, runnable machine-coding in 90 min
+      "6+": Extensible, concurrency-safe designs; reviews others' designs
+  - slug: java-spring
+    name: Java and Spring internals
+    weight: 15
+    target_depth:
+      "1-3": Collections, basic concurrency, Spring Boot CRUD, JPA basics
+      "3-6": JMM, java.util.concurrent, GC basics, JPA N+1/transactions/propagation, Security filter chain
+      "6+": Virtual threads trade-offs, production debugging (heap/thread dumps, JFR), framework internals
+  - slug: project
+    name: Backend project
+    weight: 8
+    target_depth:
+      "1-3": One CRUD + auth + tests
+      "3-6": Event-driven service with Kafka, idempotency, Testcontainers
+      "6+": Own production stories; project optional
+  - slug: behavioural
+    name: Behavioural
+    weight: 10
+    target_depth:
+      "1-3": Learning, ownership
+      "3-6": Conflict, prioritisation, incident handling
+      "6+": Influence without authority, mentoring, roadmap trade-offs
+  - slug: revision
+    name: Revision
+    weight: 7

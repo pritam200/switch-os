@@ -1,0 +1,31 @@
+synonyms:
+  - {term: selenium, topic: qa-selenium-architecture, weight: 1.4}
+  - {term: selenium webdriver, topic: qa-selenium-architecture, weight: 1.4}
+  - {term: webdriver, topic: qa-selenium-architecture, weight: 1.2}
+  - {term: xpath, topic: qa-selenium-locators, weight: 1.2}
+  - {term: selenium grid, topic: qa-selenium-grid-docker, weight: 1.2}
+  - {term: playwright, topic: qa-playwright-architecture, weight: 1.5}
+  - {term: typescript, topic: qa-typescript-essentials, weight: 1.1}
+  - {term: testng, topic: qa-testng, weight: 1.3}
+  - {term: rest assured, topic: qa-rest-assured-basics, weight: 1.4}
+  - {term: restassured, topic: qa-rest-assured-basics, weight: 1.4}
+  - {term: postman, topic: qa-postman-newman, weight: 1.2}
+  - {term: newman, topic: qa-postman-newman, weight: 1.1}
+  - {term: api testing, competency: api-testing, weight: 1.3}
+  - {term: api automation, competency: api-testing, weight: 1.3}
+  - {term: test automation, competency: ui-automation, weight: 1.2}
+  - {term: ui automation, competency: ui-automation, weight: 1.2}
+  - {term: page object model, topic: qa-page-object-model, weight: 1.3}
+  - {term: pom, topic: qa-page-object-model, weight: 1.1}
+  - {term: framework design, competency: framework-design, weight: 1.3}
+  - {term: cucumber, topic: qa-bdd-cucumber, weight: 1.2}
+  - {term: bdd, topic: qa-bdd-cucumber, weight: 1.1}
+  - {term: allure, topic: qa-reporting-logging, weight: 1.1}
+  - {term: extent reports, topic: qa-reporting-logging, weight: 1.0}
+  - {term: jenkins, topic: qa-ci-pipelines-for-tests, weight: 1.1}
+  - {term: github actions, topic: qa-ci-pipelines-for-tests, weight: 1.1}
+  - {term: jmeter, topic: qa-performance-testing-basics, weight: 1.0}
+  - {term: k6, topic: qa-performance-testing-basics, weight: 1.0}
+  - {term: performance testing, competency: performance, weight: 1.0}
+  - {term: test case design, topic: qa-test-design-techniques, weight: 1.0}
+  - {term: flaky tests, topic: qa-flaky-test-diagnosis, weight: 1.2}

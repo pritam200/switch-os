@@ -1,0 +1,42 @@
+topic: spring-security
+questions:
+  - stem: "How is web security configured in Spring Security 6/7?"
+    options:
+      - "By extending WebSecurityConfigurerAdapter"
+      - "By declaring a SecurityFilterChain bean built with the HttpSecurity lambda DSL"
+      - "Only through application.properties"
+      - "With a web.xml security-constraint"
+    answer: 1
+    explanation: "WebSecurityConfigurerAdapter was removed; component-based configuration with SecurityFilterChain beans is the current model."
+  - stem: "A stateless REST API validates bearer JWTs. Why is CSRF protection usually disabled for it?"
+    options:
+      - "CSRF only applies to GET requests"
+      - "JWTs encrypt the request body"
+      - "CSRF exploits automatically sent credentials like cookies; a bearer token in a header is not sent automatically by the browser"
+      - "Spring Security does not support CSRF for APIs"
+    answer: 2
+    explanation: "If auth relies on an Authorization header rather than cookies, cross-site requests cannot attach it; with cookie-based auth CSRF must stay on."
+  - stem: "In a resource server, how does Spring validate an incoming JWT?"
+    options:
+      - "It calls the auth server on every request"
+      - "It trusts the token if it decodes as Base64"
+      - "It checks the token against a database table"
+      - "It verifies the signature with the issuer's public keys (JWKS) and checks claims like exp, iss and aud"
+    answer: 3
+    explanation: "Signature plus claim validation lets the resource server trust the token locally without a call per request."
+  - stem: "What is the difference between 401 and 403 in Spring Security?"
+    options:
+      - "401 means not authenticated (or bad credentials); 403 means authenticated but not allowed"
+      - "401 is for APIs, 403 for web pages"
+      - "They are interchangeable"
+      - "403 means the token expired"
+    answer: 0
+    explanation: "The AuthenticationEntryPoint returns 401 for missing or invalid authentication; the AccessDeniedHandler returns 403 for insufficient authority."
+  - stem: "Where does authentication happen relative to your controller?"
+    options:
+      - "Inside the controller via an aspect"
+      - "In a chain of servlet filters before the request reaches the DispatcherServlet"
+      - "After the response is written"
+      - "In the database layer"
+    answer: 1
+    explanation: "Spring Security is a filter chain in front of MVC; it populates the SecurityContext before controllers run."

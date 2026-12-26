@@ -1,0 +1,385 @@
+resources:
+  - id: ops-helsinki-devops-with-kubernetes-2026
+    title: "University of Helsinki: DevOps with Kubernetes (2026 edition)"
+    url: https://courses.mooc.fi/org/uh-cs/courses/devops-with-kubernetes-2026
+    provider: "University of Helsinki"
+    type: course
+    language: en
+    free: true
+    recorded_year: 2026
+    verified: true
+  - id: ops-helsinki-devops-with-docker
+    title: "University of Helsinki: DevOps with Docker"
+    url: https://devopswithdocker.com/
+    provider: "University of Helsinki"
+    type: course
+    language: en
+    free: true
+    recorded_year: 2024
+    verified: false
+  - id: ops-google-sre-book
+    title: "Google SRE Book (free online)"
+    url: https://sre.google/sre-book/table-of-contents/
+    provider: "Google"
+    type: book
+    language: en
+    free: true
+    verified: true
+  - id: ops-sre-workbook-implementing-slos
+    title: "SRE Workbook: Implementing SLOs"
+    url: https://sre.google/workbook/implementing-slos/
+    provider: "Google"
+    type: book
+    language: en
+    free: true
+    verified: true
+  - id: ops-sre-workbook-alerting-on-slos
+    title: "SRE Workbook: Alerting on SLOs"
+    url: https://sre.google/workbook/alerting-on-slos/
+    provider: "Google"
+    type: book
+    language: en
+    free: true
+    verified: true
+  - id: ops-kubernetes-tutorials
+    title: "Kubernetes docs: Tutorials"
+    url: https://kubernetes.io/docs/tutorials/
+    provider: "Kubernetes"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: ops-terraform-aws-get-started
+    title: "HashiCorp: Terraform AWS Get Started tutorials"
+    url: https://developer.hashicorp.com/terraform/tutorials/aws-get-started
+    provider: "HashiCorp"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: ops-terraform-associate-004-study
+    title: "HashiCorp: Terraform Associate (004) study path"
+    url: https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004
+    provider: "HashiCorp"
+    type: docs
+    language: en
+    free: true
+    version_tag: terraform-associate-004
+    verified: true
+  - id: ops-prometheus-first-steps
+    title: "Prometheus: First steps"
+    url: https://prometheus.io/docs/introduction/first_steps/
+    provider: "Prometheus"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: ops-grafana-prometheus-get-started
+    title: "Grafana docs: Get started with Grafana and Prometheus"
+    url: https://grafana.com/docs/grafana/latest/fundamentals/getting-started/first-dashboards/get-started-grafana-prometheus/
+    provider: "Grafana Labs"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: ops-grafana-play
+    title: "Grafana Play (public demo dashboards, no login)"
+    url: https://play.grafana.org/
+    provider: "Grafana Labs"
+    type: lab
+    language: en
+    free: true
+    verified: false
+  - id: ops-grafana-opentelemetry-demo
+    title: "grafana/opentelemetry-demo"
+    url: https://github.com/grafana/opentelemetry-demo
+    provider: "Grafana Labs"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: ops-grafana-otel-lgtm
+    title: "Grafana blog: otel-lgtm, an OpenTelemetry backend in one Docker image"
+    url: https://grafana.com/blog/2024/03/13/an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm/
+    provider: "Grafana Labs"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: ops-pagerduty-incident-response
+    title: "PagerDuty Incident Response documentation"
+    url: https://response.pagerduty.com
+    provider: "PagerDuty"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: ops-pagerduty-incident-response-training
+    title: "PagerDuty: Incident Response training course"
+    url: https://response.pagerduty.com/training/courses/incident_response/
+    provider: "PagerDuty"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: ops-pro-git
+    title: "Pro Git (2nd edition, free online)"
+    url: https://git-scm.com/book/en/v2
+    provider: "git-scm.com"
+    type: book
+    language: en
+    free: true
+    verified: true
+  - id: ops-learn-git-branching
+    title: "Learn Git Branching (interactive; repo links the live site)"
+    url: https://github.com/pcottle/learnGitBranching
+    provider: "Peter Cottle"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: ops-brendan-gregg-use-method
+    title: "Brendan Gregg: The USE Method"
+    url: https://brendangregg.com/usemethod.html
+    provider: "Brendan Gregg"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: ops-linux-upskill-challenge
+    title: "Linux Upskill Challenge (20 days of server administration)"
+    url: https://linuxupskillchallenge.org/
+    provider: "Linux Upskill Challenge"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: ops-wizardzines-networking
+    title: "Julia Evans: Networking! ACK! (zine)"
+    url: https://wizardzines.com/zines/networking/
+    provider: "Wizard Zines"
+    type: book
+    language: en
+    free: false
+    verified: true
+  - id: ops-mess-with-dns
+    title: "Julia Evans: Mess With DNS"
+    url: https://jvns.ca/blog/2021/12/15/mess-with-dns/
+    provider: "Julia Evans"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: ops-aws-skill-builder
+    title: "AWS Skill Builder free digital training (incl. Cloud Practitioner Essentials)"
+    url: https://aws.amazon.com/training/digital/
+    provider: "AWS"
+    type: course
+    language: en
+    free: true
+    recorded_year: 2026
+    verified: true
+  - id: ops-aws-free-tier-terms
+    title: "AWS Free Tier terms (credit-based Free plan)"
+    url: https://aws.amazon.com/free/terms
+    provider: "AWS"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: ops-aws-saa-certification
+    title: "AWS Certified Solutions Architect - Associate (SAA-C03)"
+    url: https://aws.amazon.com/certification/certified-solutions-architect-associate/
+    provider: "AWS"
+    type: docs
+    language: en
+    free: true
+    version_tag: saa-c03
+    verified: true
+  - id: ops-roadmap-devops
+    title: "roadmap.sh: DevOps roadmap"
+    url: https://roadmap.sh/devops
+    provider: "roadmap.sh"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: ops-roadmap-devops-projects
+    title: "roadmap.sh: DevOps projects"
+    url: https://roadmap.sh/devops/projects
+    provider: "roadmap.sh"
+    type: problem_set
+    language: en
+    free: true
+    verified: true
+  - id: ops-kubernetes-the-hard-way
+    title: "Kubernetes The Hard Way"
+    url: https://github.com/kelseyhightower/kubernetes-the-hard-way
+    provider: "Kelsey Hightower"
+    type: repo
+    language: en
+    free: true
+    version_tag: k8s-1.32
+    verified: true
+  - id: ops-devops-exercises
+    title: "devops-exercises (self-quiz Q&A)"
+    url: https://github.com/bregman-arie/devops-exercises
+    provider: "Arie Bregman"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: ops-veeramalla-devops-zero-to-hero
+    title: "Abhishek Veeramalla: DevOps Zero to Hero"
+    url: https://www.youtube.com/playlist?list=PLdpzxOOAlwvIKMhk8WhzN1pYoJ1YU8Csa
+    provider: "Abhishek Veeramalla"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2023
+    verified: true
+  - id: ops-veeramalla-python-for-devops
+    title: "Abhishek Veeramalla: Python for DevOps"
+    url: https://github.com/iam-veeramalla/python-for-devops
+    provider: "Abhishek Veeramalla"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: ops-fcc-devops-prerequisites
+    title: "freeCodeCamp: DevOps Prerequisites Course"
+    url: https://www.freecodecamp.org/news/devops-prerequisites-course/
+    provider: "freeCodeCamp"
+    type: video
+    language: en
+    free: true
+    recorded_year: 2020
+    verified: true
+  - id: ops-fcc-docker-kubernetes
+    title: "freeCodeCamp: Docker and Kubernetes course"
+    url: https://www.freecodecamp.org/news/course-on-docker-and-kubernetes/
+    provider: "freeCodeCamp"
+    type: video
+    language: en
+    free: true
+    recorded_year: 2020
+    verified: true
+  - id: ops-devops-directive-terraform
+    title: "DevOps Directive: Complete Terraform Course"
+    url: https://youtu.be/7xngnjfIlK4
+    provider: "DevOps Directive"
+    type: video
+    language: en
+    free: true
+    recorded_year: 2022
+    verified: true
+  - id: ops-devops-directive-terraform-repo
+    title: "DevOps Directive: Terraform course repo"
+    url: https://github.com/sidpalas/devops-directive-terraform-course
+    provider: "DevOps Directive"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: ops-geerling-ansible-101
+    title: "Jeff Geerling: Ansible 101 series"
+    url: https://www.jeffgeerling.com/blog/2020/ansible-101-jeff-geerling-youtube-streaming-series/
+    provider: "Jeff Geerling"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2020
+    verified: true
+  - id: ops-kodekloud-free-courses
+    title: "KodeKloud free courses, labs and challenges"
+    url: https://kodekloud.com/free-courses
+    provider: "KodeKloud"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: ops-killercoda
+    title: "Killercoda interactive scenarios"
+    url: https://killercoda.com/
+    provider: "Killercoda"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: ops-iximiuz-labs
+    title: "iximiuz Labs (Linux, containers, networking)"
+    url: https://labs.iximiuz.com
+    provider: "iximiuz Labs"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: ops-sadservers
+    title: "SadServers: fix broken Linux servers"
+    url: https://sadservers.com
+    provider: "SadServers"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: ops-sadservers-realistic-interviews
+    title: "SadServers: realistic interview scenarios"
+    url: https://sadservers.com/tag/realistic-interviews
+    provider: "SadServers"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: ops-mumshad-cka-udemy
+    title: "Mumshad Mannambeth: CKA with practice tests"
+    url: https://www.udemy.com/course/certified-kubernetes-administrator-cka-with-practice-tests/
+    provider: "Udemy"
+    type: course
+    language: en
+    free: false
+    recorded_year: 2025
+    verified: true
+  - id: ops-maarek-saa-c03-udemy
+    title: "Stephane Maarek: AWS Certified Solutions Architect Associate SAA-C03"
+    url: https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03/
+    provider: "Udemy"
+    type: course
+    language: en
+    free: false
+    recorded_year: 2022
+    version_tag: saa-c03
+    verified: true
+  - id: ops-cka-certification
+    title: "Linux Foundation: Certified Kubernetes Administrator (CKA)"
+    url: https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/
+    provider: "Linux Foundation"
+    type: docs
+    language: en
+    free: true
+    version_tag: cka-2025
+    verified: true
+  - id: ops-cka-program-changes
+    title: "Linux Foundation: CKA program changes (Feb 2025)"
+    url: https://training.linuxfoundation.org/certified-kubernetes-administrator-cka-program-changes/
+    provider: "Linux Foundation"
+    type: docs
+    language: en
+    free: true
+    version_tag: cka-2025
+    verified: true
+  - id: ops-trainwithshubham-90daysofdevops
+    title: "TrainWithShubham: 90DaysOfDevOps"
+    url: https://github.com/TrainWithShubham/90DaysOfDevOps
+    provider: "TrainWithShubham"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: ops-michaelcade-90daysofdevops
+    title: "Michael Cade: 90DaysOfDevOps"
+    url: https://github.com/MichaelCade/90DaysOfDevOps
+    provider: "Michael Cade"
+    type: repo
+    language: en
+    free: true
+    verified: true

@@ -1,0 +1,42 @@
+topic: spring-mvc-rest
+questions:
+  - stem: "A request body fails @Valid validation in a @RestController. What happens by default in Spring Boot 3?"
+    options:
+      - "The controller method runs with invalid data"
+      - "A MethodArgumentNotValidException is raised and translated to a 400 response"
+      - "A 500 Internal Server Error is returned"
+      - "The field is silently set to null"
+    answer: 1
+    explanation: "Validation failure throws before the method runs and maps to 400; a @RestControllerAdvice can shape the body, often as ProblemDetail."
+  - stem: "What is ProblemDetail in Spring Framework 6?"
+    options:
+      - "A logging framework"
+      - "An exception that must be thrown from every controller"
+      - "A Hibernate validation annotation"
+      - "Built-in support for RFC 9457 problem-details error bodies (type, title, status, detail, instance)"
+    answer: 3
+    explanation: "ProblemDetail gives a standard error body format; ErrorResponse exceptions and @ControllerAdvice can return it directly."
+  - stem: "Why centralise error handling in a @RestControllerAdvice instead of try/catch in each controller?"
+    options:
+      - "One place maps exceptions to consistent status codes and bodies, keeping controllers focused on the happy path"
+      - "try/catch does not work in controllers"
+      - "It makes exceptions faster"
+      - "It is required for @Valid to work"
+    answer: 0
+    explanation: "Global advice gives consistent error contracts and removes duplicated handling logic."
+  - stem: "A controller method returns a JPA entity with lazy associations straight to the client. What is the main risk?"
+    options:
+      - "Responses are always cached"
+      - "Spring rejects entity return types"
+      - "Serialization may trigger lazy loading or LazyInitializationException, and you leak internal schema; return a DTO instead"
+      - "The entity is deleted after the response"
+    answer: 2
+    explanation: "Entities couple the API to the schema and lazy fields cause extra queries or exceptions; DTOs give a stable contract."
+  - stem: "In a servlet-based Spring MVC app on Java 21, what does setting spring.threads.virtual.enabled=true do?"
+    options:
+      - "Switches the app to WebFlux"
+      - "Handles requests on virtual threads, so blocking calls no longer tie up scarce platform threads"
+      - "Makes all controller methods async automatically"
+      - "Disables the thread pool limit on the database"
+    answer: 1
+    explanation: "Boot runs Tomcat request handling on virtual threads; the code stays blocking-style, but downstream limits like the connection pool still apply."

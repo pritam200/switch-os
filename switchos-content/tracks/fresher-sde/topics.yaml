@@ -1,0 +1,916 @@
+topics:
+  - slug: fr-syntax-io-control-flow-functions
+    title: "Syntax, I/O, control flow and functions in one language (C++, Java or Python)"
+    unit: "Language and foundations"
+    competency: programming-language
+    hours: 8
+    importance: 3
+    must: true
+    learn:
+      primary: fr-kunal-java-dsa-course
+      alternates: [fr-love-babbar-cpp-dsa-course, fr-cs50x-2026, fr-nptel-pdsa-python, fr-codewithharry-cpp, fr-codewithharry-python, fr-apna-college-java-dsa]
+  - slug: fr-arrays-strings-memory-model
+    title: "Arrays, strings and the memory model (pass by value vs reference)"
+    unit: "Language and foundations"
+    competency: programming-language
+    hours: 5
+    importance: 3
+    must: true
+    requires: [fr-syntax-io-control-flow-functions]
+    learn:
+      primary: fr-kunal-java-dsa-course
+      alternates: [fr-love-babbar-cpp-dsa-course, fr-cs50x-2026, fr-apna-college-java-dsa]
+  - slug: fr-standard-library-containers
+    title: "Standard library containers (STL, Java Collections, Python built-ins) and their complexities"
+    unit: "Language and foundations"
+    competency: programming-language
+    hours: 6
+    importance: 4
+    must: true
+    requires: [fr-arrays-strings-memory-model]
+    learn:
+      primary: dev-java-learn
+      alternates: [fr-striver-a2z-sheet]
+    practice:
+      core: ["leetcode:1", "leetcode:217", "leetcode:242"]
+  - slug: fr-time-space-complexity
+    title: "Time and space complexity, Big-O"
+    unit: "Language and foundations"
+    competency: dsa
+    hours: 4
+    importance: 5
+    must: true
+    requires: [fr-arrays-strings-memory-model]
+    learn:
+      primary: fr-striver-a2z-sheet
+      alternates: [fr-abdul-bari-algorithms, fr-love-babbar-cpp-dsa-course]
+  - slug: fr-basic-maths-for-dsa
+    title: "Basic maths for DSA: digits, GCD, primes and sieve, modular arithmetic"
+    unit: "Language and foundations"
+    competency: dsa
+    hours: 4
+    importance: 3
+    must: true
+    requires: [fr-syntax-io-control-flow-functions]
+    learn:
+      primary: fr-striver-a2z-sheet
+      alternates: [fr-love-babbar-cpp-dsa-course]
+    practice:
+      core: ["leetcode:9", "leetcode:7", "leetcode:204"]
+      stretch: ["leetcode:50"]
+  - slug: fr-git-github-basics
+    title: "Git and GitHub basics"
+    unit: "Language and foundations"
+    competency: projects
+    hours: 3
+    importance: 2
+    must: true
+  - slug: fr-sorting
+    title: "Sorting: bubble, selection, insertion, merge, quick"
+    unit: "Core linear DSA"
+    competency: dsa
+    hours: 6
+    importance: 4
+    must: true
+    requires: [fr-time-space-complexity]
+    learn:
+      primary: fr-striver-a2z-sheet
+      alternates: [fr-abdul-bari-algorithms, fr-love-babbar-cpp-dsa-course]
+    practice:
+      core: ["leetcode:75", "leetcode:88"]
+      stretch: ["leetcode:912"]
+  - slug: fr-arrays-easy
+    title: "Arrays easy: traversal, prefix sums, rotation"
+    unit: "Core linear DSA"
+    competency: dsa
+    hours: 6
+    importance: 5
+    must: true
+    requires: [fr-time-space-complexity]
+    learn:
+      primary: fr-striver-arrays-playlist
+      alternates: [fr-love-babbar-cpp-dsa-course, fr-apna-college-java-dsa, fr-leetcode-top-interview-150]
+    practice:
+      core: ["leetcode:26", "leetcode:283", "leetcode:189", "leetcode:268", "leetcode:485"]
+      stretch: ["leetcode:303"]
+  - slug: fr-hashing
+    title: "Hashing: frequency maps and sets"
+    unit: "Core linear DSA"
+    competency: dsa
+    hours: 4
+    importance: 5
+    must: true
+    requires: [fr-standard-library-containers]
+    learn:
+      primary: fr-striver-a2z-sheet
+      alternates: [fr-neetcode-roadmap]
+    practice:
+      core: ["leetcode:1", "leetcode:217", "leetcode:242", "leetcode:49", "leetcode:347"]
+      stretch: ["leetcode:128", "leetcode:560"]
+  - slug: fr-arrays-medium
+    title: "Arrays medium: Kadane, Dutch flag, majority element, next permutation, subarray sums"
+    unit: "Core linear DSA"
+    competency: dsa
+    hours: 10
+    importance: 5
+    must: true
+    requires: [fr-arrays-easy, fr-hashing]
+    learn:
+      primary: fr-striver-arrays-playlist
+      alternates: [fr-neetcode-roadmap, fr-love-babbar-cpp-dsa-course, fr-striver-sde-sheet]
+    practice:
+      core: ["leetcode:53", "leetcode:169", "leetcode:31", "leetcode:238", "leetcode:121"]
+      stretch: ["leetcode:15", "leetcode:152"]
+  - slug: fr-two-pointers
+    title: "Two pointers"
+    unit: "Core linear DSA"
+    competency: dsa
+    hours: 5
+    importance: 5
+    must: true
+    requires: [fr-arrays-easy]
+    learn:
+      primary: fr-striver-two-pointer-sliding-window-playlist
+      alternates: [fr-neetcode-roadmap]
+    practice:
+      core: ["leetcode:125", "leetcode:167", "leetcode:11", "leetcode:15"]
+      stretch: ["leetcode:42"]
+  - slug: fr-sliding-window
+    title: "Sliding window (fixed and variable)"
+    unit: "Core linear DSA"
+    competency: dsa
+    hours: 7
+    importance: 5
+    must: true
+    requires: [fr-two-pointers, fr-hashing]
+    learn:
+      primary: fr-striver-two-pointer-sliding-window-playlist
+      alternates: [fr-aditya-verma-sliding-window-playlist]
+    practice:
+      core: ["leetcode:643", "leetcode:3", "leetcode:1004", "leetcode:424", "leetcode:567"]
+      stretch: ["leetcode:76", "leetcode:239"]
+  - slug: fr-binary-search
+    title: "Binary search on arrays"
+    unit: "Core linear DSA"
+    competency: dsa
+    hours: 5
+    importance: 5
+    must: true
+    requires: [fr-arrays-easy]
+    learn:
+      primary: fr-striver-binary-search-playlist
+      alternates: [fr-aditya-verma-binary-search-playlist]
+    practice:
+      core: ["leetcode:704", "leetcode:35", "leetcode:34", "leetcode:33", "leetcode:153", "leetcode:74"]
+      stretch: ["leetcode:162", "leetcode:4"]
+  - slug: fr-binary-search-on-answer
+    title: "Binary search on answer"
+    unit: "Core linear DSA"
+    competency: dsa
+    hours: 6
+    importance: 4
+    must: true
+    requires: [fr-binary-search]
+    learn:
+      primary: fr-striver-binary-search-playlist
+      alternates: [fr-aditya-verma-binary-search-playlist]
+    practice:
+      core: ["leetcode:69", "leetcode:875", "leetcode:1011"]
+      stretch: ["leetcode:410"]
+  - slug: fr-strings
+    title: "Strings: palindromes, anagrams, parsing"
+    unit: "Core linear DSA"
+    competency: dsa
+    hours: 6
+    importance: 5
+    must: true
+    requires: [fr-hashing]
+    learn:
+      primary: fr-striver-a2z-sheet
+      alternates: [fr-neetcode-roadmap, fr-love-babbar-cpp-dsa-course]
+    practice:
+      core: ["leetcode:14", "leetcode:151", "leetcode:205", "leetcode:13", "leetcode:8"]
+      stretch: ["leetcode:5", "leetcode:28"]
+  - slug: fr-matrix-2d-arrays
+    title: "Matrix and 2-D arrays"
+    unit: "Core linear DSA"
+    competency: dsa
+    hours: 4
+    importance: 3
+    must: true
+    requires: [fr-arrays-easy]
+    learn:
+      primary: fr-striver-arrays-playlist
+    practice:
+      core: ["leetcode:73", "leetcode:48", "leetcode:54", "leetcode:118"]
+      stretch: ["leetcode:36"]
+  - slug: fr-intervals
+    title: "Intervals: merge, insert, overlap"
+    unit: "Core linear DSA"
+    competency: dsa
+    hours: 3
+    importance: 4
+    must: true
+    requires: [fr-sorting]
+    learn:
+      primary: fr-neetcode-roadmap
+      alternates: [fr-striver-a2z-sheet, fr-striver-sde-sheet]
+    practice:
+      core: ["leetcode:56", "leetcode:57", "leetcode:435"]
+  - slug: fr-bit-manipulation
+    title: "Bit manipulation basics"
+    unit: "Core linear DSA"
+    competency: dsa
+    hours: 4
+    importance: 3
+    must: false
+    requires: [fr-basic-maths-for-dsa]
+    learn:
+      primary: fr-striver-a2z-sheet
+      alternates: [fr-neetcode-roadmap]
+    practice:
+      core: ["leetcode:136", "leetcode:191", "leetcode:338", "leetcode:231"]
+      stretch: ["leetcode:371", "leetcode:190"]
+  - slug: fr-linked-list-basics
+    title: "Singly and doubly linked list basics"
+    unit: "Linked list, stack, queue"
+    competency: dsa
+    hours: 5
+    importance: 4
+    must: true
+    requires: [fr-standard-library-containers]
+    learn:
+      primary: fr-striver-linked-list-playlist
+      alternates: [fr-love-babbar-cpp-dsa-course, fr-apna-college-java-dsa]
+    practice:
+      core: ["leetcode:707", "leetcode:876", "leetcode:206"]
+  - slug: fr-linked-list-patterns
+    title: "Linked list patterns: fast/slow pointers, reversal, merge"
+    unit: "Linked list, stack, queue"
+    competency: dsa
+    hours: 7
+    importance: 5
+    must: true
+    requires: [fr-linked-list-basics]
+    learn:
+      primary: fr-striver-linked-list-playlist
+      alternates: [fr-neetcode-roadmap]
+    practice:
+      core: ["leetcode:21", "leetcode:141", "leetcode:142", "leetcode:19", "leetcode:234", "leetcode:160"]
+      stretch: ["leetcode:25", "leetcode:138", "leetcode:2"]
+  - slug: fr-stack-queue
+    title: "Stack and queue: implementation and applications"
+    unit: "Linked list, stack, queue"
+    competency: dsa
+    hours: 5
+    importance: 5
+    must: true
+    requires: [fr-standard-library-containers]
+    learn:
+      primary: fr-striver-stack-queue-playlist
+      alternates: [fr-aditya-verma-stack-playlist]
+    practice:
+      core: ["leetcode:20", "leetcode:155", "leetcode:232", "leetcode:225", "leetcode:150"]
+  - slug: fr-monotonic-stack-queue
+    title: "Monotonic stack and queue"
+    unit: "Linked list, stack, queue"
+    competency: dsa
+    hours: 6
+    importance: 4
+    must: true
+    requires: [fr-stack-queue]
+    learn:
+      primary: fr-striver-stack-queue-playlist
+      alternates: [fr-aditya-verma-stack-playlist]
+    practice:
+      core: ["leetcode:496", "leetcode:739", "leetcode:901", "leetcode:735"]
+      stretch: ["leetcode:84", "leetcode:42"]
+  - slug: fr-design-lru-min-stack
+    title: "Design problems: LRU cache, Min Stack"
+    unit: "Linked list, stack, queue"
+    competency: dsa
+    hours: 4
+    importance: 4
+    must: false
+    requires: [fr-linked-list-patterns, fr-stack-queue, fr-hashing]
+    learn:
+      primary: fr-striver-stack-queue-playlist
+      alternates: [fr-neetcode-roadmap, fr-striver-sde-sheet]
+    practice:
+      core: ["leetcode:146", "leetcode:155"]
+      stretch: ["leetcode:460"]
+  - slug: fr-recursion-fundamentals
+    title: "Recursion fundamentals: call stack, base case, recursion tree"
+    unit: "Recursion and backtracking"
+    competency: dsa
+    hours: 6
+    importance: 5
+    must: true
+    requires: [fr-time-space-complexity]
+    learn:
+      primary: fr-striver-recursion-playlist
+      alternates: [fr-aditya-verma-recursion-playlist]
+    practice:
+      core: ["leetcode:509", "leetcode:344", "leetcode:50"]
+  - slug: fr-subsets-combinations-permutations
+    title: "Subsets, combinations and permutations"
+    unit: "Recursion and backtracking"
+    competency: dsa
+    hours: 7
+    importance: 4
+    must: true
+    requires: [fr-recursion-fundamentals]
+    learn:
+      primary: fr-striver-recursion-playlist
+      alternates: [fr-aditya-verma-recursion-playlist, fr-neetcode-roadmap]
+    practice:
+      core: ["leetcode:78", "leetcode:90", "leetcode:46", "leetcode:39", "leetcode:40", "leetcode:17"]
+      stretch: ["leetcode:131", "leetcode:22"]
+  - slug: fr-backtracking-grids-boards
+    title: "Backtracking on grids and boards: N-Queens, Sudoku, word search"
+    unit: "Recursion and backtracking"
+    competency: dsa
+    hours: 6
+    importance: 3
+    must: false
+    requires: [fr-subsets-combinations-permutations]
+    learn:
+      primary: fr-striver-recursion-playlist
+      alternates: [fr-neetcode-roadmap]
+    practice:
+      core: ["leetcode:79", "leetcode:51"]
+      stretch: ["leetcode:37"]
+  - slug: fr-binary-tree-traversals
+    title: "Binary tree traversals: recursive, iterative, level order"
+    unit: "Trees, heaps, tries"
+    competency: dsa
+    hours: 6
+    importance: 5
+    must: true
+    requires: [fr-recursion-fundamentals, fr-stack-queue]
+    learn:
+      primary: fr-striver-tree-series
+      alternates: [fr-love-babbar-cpp-dsa-course, fr-abdul-bari-algorithms]
+    practice:
+      core: ["leetcode:144", "leetcode:94", "leetcode:145", "leetcode:102", "leetcode:104"]
+      stretch: ["leetcode:103"]
+  - slug: fr-binary-tree-problems
+    title: "Binary tree problems: height, diameter, LCA, views, paths"
+    unit: "Trees, heaps, tries"
+    competency: dsa
+    hours: 10
+    importance: 5
+    must: true
+    requires: [fr-binary-tree-traversals]
+    learn:
+      primary: fr-striver-tree-series
+      alternates: [fr-neetcode-roadmap]
+    practice:
+      core: ["leetcode:110", "leetcode:543", "leetcode:226", "leetcode:100", "leetcode:199", "leetcode:236"]
+      stretch: ["leetcode:124", "leetcode:105", "leetcode:297"]
+  - slug: fr-binary-search-trees
+    title: "Binary search trees"
+    unit: "Trees, heaps, tries"
+    competency: dsa
+    hours: 6
+    importance: 4
+    must: true
+    requires: [fr-binary-tree-traversals, fr-binary-search]
+    learn:
+      primary: fr-striver-tree-series
+      alternates: [fr-neetcode-roadmap]
+    practice:
+      core: ["leetcode:700", "leetcode:701", "leetcode:98", "leetcode:230", "leetcode:235"]
+      stretch: ["leetcode:450"]
+  - slug: fr-heaps-priority-queue
+    title: "Heaps and priority queues: top-K, merge K lists, median of a stream"
+    unit: "Trees, heaps, tries"
+    competency: dsa
+    hours: 6
+    importance: 4
+    must: true
+    requires: [fr-standard-library-containers, fr-binary-tree-traversals]
+    learn:
+      primary: fr-striver-a2z-sheet
+      alternates: [fr-aditya-verma-heap-playlist]
+    practice:
+      core: ["leetcode:215", "leetcode:703", "leetcode:1046", "leetcode:347", "leetcode:23"]
+      stretch: ["leetcode:295", "leetcode:621"]
+  - slug: fr-tries
+    title: "Tries"
+    unit: "Trees, heaps, tries"
+    competency: dsa
+    hours: 3
+    importance: 2
+    must: false
+    requires: [fr-binary-tree-traversals, fr-strings]
+    learn:
+      primary: fr-striver-a2z-sheet
+      alternates: [fr-neetcode-roadmap]
+    practice:
+      core: ["leetcode:208", "leetcode:211"]
+      stretch: ["leetcode:212"]
+  - slug: fr-graph-bfs-dfs
+    title: "Graph representation, BFS and DFS"
+    unit: "Graphs"
+    competency: dsa
+    hours: 6
+    importance: 5
+    must: true
+    requires: [fr-binary-tree-traversals, fr-stack-queue]
+    learn:
+      primary: fr-striver-graph-series
+      alternates: [fr-abdul-bari-algorithms, fr-neetcode-roadmap]
+    practice:
+      core: ["leetcode:547", "leetcode:733", "leetcode:133"]
+  - slug: fr-grid-graphs-components
+    title: "Grid graphs and connected components"
+    unit: "Graphs"
+    competency: dsa
+    hours: 6
+    importance: 5
+    must: true
+    requires: [fr-graph-bfs-dfs]
+    learn:
+      primary: fr-striver-graph-series
+      alternates: [fr-neetcode-roadmap]
+    practice:
+      core: ["leetcode:200", "leetcode:994", "leetcode:130", "leetcode:695"]
+      stretch: ["leetcode:417", "leetcode:127"]
+  - slug: fr-cycle-detection-topo-sort
+    title: "Cycle detection and topological sort"
+    unit: "Graphs"
+    competency: dsa
+    hours: 5
+    importance: 4
+    must: true
+    requires: [fr-graph-bfs-dfs]
+    learn:
+      primary: fr-striver-graph-series
+      alternates: [fr-neetcode-roadmap]
+    practice:
+      core: ["leetcode:207", "leetcode:210", "leetcode:785"]
+  - slug: fr-shortest-paths
+    title: "Shortest paths: BFS on unit weights, Dijkstra, Bellman-Ford concept"
+    unit: "Graphs"
+    competency: dsa
+    hours: 6
+    importance: 3
+    must: false
+    requires: [fr-graph-bfs-dfs, fr-heaps-priority-queue]
+    learn:
+      primary: fr-striver-graph-series
+      alternates: [fr-abdul-bari-algorithms]
+    practice:
+      core: ["leetcode:743", "leetcode:1631", "leetcode:1091"]
+      stretch: ["leetcode:787"]
+  - slug: fr-dsu-mst
+    title: "Disjoint set union and MST (Kruskal, Prim)"
+    unit: "Graphs"
+    competency: dsa
+    hours: 5
+    importance: 2
+    must: false
+    requires: [fr-graph-bfs-dfs]
+    learn:
+      primary: fr-striver-graph-series
+      alternates: [fr-abdul-bari-algorithms]
+    practice:
+      core: ["leetcode:684", "leetcode:1584"]
+      stretch: ["leetcode:1319"]
+  - slug: fr-greedy
+    title: "Greedy algorithms"
+    unit: "Greedy and dynamic programming"
+    competency: dsa
+    hours: 5
+    importance: 3
+    must: true
+    requires: [fr-sorting]
+    learn:
+      primary: fr-striver-a2z-sheet
+      alternates: [fr-neetcode-roadmap]
+    practice:
+      core: ["leetcode:455", "leetcode:860", "leetcode:55", "leetcode:45", "leetcode:763"]
+      stretch: ["leetcode:134", "leetcode:135"]
+  - slug: fr-dp-intro-1d
+    title: "DP intro: memoization to tabulation, 1-D DP"
+    unit: "Greedy and dynamic programming"
+    competency: dsa
+    hours: 7
+    importance: 5
+    must: true
+    requires: [fr-recursion-fundamentals]
+    learn:
+      primary: fr-striver-dp-playlist
+      alternates: [fr-love-babbar-cpp-dsa-course]
+    practice:
+      core: ["leetcode:70", "leetcode:198", "leetcode:213", "leetcode:91"]
+      stretch: ["leetcode:139"]
+  - slug: fr-dp-grids
+    title: "DP on grids"
+    unit: "Greedy and dynamic programming"
+    competency: dsa
+    hours: 4
+    importance: 4
+    must: true
+    requires: [fr-dp-intro-1d]
+    learn:
+      primary: fr-striver-dp-playlist
+      alternates: [fr-neetcode-roadmap]
+    practice:
+      core: ["leetcode:62", "leetcode:63", "leetcode:64", "leetcode:120"]
+      stretch: ["leetcode:931"]
+  - slug: fr-dp-knapsack
+    title: "Knapsack family: 0/1, unbounded, subset sum, coin change"
+    unit: "Greedy and dynamic programming"
+    competency: dsa
+    hours: 7
+    importance: 5
+    must: true
+    requires: [fr-dp-intro-1d]
+    learn:
+      primary: fr-striver-dp-playlist
+      alternates: [fr-aditya-verma-dp-playlist]
+    practice:
+      core: ["leetcode:416", "leetcode:494", "leetcode:322", "leetcode:518"]
+  - slug: fr-dp-strings
+    title: "DP on strings: LCS, edit distance, palindromes"
+    unit: "Greedy and dynamic programming"
+    competency: dsa
+    hours: 7
+    importance: 4
+    must: true
+    requires: [fr-dp-intro-1d, fr-strings]
+    learn:
+      primary: fr-striver-dp-playlist
+      alternates: [fr-aditya-verma-dp-playlist]
+    practice:
+      core: ["leetcode:1143", "leetcode:72", "leetcode:516", "leetcode:583"]
+      stretch: ["leetcode:115", "leetcode:44"]
+  - slug: fr-dp-lis-stocks
+    title: "LIS and DP on stocks"
+    unit: "Greedy and dynamic programming"
+    competency: dsa
+    hours: 4
+    importance: 3
+    must: false
+    requires: [fr-dp-intro-1d]
+    learn:
+      primary: fr-striver-dp-playlist
+      alternates: [fr-neetcode-roadmap]
+    practice:
+      core: ["leetcode:300", "leetcode:122", "leetcode:309"]
+      stretch: ["leetcode:354"]
+  - slug: fr-os-process-thread
+    title: "OS basics: process vs thread, system calls"
+    unit: "Operating systems"
+    competency: cs-fundamentals
+    hours: 3
+    importance: 4
+    must: true
+    learn:
+      primary: fr-neso-os
+      alternates: [fr-gate-smashers-os, fr-tuf-plus]
+  - slug: fr-os-cpu-scheduling
+    title: "CPU scheduling (FCFS, SJF, round robin, with numericals)"
+    unit: "Operating systems"
+    competency: cs-fundamentals
+    hours: 3
+    importance: 4
+    must: true
+    requires: [fr-os-process-thread]
+    learn:
+      primary: fr-neso-os
+      alternates: [fr-gate-smashers-os]
+  - slug: fr-os-synchronization
+    title: "Synchronization: race conditions, mutex and semaphore, producer-consumer"
+    unit: "Operating systems"
+    competency: cs-fundamentals
+    hours: 4
+    importance: 4
+    must: true
+    requires: [fr-os-process-thread]
+    learn:
+      primary: fr-neso-os
+      alternates: [fr-gate-smashers-os]
+  - slug: fr-os-deadlock
+    title: "Deadlock: conditions, prevention, Banker's algorithm"
+    unit: "Operating systems"
+    competency: cs-fundamentals
+    hours: 3
+    importance: 4
+    must: true
+    requires: [fr-os-synchronization]
+    learn:
+      primary: fr-neso-os
+      alternates: [fr-gate-smashers-os]
+  - slug: fr-os-memory-management
+    title: "Memory management: paging, segmentation, virtual memory, page replacement, thrashing"
+    unit: "Operating systems"
+    competency: cs-fundamentals
+    hours: 4
+    importance: 4
+    must: true
+    requires: [fr-os-process-thread]
+    learn:
+      primary: fr-neso-os
+      alternates: [fr-gate-smashers-os]
+  - slug: fr-dbms-er-model-keys
+    title: "DBMS basics, ER model and keys"
+    unit: "DBMS and SQL"
+    competency: cs-fundamentals
+    hours: 3
+    importance: 4
+    must: true
+    learn:
+      primary: fr-neso-dbms
+      alternates: [fr-gate-smashers-dbms, fr-tuf-plus]
+  - slug: fr-dbms-normalization
+    title: "Normalization (1NF to BCNF)"
+    unit: "DBMS and SQL"
+    competency: cs-fundamentals
+    hours: 3
+    importance: 5
+    must: true
+    requires: [fr-dbms-er-model-keys]
+    learn:
+      primary: fr-neso-dbms
+      alternates: [fr-gate-smashers-dbms]
+  - slug: fr-dbms-transactions-acid
+    title: "Transactions, ACID, concurrency control and isolation levels"
+    unit: "DBMS and SQL"
+    competency: cs-fundamentals
+    hours: 3
+    importance: 4
+    must: true
+    requires: [fr-dbms-er-model-keys]
+    learn:
+      primary: fr-neso-dbms
+      alternates: [fr-gate-smashers-dbms]
+  - slug: fr-dbms-indexing
+    title: "Indexing (B and B+ trees)"
+    unit: "DBMS and SQL"
+    competency: cs-fundamentals
+    hours: 2
+    importance: 3
+    must: true
+    requires: [fr-dbms-er-model-keys]
+    learn:
+      primary: fr-neso-dbms
+      alternates: [fr-gate-smashers-dbms, use-the-index-luke]
+  - slug: fr-sql-basics
+    title: "SQL basics: SELECT, WHERE, ORDER BY, GROUP BY, HAVING"
+    unit: "DBMS and SQL"
+    competency: cs-fundamentals
+    hours: 4
+    importance: 5
+    must: true
+    requires: [fr-dbms-er-model-keys]
+    learn:
+      primary: fr-leetcode-top-sql-50
+      alternates: [fr-tuf-plus]
+    practice:
+      core: ["leetcode:1757", "leetcode:595", "leetcode:182", "leetcode:176"]
+  - slug: fr-sql-joins-subqueries
+    title: "SQL joins and subqueries"
+    unit: "DBMS and SQL"
+    competency: cs-fundamentals
+    hours: 5
+    importance: 5
+    must: true
+    requires: [fr-sql-basics]
+    learn:
+      primary: fr-leetcode-top-sql-50
+      alternates: [fr-tuf-plus]
+    practice:
+      core: ["leetcode:175", "leetcode:181", "leetcode:183", "leetcode:184"]
+  - slug: fr-sql-window-functions-nosql
+    title: "SQL window functions; SQL vs NoSQL"
+    unit: "DBMS and SQL"
+    competency: cs-fundamentals
+    hours: 3
+    importance: 3
+    must: false
+    requires: [fr-sql-joins-subqueries]
+    learn:
+      primary: fr-leetcode-top-sql-50
+    practice:
+      core: ["leetcode:178", "leetcode:180"]
+      stretch: ["leetcode:185"]
+  - slug: fr-cn-osi-tcpip
+    title: "OSI vs TCP/IP models"
+    unit: "Computer networks"
+    competency: cs-fundamentals
+    hours: 2
+    importance: 5
+    must: true
+    learn:
+      primary: fr-neso-cn
+      alternates: [fr-gate-smashers-cn, fr-tuf-plus]
+  - slug: fr-cn-ip-subnetting
+    title: "IP addressing and subnetting basics"
+    unit: "Computer networks"
+    competency: cs-fundamentals
+    hours: 3
+    importance: 3
+    must: false
+    requires: [fr-cn-osi-tcpip]
+    learn:
+      primary: fr-neso-cn
+      alternates: [fr-gate-smashers-cn]
+  - slug: fr-cn-tcp-udp
+    title: "TCP vs UDP and the 3-way handshake"
+    unit: "Computer networks"
+    competency: cs-fundamentals
+    hours: 2
+    importance: 5
+    must: true
+    requires: [fr-cn-osi-tcpip]
+    learn:
+      primary: fr-neso-cn
+      alternates: [fr-gate-smashers-cn]
+  - slug: fr-cn-http-dns-url-flow
+    title: "HTTP/HTTPS, DNS and what happens when you type a URL"
+    unit: "Computer networks"
+    competency: cs-fundamentals
+    hours: 3
+    importance: 5
+    must: true
+    requires: [fr-cn-tcp-udp]
+    learn:
+      primary: fr-neso-cn
+      alternates: [fr-gate-smashers-cn]
+  - slug: fr-oop-classes-four-pillars
+    title: "Classes and objects, the 4 pillars of OOP with code"
+    unit: "OOP and design basics"
+    competency: cs-fundamentals
+    hours: 4
+    importance: 5
+    must: true
+    requires: [fr-syntax-io-control-flow-functions]
+    learn:
+      primary: fr-kunal-java-dsa-course
+      alternates: [fr-love-babbar-cpp-dsa-course, fr-interviewbit-oops-questions]
+  - slug: fr-oop-polymorphism
+    title: "Polymorphism details: overloading, overriding, virtual functions, abstract class vs interface"
+    unit: "OOP and design basics"
+    competency: cs-fundamentals
+    hours: 3
+    importance: 5
+    must: true
+    requires: [fr-oop-classes-four-pillars]
+    learn:
+      primary: fr-kunal-java-dsa-course
+      alternates: [fr-love-babbar-cpp-dsa-course, fr-interviewbit-oops-questions]
+  - slug: fr-solid-design-patterns
+    title: "SOLID and basic design patterns (singleton, factory, observer)"
+    unit: "OOP and design basics"
+    competency: cs-fundamentals
+    hours: 4
+    importance: 3
+    must: false
+    requires: [fr-oop-polymorphism]
+    learn:
+      primary: refactoring-guru-patterns-java
+      alternates: [fr-tuf-plus]
+  - slug: fr-lld-lite-case-studies
+    title: "LLD-lite case studies: parking lot, library system"
+    unit: "OOP and design basics"
+    competency: cs-fundamentals
+    hours: 4
+    importance: 2
+    must: false
+    requires: [fr-solid-design-patterns]
+    learn:
+      primary: awesome-low-level-design
+      alternates: [hello-interview-lld-in-a-hurry, fr-tuf-plus]
+  - slug: fr-apt-number-system
+    title: "Number system, HCF/LCM, simplification"
+    unit: "Aptitude"
+    competency: aptitude
+    hours: 4
+    importance: 4
+    must: true
+    learn:
+      primary: fr-indiabix-aptitude
+  - slug: fr-apt-percentages-profit-interest
+    title: "Percentages, profit and loss, simple and compound interest"
+    unit: "Aptitude"
+    competency: aptitude
+    hours: 5
+    importance: 5
+    must: true
+    requires: [fr-apt-number-system]
+    learn:
+      primary: fr-indiabix-aptitude
+  - slug: fr-apt-ratio-averages-mixtures
+    title: "Ratio, averages, mixtures and alligation, ages, partnership"
+    unit: "Aptitude"
+    competency: aptitude
+    hours: 4
+    importance: 4
+    must: true
+    requires: [fr-apt-number-system]
+    learn:
+      primary: fr-indiabix-aptitude
+  - slug: fr-apt-time-work-speed-distance
+    title: "Time and work, pipes and cisterns, time-speed-distance, trains, boats and streams"
+    unit: "Aptitude"
+    competency: aptitude
+    hours: 6
+    importance: 5
+    must: true
+    requires: [fr-apt-ratio-averages-mixtures]
+    learn:
+      primary: fr-indiabix-aptitude
+  - slug: fr-apt-permutation-probability
+    title: "Permutation, combination and probability"
+    unit: "Aptitude"
+    competency: aptitude
+    hours: 5
+    importance: 4
+    must: true
+    requires: [fr-apt-number-system]
+    learn:
+      primary: fr-indiabix-aptitude
+  - slug: fr-apt-logical-reasoning
+    title: "Logical reasoning: series, coding-decoding, blood relations, directions, seating, syllogisms, data sufficiency"
+    unit: "Aptitude"
+    competency: aptitude
+    hours: 8
+    importance: 5
+    must: true
+    learn:
+      primary: fr-indiabix-home
+  - slug: fr-apt-verbal-ability
+    title: "Verbal ability: reading comprehension, error spotting, sentence completion, para jumbles"
+    unit: "Aptitude"
+    competency: aptitude
+    hours: 6
+    importance: 4
+    must: true
+    learn:
+      primary: fr-indiabix-home
+  - slug: fr-apt-timed-mocks
+    title: "Timed aptitude mocks in company patterns (TCS NQT, Infosys, Accenture, Cognizant)"
+    unit: "Aptitude"
+    competency: aptitude
+    hours: 8
+    importance: 5
+    must: true
+    requires: [fr-apt-number-system, fr-apt-percentages-profit-interest, fr-apt-ratio-averages-mixtures, fr-apt-time-work-speed-distance, fr-apt-permutation-probability, fr-apt-logical-reasoning, fr-apt-verbal-ability]
+    learn:
+      primary: fr-prepinsta-tcs-nqt-syllabus
+      alternates: [fr-tuf-plus]
+  - slug: fr-web-basics
+    title: "Web basics: HTML/CSS/JS, REST and one backend framework"
+    unit: "Projects, resume, interviews"
+    competency: projects
+    hours: 20
+    importance: 3
+    must: true
+    requires: [fr-syntax-io-control-flow-functions]
+    learn:
+      primary: fr-cs50x-2026
+  - slug: fr-project-1
+    title: "Project 1: full-stack CRUD app with auth (build)"
+    unit: "Projects, resume, interviews"
+    competency: projects
+    hours: 25
+    importance: 4
+    must: true
+    requires: [fr-web-basics, fr-git-github-basics]
+  - slug: fr-project-2-deploy
+    title: "Project 2: build and deploy (DSA or systems-flavoured)"
+    unit: "Projects, resume, interviews"
+    competency: projects
+    hours: 25
+    importance: 3
+    must: false
+    requires: [fr-project-1]
+  - slug: fr-resume-linkedin-naukri
+    title: "Resume (ATS, quantified bullets), LinkedIn and Naukri profile"
+    unit: "Projects, resume, interviews"
+    competency: resume-hr
+    hours: 4
+    importance: 5
+    must: true
+    requires: [fr-project-1]
+  - slug: fr-hr-behavioural
+    title: "HR and behavioural: STAR stories, tell me about yourself, relocation and bond questions"
+    unit: "Projects, resume, interviews"
+    competency: resume-hr
+    hours: 4
+    importance: 5
+    must: true
+  - slug: fr-mock-interviews-revision
+    title: "Mock interviews and quick revision before the drive"
+    unit: "Projects, resume, interviews"
+    competency: resume-hr
+    hours: 10
+    importance: 5
+    must: true
+    requires: [fr-resume-linkedin-naukri, fr-hr-behavioural, fr-apt-timed-mocks]
+    learn:
+      primary: fr-prepinsta-interview-experiences
+      alternates: [fr-naukri-campus-interview-experiences, fr-gfg-interview-experiences]

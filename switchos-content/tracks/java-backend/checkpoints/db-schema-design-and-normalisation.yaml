@@ -1,0 +1,42 @@
+topic: db-schema-design-and-normalisation
+questions:
+  - stem: "An orders table stores customer_name and customer_email on every row. What anomaly does this cause?"
+    options:
+      - "Update anomaly: changing a customer's email requires updating many rows and they can drift out of sync"
+      - "Phantom reads"
+      - "Deadlocks on insert"
+      - "No anomaly; this is third normal form"
+    answer: 0
+    explanation: "Repeating customer data violates normalisation; move it to a customers table referenced by a foreign key."
+  - stem: "When is deliberate denormalisation reasonable?"
+    options:
+      - "Always, because joins are slow"
+      - "Never in a relational database"
+      - "Only for tables with fewer than 100 rows"
+      - "For read-heavy paths where measured join cost hurts, accepting the cost of keeping copies consistent"
+    answer: 3
+    explanation: "Denormalisation is a performance trade-off; you take on update complexity and should do it based on measured needs."
+  - stem: "How do you model a many-to-many relationship between students and courses?"
+    options:
+      - "A comma-separated course_ids column on students"
+      - "A junction table with foreign keys to both, plus any relationship attributes like enrolled_at"
+      - "Duplicate student rows per course"
+      - "A JSON array in both tables"
+    answer: 1
+    explanation: "A junction table keeps referential integrity and is queryable and indexable, unlike lists in a column."
+  - stem: "Why are surrogate keys (e.g. bigint identity or UUID) often preferred over natural keys like email as the primary key?"
+    options:
+      - "Natural keys cannot be indexed"
+      - "Surrogate keys are always shorter"
+      - "Natural keys can change or be reused, which would cascade through every foreign key"
+      - "Databases require surrogate keys"
+    answer: 2
+    explanation: "Stable surrogate keys decouple identity from business data; keep a unique constraint on the natural key."
+  - stem: "Why store money as DECIMAL/NUMERIC (or integer minor units) rather than FLOAT/DOUBLE?"
+    options:
+      - "Floating-point binary cannot represent many decimal fractions exactly, causing rounding errors"
+      - "FLOAT columns cannot be summed"
+      - "DECIMAL uses less storage"
+      - "FLOAT is not supported in MySQL"
+    answer: 0
+    explanation: "0.1 has no exact binary representation; exact decimal types or paise as integers avoid drift in totals."

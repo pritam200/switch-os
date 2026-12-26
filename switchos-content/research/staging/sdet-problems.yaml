@@ -1,0 +1,197 @@
+problems:
+  - platform: leetcode
+    id: "9"
+    title: Palindrome Number
+    url: https://leetcode.com/problems/palindrome-number/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "13"
+    title: Roman to Integer
+    url: https://leetcode.com/problems/roman-to-integer/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "14"
+    title: Longest Common Prefix
+    url: https://leetcode.com/problems/longest-common-prefix/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "26"
+    title: Remove Duplicates from Sorted Array
+    url: https://leetcode.com/problems/remove-duplicates-from-sorted-array/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "58"
+    title: Length of Last Word
+    url: https://leetcode.com/problems/length-of-last-word/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "88"
+    title: Merge Sorted Array
+    url: https://leetcode.com/problems/merge-sorted-array/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "121"
+    title: Best Time to Buy and Sell Stock
+    url: https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "151"
+    title: Reverse Words in a String
+    url: https://leetcode.com/problems/reverse-words-in-a-string/
+    difficulty: medium
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "169"
+    title: Majority Element
+    url: https://leetcode.com/problems/majority-element/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "175"
+    title: Combine Two Tables
+    url: https://leetcode.com/problems/combine-two-tables/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "178"
+    title: Rank Scores
+    url: https://leetcode.com/problems/rank-scores/
+    difficulty: medium
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "181"
+    title: Employees Earning More Than Their Managers
+    url: https://leetcode.com/problems/employees-earning-more-than-their-managers/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "182"
+    title: Duplicate Emails
+    url: https://leetcode.com/problems/duplicate-emails/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "183"
+    title: Customers Who Never Order
+    url: https://leetcode.com/problems/customers-who-never-order/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "196"
+    title: Delete Duplicate Emails
+    url: https://leetcode.com/problems/delete-duplicate-emails/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "197"
+    title: Rising Temperature
+    url: https://leetcode.com/problems/rising-temperature/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "217"
+    title: Contains Duplicate
+    url: https://leetcode.com/problems/contains-duplicate/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "242"
+    title: Valid Anagram
+    url: https://leetcode.com/problems/valid-anagram/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "283"
+    title: Move Zeroes
+    url: https://leetcode.com/problems/move-zeroes/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "344"
+    title: Reverse String
+    url: https://leetcode.com/problems/reverse-string/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "349"
+    title: Intersection of Two Arrays
+    url: https://leetcode.com/problems/intersection-of-two-arrays/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "387"
+    title: First Unique Character in a String
+    url: https://leetcode.com/problems/first-unique-character-in-a-string/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "412"
+    title: Fizz Buzz
+    url: https://leetcode.com/problems/fizz-buzz/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "584"
+    title: Find Customer Referee
+    url: https://leetcode.com/problems/find-customer-referee/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "595"
+    title: Big Countries
+    url: https://leetcode.com/problems/big-countries/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "1047"
+    title: Remove All Adjacent Duplicates In String
+    url: https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "1480"
+    title: Running Sum of 1d Array
+    url: https://leetcode.com/problems/running-sum-of-1d-array/
+    difficulty: easy
+    premium: false
+    verified: false
+  - platform: leetcode
+    id: "1757"
+    title: Recyclable and Low Fat Products
+    url: https://leetcode.com/problems/recyclable-and-low-fat-products/
+    difficulty: easy
+    premium: false
+    verified: false

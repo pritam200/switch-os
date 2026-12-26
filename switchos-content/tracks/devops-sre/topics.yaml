@@ -1,0 +1,757 @@
+topics:
+  - slug: ops-devops-sre-role-landscape
+    title: "What DevOps and SRE are; the role landscape in India"
+    unit: Foundations and orientation
+    competency: behavioural
+    hours: 2
+    importance: 2
+    must: true
+    learn:
+      primary: ops-google-sre-book
+      alternates: [ops-roadmap-devops]
+  - slug: ops-lab-setup
+    title: "Lab setup: WSL2/VM, terminal, editor, SSH keys"
+    unit: Foundations and orientation
+    competency: linux
+    hours: 2
+    importance: 1
+    must: true
+    learn:
+      primary: ops-fcc-devops-prerequisites
+  - slug: ops-shell-files-pipes-text-tools
+    title: "Shell navigation, files, pipes, redirection, text tools (grep/sed/awk)"
+    unit: Linux
+    competency: linux
+    hours: 5
+    importance: 4
+    must: true
+    requires: [ops-lab-setup]
+    learn:
+      primary: ops-kodekloud-free-courses
+      alternates: [ops-killercoda]
+  - slug: ops-users-groups-permissions
+    title: "Users, groups, permissions, sudo, umask, ACL basics"
+    unit: Linux
+    competency: linux
+    hours: 3
+    importance: 4
+    must: true
+    requires: [ops-shell-files-pipes-text-tools]
+    learn:
+      primary: ops-linux-upskill-challenge
+      alternates: [ops-kodekloud-free-courses]
+  - slug: ops-processes-signals-proc
+    title: "Processes, signals, job control, /proc"
+    unit: Linux
+    competency: linux
+    hours: 3
+    importance: 4
+    must: true
+    requires: [ops-shell-files-pipes-text-tools]
+    learn:
+      primary: ops-iximiuz-labs
+      alternates: [ops-linux-upskill-challenge]
+  - slug: ops-systemd-journalctl-boot
+    title: "systemd units, journalctl, boot process"
+    unit: Linux
+    competency: linux
+    hours: 4
+    importance: 5
+    must: true
+    requires: [ops-processes-signals-proc]
+    learn:
+      primary: ops-linux-upskill-challenge
+      alternates: [ops-sadservers]
+  - slug: ops-filesystems-disks-lvm
+    title: "Filesystems, disks, LVM, mounts, inodes, \"disk full\" debugging"
+    unit: Linux
+    competency: linux
+    hours: 4
+    importance: 5
+    must: true
+    requires: [ops-users-groups-permissions]
+    learn:
+      primary: ops-linux-upskill-challenge
+      alternates: [ops-sadservers]
+  - slug: ops-packages-cron-log-rotation
+    title: "Package management, cron, logs and log rotation"
+    unit: Linux
+    competency: linux
+    hours: 2
+    importance: 3
+    must: true
+    requires: [ops-systemd-journalctl-boot]
+    learn:
+      primary: ops-linux-upskill-challenge
+      alternates: [ops-killercoda]
+  - slug: ops-linux-performance-use-method
+    title: "Performance: load average, CPU/memory/IO, USE method, the 60-second checklist"
+    unit: Linux
+    competency: linux
+    hours: 4
+    importance: 5
+    must: true
+    requires: [ops-processes-signals-proc, ops-filesystems-disks-lvm]
+    learn:
+      primary: ops-brendan-gregg-use-method
+      alternates: [ops-google-sre-book, ops-sadservers]
+  - slug: ops-ssh-hardening-bastions
+    title: "SSH hardening, keys, bastions, scp/rsync"
+    unit: Linux
+    competency: linux
+    hours: 2
+    importance: 3
+    must: true
+    requires: [ops-users-groups-permissions]
+    learn:
+      primary: ops-linux-upskill-challenge
+  - slug: ops-osi-tcp-udp-handshake
+    title: "OSI/TCP-IP, TCP vs UDP, ports, the three-way handshake"
+    unit: Networking
+    competency: networking
+    hours: 3
+    importance: 4
+    must: true
+    requires: [ops-shell-files-pipes-text-tools]
+    learn:
+      primary: ops-fcc-devops-prerequisites
+      alternates: [ops-wizardzines-networking, ops-iximiuz-labs]
+  - slug: ops-ip-subnets-cidr-routing-nat
+    title: "IP addressing, subnets/CIDR, routing, NAT"
+    unit: Networking
+    competency: networking
+    hours: 4
+    importance: 5
+    must: true
+    requires: [ops-osi-tcp-udp-handshake]
+    learn:
+      primary: ops-iximiuz-labs
+      alternates: [ops-kodekloud-free-courses]
+  - slug: ops-dns-in-depth
+    title: "DNS in depth: records, resolution, TTL, dig"
+    unit: Networking
+    competency: networking
+    hours: 3
+    importance: 5
+    must: true
+    requires: [ops-osi-tcp-udp-handshake]
+    learn:
+      primary: ops-mess-with-dns
+      alternates: [ops-sadservers]
+  - slug: ops-http-tls-certificates
+    title: "HTTP/HTTPS, TLS handshake, certificates"
+    unit: Networking
+    competency: networking
+    hours: 3
+    importance: 5
+    must: true
+    requires: [ops-dns-in-depth]
+    learn:
+      primary: ops-fcc-devops-prerequisites
+      alternates: [ops-wizardzines-networking]
+  - slug: ops-load-balancers-reverse-proxy-nginx
+    title: "Load balancers (L4/L7), reverse proxies, Nginx basics"
+    unit: Networking
+    competency: networking
+    hours: 3
+    importance: 4
+    must: true
+    requires: [ops-http-tls-certificates]
+    learn:
+      primary: ops-roadmap-devops-projects
+  - slug: ops-linux-network-tooling
+    title: "Linux network tooling: ip, ss, curl, tcpdump, iptables/nftables"
+    unit: Networking
+    competency: networking
+    hours: 4
+    importance: 4
+    must: true
+    requires: [ops-ip-subnets-cidr-routing-nat, ops-processes-signals-proc]
+    learn:
+      primary: ops-iximiuz-labs
+  - slug: ops-bash-scripting-fundamentals
+    title: "Bash scripting: variables, conditionals, loops, functions, exit codes"
+    unit: Scripting and Git
+    competency: scripting
+    hours: 6
+    importance: 5
+    must: true
+    requires: [ops-shell-files-pipes-text-tools]
+    learn:
+      primary: ops-fcc-devops-prerequisites
+      alternates: [ops-kodekloud-free-courses, ops-roadmap-devops-projects]
+  - slug: ops-bash-for-ops
+    title: "Bash for ops: log parsing, set -euo pipefail, traps, cron scripts"
+    unit: Scripting and Git
+    competency: scripting
+    hours: 4
+    importance: 4
+    must: true
+    requires: [ops-bash-scripting-fundamentals, ops-packages-cron-log-rotation]
+    learn:
+      primary: ops-roadmap-devops-projects
+  - slug: ops-python-basics-for-ops
+    title: "Python basics for ops (data types, files, exceptions, venv)"
+    unit: Scripting and Git
+    competency: scripting
+    hours: 8
+    importance: 4
+    must: true
+    requires: [ops-shell-files-pipes-text-tools]
+    learn:
+      primary: ops-veeramalla-python-for-devops
+      alternates: [ops-kodekloud-free-courses]
+  - slug: ops-python-automation-boto3
+    title: "Python for automation: subprocess, requests, JSON/YAML, boto3"
+    unit: Scripting and Git
+    competency: scripting
+    hours: 6
+    importance: 4
+    must: true
+    requires: [ops-python-basics-for-ops, ops-cloud-concepts-billing-safety]
+    learn:
+      primary: ops-veeramalla-python-for-devops
+  - slug: ops-yaml-json-jq
+    title: "YAML and JSON fluency, jq"
+    unit: Scripting and Git
+    competency: scripting
+    hours: 2
+    importance: 3
+    must: true
+    requires: [ops-bash-scripting-fundamentals]
+  - slug: ops-git-fundamentals
+    title: "Git fundamentals: commit, branch, merge, rebase, conflicts"
+    unit: Scripting and Git
+    competency: git
+    hours: 4
+    importance: 4
+    must: true
+    requires: [ops-shell-files-pipes-text-tools]
+    learn:
+      primary: ops-learn-git-branching
+      alternates: [ops-pro-git, ops-kodekloud-free-courses]
+  - slug: ops-git-team-workflow
+    title: "Team workflow: PRs, trunk-based vs GitFlow, tags, semver"
+    unit: Scripting and Git
+    competency: git
+    hours: 2
+    importance: 3
+    must: true
+    requires: [ops-git-fundamentals]
+    learn:
+      primary: ops-pro-git
+  - slug: ops-cloud-concepts-billing-safety
+    title: "Cloud concepts, regions and AZs, shared responsibility, billing safety"
+    unit: Cloud (AWS)
+    competency: cloud
+    hours: 3
+    importance: 3
+    must: true
+    requires: [ops-devops-sre-role-landscape]
+    learn:
+      primary: ops-aws-skill-builder
+      alternates: [ops-aws-free-tier-terms]
+  - slug: ops-aws-iam
+    title: "IAM: users, roles, policies, least privilege, STS"
+    unit: Cloud (AWS)
+    competency: cloud
+    hours: 4
+    importance: 5
+    must: true
+    requires: [ops-cloud-concepts-billing-safety]
+    learn:
+      primary: ops-aws-skill-builder
+      alternates: [ops-maarek-saa-c03-udemy]
+  - slug: ops-aws-vpc
+    title: "VPC: subnets, route tables, IGW/NAT, SGs vs NACLs"
+    unit: Cloud (AWS)
+    competency: cloud
+    hours: 6
+    importance: 5
+    must: true
+    requires: [ops-ip-subnets-cidr-routing-nat, ops-aws-iam]
+    learn:
+      primary: ops-veeramalla-devops-zero-to-hero
+      alternates: [ops-maarek-saa-c03-udemy]
+  - slug: ops-aws-ec2-asg-elb
+    title: "EC2, AMIs, EBS, user data, Auto Scaling, ELB"
+    unit: Cloud (AWS)
+    competency: cloud
+    hours: 5
+    importance: 5
+    must: true
+    requires: [ops-aws-vpc]
+    learn:
+      primary: ops-kodekloud-free-courses
+      alternates: [ops-maarek-saa-c03-udemy, ops-roadmap-devops-projects]
+  - slug: ops-aws-s3
+    title: "S3: storage classes, policies, versioning, lifecycle"
+    unit: Cloud (AWS)
+    competency: cloud
+    hours: 3
+    importance: 4
+    must: true
+    requires: [ops-aws-iam]
+    learn:
+      primary: ops-aws-skill-builder
+      alternates: [ops-maarek-saa-c03-udemy]
+  - slug: ops-aws-rds-route53-cloudfront
+    title: "RDS, Route 53, CloudFront (overview)"
+    unit: Cloud (AWS)
+    competency: cloud
+    hours: 3
+    importance: 3
+    must: true
+    requires: [ops-aws-vpc, ops-dns-in-depth]
+    learn:
+      primary: ops-aws-skill-builder
+      alternates: [ops-maarek-saa-c03-udemy]
+  - slug: ops-aws-cloudwatch-cloudtrail-cost
+    title: "CloudWatch, CloudTrail, cost management"
+    unit: Cloud (AWS)
+    competency: cloud
+    hours: 3
+    importance: 3
+    must: true
+    requires: [ops-aws-ec2-asg-elb]
+    learn:
+      primary: ops-aws-skill-builder
+      alternates: [ops-maarek-saa-c03-udemy, ops-aws-free-tier-terms]
+  - slug: ops-aws-ecr-ecs-eks
+    title: "ECR, ECS/Fargate overview; EKS basics"
+    unit: Cloud (AWS)
+    competency: cloud
+    hours: 4
+    importance: 3
+    must: false
+    requires: [ops-k8s-services-ingress-gateway-api, ops-docker-networking-volumes-registries]
+    learn:
+      primary: ops-kodekloud-free-courses
+  - slug: ops-azure-gcp-equivalents
+    title: "Azure and GCP equivalents map (AKS, Entra ID, VNet; GKE, VPC)"
+    unit: Cloud (AWS)
+    competency: cloud
+    hours: 2
+    importance: 2
+    must: false
+    requires: [ops-aws-vpc]
+  - slug: ops-container-fundamentals
+    title: "Container fundamentals: namespaces, cgroups, images vs containers"
+    unit: Containers
+    competency: containers
+    hours: 3
+    importance: 4
+    must: true
+    requires: [ops-processes-signals-proc]
+    learn:
+      primary: ops-iximiuz-labs
+      alternates: [ops-helsinki-devops-with-docker]
+  - slug: ops-dockerfile-layers-multistage
+    title: "Dockerfile, layers, caching, multi-stage builds, image size"
+    unit: Containers
+    competency: containers
+    hours: 4
+    importance: 5
+    must: true
+    requires: [ops-container-fundamentals]
+    learn:
+      primary: ops-helsinki-devops-with-docker
+      alternates: [ops-fcc-docker-kubernetes, ops-roadmap-devops-projects]
+  - slug: ops-docker-networking-volumes-registries
+    title: "Docker networking, volumes, registries"
+    unit: Containers
+    competency: containers
+    hours: 3
+    importance: 4
+    must: true
+    requires: [ops-dockerfile-layers-multistage, ops-ip-subnets-cidr-routing-nat]
+    learn:
+      primary: ops-helsinki-devops-with-docker
+      alternates: [ops-fcc-docker-kubernetes, ops-kodekloud-free-courses]
+  - slug: ops-docker-compose
+    title: "Docker Compose for multi-service apps"
+    unit: Containers
+    competency: containers
+    hours: 3
+    importance: 3
+    must: true
+    requires: [ops-docker-networking-volumes-registries]
+    learn:
+      primary: ops-helsinki-devops-with-docker
+      alternates: [ops-roadmap-devops-projects]
+  - slug: ops-container-security-scanning
+    title: "Container security: non-root, distroless, scanning (Trivy)"
+    unit: Containers
+    competency: containers
+    hours: 2
+    importance: 3
+    must: true
+    requires: [ops-dockerfile-layers-multistage]
+    learn:
+      primary: ops-helsinki-devops-with-docker
+  - slug: ops-k8s-architecture
+    title: "Architecture: control plane, kubelet, etcd, API flow"
+    unit: Kubernetes
+    competency: kubernetes
+    hours: 3
+    importance: 5
+    must: true
+    requires: [ops-container-fundamentals]
+    learn:
+      primary: ops-helsinki-devops-with-kubernetes-2026
+      alternates: [ops-fcc-docker-kubernetes, ops-killercoda]
+  - slug: ops-k8s-pods-deployments-rollouts
+    title: "Pods, ReplicaSets, Deployments, rollouts and rollbacks"
+    unit: Kubernetes
+    competency: kubernetes
+    hours: 4
+    importance: 5
+    must: true
+    requires: [ops-k8s-architecture]
+    learn:
+      primary: ops-kubernetes-tutorials
+      alternates: [ops-helsinki-devops-with-kubernetes-2026, ops-killercoda]
+  - slug: ops-k8s-services-ingress-gateway-api
+    title: "Services, kube-proxy, DNS, Ingress and the Gateway API"
+    unit: Kubernetes
+    competency: kubernetes
+    hours: 5
+    importance: 5
+    must: true
+    requires: [ops-k8s-pods-deployments-rollouts, ops-load-balancers-reverse-proxy-nginx]
+    learn:
+      primary: ops-kubernetes-tutorials
+      alternates: [ops-helsinki-devops-with-kubernetes-2026, ops-cka-program-changes]
+  - slug: ops-k8s-config-secrets-probes-resources
+    title: "ConfigMaps, Secrets, env, probes, resources and QoS"
+    unit: Kubernetes
+    competency: kubernetes
+    hours: 4
+    importance: 5
+    must: true
+    requires: [ops-k8s-pods-deployments-rollouts]
+    learn:
+      primary: ops-kubernetes-tutorials
+      alternates: [ops-kodekloud-free-courses]
+  - slug: ops-k8s-storage-statefulsets
+    title: "Storage: PV, PVC, StorageClass, StatefulSets"
+    unit: Kubernetes
+    competency: kubernetes
+    hours: 3
+    importance: 4
+    must: true
+    requires: [ops-k8s-pods-deployments-rollouts]
+    learn:
+      primary: ops-kubernetes-tutorials
+      alternates: [ops-helsinki-devops-with-kubernetes-2026, ops-killercoda]
+  - slug: ops-k8s-scheduling
+    title: "Scheduling: taints, tolerations, affinity, DaemonSets, Jobs"
+    unit: Kubernetes
+    competency: kubernetes
+    hours: 3
+    importance: 4
+    must: true
+    requires: [ops-k8s-pods-deployments-rollouts]
+    learn:
+      primary: ops-kubernetes-tutorials
+      alternates: [ops-killercoda]
+  - slug: ops-k8s-rbac-networkpolicy
+    title: "RBAC, ServiceAccounts, NetworkPolicy"
+    unit: Kubernetes
+    competency: kubernetes
+    hours: 3
+    importance: 4
+    must: true
+    requires: [ops-k8s-services-ingress-gateway-api, ops-aws-iam]
+    learn:
+      primary: ops-kubernetes-tutorials
+      alternates: [ops-killercoda]
+  - slug: ops-k8s-helm-kustomize
+    title: "Helm and Kustomize"
+    unit: Kubernetes
+    competency: kubernetes
+    hours: 3
+    importance: 4
+    must: true
+    requires: [ops-k8s-config-secrets-probes-resources]
+    learn:
+      primary: ops-helsinki-devops-with-kubernetes-2026
+  - slug: ops-k8s-cluster-ops-etcd
+    title: "Cluster ops: kubeadm, upgrades, etcd backup and restore"
+    unit: Kubernetes
+    competency: kubernetes
+    hours: 4
+    importance: 4
+    must: true
+    requires: [ops-k8s-architecture, ops-systemd-journalctl-boot]
+    learn:
+      primary: ops-killercoda
+      alternates: [ops-mumshad-cka-udemy, ops-kubernetes-the-hard-way, ops-cka-certification]
+  - slug: ops-k8s-troubleshooting
+    title: "Kubernetes troubleshooting: CrashLoopBackOff, Pending, DNS, nodes"
+    unit: Kubernetes
+    competency: kubernetes
+    hours: 6
+    importance: 5
+    must: true
+    requires: [ops-k8s-services-ingress-gateway-api, ops-k8s-config-secrets-probes-resources, ops-k8s-storage-statefulsets, ops-k8s-scheduling, ops-k8s-rbac-networkpolicy]
+    learn:
+      primary: ops-killercoda
+      alternates: [ops-mumshad-cka-udemy, ops-sadservers, ops-kodekloud-free-courses]
+  - slug: ops-k8s-autoscaling-operators
+    title: "Autoscaling (HPA), metrics-server; operators and CRDs (intro)"
+    unit: Kubernetes
+    competency: kubernetes
+    hours: 2
+    importance: 3
+    must: false
+    requires: [ops-k8s-config-secrets-probes-resources]
+    learn:
+      primary: ops-helsinki-devops-with-kubernetes-2026
+      alternates: [ops-kubernetes-tutorials]
+  - slug: ops-cicd-concepts
+    title: "CI/CD concepts, pipeline stages, artifacts, environments"
+    unit: CI/CD
+    competency: cicd
+    hours: 2
+    importance: 4
+    must: true
+    requires: [ops-git-team-workflow]
+    learn:
+      primary: ops-veeramalla-devops-zero-to-hero
+  - slug: ops-github-actions
+    title: "GitHub Actions: workflows, runners, secrets, matrix"
+    unit: CI/CD
+    competency: cicd
+    hours: 4
+    importance: 4
+    must: true
+    requires: [ops-cicd-concepts, ops-dockerfile-layers-multistage]
+    learn:
+      primary: ops-veeramalla-devops-zero-to-hero
+      alternates: [ops-roadmap-devops-projects]
+  - slug: ops-jenkins-pipelines
+    title: "Jenkins: pipelines (Jenkinsfile), agents, shared libraries"
+    unit: CI/CD
+    competency: cicd
+    hours: 4
+    importance: 4
+    must: true
+    requires: [ops-cicd-concepts]
+    learn:
+      primary: ops-veeramalla-devops-zero-to-hero
+  - slug: ops-deployment-strategies
+    title: "Deployment strategies: blue-green, canary, rolling, feature flags"
+    unit: CI/CD
+    competency: cicd
+    hours: 2
+    importance: 4
+    must: true
+    requires: [ops-cicd-concepts, ops-k8s-pods-deployments-rollouts]
+    learn:
+      primary: ops-helsinki-devops-with-kubernetes-2026
+      alternates: [ops-roadmap-devops-projects]
+  - slug: ops-gitops-argo-cd
+    title: "GitOps with Argo CD"
+    unit: CI/CD
+    competency: cicd
+    hours: 3
+    importance: 4
+    must: true
+    requires: [ops-k8s-helm-kustomize, ops-github-actions]
+    learn:
+      primary: ops-helsinki-devops-with-kubernetes-2026
+      alternates: [ops-killercoda, ops-trainwithshubham-90daysofdevops]
+  - slug: ops-pipeline-security
+    title: "Pipeline security: SAST, image scanning, OIDC to cloud, SBOM (intro)"
+    unit: CI/CD
+    competency: security
+    hours: 2
+    importance: 3
+    must: false
+    requires: [ops-github-actions, ops-container-security-scanning]
+  - slug: ops-terraform-basics
+    title: "Terraform basics: providers, resources, plan/apply, variables, outputs"
+    unit: Infrastructure as Code
+    competency: iac
+    hours: 5
+    importance: 5
+    must: true
+    requires: [ops-aws-vpc]
+    learn:
+      primary: ops-terraform-aws-get-started
+      alternates: [ops-devops-directive-terraform, ops-kodekloud-free-courses]
+  - slug: ops-terraform-state
+    title: "Terraform state: remote backends, locking, import, drift"
+    unit: Infrastructure as Code
+    competency: iac
+    hours: 3
+    importance: 5
+    must: true
+    requires: [ops-terraform-basics]
+    learn:
+      primary: ops-terraform-associate-004-study
+      alternates: [ops-devops-directive-terraform]
+  - slug: ops-terraform-modules-environments
+    title: "Terraform modules, workspaces and environments; OpenTofu awareness"
+    unit: Infrastructure as Code
+    competency: iac
+    hours: 3
+    importance: 4
+    must: true
+    requires: [ops-terraform-state]
+    learn:
+      primary: ops-devops-directive-terraform
+      alternates: [ops-devops-directive-terraform-repo, ops-terraform-associate-004-study]
+  - slug: ops-ansible
+    title: "Ansible: inventory, playbooks, roles, idempotency"
+    unit: Infrastructure as Code
+    competency: iac
+    hours: 5
+    importance: 3
+    must: true
+    requires: [ops-ssh-hardening-bastions]
+    learn:
+      primary: ops-geerling-ansible-101
+      alternates: [ops-kodekloud-free-courses, ops-killercoda]
+  - slug: ops-monitoring-vs-observability
+    title: "Monitoring vs observability; metrics, logs, traces; RED and USE"
+    unit: Observability
+    competency: observability
+    hours: 2
+    importance: 4
+    must: true
+    requires: [ops-linux-performance-use-method]
+    learn:
+      primary: ops-google-sre-book
+      alternates: [ops-grafana-play]
+  - slug: ops-prometheus-promql
+    title: "Prometheus: exporters, scraping, PromQL basics"
+    unit: Observability
+    competency: observability
+    hours: 5
+    importance: 4
+    must: true
+    requires: [ops-monitoring-vs-observability, ops-docker-compose]
+    learn:
+      primary: ops-prometheus-first-steps
+      alternates: [ops-roadmap-devops-projects]
+  - slug: ops-grafana-alertmanager-alert-design
+    title: "Grafana dashboards; Alertmanager and alert design"
+    unit: Observability
+    competency: observability
+    hours: 3
+    importance: 4
+    must: true
+    requires: [ops-prometheus-promql]
+    learn:
+      primary: ops-grafana-prometheus-get-started
+      alternates: [ops-google-sre-book]
+  - slug: ops-logging-pipelines
+    title: "Logging pipelines (Loki or ELK/EFK overview)"
+    unit: Observability
+    competency: observability
+    hours: 2
+    importance: 3
+    must: true
+    requires: [ops-monitoring-vs-observability]
+    learn:
+      primary: ops-grafana-otel-lgtm
+  - slug: ops-tracing-opentelemetry
+    title: "Tracing and OpenTelemetry basics"
+    unit: Observability
+    competency: observability
+    hours: 2
+    importance: 3
+    must: false
+    requires: [ops-monitoring-vs-observability]
+    learn:
+      primary: ops-grafana-opentelemetry-demo
+      alternates: [ops-grafana-otel-lgtm]
+  - slug: ops-sli-slo-error-budgets
+    title: "SLIs, SLOs, SLAs, error budgets"
+    unit: Reliability and incidents
+    competency: reliability
+    hours: 3
+    importance: 5
+    must: true
+    requires: [ops-monitoring-vs-observability]
+    learn:
+      primary: ops-sre-workbook-implementing-slos
+      alternates: [ops-google-sre-book]
+  - slug: ops-slo-burn-rate-alerting
+    title: "Alerting on SLOs (burn rate)"
+    unit: Reliability and incidents
+    competency: reliability
+    hours: 2
+    importance: 3
+    must: false
+    requires: [ops-sli-slo-error-budgets, ops-grafana-alertmanager-alert-design]
+    learn:
+      primary: ops-sre-workbook-alerting-on-slos
+  - slug: ops-toil-capacity-planning
+    title: "Toil and automation; capacity planning basics"
+    unit: Reliability and incidents
+    competency: reliability
+    hours: 2
+    importance: 3
+    must: true
+    requires: [ops-sli-slo-error-budgets]
+    learn:
+      primary: ops-google-sre-book
+  - slug: ops-incident-response
+    title: "Incident response: roles, communication, severity"
+    unit: Reliability and incidents
+    competency: incident-management
+    hours: 2
+    importance: 4
+    must: true
+    requires: [ops-devops-sre-role-landscape]
+    learn:
+      primary: ops-pagerduty-incident-response
+      alternates: [ops-pagerduty-incident-response-training, ops-google-sre-book]
+  - slug: ops-blameless-postmortems
+    title: "Blameless postmortems and RCA writing"
+    unit: Reliability and incidents
+    competency: incident-management
+    hours: 2
+    importance: 4
+    must: true
+    requires: [ops-incident-response]
+    learn:
+      primary: ops-google-sre-book
+      alternates: [ops-pagerduty-incident-response]
+  - slug: ops-secrets-management
+    title: "Secrets management (AWS Secrets Manager, Vault, Sealed Secrets)"
+    unit: Security, interview and career
+    competency: security
+    hours: 2
+    importance: 3
+    must: true
+    requires: [ops-k8s-config-secrets-probes-resources, ops-aws-iam]
+  - slug: ops-troubleshooting-method-drills
+    title: "Troubleshooting method and timed scenario drills"
+    unit: Security, interview and career
+    competency: troubleshooting
+    hours: 8
+    importance: 5
+    must: true
+    requires: [ops-linux-performance-use-method, ops-linux-network-tooling, ops-k8s-troubleshooting]
+    learn:
+      primary: ops-sadservers-realistic-interviews
+      alternates: [ops-google-sre-book, ops-brendan-gregg-use-method, ops-iximiuz-labs]
+  - slug: ops-system-design-devops-sre
+    title: "System design for DevOps/SRE (HA web app on AWS, k8s platform)"
+    unit: Security, interview and career
+    competency: cloud
+    hours: 4
+    importance: 4
+    must: true
+    requires: [ops-aws-ec2-asg-elb, ops-k8s-services-ingress-gateway-api]
+  - slug: ops-behavioural-switch-narrative
+    title: "Behavioural: STAR stories, the switch narrative, ops wins rewritten as DevOps wins"
+    unit: Security, interview and career
+    competency: behavioural
+    hours: 3
+    importance: 4
+    must: true

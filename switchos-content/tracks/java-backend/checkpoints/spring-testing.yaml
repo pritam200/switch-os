@@ -1,0 +1,42 @@
+topic: spring-testing
+questions:
+  - stem: "You want to test only a controller's request mapping and validation, without loading services or the database. Which is best?"
+    options:
+      - "@SpringBootTest with a real database"
+      - "@WebMvcTest with the service mocked via @MockitoBean"
+      - "A plain JUnit test calling the controller method directly"
+      - "@DataJpaTest"
+    answer: 1
+    explanation: "Test slices load only the web layer; mocking collaborators keeps the test fast and focused on HTTP behaviour."
+  - stem: "Why use Testcontainers instead of H2 for repository tests?"
+    options:
+      - "H2 is not supported by Spring Boot 3"
+      - "Testcontainers runs faster than in-memory databases"
+      - "It runs the same database engine as production, catching dialect, constraint and SQL differences H2 hides"
+      - "It removes the need for migrations"
+    answer: 2
+    explanation: "In-memory substitutes differ in SQL and behaviour; a real Postgres or MySQL in a container makes tests trustworthy."
+  - stem: "Many test classes use slightly different @MockitoBean sets with @SpringBootTest, and the suite is slow. Why?"
+    options:
+      - "Mockito is slow at creating mocks"
+      - "JUnit 5 runs tests serially"
+      - "Testcontainers restarts per test"
+      - "Each distinct context configuration defeats context caching, so Spring boots a new context for each"
+    answer: 3
+    explanation: "Spring caches contexts by configuration; varying mock beans create new keys, so standardising configuration speeds the suite."
+  - stem: "What does Mockito's verify(repo).save(any()) check?"
+    options:
+      - "That save was invoked on the mock with some argument"
+      - "That the database contains the saved row"
+      - "That save returns a non-null value"
+      - "That save was never called"
+    answer: 0
+    explanation: "verify asserts interactions on the mock; it says nothing about real persistence."
+  - stem: "A unit test for business logic needs a Spring context only to get a few beans. What is usually better?"
+    options:
+      - "Use @SpringBootTest anyway for realism"
+      - "Construct the class directly with mocks or fakes, keeping it a fast plain JUnit test"
+      - "Use @WebMvcTest"
+      - "Skip testing the logic"
+    answer: 1
+    explanation: "Constructor-injected classes can be built with new; reserve Spring tests for wiring and integration concerns."

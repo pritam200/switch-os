@@ -1,0 +1,42 @@
+topic: java-virtual-threads-pinning
+questions:
+  - stem: "What kind of workload benefits most from virtual threads?"
+    options:
+      - "CPU-bound number crunching"
+      - "High-concurrency request handling that spends most of its time waiting on I/O"
+      - "Code that must run with real-time latency guarantees"
+      - "A single long-running batch loop"
+    answer: 1
+    explanation: "Virtual threads make blocking cheap, so they raise throughput when many tasks wait on I/O; they do not make CPU work faster."
+  - stem: "Before JDK 24, why could blocking inside a synchronized block hurt virtual-thread scalability?"
+    options:
+      - "The virtual thread was pinned to its carrier, so the carrier thread could not run other virtual threads while it blocked"
+      - "synchronized blocks throw an exception on virtual threads"
+      - "The JVM converted the virtual thread into a platform thread permanently"
+      - "synchronized disabled garbage collection"
+    answer: 0
+    explanation: "Pinning held the carrier during the block; JEP 491 in JDK 24 lets virtual threads unmount while holding monitors, removing most of this issue."
+  - stem: "Should you pool virtual threads in a fixed-size executor to limit database concurrency?"
+    options:
+      - "Yes, pooling is the recommended way to reuse virtual threads"
+      - "Yes, otherwise each virtual thread allocates a 1 MB stack"
+      - "No; create one virtual thread per task and limit access to the scarce resource with a semaphore or the connection pool"
+      - "No, because virtual threads cannot access JDBC"
+    answer: 2
+    explanation: "Virtual threads are cheap and meant to be created per task; limit the constrained resource itself rather than the threads."
+  - stem: "With structured concurrency (StructuredTaskScope), what happens to sibling subtasks when one fails under a shut-down-on-failure policy?"
+    options:
+      - "They keep running and their results are ignored"
+      - "The JVM terminates"
+      - "They are restarted"
+      - "The scope cancels the remaining subtasks and the failure propagates to the owner"
+    answer: 3
+    explanation: "Structured concurrency ties subtask lifetimes to a scope so failures cancel siblings and no threads leak; it is still a preview API in recent JDKs."
+  - stem: "Why are ScopedValues preferred over ThreadLocal when using very many virtual threads?"
+    options:
+      - "ThreadLocal does not work on virtual threads"
+      - "ScopedValues are immutable and bounded to a scope, avoiding per-thread mutable copies and leaks"
+      - "ScopedValues are stored in the database"
+      - "ScopedValues are faster to write repeatedly"
+    answer: 1
+    explanation: "ThreadLocal works but is mutable, unbounded in lifetime and costly with millions of threads; ScopedValue shares an immutable value for a defined scope."

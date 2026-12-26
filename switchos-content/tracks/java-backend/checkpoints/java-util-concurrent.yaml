@@ -1,0 +1,42 @@
+topic: java-util-concurrent
+questions:
+  - stem: "Executors.newFixedThreadPool(10) is used for a burst of slow tasks in production. What is the hidden risk?"
+    options:
+      - "Threads are never reused"
+      - "It throws RejectedExecutionException once 10 tasks are queued"
+      - "It creates a new thread per task"
+      - "It uses an unbounded queue, so a backlog can grow until memory runs out"
+    answer: 3
+    explanation: "Fixed pools sit on an unbounded LinkedBlockingQueue; for controlled back-pressure build a ThreadPoolExecutor with a bounded queue and a rejection policy."
+  - stem: "You chain cf.thenApply(...) without passing an executor, and the future is already complete. Which thread runs the function?"
+    options:
+      - "The thread that calls thenApply, synchronously"
+      - "Always a new platform thread"
+      - "Always the common ForkJoinPool"
+      - "The main thread"
+    answer: 0
+    explanation: "Non-async stages run on whichever thread completes the previous stage, or on the caller if it is already complete; use thenApplyAsync with an executor for control."
+  - stem: "Which tool fits 'allow at most 5 concurrent calls to a downstream API' best?"
+    options:
+      - "CountDownLatch(5)"
+      - "Semaphore(5)"
+      - "CyclicBarrier(5)"
+      - "ReentrantReadWriteLock"
+    answer: 1
+    explanation: "A Semaphore with 5 permits bounds concurrent access; latches and barriers coordinate waiting for events, not ongoing limits."
+  - stem: "What does CompletableFuture.allOf(f1, f2, f3) give you?"
+    options:
+      - "A future of a list containing the three results"
+      - "The result of the first future to complete"
+      - "A CompletableFuture<Void> that completes when all complete; you read each result from the original futures"
+      - "It blocks the caller until all three complete"
+    answer: 2
+    explanation: "allOf returns Void and does not block; you then join the individual futures, typically in a thenApply after allOf."
+  - stem: "Why might you choose ReentrantLock over synchronized?"
+    options:
+      - "It needs no unlock call"
+      - "It is always faster under no contention"
+      - "synchronized is deprecated in Java 21"
+      - "It supports tryLock with timeout, interruptible acquisition and multiple Condition objects"
+    answer: 3
+    explanation: "ReentrantLock adds timed and interruptible locking and multiple conditions, at the cost of having to unlock in a finally block."

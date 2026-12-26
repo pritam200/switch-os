@@ -1,0 +1,42 @@
+topic: api-http-and-rest-design
+questions:
+  - stem: "Which HTTP methods are idempotent by definition?"
+    options:
+      - "GET, PUT and DELETE (and HEAD/OPTIONS), but not POST"
+      - "Only GET"
+      - "POST and PUT"
+      - "All methods are idempotent"
+    answer: 0
+    explanation: "Repeating PUT or DELETE leaves the same server state; POST typically creates a new resource each time unless you add an idempotency key."
+  - stem: "A client sends a create request for a resource that already exists with the same unique key. What status is most appropriate?"
+    options:
+      - "200 OK"
+      - "404 Not Found"
+      - "409 Conflict"
+      - "500 Internal Server Error"
+    answer: 2
+    explanation: "409 signals a conflict with current resource state; 4xx tells the client it can fix the request, unlike 500."
+  - stem: "Why is cursor (keyset) pagination often preferred over offset pagination for large, frequently changing lists?"
+    options:
+      - "It supports jumping to an arbitrary page number"
+      - "It needs no index"
+      - "It returns more rows per page"
+      - "It stays fast at deep pages and avoids duplicates or skips when rows are inserted between requests"
+    answer: 3
+    explanation: "OFFSET scans and discards rows and shifts when data changes; seeking from the last seen key is stable and index-friendly."
+  - stem: "What is the difference between PUT and PATCH?"
+    options:
+      - "PUT creates, PATCH deletes"
+      - "PUT replaces the whole resource representation; PATCH applies a partial change"
+      - "PATCH is always idempotent, PUT is not"
+      - "There is no difference"
+    answer: 1
+    explanation: "PUT sends the full representation; PATCH sends a delta and is not guaranteed idempotent (e.g. increment operations)."
+  - stem: "An async job is accepted but will finish later. What response fits best?"
+    options:
+      - "202 Accepted with a status URL the client can poll"
+      - "200 OK with an empty body"
+      - "201 Created with the final result"
+      - "204 No Content"
+    answer: 0
+    explanation: "202 says the request was accepted for processing; returning a status location lets clients track completion."

@@ -1,0 +1,8 @@
+resources:
+  - id: neetcode-150
+    title: NeetCode 150
+    url: https://neetcode.io/practice/practice/neetcode150
+    provider: NeetCode
+    type: problem_set
+    free: true
+    verified: true

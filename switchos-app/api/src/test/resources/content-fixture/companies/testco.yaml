@@ -1,0 +1,8 @@
+slug: testco
+name: Test Co
+type: product
+rounds: [dsa, design]
+topic_frequencies:
+  arrays: 2
+  two-pointers: 1
+source_count: 2

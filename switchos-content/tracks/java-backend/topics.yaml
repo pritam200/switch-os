@@ -1,0 +1,825 @@
+topics:
+  - slug: java-oop-and-language-refresh
+    title: "OOP and language refresh: equals/hashCode, immutability, generics, exceptions"
+    unit: Core Java
+    competency: java-spring
+    hours: 4
+    importance: 4
+    must: true
+    learn:
+      primary: dev-java-learn
+  - slug: java-collections-internals
+    title: "Collections internals: HashMap (buckets, treeify, resize), ConcurrentHashMap, ArrayList, LinkedHashMap, TreeMap"
+    unit: Core Java
+    competency: java-spring
+    hours: 5
+    importance: 5
+    must: true
+    requires: [java-oop-and-language-refresh]
+    learn:
+      primary: baeldung-hashmap-advanced
+      alternates: [baeldung-collections-interview, dev-java-learn]
+    practice:
+      core: ["leetcode:146", "leetcode:1", "leetcode:49"]
+      stretch: ["leetcode:460"]
+  - slug: java-streams-lambdas-functional-interfaces-optional
+    title: "Streams, lambdas, functional interfaces, Optional"
+    unit: Core Java
+    competency: java-spring
+    hours: 3
+    importance: 4
+    must: true
+    requires: [java-oop-and-language-refresh]
+    learn:
+      primary: dev-java-learn
+  - slug: java-concurrency-fundamentals
+    title: "Concurrency fundamentals: threads, synchronized, volatile, Java Memory Model, happens-before"
+    unit: Core Java
+    competency: java-spring
+    hours: 6
+    importance: 5
+    must: true
+    requires: [java-oop-and-language-refresh]
+    learn:
+      primary: oracle-java-concurrency
+    practice:
+      core: ["leetcode:1114", "leetcode:1115", "leetcode:1116"]
+  - slug: java-util-concurrent
+    title: "java.util.concurrent: executors, CompletableFuture, locks, latches, semaphores, BlockingQueue"
+    unit: Core Java
+    competency: java-spring
+    hours: 6
+    importance: 5
+    must: true
+    requires: [java-concurrency-fundamentals]
+    learn:
+      primary: oracle-java-concurrency
+    practice:
+      core: ["leetcode:1188"]
+      stretch: ["leetcode:1242"]
+  - slug: java-virtual-threads-pinning
+    title: "Virtual threads, pinning (JEP 491), structured concurrency, scoped values"
+    unit: Core Java
+    competency: java-spring
+    hours: 3
+    importance: 4
+    must: true
+    requires: [java-util-concurrent]
+    learn:
+      primary: dev-java-learn
+      alternates: [jdk-25-release-notes]
+  - slug: java-jvm
+    title: "JVM: memory areas, class loading, GC (G1, ZGC), heap/thread dumps, JFR profiling"
+    unit: Core Java
+    competency: java-spring
+    hours: 6
+    importance: 4
+    must: true
+    requires: [java-oop-and-language-refresh]
+  - slug: java-17-25-features
+    title: "Java 17–25 features: records, sealed types, pattern-matching switch, text blocks"
+    unit: Core Java
+    competency: java-spring
+    hours: 2
+    importance: 3
+    must: true
+    requires: [java-oop-and-language-refresh]
+    learn:
+      primary: dev-java-learn
+      alternates: [jdk-25-release-notes]
+  - slug: spring-core
+    title: "Spring core: IoC, DI, bean lifecycle, scopes, proxies, AOP"
+    unit: Spring
+    competency: java-spring
+    hours: 4
+    importance: 5
+    must: true
+    requires: [java-oop-and-language-refresh]
+  - slug: spring-boot-internals
+    title: "Spring Boot internals: auto-configuration, starters, profiles, @ConfigurationProperties, Actuator"
+    unit: Spring
+    competency: java-spring
+    hours: 3
+    importance: 4
+    must: true
+    requires: [spring-core]
+    learn:
+      primary: spring-boot-4-release-notes
+  - slug: spring-mvc-rest
+    title: "Spring MVC REST: controllers, validation, @ControllerAdvice, ProblemDetail, API versioning"
+    unit: Spring
+    competency: java-spring
+    hours: 3
+    importance: 4
+    must: true
+    requires: [spring-boot-internals, api-http-and-rest-design]
+  - slug: spring-data-jpa-hibernate
+    title: "Spring Data JPA/Hibernate: persistence context, entity states, lazy/eager, N+1, fetch joins, projections"
+    unit: Spring
+    competency: java-spring
+    hours: 6
+    importance: 5
+    must: true
+    requires: [spring-core, db-sql-querying]
+    learn:
+      primary: vlad-n-plus-one
+  - slug: spring-transactional
+    title: "@Transactional: propagation, isolation, self-invocation pitfall, rollback rules, read-only"
+    unit: Spring
+    competency: java-spring
+    hours: 3
+    importance: 5
+    must: true
+    requires: [spring-data-jpa-hibernate, db-transactions]
+    learn:
+      primary: vlad-n-plus-one
+  - slug: spring-security
+    title: "Spring Security: filter chain, authN/authZ, JWT resource server, OAuth2/OIDC login"
+    unit: Spring
+    competency: java-spring
+    hours: 5
+    importance: 4
+    must: true
+    requires: [spring-mvc-rest, api-auth-concepts]
+    learn:
+      primary: spring-security-reference-jwt
+  - slug: spring-testing
+    title: "Testing: JUnit 5, Mockito, test slices, Testcontainers"
+    unit: Spring
+    competency: java-spring
+    hours: 3
+    importance: 3
+    must: true
+    requires: [spring-boot-internals]
+  - slug: spring-boot-4-framework-7-migration
+    title: "Boot 4 / Framework 7 migration: Jakarta EE 11, Jackson 3, modular autoconfig, retry"
+    unit: Spring
+    competency: java-spring
+    hours: 2
+    importance: 3
+    must: false
+    requires: [spring-boot-internals]
+    learn:
+      primary: spring-boot-4-release-notes
+  - slug: spring-reactive-webflux-basics-and-when
+    title: Reactive/WebFlux basics and when not to use it (vs virtual threads)
+    unit: Spring
+    competency: java-spring
+    hours: 3
+    importance: 2
+    must: false
+    requires: [spring-mvc-rest, java-virtual-threads-pinning]
+  - slug: api-http-and-rest-design
+    title: "HTTP and REST design: methods, idempotency, status codes, pagination, versioning"
+    unit: APIs
+    competency: java-spring
+    hours: 3
+    importance: 5
+    must: true
+    learn:
+      primary: hello-interview-sd-in-a-hurry
+  - slug: api-auth-concepts
+    title: "Auth concepts: sessions vs JWT, OAuth2 flows, CORS, CSRF"
+    unit: APIs
+    competency: java-spring
+    hours: 2
+    importance: 4
+    must: true
+    requires: [api-http-and-rest-design]
+    learn:
+      primary: spring-security-reference-jwt
+  - slug: api-grpc-and-graphql-vs-rest
+    title: gRPC and GraphQL vs REST
+    unit: APIs
+    competency: java-spring
+    hours: 2
+    importance: 2
+    must: false
+    requires: [api-http-and-rest-design]
+  - slug: api-idempotency-keys-api-rate-limiting
+    title: "Idempotency keys, API rate limiting, retries with backoff"
+    unit: APIs
+    competency: java-spring
+    hours: 2
+    importance: 4
+    must: true
+    requires: [api-http-and-rest-design]
+    learn:
+      primary: hello-interview-sd-in-a-hurry
+  - slug: db-sql-querying
+    title: "SQL querying: joins, group by, subqueries, window functions"
+    unit: Databases
+    competency: hld
+    hours: 4
+    importance: 4
+    must: true
+    practice:
+      core: ["leetcode:176", "leetcode:177", "leetcode:184", "leetcode:180"]
+      stretch: ["leetcode:185", "leetcode:262"]
+  - slug: db-indexing
+    title: "Indexing: B-tree, composite/covering indexes, selectivity, EXPLAIN"
+    unit: Databases
+    competency: hld
+    hours: 4
+    importance: 5
+    must: true
+    requires: [db-sql-querying]
+    learn:
+      primary: use-the-index-luke
+  - slug: db-schema-design-and-normalisation
+    title: Schema design and normalisation
+    unit: Databases
+    competency: hld
+    hours: 2
+    importance: 3
+    must: true
+    requires: [db-sql-querying]
+  - slug: db-transactions
+    title: "Transactions: ACID, isolation levels, anomalies, MVCC, optimistic/pessimistic locking"
+    unit: Databases
+    competency: hld
+    hours: 4
+    importance: 5
+    must: true
+    requires: [db-sql-querying]
+    learn:
+      primary: vlad-n-plus-one
+      alternates: [ddia-2e]
+  - slug: db-nosql-families-and-selection
+    title: "NoSQL families and selection (document, KV, wide-column)"
+    unit: Databases
+    competency: hld
+    hours: 3
+    importance: 4
+    must: true
+    requires: [db-transactions]
+    learn:
+      primary: hello-interview-sd-in-a-hurry
+      alternates: [ddia-2e]
+  - slug: db-replication-and-partitioning-sharding
+    title: Replication and partitioning/sharding
+    unit: Databases
+    competency: hld
+    hours: 3
+    importance: 5
+    must: true
+    requires: [db-transactions]
+  - slug: db-connection-pooling
+    title: Connection pooling (HikariCP) and DB performance tuning
+    unit: Databases
+    competency: hld
+    hours: 2
+    importance: 3
+    must: false
+    requires: [db-indexing, spring-data-jpa-hibernate]
+  - slug: msg-caching
+    title: "Caching: cache-aside/write-through/write-behind, TTL, eviction, stampede, Redis data types, Spring Cache"
+    unit: Caching and messaging
+    competency: hld
+    hours: 5
+    importance: 5
+    must: true
+    requires: [db-indexing]
+    learn:
+      primary: hello-interview-sd-in-a-hurry
+    practice:
+      core: ["leetcode:146"]
+  - slug: msg-messaging-fundamentals
+    title: "Messaging fundamentals: queue vs log, at-most/at-least/exactly-once"
+    unit: Caching and messaging
+    competency: hld
+    hours: 2
+    importance: 4
+    must: true
+    learn:
+      primary: confluent-kafka-101
+  - slug: msg-kafka-internals
+    title: "Kafka internals: partitions, consumer groups, offsets, ordering, replication/ISR, idempotent producer, transactions"
+    unit: Caching and messaging
+    competency: hld
+    hours: 6
+    importance: 5
+    must: true
+    requires: [msg-messaging-fundamentals]
+    learn:
+      primary: confluent-kafka-101
+  - slug: msg-spring-kafka-in-practice
+    title: "Spring Kafka in practice: retries, DLT, idempotent consumers, rebalancing"
+    unit: Caching and messaging
+    competency: hld
+    hours: 3
+    importance: 4
+    must: true
+    requires: [msg-kafka-internals, spring-boot-internals]
+  - slug: ms-monolith-vs-microservices-decomposition-ddd
+    title: "Monolith vs microservices, decomposition, DDD bounded contexts"
+    unit: Microservices
+    competency: hld
+    hours: 3
+    importance: 4
+    must: true
+    requires: [spring-boot-internals]
+    learn:
+      primary: microservices-io-saga
+  - slug: ms-inter-service-communication
+    title: "Inter-service communication: sync vs async, discovery, API gateway"
+    unit: Microservices
+    competency: hld
+    hours: 2
+    importance: 4
+    must: true
+    requires: [ms-monolith-vs-microservices-decomposition-ddd]
+    learn:
+      primary: microservices-io-saga
+  - slug: ms-resilience
+    title: "Resilience: timeouts, retries, circuit breaker, bulkhead (Resilience4j)"
+    unit: Microservices
+    competency: hld
+    hours: 3
+    importance: 5
+    must: true
+    requires: [ms-inter-service-communication]
+  - slug: ms-distributed-transactions
+    title: "Distributed transactions: 2PC, saga, transactional outbox, CDC"
+    unit: Microservices
+    competency: hld
+    hours: 4
+    importance: 5
+    must: true
+    requires: [ms-inter-service-communication, db-transactions, msg-kafka-internals]
+    learn:
+      primary: microservices-io-saga
+  - slug: ms-observability
+    title: "Observability: structured logs, Micrometer metrics, OpenTelemetry tracing"
+    unit: Microservices
+    competency: hld
+    hours: 2
+    importance: 3
+    must: true
+    requires: [ms-inter-service-communication]
+  - slug: ms-docker-kubernetes-basics-ci-cd
+    title: "Docker, Kubernetes basics, CI/CD"
+    unit: Microservices
+    competency: hld
+    hours: 3
+    importance: 3
+    must: false
+    requires: [ms-monolith-vs-microservices-decomposition-ddd]
+  - slug: dsa-arrays-and-hashing
+    title: Arrays and hashing (incl. prefix sums)
+    unit: DSA patterns
+    competency: dsa
+    hours: 8
+    importance: 5
+    must: true
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:1", "leetcode:49", "leetcode:347", "leetcode:238", "leetcode:128", "leetcode:560"]
+      stretch: ["leetcode:41"]
+  - slug: dsa-two-pointers
+    title: Two pointers
+    unit: DSA patterns
+    competency: dsa
+    hours: 5
+    importance: 5
+    must: true
+    requires: [dsa-arrays-and-hashing]
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:125", "leetcode:15", "leetcode:11", "leetcode:167"]
+      stretch: ["leetcode:42"]
+  - slug: dsa-sliding-window
+    title: Sliding window
+    unit: DSA patterns
+    competency: dsa
+    hours: 6
+    importance: 5
+    must: true
+    requires: [dsa-two-pointers]
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:3", "leetcode:424", "leetcode:567", "leetcode:438"]
+      stretch: ["leetcode:76", "leetcode:239"]
+  - slug: dsa-stack-and-monotonic-stack
+    title: Stack and monotonic stack
+    unit: DSA patterns
+    competency: dsa
+    hours: 6
+    importance: 4
+    must: true
+    requires: [dsa-arrays-and-hashing]
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:20", "leetcode:155", "leetcode:739", "leetcode:150"]
+      stretch: ["leetcode:84", "leetcode:853"]
+  - slug: dsa-binary-search
+    title: Binary search (incl. search on answer)
+    unit: DSA patterns
+    competency: dsa
+    hours: 6
+    importance: 5
+    must: true
+    requires: [dsa-arrays-and-hashing]
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:704", "leetcode:33", "leetcode:153", "leetcode:875", "leetcode:981"]
+      stretch: ["leetcode:4", "leetcode:1011"]
+  - slug: dsa-linked-list
+    title: Linked list
+    unit: DSA patterns
+    competency: dsa
+    hours: 5
+    importance: 4
+    must: true
+    requires: [dsa-arrays-and-hashing]
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:206", "leetcode:21", "leetcode:141", "leetcode:19", "leetcode:143"]
+      stretch: ["leetcode:23", "leetcode:25"]
+  - slug: dsa-trees
+    title: "Trees: DFS/BFS traversal patterns"
+    unit: DSA patterns
+    competency: dsa
+    hours: 8
+    importance: 5
+    must: true
+    requires: [dsa-linked-list]
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:104", "leetcode:102", "leetcode:543", "leetcode:236", "leetcode:199"]
+      stretch: ["leetcode:124", "leetcode:297"]
+  - slug: dsa-binary-search-trees
+    title: Binary search trees
+    unit: DSA patterns
+    competency: dsa
+    hours: 3
+    importance: 4
+    must: true
+    requires: [dsa-trees]
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:98", "leetcode:230", "leetcode:235", "leetcode:701"]
+      stretch: ["leetcode:450"]
+  - slug: dsa-heaps-priority-queue-top-k
+    title: "Heaps / priority queue, top-K, two-heaps"
+    unit: DSA patterns
+    competency: dsa
+    hours: 5
+    importance: 5
+    must: true
+    requires: [dsa-trees]
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:215", "leetcode:973", "leetcode:621", "leetcode:1046"]
+      stretch: ["leetcode:295", "leetcode:355"]
+  - slug: dsa-backtracking
+    title: Backtracking
+    unit: DSA patterns
+    competency: dsa
+    hours: 6
+    importance: 4
+    must: true
+    requires: [dsa-trees]
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:78", "leetcode:46", "leetcode:39", "leetcode:79", "leetcode:131"]
+      stretch: ["leetcode:51"]
+  - slug: dsa-graphs
+    title: "Graphs: BFS/DFS, grids, topological sort"
+    unit: DSA patterns
+    competency: dsa
+    hours: 8
+    importance: 5
+    must: true
+    requires: [dsa-trees]
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:200", "leetcode:133", "leetcode:994", "leetcode:207", "leetcode:210", "leetcode:417"]
+      stretch: ["leetcode:127"]
+  - slug: dsa-advanced-graphs
+    title: "Advanced graphs: Dijkstra, union-find, MST"
+    unit: DSA patterns
+    competency: dsa
+    hours: 6
+    importance: 4
+    must: true
+    requires: [dsa-graphs, dsa-heaps-priority-queue-top-k]
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:743", "leetcode:684", "leetcode:1584", "leetcode:787"]
+      stretch: ["leetcode:778", "leetcode:332"]
+  - slug: dsa-dynamic-programming-1d
+    title: Dynamic programming 1D
+    unit: DSA patterns
+    competency: dsa
+    hours: 7
+    importance: 5
+    must: true
+    requires: [dsa-backtracking]
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:70", "leetcode:198", "leetcode:322", "leetcode:139", "leetcode:300", "leetcode:152"]
+      stretch: ["leetcode:91", "leetcode:416"]
+  - slug: dsa-dp-2d-strings-knapsack
+    title: DP 2D / strings / knapsack
+    unit: DSA patterns
+    competency: dsa
+    hours: 8
+    importance: 4
+    must: true
+    requires: [dsa-dynamic-programming-1d]
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:62", "leetcode:1143", "leetcode:518", "leetcode:72"]
+      stretch: ["leetcode:312", "leetcode:10"]
+  - slug: dsa-greedy-and-intervals
+    title: Greedy and intervals
+    unit: DSA patterns
+    competency: dsa
+    hours: 5
+    importance: 4
+    must: true
+    requires: [dsa-arrays-and-hashing]
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:53", "leetcode:55", "leetcode:56", "leetcode:435", "leetcode:57"]
+      stretch: ["leetcode:763"]
+  - slug: dsa-tries
+    title: Tries
+    unit: DSA patterns
+    competency: dsa
+    hours: 3
+    importance: 3
+    must: true
+    requires: [dsa-trees]
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:208", "leetcode:211"]
+      stretch: ["leetcode:212"]
+  - slug: dsa-timed-practice-and-contests
+    title: Timed practice and contests (mock DSA rounds)
+    unit: DSA patterns
+    competency: dsa
+    hours: 10
+    importance: 5
+    must: true
+    requires: [dsa-arrays-and-hashing, dsa-two-pointers, dsa-sliding-window, dsa-stack-and-monotonic-stack, dsa-binary-search, dsa-linked-list, dsa-trees, dsa-binary-search-trees, dsa-heaps-priority-queue-top-k, dsa-backtracking, dsa-graphs, dsa-advanced-graphs, dsa-dynamic-programming-1d, dsa-dp-2d-strings-knapsack, dsa-greedy-and-intervals]
+    learn:
+      primary: neetcode-150
+  - slug: lld-oop-principles-and-solid
+    title: OOP principles and SOLID
+    unit: Low-level design
+    competency: lld
+    hours: 3
+    importance: 5
+    must: true
+    requires: [java-oop-and-language-refresh]
+    learn:
+      primary: hello-interview-lld-in-a-hurry
+  - slug: lld-creational-patterns
+    title: "Creational patterns: singleton (thread-safe), factory, abstract factory, builder"
+    unit: Low-level design
+    competency: lld
+    hours: 3
+    importance: 4
+    must: true
+    requires: [lld-oop-principles-and-solid]
+    learn:
+      primary: refactoring-guru-patterns-java
+  - slug: lld-structural-patterns
+    title: "Structural patterns: adapter, decorator, proxy, composite, facade"
+    unit: Low-level design
+    competency: lld
+    hours: 3
+    importance: 4
+    must: true
+    requires: [lld-oop-principles-and-solid]
+    learn:
+      primary: refactoring-guru-patterns-java
+  - slug: lld-behavioural-patterns
+    title: "Behavioural patterns: strategy, observer, state, command, chain of responsibility, template method"
+    unit: Low-level design
+    competency: lld
+    hours: 4
+    importance: 5
+    must: true
+    requires: [lld-oop-principles-and-solid]
+    learn:
+      primary: refactoring-guru-patterns-java
+  - slug: lld-machine-coding-round-format-class
+    title: "Machine-coding round format, class diagrams, requirement clarification"
+    unit: Low-level design
+    competency: lld
+    hours: 2
+    importance: 5
+    must: true
+    requires: [lld-oop-principles-and-solid]
+    learn:
+      primary: hello-interview-lld-in-a-hurry
+      alternates: [algomaster-lld-course]
+  - slug: lld-classic-lld-i
+    title: "Classic LLD I: parking lot, LRU cache, vending machine, elevator"
+    unit: Low-level design
+    competency: lld
+    hours: 6
+    importance: 5
+    must: true
+    requires: [lld-creational-patterns, lld-structural-patterns, lld-behavioural-patterns, lld-machine-coding-round-format-class]
+    learn:
+      primary: awesome-low-level-design
+  - slug: lld-classic-lld-ii
+    title: "Classic LLD II: Splitwise, BookMyShow, rate limiter, logging framework, snake and ladder, tic-tac-toe"
+    unit: Low-level design
+    competency: lld
+    hours: 8
+    importance: 5
+    must: true
+    requires: [lld-classic-lld-i]
+    learn:
+      primary: awesome-low-level-design
+      alternates: [algomaster-lld-course]
+  - slug: lld-concurrency-aware-lld
+    title: "Concurrency-aware LLD: thread-safe cache, pub-sub queue, task scheduler"
+    unit: Low-level design
+    competency: lld
+    hours: 4
+    importance: 4
+    must: true
+    requires: [lld-classic-lld-i, java-util-concurrent]
+    learn:
+      primary: awesome-low-level-design
+    practice:
+      stretch: ["leetcode:1279"]
+  - slug: hld-interview-framework
+    title: "HLD interview framework: requirements → estimates → API → data model → high level → deep dives"
+    unit: High-level design
+    competency: hld
+    hours: 2
+    importance: 5
+    must: true
+    learn:
+      primary: hello-interview-sd-in-a-hurry
+  - slug: hld-back-of-envelope-estimation
+    title: Back-of-envelope estimation
+    unit: High-level design
+    competency: hld
+    hours: 2
+    importance: 4
+    must: true
+    requires: [hld-interview-framework]
+    learn:
+      primary: hello-interview-sd-in-a-hurry
+  - slug: hld-networking
+    title: "Networking: DNS, CDN, L4/L7 load balancers, reverse proxies"
+    unit: High-level design
+    competency: hld
+    hours: 3
+    importance: 4
+    must: true
+    requires: [api-http-and-rest-design]
+    learn:
+      primary: system-design-primer
+  - slug: hld-scalability
+    title: "Scalability: stateless services, horizontal scaling, consistent hashing"
+    unit: High-level design
+    competency: hld
+    hours: 3
+    importance: 5
+    must: true
+    requires: [hld-networking, db-replication-and-partitioning-sharding]
+  - slug: hld-cap-pacelc-consistency-models-quorum
+    title: "CAP/PACELC, consistency models, quorum, leader election/Raft (intro)"
+    unit: High-level design
+    competency: hld
+    hours: 3
+    importance: 4
+    must: true
+    requires: [db-replication-and-partitioning-sharding]
+  - slug: hld-storage-choice-and-data-modelling
+    title: Storage choice and data modelling at scale
+    unit: High-level design
+    competency: hld
+    hours: 2
+    importance: 5
+    must: true
+    requires: [db-nosql-families-and-selection, db-replication-and-partitioning-sharding]
+    learn:
+      primary: hello-interview-sd-in-a-hurry
+      alternates: [ddia-2e]
+  - slug: hld-async-architectures
+    title: "Async architectures: queues, event-driven, stream processing"
+    unit: High-level design
+    competency: hld
+    hours: 2
+    importance: 4
+    must: true
+    requires: [msg-kafka-internals]
+    learn:
+      primary: confluent-kafka-101
+      alternates: [hello-interview-sd-in-a-hurry]
+  - slug: hld-cases-a
+    title: "Cases A: rate limiter, unique ID generator, URL shortener"
+    unit: High-level design
+    competency: hld
+    hours: 5
+    importance: 5
+    must: true
+    requires: [hld-interview-framework, hld-back-of-envelope-estimation, hld-networking, hld-scalability]
+    learn:
+      primary: hello-interview-sd-in-a-hurry
+  - slug: hld-cases-b
+    title: "Cases B: news feed/Twitter, chat (WhatsApp), notification system"
+    unit: High-level design
+    competency: hld
+    hours: 6
+    importance: 5
+    must: true
+    requires: [hld-cases-a, hld-async-architectures]
+    learn:
+      primary: hello-interview-sd-in-a-hurry
+  - slug: hld-cases-c
+    title: "Cases C: Ticketmaster/BookMyShow, Uber/ride-hailing, payment system"
+    unit: High-level design
+    competency: hld
+    hours: 6
+    importance: 5
+    must: true
+    requires: [hld-cases-b, ms-distributed-transactions]
+    learn:
+      primary: hello-interview-sd-in-a-hurry
+  - slug: hld-cases-d
+    title: "Cases D: typeahead/search, YouTube/video streaming, Dropbox/file storage"
+    unit: High-level design
+    competency: hld
+    hours: 5
+    importance: 4
+    must: true
+    requires: [hld-cases-b]
+    learn:
+      primary: hello-interview-sd-in-a-hurry
+  - slug: hld-india-flavoured-cases
+    title: "India-flavoured cases: UPI-style payments, food delivery, flash sale"
+    unit: High-level design
+    competency: hld
+    hours: 4
+    importance: 3
+    must: false
+    requires: [hld-cases-c]
+  - slug: hld-mock-hld-interviews
+    title: "Mock HLD interviews (timed, recorded, peer or paid)"
+    unit: High-level design
+    competency: hld
+    hours: 6
+    importance: 5
+    must: true
+    requires: [hld-cases-a, hld-cases-b, hld-cases-c, hld-cases-d]
+  - slug: behavioural-story-bank
+    title: Story bank (8–10 STAR stories mapped to common prompts)
+    unit: Behavioural
+    competency: behavioural
+    hours: 4
+    importance: 5
+    must: true
+    learn:
+      primary: hello-interview-sd-in-a-hurry
+  - slug: behavioural-walk-me-through-your-system
+    title: "\"Walk me through your system\" project deep-dive narrative"
+    unit: Behavioural
+    competency: behavioural
+    hours: 3
+    importance: 5
+    must: true
+    requires: [behavioural-story-bank]
+  - slug: behavioural-conflict-failure-leadership-hm-rounds
+    title: "Conflict, failure, leadership, HM rounds; Amazon-LP style prompts"
+    unit: Behavioural
+    competency: behavioural
+    hours: 2
+    importance: 4
+    must: true
+    requires: [behavioural-story-bank]
+    learn:
+      primary: hello-interview-sd-in-a-hurry
+  - slug: behavioural-offer-handling-in-india
+    title: "Offer handling in India: notice period, buyouts, counter-offers, negotiation"
+    unit: Behavioural
+    competency: behavioural
+    hours: 2
+    importance: 3
+    must: true

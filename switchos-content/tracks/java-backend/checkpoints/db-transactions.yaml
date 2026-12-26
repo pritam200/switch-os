@@ -1,0 +1,42 @@
+topic: db-transactions
+questions:
+  - stem: "Two transactions read a balance of 100, each subtracts 30 and writes back 70. What anomaly is this?"
+    options:
+      - "Dirty read"
+      - "Lost update"
+      - "Phantom read"
+      - "Non-repeatable read"
+    answer: 1
+    explanation: "One update overwrites the other; fix with SELECT ... FOR UPDATE, an atomic UPDATE balance = balance - 30, or optimistic versioning."
+  - stem: "What is the default isolation level in PostgreSQL, and what does it allow?"
+    options:
+      - "Serializable; no anomalies"
+      - "Read uncommitted; dirty reads"
+      - "Read committed; each statement sees data committed before it began, so non-repeatable reads are possible"
+      - "Repeatable read; phantoms always occur"
+    answer: 2
+    explanation: "Postgres defaults to READ COMMITTED and never permits dirty reads; MySQL InnoDB defaults to REPEATABLE READ."
+  - stem: "How does MVCC let readers avoid blocking writers?"
+    options:
+      - "Readers take exclusive locks on rows"
+      - "Writers wait until all readers finish"
+      - "Each transaction sees a consistent snapshot of row versions, so reads do not need locks"
+      - "It caches all rows in memory"
+    answer: 2
+    explanation: "Writers create new row versions while readers keep reading the version valid for their snapshot."
+  - stem: "When is optimistic locking (a @Version column) a better fit than pessimistic locking?"
+    options:
+      - "When conflicts are rare and you prefer to detect them at commit and retry, rather than hold locks"
+      - "When conflicts are very frequent on the same row"
+      - "When the transaction spans minutes holding user input"
+      - "Never; pessimistic is always safer"
+    answer: 0
+    explanation: "Optimistic locking avoids lock waits; under heavy contention many retries make pessimistic locking more efficient."
+  - stem: "Under REPEATABLE READ in Postgres, a transaction tries to update a row that a concurrent transaction modified and committed. What happens?"
+    options:
+      - "It silently overwrites the other change"
+      - "It blocks forever"
+      - "It reads the new value and continues"
+      - "It fails with a serialization error, and the application should retry"
+    answer: 3
+    explanation: "Postgres snapshot isolation aborts on concurrent updates to the same row; apps using it must be ready to retry."

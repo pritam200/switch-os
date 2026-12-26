@@ -1,0 +1,18 @@
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+switchos:
+  auth:
+    code-pepper: dev-only-pepper-not-for-production
+    code-sender: log
+  content:
+    dev-load-path: ${SWITCHOS_CONTENT_DIR:../../switchos-content}

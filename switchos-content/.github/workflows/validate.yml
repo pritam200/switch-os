@@ -1,0 +1,31 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: switchos-content
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/switchos-app
+          token: ${{ secrets.APP_REPO_READ_TOKEN }}
+          path: switchos-app
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: switchos-app/api/pom.xml
+      - name: Validate content
+        working-directory: switchos-app/api
+        run: mvn -B -q compile exec:java -Dexec.args="validate ${{ github.workspace }}/switchos-content"

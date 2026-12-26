@@ -1,0 +1,564 @@
+problems:
+  - platform: leetcode
+    id: "1"
+    title: Two Sum
+    url: https://leetcode.com/problems/two-sum/
+    verified: false
+  - platform: leetcode
+    id: "3"
+    title: Longest Substring Without Repeating Characters
+    url: https://leetcode.com/problems/longest-substring-without-repeating-characters/
+    verified: false
+  - platform: leetcode
+    id: "4"
+    title: Median of Two Sorted Arrays
+    url: https://leetcode.com/problems/median-of-two-sorted-arrays/
+    verified: false
+  - platform: leetcode
+    id: "10"
+    title: Regular Expression Matching
+    url: https://leetcode.com/problems/regular-expression-matching/
+    verified: false
+  - platform: leetcode
+    id: "11"
+    title: Container With Most Water
+    url: https://leetcode.com/problems/container-with-most-water/
+    verified: false
+  - platform: leetcode
+    id: "15"
+    title: 3Sum
+    url: https://leetcode.com/problems/3sum/
+    verified: false
+  - platform: leetcode
+    id: "19"
+    title: Remove Nth Node From End of List
+    url: https://leetcode.com/problems/remove-nth-node-from-end-of-list/
+    verified: false
+  - platform: leetcode
+    id: "20"
+    title: Valid Parentheses
+    url: https://leetcode.com/problems/valid-parentheses/
+    verified: false
+  - platform: leetcode
+    id: "21"
+    title: Merge Two Sorted Lists
+    url: https://leetcode.com/problems/merge-two-sorted-lists/
+    verified: false
+  - platform: leetcode
+    id: "23"
+    title: Merge k Sorted Lists
+    url: https://leetcode.com/problems/merge-k-sorted-lists/
+    verified: false
+  - platform: leetcode
+    id: "25"
+    title: Reverse Nodes in k-Group
+    url: https://leetcode.com/problems/reverse-nodes-in-k-group/
+    verified: false
+  - platform: leetcode
+    id: "33"
+    title: Search in Rotated Sorted Array
+    url: https://leetcode.com/problems/search-in-rotated-sorted-array/
+    verified: false
+  - platform: leetcode
+    id: "39"
+    title: Combination Sum
+    url: https://leetcode.com/problems/combination-sum/
+    verified: false
+  - platform: leetcode
+    id: "41"
+    title: First Missing Positive
+    url: https://leetcode.com/problems/first-missing-positive/
+    verified: false
+  - platform: leetcode
+    id: "42"
+    title: Trapping Rain Water
+    url: https://leetcode.com/problems/trapping-rain-water/
+    verified: false
+  - platform: leetcode
+    id: "46"
+    title: Permutations
+    url: https://leetcode.com/problems/permutations/
+    verified: false
+  - platform: leetcode
+    id: "49"
+    title: Group Anagrams
+    url: https://leetcode.com/problems/group-anagrams/
+    verified: false
+  - platform: leetcode
+    id: "51"
+    title: N-Queens
+    url: https://leetcode.com/problems/n-queens/
+    verified: false
+  - platform: leetcode
+    id: "53"
+    title: Maximum Subarray
+    url: https://leetcode.com/problems/maximum-subarray/
+    verified: false
+  - platform: leetcode
+    id: "55"
+    title: Jump Game
+    url: https://leetcode.com/problems/jump-game/
+    verified: false
+  - platform: leetcode
+    id: "56"
+    title: Merge Intervals
+    url: https://leetcode.com/problems/merge-intervals/
+    verified: false
+  - platform: leetcode
+    id: "57"
+    title: Insert Interval
+    url: https://leetcode.com/problems/insert-interval/
+    verified: false
+  - platform: leetcode
+    id: "62"
+    title: Unique Paths
+    url: https://leetcode.com/problems/unique-paths/
+    verified: false
+  - platform: leetcode
+    id: "70"
+    title: Climbing Stairs
+    url: https://leetcode.com/problems/climbing-stairs/
+    verified: false
+  - platform: leetcode
+    id: "72"
+    title: Edit Distance
+    url: https://leetcode.com/problems/edit-distance/
+    verified: false
+  - platform: leetcode
+    id: "76"
+    title: Minimum Window Substring
+    url: https://leetcode.com/problems/minimum-window-substring/
+    verified: false
+  - platform: leetcode
+    id: "78"
+    title: Subsets
+    url: https://leetcode.com/problems/subsets/
+    verified: false
+  - platform: leetcode
+    id: "79"
+    title: Word Search
+    url: https://leetcode.com/problems/word-search/
+    verified: false
+  - platform: leetcode
+    id: "84"
+    title: Largest Rectangle in Histogram
+    url: https://leetcode.com/problems/largest-rectangle-in-histogram/
+    verified: false
+  - platform: leetcode
+    id: "91"
+    title: Decode Ways
+    url: https://leetcode.com/problems/decode-ways/
+    verified: false
+  - platform: leetcode
+    id: "98"
+    title: Validate Binary Search Tree
+    url: https://leetcode.com/problems/validate-binary-search-tree/
+    verified: false
+  - platform: leetcode
+    id: "102"
+    title: Binary Tree Level Order Traversal
+    url: https://leetcode.com/problems/binary-tree-level-order-traversal/
+    verified: false
+  - platform: leetcode
+    id: "104"
+    title: Maximum Depth of Binary Tree
+    url: https://leetcode.com/problems/maximum-depth-of-binary-tree/
+    verified: false
+  - platform: leetcode
+    id: "124"
+    title: Binary Tree Maximum Path Sum
+    url: https://leetcode.com/problems/binary-tree-maximum-path-sum/
+    verified: false
+  - platform: leetcode
+    id: "125"
+    title: Valid Palindrome
+    url: https://leetcode.com/problems/valid-palindrome/
+    verified: false
+  - platform: leetcode
+    id: "127"
+    title: Word Ladder
+    url: https://leetcode.com/problems/word-ladder/
+    verified: false
+  - platform: leetcode
+    id: "128"
+    title: Longest Consecutive Sequence
+    url: https://leetcode.com/problems/longest-consecutive-sequence/
+    verified: false
+  - platform: leetcode
+    id: "131"
+    title: Palindrome Partitioning
+    url: https://leetcode.com/problems/palindrome-partitioning/
+    verified: false
+  - platform: leetcode
+    id: "133"
+    title: Clone Graph
+    url: https://leetcode.com/problems/clone-graph/
+    verified: false
+  - platform: leetcode
+    id: "139"
+    title: Word Break
+    url: https://leetcode.com/problems/word-break/
+    verified: false
+  - platform: leetcode
+    id: "141"
+    title: Linked List Cycle
+    url: https://leetcode.com/problems/linked-list-cycle/
+    verified: false
+  - platform: leetcode
+    id: "143"
+    title: Reorder List
+    url: https://leetcode.com/problems/reorder-list/
+    verified: false
+  - platform: leetcode
+    id: "146"
+    title: LRU Cache with LinkedHashMap and by hand
+    url: https://leetcode.com/problems/lru-cache-with-linkedhashmap-and-by-hand/
+    verified: false
+  - platform: leetcode
+    id: "150"
+    title: Evaluate Reverse Polish Notation
+    url: https://leetcode.com/problems/evaluate-reverse-polish-notation/
+    verified: false
+  - platform: leetcode
+    id: "152"
+    title: Maximum Product Subarray
+    url: https://leetcode.com/problems/maximum-product-subarray/
+    verified: false
+  - platform: leetcode
+    id: "153"
+    title: Find Minimum in Rotated Sorted Array
+    url: https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/
+    verified: false
+  - platform: leetcode
+    id: "155"
+    title: Min Stack
+    url: https://leetcode.com/problems/min-stack/
+    verified: false
+  - platform: leetcode
+    id: "167"
+    title: Two Sum II - Input Array Is Sorted
+    url: https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/
+    verified: false
+  - platform: leetcode
+    id: "176"
+    title: Second Highest Salary
+    url: https://leetcode.com/problems/second-highest-salary/
+    verified: false
+  - platform: leetcode
+    id: "177"
+    title: Nth Highest Salary
+    url: https://leetcode.com/problems/nth-highest-salary/
+    verified: false
+  - platform: leetcode
+    id: "180"
+    title: Consecutive Numbers
+    url: https://leetcode.com/problems/consecutive-numbers/
+    verified: false
+  - platform: leetcode
+    id: "184"
+    title: Department Highest Salary
+    url: https://leetcode.com/problems/department-highest-salary/
+    verified: false
+  - platform: leetcode
+    id: "185"
+    title: Department Top Three Salaries
+    url: https://leetcode.com/problems/department-top-three-salaries/
+    verified: false
+  - platform: leetcode
+    id: "198"
+    title: House Robber
+    url: https://leetcode.com/problems/house-robber/
+    verified: false
+  - platform: leetcode
+    id: "199"
+    title: Binary Tree Right Side View
+    url: https://leetcode.com/problems/binary-tree-right-side-view/
+    verified: false
+  - platform: leetcode
+    id: "200"
+    title: Number of Islands
+    url: https://leetcode.com/problems/number-of-islands/
+    verified: false
+  - platform: leetcode
+    id: "206"
+    title: Reverse Linked List
+    url: https://leetcode.com/problems/reverse-linked-list/
+    verified: false
+  - platform: leetcode
+    id: "207"
+    title: Course Schedule
+    url: https://leetcode.com/problems/course-schedule/
+    verified: false
+  - platform: leetcode
+    id: "208"
+    title: Implement Trie
+    url: https://leetcode.com/problems/implement-trie/
+    verified: false
+  - platform: leetcode
+    id: "210"
+    title: Course Schedule II
+    url: https://leetcode.com/problems/course-schedule-ii/
+    verified: false
+  - platform: leetcode
+    id: "211"
+    title: Design Add and Search Words
+    url: https://leetcode.com/problems/design-add-and-search-words/
+    verified: false
+  - platform: leetcode
+    id: "212"
+    title: Word Search II
+    url: https://leetcode.com/problems/word-search-ii/
+    verified: false
+  - platform: leetcode
+    id: "215"
+    title: Kth Largest Element in an Array
+    url: https://leetcode.com/problems/kth-largest-element-in-an-array/
+    verified: false
+  - platform: leetcode
+    id: "230"
+    title: Kth Smallest Element in a BST
+    url: https://leetcode.com/problems/kth-smallest-element-in-a-bst/
+    verified: false
+  - platform: leetcode
+    id: "235"
+    title: Lowest Common Ancestor of a Binary Search Tree
+    url: https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/
+    verified: false
+  - platform: leetcode
+    id: "236"
+    title: Lowest Common Ancestor of a Binary Tree
+    url: https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/
+    verified: false
+  - platform: leetcode
+    id: "238"
+    title: Product of Array Except Self
+    url: https://leetcode.com/problems/product-of-array-except-self/
+    verified: false
+  - platform: leetcode
+    id: "239"
+    title: Sliding Window Maximum
+    url: https://leetcode.com/problems/sliding-window-maximum/
+    verified: false
+  - platform: leetcode
+    id: "262"
+    title: Trips and Users
+    url: https://leetcode.com/problems/trips-and-users/
+    verified: false
+  - platform: leetcode
+    id: "295"
+    title: Find Median from Data Stream
+    url: https://leetcode.com/problems/find-median-from-data-stream/
+    verified: false
+  - platform: leetcode
+    id: "297"
+    title: Serialize and Deserialize Binary Tree
+    url: https://leetcode.com/problems/serialize-and-deserialize-binary-tree/
+    verified: false
+  - platform: leetcode
+    id: "300"
+    title: Longest Increasing Subsequence
+    url: https://leetcode.com/problems/longest-increasing-subsequence/
+    verified: false
+  - platform: leetcode
+    id: "312"
+    title: Burst Balloons
+    url: https://leetcode.com/problems/burst-balloons/
+    verified: false
+  - platform: leetcode
+    id: "322"
+    title: Coin Change
+    url: https://leetcode.com/problems/coin-change/
+    verified: false
+  - platform: leetcode
+    id: "332"
+    title: Reconstruct Itinerary
+    url: https://leetcode.com/problems/reconstruct-itinerary/
+    verified: false
+  - platform: leetcode
+    id: "347"
+    title: Top K Frequent Elements
+    url: https://leetcode.com/problems/top-k-frequent-elements/
+    verified: false
+  - platform: leetcode
+    id: "355"
+    title: Design Twitter
+    url: https://leetcode.com/problems/design-twitter/
+    verified: false
+  - platform: leetcode
+    id: "416"
+    title: Partition Equal Subset Sum
+    url: https://leetcode.com/problems/partition-equal-subset-sum/
+    verified: false
+  - platform: leetcode
+    id: "417"
+    title: Pacific Atlantic Water Flow
+    url: https://leetcode.com/problems/pacific-atlantic-water-flow/
+    verified: false
+  - platform: leetcode
+    id: "424"
+    title: Longest Repeating Character Replacement
+    url: https://leetcode.com/problems/longest-repeating-character-replacement/
+    verified: false
+  - platform: leetcode
+    id: "435"
+    title: Non-overlapping Intervals
+    url: https://leetcode.com/problems/non-overlapping-intervals/
+    verified: false
+  - platform: leetcode
+    id: "438"
+    title: Find All Anagrams in a String
+    url: https://leetcode.com/problems/find-all-anagrams-in-a-string/
+    verified: false
+  - platform: leetcode
+    id: "450"
+    title: Delete Node in a BST
+    url: https://leetcode.com/problems/delete-node-in-a-bst/
+    verified: false
+  - platform: leetcode
+    id: "460"
+    title: LFU Cache
+    url: https://leetcode.com/problems/lfu-cache/
+    verified: false
+  - platform: leetcode
+    id: "518"
+    title: Coin Change II
+    url: https://leetcode.com/problems/coin-change-ii/
+    verified: false
+  - platform: leetcode
+    id: "543"
+    title: Diameter of Binary Tree
+    url: https://leetcode.com/problems/diameter-of-binary-tree/
+    verified: false
+  - platform: leetcode
+    id: "560"
+    title: Subarray Sum Equals K
+    url: https://leetcode.com/problems/subarray-sum-equals-k/
+    verified: false
+  - platform: leetcode
+    id: "567"
+    title: Permutation in String
+    url: https://leetcode.com/problems/permutation-in-string/
+    verified: false
+  - platform: leetcode
+    id: "621"
+    title: Task Scheduler
+    url: https://leetcode.com/problems/task-scheduler/
+    verified: false
+  - platform: leetcode
+    id: "684"
+    title: Redundant Connection
+    url: https://leetcode.com/problems/redundant-connection/
+    verified: false
+  - platform: leetcode
+    id: "701"
+    title: Insert into a Binary Search Tree
+    url: https://leetcode.com/problems/insert-into-a-binary-search-tree/
+    verified: false
+  - platform: leetcode
+    id: "704"
+    title: Binary Search
+    url: https://leetcode.com/problems/binary-search/
+    verified: false
+  - platform: leetcode
+    id: "739"
+    title: Daily Temperatures
+    url: https://leetcode.com/problems/daily-temperatures/
+    verified: false
+  - platform: leetcode
+    id: "743"
+    title: Network Delay Time
+    url: https://leetcode.com/problems/network-delay-time/
+    verified: false
+  - platform: leetcode
+    id: "763"
+    title: Partition Labels
+    url: https://leetcode.com/problems/partition-labels/
+    verified: false
+  - platform: leetcode
+    id: "778"
+    title: Swim in Rising Water
+    url: https://leetcode.com/problems/swim-in-rising-water/
+    verified: false
+  - platform: leetcode
+    id: "787"
+    title: Cheapest Flights Within K Stops
+    url: https://leetcode.com/problems/cheapest-flights-within-k-stops/
+    verified: false
+  - platform: leetcode
+    id: "853"
+    title: Car Fleet
+    url: https://leetcode.com/problems/car-fleet/
+    verified: false
+  - platform: leetcode
+    id: "875"
+    title: Koko Eating Bananas
+    url: https://leetcode.com/problems/koko-eating-bananas/
+    verified: false
+  - platform: leetcode
+    id: "973"
+    title: K Closest Points to Origin
+    url: https://leetcode.com/problems/k-closest-points-to-origin/
+    verified: false
+  - platform: leetcode
+    id: "981"
+    title: Time Based Key-Value Store
+    url: https://leetcode.com/problems/time-based-key-value-store/
+    verified: false
+  - platform: leetcode
+    id: "994"
+    title: Rotting Oranges
+    url: https://leetcode.com/problems/rotting-oranges/
+    verified: false
+  - platform: leetcode
+    id: "1011"
+    title: Capacity To Ship Packages Within D Days
+    url: https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/
+    verified: false
+  - platform: leetcode
+    id: "1046"
+    title: Last Stone Weight
+    url: https://leetcode.com/problems/last-stone-weight/
+    verified: false
+  - platform: leetcode
+    id: "1114"
+    title: Print in Order
+    url: https://leetcode.com/problems/print-in-order/
+    verified: false
+  - platform: leetcode
+    id: "1115"
+    title: Print FooBar Alternately
+    url: https://leetcode.com/problems/print-foobar-alternately/
+    verified: false
+  - platform: leetcode
+    id: "1116"
+    title: Print Zero Even Odd
+    url: https://leetcode.com/problems/print-zero-even-odd/
+    verified: false
+  - platform: leetcode
+    id: "1143"
+    title: Longest Common Subsequence
+    url: https://leetcode.com/problems/longest-common-subsequence/
+    verified: false
+  - platform: leetcode
+    id: "1188"
+    title: Design Bounded Blocking Queue
+    url: https://leetcode.com/problems/design-bounded-blocking-queue/
+    premium: true
+    verified: false
+  - platform: leetcode
+    id: "1242"
+    title: Web Crawler Multithreaded
+    url: https://leetcode.com/problems/web-crawler-multithreaded/
+    premium: true
+    verified: false
+  - platform: leetcode
+    id: "1279"
+    title: Traffic Light Controlled Intersection
+    url: https://leetcode.com/problems/traffic-light-controlled-intersection/
+    premium: true
+    verified: false
+  - platform: leetcode
+    id: "1584"
+    title: Min Cost to Connect All Points
+    url: https://leetcode.com/problems/min-cost-to-connect-all-points/
+    verified: false

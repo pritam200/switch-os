@@ -1,0 +1,53 @@
+slug: fresher-sde
+name: Fresher / Entry-level SDE
+status: early_access
+variants: [service, product, startup]
+competencies:
+  - slug: dsa
+    name: DSA
+    weight: 35
+    variant_weights: {service: 27, product: 43, startup: 33}
+    target_depth:
+      "1-3": "Service: easy LC on arrays, strings, sorting. Service higher tier: LC mediums on hashing, two pointers, recursion, basic DP. Product: trees, graphs, DP, heaps, binary search on answer; LC medium in 25 min"
+      "3-6": Beyond the fresher band; move to an experienced track
+      "6+": Not a fresher band
+  - slug: cs-fundamentals
+    name: CS fundamentals (OS, DBMS and SQL, CN, OOP)
+    weight: 18
+    variant_weights: {service: 20, product: 16, startup: 12}
+    target_depth:
+      "1-3": "Definitions plus reasoning: scheduling, paging, deadlock, normalization, ACID, indexing, joins and GROUP BY, OSI, TCP vs UDP, what happens when you type a URL, 4 pillars of OOP with code; basic LLD for product roles"
+      "3-6": Beyond the fresher band
+      "6+": Not a fresher band
+  - slug: programming-language
+    name: Programming language (C++, Java or Python)
+    weight: 12
+    variant_weights: {service: 11, product: 13, startup: 14}
+    target_depth:
+      "1-3": "Fluent in one language: STL / Collections / built-ins and their complexities, memory model, clean OOP syntax"
+      "3-6": Beyond the fresher band
+      "6+": Not a fresher band
+  - slug: projects
+    name: Projects
+    weight: 13
+    variant_weights: {service: 8, product: 15, startup: 25}
+    target_depth:
+      "1-3": "Service: one working project. Product: one deployed full-stack project with a clear story, plus a second DSA or systems project"
+      "3-6": Beyond the fresher band
+      "6+": Not a fresher band
+  - slug: aptitude
+    name: Aptitude (quant, logical, verbal)
+    weight: 12
+    variant_weights: {service: 20, product: 5, startup: 4}
+    target_depth:
+      "1-3": "Service: clears TCS NQT / Infosys / Accenture-style timed aptitude comfortably. Product: enough for MCQ rounds in OAs"
+      "3-6": Not tested at this level
+      "6+": Not tested at this level
+  - slug: resume-hr
+    name: Resume, HR and communication
+    weight: 10
+    variant_weights: {service: 14, product: 8, startup: 12}
+    target_depth:
+      "1-3": "ATS-friendly resume with quantified projects; confident tell-me-about-yourself, STAR stories, relocation and bond answers; clears communication assessments"
+      "3-6": Beyond the fresher band
+      "6+": Not a fresher band

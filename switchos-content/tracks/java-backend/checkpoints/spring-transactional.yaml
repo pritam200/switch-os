@@ -1,0 +1,38 @@
+topic: spring-transactional
+questions:
+  - stem: A method calls this.save() on the same bean, and save() is annotated @Transactional. What happens with Spring's default proxy-based setup?
+    options:
+      - A new transaction always starts for save()
+      - Spring throws an exception at startup
+      - No transaction is applied to save(), because the call does not go through the proxy
+      - save() runs with REQUIRES_NEW
+    answer: 2
+    explanation: Self-invocation bypasses the proxy that applies transaction advice; move the method to another bean or inject the proxy.
+  - stem: By default, a @Transactional method rolls back when it throws…
+    options:
+      - Any exception
+      - Unchecked exceptions (RuntimeException) and Errors, but not checked exceptions
+      - Only checked exceptions
+      - Nothing; rollback must always be configured
+    answer: 1
+    explanation: The default rollback rules cover RuntimeException and Error; use rollbackFor to include checked exceptions.
+  - stem: What does Propagation.REQUIRES_NEW do when a transaction is already active?
+    options:
+      - Joins the existing transaction
+      - Creates a savepoint inside the existing transaction
+      - Runs without any transaction
+      - Suspends the current transaction and starts an independent one
+    answer: 3
+    explanation: The outer transaction is suspended; the inner one commits or rolls back on its own. NESTED is the savepoint-based option.
+  - stem: What is the default propagation for @Transactional?
+    options: [REQUIRED, SUPPORTS, REQUIRES_NEW, NESTED]
+    answer: 0
+    explanation: REQUIRED joins an existing transaction or starts one if none exists.
+  - stem: What does readOnly = true on @Transactional mean?
+    options:
+      - The database always rejects writes in that method
+      - It is a hint that lets the provider and driver optimise, for example Hibernate can skip dirty checking
+      - The method runs outside any transaction
+      - Results are cached automatically
+    answer: 1
+    explanation: It is an optimisation hint; whether writes are actually blocked depends on the JDBC driver and database.

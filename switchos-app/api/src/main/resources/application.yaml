@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: switchos-api
+  datasource:
+    url: ${SWITCHOS_DB_URL:jdbc:postgresql://localhost:5432/switchos_dev}
+    username: ${SWITCHOS_DB_USER:switchos}
+    password: ${SWITCHOS_DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  session:
+    timeout: 30d
+    jdbc:
+      initialize-schema: never
+
+server:
+  forward-headers-strategy: framework
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${SWITCHOS_SECURE_COOKIES:true}
+
+springdoc:
+  default-produces-media-type: application/json
+  default-consumes-media-type: application/json
+  api-docs:
+    enabled: ${SWITCHOS_API_DOCS:false}
+  swagger-ui:
+    enabled: ${SWITCHOS_API_DOCS:false}
+
+switchos:
+  web-base-url: ${SWITCHOS_WEB_BASE_URL:http://localhost:3000}
+  auth:
+    code-pepper: ${SWITCHOS_CODE_PEPPER:}
+    code-ttl: 10m
+    max-attempts: 5
+    max-codes-per-window: 3
+    code-window: 15m
+    code-sender: ${SWITCHOS_CODE_SENDER:none}
+  razorpay:
+    key-id: ${SWITCHOS_RAZORPAY_KEY_ID:}
+    key-secret: ${SWITCHOS_RAZORPAY_KEY_SECRET:}
+    webhook-secret: ${SWITCHOS_RAZORPAY_WEBHOOK_SECRET:}
+    monthly-plan-id: ${SWITCHOS_RAZORPAY_MONTHLY_PLAN_ID:}
+    annual-plan-id: ${SWITCHOS_RAZORPAY_ANNUAL_PLAN_ID:}
+  worker:
+    enabled: ${SWITCHOS_WORKER_ENABLED:false}

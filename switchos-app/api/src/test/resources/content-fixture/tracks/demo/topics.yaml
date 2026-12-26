@@ -1,0 +1,29 @@
+topics:
+  - slug: arrays
+    title: Arrays and hashing
+    unit: DSA
+    competency: dsa
+    hours: 8
+    importance: 5
+    must: true
+    learn:
+      primary: neetcode-150
+    practice:
+      core: ["leetcode:1"]
+  - slug: two-pointers
+    title: Two pointers
+    unit: DSA
+    competency: dsa
+    hours: 5
+    importance: 5
+    must: true
+    requires: [arrays]
+    practice:
+      core: ["leetcode:15"]
+  - slug: solid
+    title: SOLID principles
+    unit: Design
+    competency: design
+    hours: 3
+    importance: 4
+    must: false

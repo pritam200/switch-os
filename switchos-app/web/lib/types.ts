@@ -1,0 +1,21 @@
+import type { components } from "./api/schema";
+
+type S = components["schemas"];
+export type Today = S["Today"];
+export type TaskView = S["TaskView"];
+export type Stats = S["Stats"];
+export type PlanView = S["PlanView"];
+export type TopicProgress = S["TopicProgress"];
+export type SkillReport = S["SkillReport"];
+export type SkillReportView = S["SkillReportView"];
+export type OnboardingInput = S["OnboardingInput"];
+export type TopicDetail = S["TopicDetail"];
+export type PublicQuestion = S["PublicQuestion"];
+export type Attempt = S["Attempt"];
+export type SubscriptionState = S["SubscriptionState"];
+export type Sprint = S["Sprint"];
+export type CompanyView = S["CompanyView"];
+export type Suggestion = S["Suggestion"];
+export type UserResource = S["UserResource"];
+export type ReferralSummary = S["Summary"];
+export type TrackView = S["TrackView"];

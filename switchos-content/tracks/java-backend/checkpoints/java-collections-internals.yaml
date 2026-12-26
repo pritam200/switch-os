@@ -1,0 +1,34 @@
+topic: java-collections-internals
+questions:
+  - stem: In Java 8 and later, when does a HashMap bucket change from a linked list to a red-black tree?
+    options:
+      - When the load factor passes 0.75
+      - When the bucket holds more than 8 entries and the table has at least 64 buckets
+      - As soon as a bucket holds 2 entries
+      - Never; buckets are always linked lists
+    answer: 1
+    explanation: Above TREEIFY_THRESHOLD (8) a bucket is treeified, but only if the table capacity is at least MIN_TREEIFY_CAPACITY (64); below that the map resizes instead.
+  - stem: What is HashMap's default load factor?
+    options: ["0.5", "1.0", "0.75", "0.9"]
+    answer: 2
+    explanation: 0.75 balances memory use against collision rate; the table resizes when size exceeds capacity × load factor.
+  - stem: A class overrides equals() but not hashCode(). What happens when equal instances are added to a HashSet?
+    options:
+      - The code does not compile
+      - HashSet only uses equals(), so it works correctly
+      - A runtime exception is thrown
+      - Equal objects can land in different buckets, so the set may store duplicates
+    answer: 3
+    explanation: HashSet finds the bucket with hashCode() first; with the default identity hash, equal objects usually get different buckets and equals() is never compared.
+  - stem: Why does ConcurrentHashMap reject null keys and values?
+    options:
+      - In concurrent code, get() returning null would be ambiguous between "absent" and "mapped to null"
+      - null cannot be hashed
+      - Nulls would make it slower than Hashtable
+      - It is a leftover bug from Hashtable
+    answer: 0
+    explanation: Without a lock you cannot follow get() with containsKey() atomically, so null as a value would be ambiguous; banning it keeps the API unambiguous.
+  - stem: Which Map keeps keys in insertion order and can be switched to access order to build an LRU cache?
+    options: [TreeMap, HashMap, LinkedHashMap, IdentityHashMap]
+    answer: 2
+    explanation: LinkedHashMap keeps a doubly linked list of entries; with accessOrder = true and removeEldestEntry overridden it becomes a simple LRU cache.

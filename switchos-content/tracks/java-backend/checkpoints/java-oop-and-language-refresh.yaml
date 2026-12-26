@@ -1,0 +1,42 @@
+topic: java-oop-and-language-refresh
+questions:
+  - stem: "A mutable object is used as a HashMap key, and after insertion a field used in hashCode() is changed. What is the most likely outcome?"
+    options:
+      - "The map rehashes the entry automatically on the next put"
+      - "get() with the same object usually returns null because the lookup goes to a different bucket"
+      - "A ConcurrentModificationException is thrown"
+      - "Nothing changes, because HashMap stores keys by reference"
+    answer: 1
+    explanation: "The entry stays in the bucket chosen from the old hash, so lookups with the new hash miss it; this is why map keys should be immutable."
+  - stem: "You return a List field directly from a getter of an otherwise immutable class. What is the problem?"
+    options:
+      - "Callers can mutate the list and change the object's state, so the class is not truly immutable"
+      - "The getter must be synchronized to be correct"
+      - "Lists cannot be fields of final classes"
+      - "There is no problem as long as the field is declared final"
+    answer: 0
+    explanation: "final only fixes the reference, not the list contents; return List.copyOf or an unmodifiable view and copy defensively in the constructor."
+  - stem: "Why can you not add an Integer to a variable of type List<? extends Number>?"
+    options:
+      - "Integer is not a subtype of Number"
+      - "Wildcards are erased at runtime, so add() is removed"
+      - "The actual list might be a List<Double>, so the compiler cannot prove the add is type-safe"
+      - "You can; the add compiles and works fine"
+    answer: 2
+    explanation: "Producer-extends: an extends-wildcard is safe to read as Number but not to write into; use ? super Integer when you need to add (PECS)."
+  - stem: "A try-with-resources body throws exception A, and the resource's close() then throws exception B. What does the caller see?"
+    options:
+      - "B, and A is lost"
+      - "A and B wrapped in a new RuntimeException"
+      - "Only the first one logged, nothing is rethrown"
+      - "A, with B attached via getSuppressed()"
+    answer: 3
+    explanation: "try-with-resources keeps the primary exception and records the close() failure as suppressed, unlike a hand-written finally block that can mask the original."
+  - stem: "When is a checked exception the better design choice over an unchecked one?"
+    options:
+      - "Always, because checked exceptions are faster"
+      - "When the caller can reasonably recover and you want the compiler to force them to handle it"
+      - "For programming errors such as a null argument"
+      - "Whenever the exception crosses a Spring @Transactional boundary"
+    answer: 1
+    explanation: "Checked exceptions suit recoverable conditions the caller must consider; bugs like invalid arguments are better as unchecked exceptions."

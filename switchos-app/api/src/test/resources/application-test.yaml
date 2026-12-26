@@ -1,0 +1,9 @@
+switchos:
+  auth:
+    code-pepper: test-only-pepper
+    code-sender: none
+  razorpay:
+    key-id: rzp_test_fixture
+    key-secret: fixture-secret
+    webhook-secret: fixture-webhook-secret
+    monthly-plan-id: plan_fixture_monthly

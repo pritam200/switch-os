@@ -1,0 +1,28 @@
+synonyms:
+  - {term: dbms, topic: fr-dbms-er-model-keys, weight: 1.3}
+  - {term: normalization, topic: fr-dbms-normalization, weight: 1.2}
+  - {term: operating systems, topic: fr-os-process-thread, weight: 1.3}
+  - {term: operating system, topic: fr-os-process-thread, weight: 1.3}
+  - {term: cpu scheduling, topic: fr-os-cpu-scheduling, weight: 1.2}
+  - {term: deadlock, topic: fr-os-deadlock, weight: 1.2}
+  - {term: computer networks, topic: fr-cn-osi-tcpip, weight: 1.3}
+  - {term: tcp/ip, topic: fr-cn-osi-tcpip, weight: 1.1}
+  - {term: oops, topic: fr-oop-classes-four-pillars, weight: 1.3}
+  - {term: oop, topic: fr-oop-classes-four-pillars, weight: 1.3}
+  - {term: object oriented programming, topic: fr-oop-classes-four-pillars, weight: 1.3}
+  - {term: aptitude, competency: aptitude, weight: 1.4}
+  - {term: quantitative aptitude, competency: aptitude, weight: 1.4}
+  - {term: logical reasoning, topic: fr-apt-logical-reasoning, weight: 1.3}
+  - {term: verbal ability, topic: fr-apt-verbal-ability, weight: 1.2}
+  - {term: tcs nqt, topic: fr-apt-timed-mocks, weight: 1.5}
+  - {term: c++, competency: programming-language, weight: 1.1}
+  - {term: stl, topic: fr-standard-library-containers, weight: 1.3}
+  - {term: dsa, competency: dsa, weight: 1.3}
+  - {term: competitive programming, competency: dsa, weight: 1.0}
+  - {term: problem solving, competency: dsa, weight: 0.8}
+  - {term: leetcode, competency: dsa, weight: 1.0}
+  - {term: dynamic programming, topic: fr-dp-intro-1d, weight: 1.2}
+  - {term: git, topic: fr-git-github-basics, weight: 1.0}
+  - {term: github, topic: fr-git-github-basics, weight: 0.8}
+  - {term: communication skills, competency: resume-hr, weight: 1.0}
+  - {term: hr interview, topic: fr-hr-behavioural, weight: 1.2}

@@ -1,0 +1,80 @@
+java-oop-and-language-refresh | OOP and language refresh: equals/hashCode, immutability, generics, exceptions
+java-collections-internals | Collections internals: HashMap (buckets, treeify, resize), ConcurrentHashMap, ArrayList, LinkedHashMap, TreeMap
+java-streams-lambdas-functional-interfaces-optional | Streams, lambdas, functional interfaces, Optional
+java-concurrency-fundamentals | Concurrency fundamentals: threads, synchronized, volatile, Java Memory Model, happens-before
+java-util-concurrent | java.util.concurrent: executors, CompletableFuture, locks, latches, semaphores, BlockingQueue
+java-virtual-threads-pinning | Virtual threads, pinning (JEP 491), structured concurrency, scoped values
+java-jvm | JVM: memory areas, class loading, GC (G1, ZGC), heap/thread dumps, JFR profiling
+java-17-25-features | Java 17–25 features: records, sealed types, pattern-matching switch, text blocks
+spring-core | Spring core: IoC, DI, bean lifecycle, scopes, proxies, AOP
+spring-boot-internals | Spring Boot internals: auto-configuration, starters, profiles, @ConfigurationProperties, Actuator
+spring-mvc-rest | Spring MVC REST: controllers, validation, @ControllerAdvice, ProblemDetail, API versioning
+spring-data-jpa-hibernate | Spring Data JPA/Hibernate: persistence context, entity states, lazy/eager, N+1, fetch joins, projections
+spring-transactional | @Transactional: propagation, isolation, self-invocation pitfall, rollback rules, read-only
+spring-security | Spring Security: filter chain, authN/authZ, JWT resource server, OAuth2/OIDC login
+spring-testing | Testing: JUnit 5, Mockito, test slices, Testcontainers
+spring-boot-4-framework-7-migration | Boot 4 / Framework 7 migration: Jakarta EE 11, Jackson 3, modular autoconfig, retry
+spring-reactive-webflux-basics-and-when | Reactive/WebFlux basics and when not to use it (vs virtual threads)
+api-http-and-rest-design | HTTP and REST design: methods, idempotency, status codes, pagination, versioning
+api-auth-concepts | Auth concepts: sessions vs JWT, OAuth2 flows, CORS, CSRF
+api-grpc-and-graphql-vs-rest | gRPC and GraphQL vs REST
+api-idempotency-keys-api-rate-limiting | Idempotency keys, API rate limiting, retries with backoff
+db-sql-querying | SQL querying: joins, group by, subqueries, window functions
+db-indexing | Indexing: B-tree, composite/covering indexes, selectivity, EXPLAIN
+db-schema-design-and-normalisation | Schema design and normalisation
+db-transactions | Transactions: ACID, isolation levels, anomalies, MVCC, optimistic/pessimistic locking
+db-nosql-families-and-selection | NoSQL families and selection (document, KV, wide-column)
+db-replication-and-partitioning-sharding | Replication and partitioning/sharding
+db-connection-pooling | Connection pooling (HikariCP) and DB performance tuning
+msg-caching | Caching: cache-aside/write-through/write-behind, TTL, eviction, stampede, Redis data types, Spring Cache
+msg-messaging-fundamentals | Messaging fundamentals: queue vs log, at-most/at-least/exactly-once
+msg-kafka-internals | Kafka internals: partitions, consumer groups, offsets, ordering, replication/ISR, idempotent producer, transactions
+msg-spring-kafka-in-practice | Spring Kafka in practice: retries, DLT, idempotent consumers, rebalancing
+ms-monolith-vs-microservices-decomposition-ddd | Monolith vs microservices, decomposition, DDD bounded contexts
+ms-inter-service-communication | Inter-service communication: sync vs async, discovery, API gateway
+ms-resilience | Resilience: timeouts, retries, circuit breaker, bulkhead (Resilience4j)
+ms-distributed-transactions | Distributed transactions: 2PC, saga, transactional outbox, CDC
+ms-observability | Observability: structured logs, Micrometer metrics, OpenTelemetry tracing
+ms-docker-kubernetes-basics-ci-cd | Docker, Kubernetes basics, CI/CD
+dsa-arrays-and-hashing | Arrays and hashing (incl. prefix sums)
+dsa-two-pointers | Two pointers
+dsa-sliding-window | Sliding window
+dsa-stack-and-monotonic-stack | Stack and monotonic stack
+dsa-binary-search | Binary search (incl. search on answer)
+dsa-linked-list | Linked list
+dsa-trees | Trees: DFS/BFS traversal patterns
+dsa-binary-search-trees | Binary search trees
+dsa-heaps-priority-queue-top-k | Heaps / priority queue, top-K, two-heaps
+dsa-backtracking | Backtracking
+dsa-graphs | Graphs: BFS/DFS, grids, topological sort
+dsa-advanced-graphs | Advanced graphs: Dijkstra, union-find, MST
+dsa-dynamic-programming-1d | Dynamic programming 1D
+dsa-dp-2d-strings-knapsack | DP 2D / strings / knapsack
+dsa-greedy-and-intervals | Greedy and intervals
+dsa-tries | Tries
+dsa-timed-practice-and-contests | Timed practice and contests (mock DSA rounds)
+lld-oop-principles-and-solid | OOP principles and SOLID
+lld-creational-patterns | Creational patterns: singleton (thread-safe), factory, abstract factory, builder
+lld-structural-patterns | Structural patterns: adapter, decorator, proxy, composite, facade
+lld-behavioural-patterns | Behavioural patterns: strategy, observer, state, command, chain of responsibility, template method
+lld-machine-coding-round-format-class | Machine-coding round format, class diagrams, requirement clarification
+lld-classic-lld-i | Classic LLD I: parking lot, LRU cache, vending machine, elevator
+lld-classic-lld-ii | Classic LLD II: Splitwise, BookMyShow, rate limiter, logging framework, snake and ladder, tic-tac-toe
+lld-concurrency-aware-lld | Concurrency-aware LLD: thread-safe cache, pub-sub queue, task scheduler
+hld-interview-framework | HLD interview framework: requirements → estimates → API → data model → high level → deep dives
+hld-back-of-envelope-estimation | Back-of-envelope estimation
+hld-networking | Networking: DNS, CDN, L4/L7 load balancers, reverse proxies
+hld-scalability | Scalability: stateless services, horizontal scaling, consistent hashing
+hld-cap-pacelc-consistency-models-quorum | CAP/PACELC, consistency models, quorum, leader election/Raft (intro)
+hld-storage-choice-and-data-modelling | Storage choice and data modelling at scale
+hld-async-architectures | Async architectures: queues, event-driven, stream processing
+hld-cases-a | Cases A: rate limiter, unique ID generator, URL shortener
+hld-cases-b | Cases B: news feed/Twitter, chat (WhatsApp), notification system
+hld-cases-c | Cases C: Ticketmaster/BookMyShow, Uber/ride-hailing, payment system
+hld-cases-d | Cases D: typeahead/search, YouTube/video streaming, Dropbox/file storage
+hld-india-flavoured-cases | India-flavoured cases: UPI-style payments, food delivery, flash sale
+hld-mock-hld-interviews | Mock HLD interviews (timed, recorded, peer or paid)
+behavioural-story-bank | Story bank (8–10 STAR stories mapped to common prompts)
+behavioural-walk-me-through-your-system | \"Walk me through your system\" project deep-dive narrative
+behavioural-conflict-failure-leadership-hm-rounds | Conflict, failure, leadership, HM rounds; Amazon-LP style prompts
+behavioural-offer-handling-in-india | Offer handling in India: notice period, buyouts, counter-offers, negotiation

@@ -1,0 +1,368 @@
+resources:
+  - id: fr-striver-a2z-sheet
+    title: "Striver A2Z DSA Sheet"
+    url: https://takeuforward.org/dsa/strivers-a2z-sheet-learn-dsa-a-to-z
+    provider: "takeUforward"
+    type: problem_set
+    language: en
+    free: true
+    verified: true
+  - id: fr-striver-sde-sheet
+    title: "Striver SDE Sheet"
+    url: https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems/
+    provider: "takeUforward"
+    type: problem_set
+    language: en
+    free: true
+    verified: false
+  - id: fr-neetcode-roadmap
+    title: "NeetCode roadmap (pattern-wise problems with free video solutions)"
+    url: https://neetcode.io/roadmap
+    provider: "NeetCode"
+    type: problem_set
+    language: en
+    free: true
+    verified: true
+  - id: fr-leetcode-top-interview-150
+    title: "LeetCode Top Interview 150"
+    url: https://leetcode.com/studyplan/top-interview-150/
+    provider: "LeetCode"
+    type: problem_set
+    language: en
+    free: true
+    verified: true
+  - id: fr-leetcode-top-sql-50
+    title: "LeetCode Top SQL 50"
+    url: https://leetcode.com/studyplan/top-sql-50/
+    provider: "LeetCode"
+    type: problem_set
+    language: en
+    free: true
+    verified: false
+  - id: fr-striver-arrays-playlist
+    title: "Striver: Arrays playlist, basics to advanced"
+    url: https://www.youtube.com/playlist?list=PLgUwDviBIf0rENwdL0nEH0uGom9no0nyB
+    provider: "takeUforward (Striver)"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2023
+    verified: true
+  - id: fr-striver-binary-search-playlist
+    title: "Striver: Binary Search, beginner to advanced"
+    url: https://www.youtube.com/playlist?list=PLgUwDviBIf0pMFMWuuvDNMAkoQFi-h0ZF
+    provider: "takeUforward (Striver)"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2023
+    verified: true
+  - id: fr-striver-linked-list-playlist
+    title: "Striver: Linked List, beginner to advanced"
+    url: https://www.youtube.com/playlist?list=PLgUwDviBIf0rAuz8tVcM0AymmhTRsfaLU
+    provider: "takeUforward (Striver)"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2023
+    verified: true
+  - id: fr-striver-recursion-playlist
+    title: "Striver: Recursion and Backtracking series"
+    url: https://www.youtube.com/playlist?list=PLgUwDviBIf0rGlzIn_7rsaR2FQ5e6ZOL9
+    provider: "takeUforward (Striver)"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2021
+    verified: true
+  - id: fr-striver-stack-queue-playlist
+    title: "Striver: Stack and Queue playlist (language independent)"
+    url: https://www.youtube.com/playlist?list=PLgUwDviBIf0pOd5zvVVSzgpo6BaCpHT9c
+    provider: "takeUforward (Striver)"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2024
+    verified: true
+  - id: fr-striver-two-pointer-sliding-window-playlist
+    title: "Striver: Two Pointer and Sliding Window playlist"
+    url: https://www.youtube.com/playlist?list=PLgUwDviBIf0q7vrFA_HEWcqRqMpCXzYAL
+    provider: "takeUforward (Striver)"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2024
+    verified: true
+  - id: fr-striver-tree-series
+    title: "Striver: Tree series"
+    url: https://www.youtube.com/playlist?list=PLkjdNRgDmcc0Pom5erUBU4ZayeU9AyRRu
+    provider: "takeUforward (Striver)"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2021
+    verified: true
+  - id: fr-striver-graph-series
+    title: "Striver: Graph series"
+    url: https://www.youtube.com/playlist?list=PLgUwDviBIf0oE3gA41TKO2H5bHpPd7fzn
+    provider: "takeUforward (Striver)"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2022
+    verified: true
+  - id: fr-striver-dp-playlist
+    title: "Striver: Dynamic Programming playlist"
+    url: https://www.youtube.com/playlist?list=PLgUwDviBIf0qUlt5H_kiKYaNSqJ81PMMY
+    provider: "takeUforward (Striver)"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2022
+    verified: true
+  - id: fr-aditya-verma-dp-playlist
+    title: "Aditya Verma: Dynamic Programming playlist"
+    url: https://www.youtube.com/playlist?list=PL_z_8CaSLPWekqhdCPmFohncHwz8TY2Go
+    provider: "Aditya Verma"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2020
+    verified: true
+  - id: fr-aditya-verma-recursion-playlist
+    title: "Aditya Verma: Recursion playlist"
+    url: https://www.youtube.com/playlist?list=PL_z_8CaSLPWeT1ffjiImo0sYTcnLzo-wY
+    provider: "Aditya Verma"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2020
+    verified: true
+  - id: fr-aditya-verma-sliding-window-playlist
+    title: "Aditya Verma: Sliding Window playlist"
+    url: https://www.youtube.com/playlist?list=PL_z_8CaSLPWeM8BDJmIYDaoQ5zuwyxnfj
+    provider: "Aditya Verma"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2020
+    verified: true
+  - id: fr-aditya-verma-binary-search-playlist
+    title: "Aditya Verma: Binary Search playlist"
+    url: https://www.youtube.com/playlist?list=PL_z_8CaSLPWeYfhtuKHj-9MpYb6XQJ_f2
+    provider: "Aditya Verma"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2020
+    verified: true
+  - id: fr-aditya-verma-stack-playlist
+    title: "Aditya Verma: Stack playlist"
+    url: https://www.youtube.com/playlist?list=PL_z_8CaSLPWdeOezg68SKkeLN4-T_jNHd
+    provider: "Aditya Verma"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2020
+    verified: true
+  - id: fr-aditya-verma-heap-playlist
+    title: "Aditya Verma: Heap playlist"
+    url: https://www.youtube.com/playlist?list=PL_z_8CaSLPWdtY9W22VjnPxG30CXNZpI9
+    provider: "Aditya Verma"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2020
+    verified: true
+  - id: fr-abdul-bari-algorithms
+    title: "Abdul Bari: Algorithms"
+    url: https://www.youtube.com/playlist?list=PLDN4rrl48XKpZkf03iYFl-O29szjTrs_O
+    provider: "Abdul Bari"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2018
+    verified: true
+  - id: fr-kunal-java-dsa-course
+    title: "Kunal Kushwaha: Java + DSA + Interview Preparation course"
+    url: https://www.youtube.com/playlist?list=PL9gnSGHSqcnr_DxHsP7AW9ftq0AtAyYqJ
+    provider: "Kunal Kushwaha"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2021
+    verified: true
+  - id: fr-love-babbar-cpp-dsa-course
+    title: "Love Babbar (CodeHelp): Complete C++ Placement DSA course"
+    url: https://www.youtube.com/playlist?list=PLDzeHZWIZsTryvtXdMr6rPh4IDexB5NIA
+    provider: "CodeHelp by Babbar"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2022
+    verified: true
+  - id: fr-apna-college-java-dsa
+    title: "Apna College: Java and DSA in 30 days, course for placement"
+    url: https://www.youtube.com/playlist?list=PLfqMhTWNBTe3LtFWcvwpqTkUSlB32kJop
+    provider: "Apna College"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2024
+    verified: true
+  - id: fr-codewithharry-python
+    title: "CodeWithHarry: Python tutorials for absolute beginners (Hindi)"
+    url: https://www.youtube.com/playlist?list=PLu0W_9lII9agICnT8t4iYVSZ3eykIAOME
+    provider: "CodeWithHarry"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2023
+    verified: true
+  - id: fr-codewithharry-cpp
+    title: "CodeWithHarry: C++ tutorials (Hindi)"
+    url: https://www.youtube.com/playlist?list=PLu0W_9lII9agpFUAlPFe_VNSlXW5uE0YL
+    provider: "CodeWithHarry"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2019
+    verified: true
+  - id: fr-gate-smashers-os
+    title: "Gate Smashers: Operating System complete playlist"
+    url: https://www.youtube.com/playlist?list=PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p
+    provider: "Gate Smashers"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2019
+    verified: true
+  - id: fr-gate-smashers-dbms
+    title: "Gate Smashers: DBMS complete playlist"
+    url: https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y
+    provider: "Gate Smashers"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2018
+    verified: true
+  - id: fr-gate-smashers-cn
+    title: "Gate Smashers: Computer Networks complete playlist"
+    url: https://www.youtube.com/playlist?list=PLxCzCOWd7aiGFBD2-2joCpWOLUrDLvVV_
+    provider: "Gate Smashers"
+    type: playlist
+    language: hi
+    free: true
+    recorded_year: 2019
+    verified: true
+  - id: fr-neso-os
+    title: "Neso Academy: Operating System"
+    url: https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O
+    provider: "Neso Academy"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2019
+    verified: true
+  - id: fr-neso-dbms
+    title: "Neso Academy: Database Management Systems"
+    url: https://www.youtube.com/playlist?list=PLBlnK6fEyqRi_CUQ-FXxgzKQ1dwr_ZJWZ
+    provider: "Neso Academy"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2021
+    verified: true
+  - id: fr-neso-cn
+    title: "Neso Academy: Computer Networks"
+    url: https://www.youtube.com/playlist?list=PLBlnK6fEyqRgMCUAG0XRw78UA8qnv6jEx
+    provider: "Neso Academy"
+    type: playlist
+    language: en
+    free: true
+    recorded_year: 2020
+    verified: true
+  - id: fr-nptel-pdsa-python
+    title: "NPTEL: Programming, Data Structures and Algorithms using Python"
+    url: https://nptel.ac.in/courses/106106145
+    provider: "NPTEL (IIT Madras)"
+    type: course
+    language: en
+    free: true
+    recorded_year: 2021
+    verified: true
+  - id: fr-cs50x-2026
+    title: "Harvard CS50x 2026"
+    url: https://cs50.harvard.edu/x/2026/
+    provider: "Harvard University"
+    type: course
+    language: en
+    free: true
+    recorded_year: 2026
+    verified: true
+  - id: fr-interviewbit-oops-questions
+    title: "InterviewBit: OOPs interview questions"
+    url: https://www.interviewbit.com/oops-interview-questions/
+    provider: "InterviewBit"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fr-indiabix-aptitude
+    title: "IndiaBix: Aptitude questions and answers"
+    url: https://www.indiabix.com/aptitude/questions-and-answers/
+    provider: "IndiaBix"
+    type: problem_set
+    language: en
+    free: true
+    verified: true
+  - id: fr-indiabix-home
+    title: "IndiaBix: logical reasoning and verbal ability sections"
+    url: https://www.indiabix.com/
+    provider: "IndiaBix"
+    type: problem_set
+    language: en
+    free: true
+    verified: false
+  - id: fr-prepinsta-tcs-nqt-syllabus
+    title: "PrepInsta: TCS NQT syllabus and pattern"
+    url: https://prepinsta.com/tcs-nqt/syllabus/
+    provider: "PrepInsta"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fr-prepinsta-interview-experiences
+    title: "PrepInsta: company-wise interview experiences"
+    url: https://prepinsta.com/interview-experiences/
+    provider: "PrepInsta"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fr-naukri-campus-interview-experiences
+    title: "Naukri Campus: company-wise interview experiences"
+    url: https://www.naukri.com/campus/career-guidance/interview-experiences/company-wise-experience
+    provider: "Naukri"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fr-gfg-interview-experiences
+    title: "GeeksforGeeks: interview experiences"
+    url: https://www.geeksforgeeks.org/category/interview-experiences/
+    provider: "GeeksforGeeks"
+    type: article
+    language: en
+    free: true
+    verified: false
+  - id: fr-tuf-plus
+    title: "takeUforward TUF+ (paid passes: DSA, core subjects + SQL, LLD + OOP, aptitude)"
+    url: https://takeuforward.org/pricing
+    provider: "takeUforward"
+    type: course
+    language: en
+    free: false
+    price_inr: 3399
+    recorded_year: 2026
+    verified: true

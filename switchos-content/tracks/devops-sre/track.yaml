@@ -1,0 +1,125 @@
+slug: devops-sre
+name: DevOps / SRE Engineer
+status: early_access
+variants: [service, product, startup]
+competencies:
+  - slug: linux
+    name: Linux
+    weight: 12
+    variant_weights: {service: 11, product: 12, startup: 10}
+    target_depth:
+      "1-3": Builds and debugs on their own; systemd, disks, permissions, logs
+      "3-6": Performance triage with the USE method, deeper internals
+      "6+": Teaches Linux internals and leads production performance debugging
+  - slug: networking
+    name: Networking
+    weight: 8
+    variant_weights: {service: 7, product: 8, startup: 7}
+    target_depth:
+      "1-3": TCP/IP, DNS, HTTP and CIDR with docs open
+      "3-6": Debugs DNS, TLS and latency issues on their own
+      "6+": Designs network topology and explains trade-offs
+  - slug: scripting
+    name: Scripting (Bash and Python)
+    weight: 8
+    variant_weights: {service: 8, product: 9, startup: 9}
+    target_depth:
+      "1-3": Bash scripts and basic Python automation
+      "3-6": Production-quality Bash and Python with boto3, tests and error handling
+      "6+": Writes reusable tooling for the team; reviews others' scripts
+  - slug: git
+    name: Git and workflow
+    weight: 3
+    variant_weights: {service: 3, product: 2, startup: 3}
+    target_depth:
+      "1-3": Branch, merge, rebase, resolve conflicts
+      "3-6": Sets branching strategy, tags and semver for a team
+      "6+": Owns repo and release conventions across teams
+  - slug: cloud
+    name: Cloud (AWS first)
+    weight: 11
+    variant_weights: {service: 12, product: 9, startup: 12}
+    target_depth:
+      "1-3": SAA-level IAM, VPC, EC2, S3 with docs open
+      "3-6": Builds and debugs VPCs, ASGs and IAM on their own
+      "6+": Multi-account design, cost control, HA architectures
+  - slug: containers
+    name: Docker and containers
+    weight: 7
+    variant_weights: {service: 8, product: 5, startup: 7}
+    target_depth:
+      "1-3": Small, multi-stage, non-root images; Compose stacks
+      "3-6": Same depth plus container internals and networking
+      "6+": Same depth; sets image standards for the org
+  - slug: kubernetes
+    name: Kubernetes
+    weight: 13
+    variant_weights: {service: 13, product: 13, startup: 13}
+    target_depth:
+      "1-3": Deploys and inspects workloads with docs open
+      "3-6": CKA level, including troubleshooting, Helm and Gateway API
+      "6+": Multi-cluster, operators, platform design
+  - slug: cicd
+    name: CI/CD and GitOps
+    weight: 8
+    variant_weights: {service: 11, product: 6, startup: 10}
+    target_depth:
+      "1-3": Writes GitHub Actions or Jenkins pipelines
+      "3-6": GitOps with Argo CD and safe deployment strategies
+      "6+": Designs the delivery platform for many teams
+  - slug: iac
+    name: Infrastructure as Code
+    weight: 8
+    variant_weights: {service: 10, product: 6, startup: 10}
+    target_depth:
+      "1-3": Terraform basics and simple Ansible playbooks
+      "3-6": Modules, remote state, locking, drift and import
+      "6+": Org-wide IaC patterns and governance
+  - slug: observability
+    name: Monitoring and observability
+    weight: 7
+    variant_weights: {service: 6, product: 10, startup: 7}
+    target_depth:
+      "1-3": Uses Prometheus and Grafana dashboards
+      "3-6": Writes PromQL and designs useful alerts
+      "6+": SLO-based alerting and distributed tracing
+  - slug: incident-management
+    name: Incident management
+    weight: 3
+    variant_weights: {service: 2, product: 4, startup: 2}
+    target_depth:
+      "1-3": Knows incident roles; writes a clear postmortem
+      "3-6": Acts as incident commander for routine incidents
+      "6+": Runs and improves the incident process
+  - slug: reliability
+    name: Reliability engineering
+    weight: 4
+    variant_weights: {service: 2, product: 7, startup: 3}
+    target_depth:
+      "1-3": Explains SLIs, SLOs and error budgets
+      "3-6": Defines SLOs and burn-rate alerts for a service
+      "6+": Drives reliability policy, toil reduction and capacity planning
+  - slug: security
+    name: Security basics
+    weight: 3
+    variant_weights: {service: 3, product: 2, startup: 3}
+    target_depth:
+      "1-3": Least-privilege IAM, no secrets in Git
+      "3-6": Secrets managers, image scanning, OIDC in pipelines
+      "6+": DevSecOps standards across the platform
+  - slug: troubleshooting
+    name: Troubleshooting interviews
+    weight: 3
+    variant_weights: {service: 2, product: 5, startup: 2}
+    target_depth:
+      "1-3": Follows a method on easy timed scenarios
+      "3-6": Solves medium broken-server and Kubernetes scenarios against the clock
+      "6+": Explains the reasoning and teaches the method
+  - slug: behavioural
+    name: Behavioural
+    weight: 2
+    variant_weights: {service: 2, product: 2, startup: 2}
+    target_depth:
+      "1-3": STAR stories and a convincing switch narrative
+      "3-6": Ownership, conflict and incident stories with measured impact
+      "6+": Influence, mentoring and platform trade-off stories

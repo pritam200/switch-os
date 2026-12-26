@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-violet: #6c47ff;
+  --color-night: #16123a;
+  --color-night-2: #1e1650;
+  --color-flame: #ff7a1a;
+  --color-gold: #ffd43b;
+  --color-mint: #12b886;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--color-night);
+  color: #ffffff;
+}
