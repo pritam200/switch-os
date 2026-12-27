@@ -1,0 +1,74 @@
+topic: ops-blameless-postmortems
+questions:
+  - id: why-blameless
+    kind: concept
+    difficulty: easy
+    prompt: "What does blameless mean in postmortems, and why does it lead to better reliability?"
+    key_points:
+      - "Focus on systems and processes, not individuals"
+      - "People share truthfully when safe"
+      - "Human error is a symptom of system design"
+      - "Accountability through action items"
+  - id: structure
+    kind: concept
+    difficulty: medium
+    prompt: "What sections should a good postmortem contain?"
+    key_points:
+      - "Summary and impact (users, duration, money)"
+      - "Timeline with detection and mitigation times"
+      - "Root cause and contributing factors"
+      - "What went well/badly, action items with owners and dates"
+  - id: five-whys
+    kind: concept
+    difficulty: medium
+    prompt: "What are the limits of the 5 whys technique for complex outages?"
+    key_points:
+      - "Tends to a single linear cause"
+      - "Complex failures have multiple contributing factors"
+      - "Can stop at human error"
+      - "Complement with causal trees or contributing-factor analysis"
+  - id: blame-meeting
+    kind: scenario
+    difficulty: medium
+    prompt: "In a postmortem meeting a manager says 'the engineer should have been more careful'. How do you redirect?"
+    key_points:
+      - "Acknowledge and refocus on why the system allowed it"
+      - "Ask what made the action reasonable at the time"
+      - "Identify guardrails missing"
+      - "Keep the doc free of names attached to mistakes"
+  - id: lab-write-pm
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: from a public outage report of a major provider, write your own one-page postmortem in standard format with action items."
+    key_points:
+      - "Pick a published incident report"
+      - "Fill summary, impact, timeline, contributing factors"
+      - "At least 3 action items: prevent, detect, mitigate"
+      - "Done when a peer can understand impact and fixes without reading the source"
+  - id: lab-timeline
+    kind: hands_on
+    difficulty: easy
+    prompt: "Lab: after your game day or a staged failure, reconstruct a precise timeline from Prometheus, logs and kubectl events."
+    key_points:
+      - "Collect event timestamps from multiple sources"
+      - "Normalise time zone"
+      - "Mark detection, mitigation and resolution points"
+      - "Done when timeline computes time to detect and time to mitigate"
+  - id: action-items-rot
+    kind: debugging
+    difficulty: hard
+    prompt: "The same outage happened three times this year, each with a postmortem. Why are postmortems not preventing repeats?"
+    key_points:
+      - "Action items vague, unowned or deprioritised"
+      - "No tracking or review of completion"
+      - "Fixes address triggers not root contributing factors"
+      - "Leadership needs to fund reliability work"
+  - id: rca-for-customer
+    kind: scenario
+    difficulty: hard
+    prompt: "A large customer demands an RCA after a 2-hour outage. How does the customer-facing version differ from the internal postmortem?"
+    key_points:
+      - "Clear impact, timeline and cause in plain language"
+      - "Concrete preventive commitments with dates"
+      - "No internal names or blame; careful with security details"
+      - "Reviewed by legal/support; honest tone"

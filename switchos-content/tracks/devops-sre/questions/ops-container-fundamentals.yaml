@@ -1,0 +1,77 @@
+topic: ops-container-fundamentals
+questions:
+  - id: image-vs-container
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the difference between an image and a container. What is a container at the Linux level?"
+    key_points:
+      - "Image: read-only layered filesystem plus metadata"
+      - "Container: running process with a writable layer"
+      - "Uses namespaces for isolation and cgroups for resource limits"
+      - "Not a VM: shares the host kernel"
+  - id: namespaces-list
+    kind: concept
+    difficulty: easy
+    prompt: "Name the main Linux namespaces and what each isolates."
+    key_points:
+      - "PID: process IDs"
+      - "NET: network stack"
+      - "MNT: mount points"
+      - "UTS: hostname, IPC, USER: UID mapping"
+      - "cgroup namespace for cgroup view"
+  - id: unshare-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Without Docker, use unshare to create a shell in new PID, mount and UTS namespaces. Show that ps only sees your processes and the hostname change does not affect the host."
+    key_points:
+      - "Run unshare with fork and mount-proc"
+      - "Change hostname inside"
+      - "ps shows PID 1 as your shell"
+      - "Done when host hostname is unchanged and process list is isolated"
+  - id: cgroup-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Run a container with a CPU limit of half a core and a memory limit, run a CPU hog inside, and verify the limits from the host via the cgroup filesystem and docker stats."
+    key_points:
+      - "Set limits on docker run"
+      - "Find the container cgroup path"
+      - "Read cpu.max and memory.max"
+      - "Done when docker stats shows CPU capped near 50% and cgroup files match the limits"
+  - id: container-vs-vm
+    kind: concept
+    difficulty: medium
+    prompt: "Compare containers and VMs for isolation, startup time and density. When would you still choose a VM?"
+    key_points:
+      - "Containers share a kernel; VMs have their own"
+      - "Containers start fast and pack densely"
+      - "VMs give stronger isolation"
+      - "Use VMs or microVMs for untrusted multi-tenant workloads"
+  - id: root-in-container
+    kind: scenario
+    difficulty: medium
+    prompt: "A security review finds your containers run as root. Developers say it is fine since it is a container. Respond and fix."
+    key_points:
+      - "Root in container is root on host kernel without user namespaces"
+      - "Container escape vulnerabilities become more severe"
+      - "Use USER in Dockerfile and drop capabilities"
+      - "Read-only root filesystem and no privileged mode"
+  - id: exit-codes-debug
+    kind: debugging
+    difficulty: hard
+    prompt: "Containers keep restarting with exit code 137 sometimes and 139 other times. What does each mean and how do you dig in?"
+    key_points:
+      - "137 = 128+9: killed by SIGKILL, often OOM or forced stop"
+      - "139 = 128+11: segmentation fault"
+      - "Check OOMKilled in inspect and kernel logs"
+      - "For 139 check native libraries, architecture mismatch"
+      - "Compare memory limits to actual usage"
+  - id: runtime-stack
+    kind: design
+    difficulty: hard
+    prompt: "Explain the container runtime stack: Docker CLI, containerd, runc and OCI. Why did Kubernetes stop using dockershim and what changed for users?"
+    key_points:
+      - "OCI defines image and runtime specs"
+      - "containerd manages images and containers; runc creates them"
+      - "Docker uses containerd underneath"
+      - "Kubernetes talks to CRI runtimes directly"
+      - "Images built with Docker still run unchanged"

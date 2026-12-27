@@ -9,6 +9,8 @@ topics:
     learn:
       primary: fr-kunal-java-dsa-course
       alternates: [fr-love-babbar-cpp-dsa-course, fr-cs50x-2026, fr-nptel-pdsa-python, fr-codewithharry-cpp, fr-codewithharry-python, fr-apna-college-java-dsa]
+      focus: "Watch only the opening language videos: setup, first program, input/output, conditionals, loops, functions and scope. Skip DSA parts for now. After: write and run a program that reads input, loops, and calls your own functions without looking anything up."
+      minutes: 360
   - slug: fr-arrays-strings-memory-model
     title: "Arrays, strings and the memory model (pass by value vs reference)"
     unit: "Language and foundations"
@@ -20,6 +22,8 @@ topics:
     learn:
       primary: fr-kunal-java-dsa-course
       alternates: [fr-love-babbar-cpp-dsa-course, fr-cs50x-2026, fr-apna-college-java-dsa]
+      focus: "Use the videos on arrays, ArrayList and strings, plus the part on how references and objects live in memory. Skip sorting and searching for now. After: explain pass-by-value vs reference with a swap example and predict what a function does to an array."
+      minutes: 240
   - slug: fr-standard-library-containers
     title: "Standard library containers (STL, Java Collections, Python built-ins) and their complexities"
     unit: "Language and foundations"
@@ -31,6 +35,8 @@ topics:
     learn:
       primary: dev-java-learn
       alternates: [fr-striver-a2z-sheet]
+      focus: "Read Mastering the API > Collections and Streams: List, Set, Map, Queue/Deque and iteration. Skip the Streams pages for now. After: pick the right collection for a problem and state the Big-O of add, get, contains and remove. C++/Python: use the matching STL/built-ins docs."
+      minutes: 150
     practice:
       core: ["leetcode:1", "leetcode:217", "leetcode:242"]
   - slug: fr-time-space-complexity
@@ -44,6 +50,8 @@ topics:
     learn:
       primary: fr-striver-a2z-sheet
       alternates: [fr-abdul-bari-algorithms, fr-love-babbar-cpp-dsa-course]
+      focus: "Open Beginner Problems and do the time and space complexity lesson only. Skip the pattern and maths problems for now. After: give the Big-O of nested loops, halving loops and simple recursion, and judge whether n=10^5 passes in 1 second."
+      minutes: 90
   - slug: fr-basic-maths-for-dsa
     title: "Basic maths for DSA: digits, GCD, primes and sieve, modular arithmetic"
     unit: "Language and foundations"
@@ -55,6 +63,8 @@ topics:
     learn:
       primary: fr-striver-a2z-sheet
       alternates: [fr-love-babbar-cpp-dsa-course]
+      focus: "In Beginner Problems, do the basic maths set: counting/reversing digits, palindrome and Armstrong numbers, divisors, primes and GCD. Then learn the sieve and modular arithmetic by subject. After: code a sieve and GCD from memory and avoid overflow with mod 1e9+7."
+      minutes: 180
     practice:
       core: ["leetcode:9", "leetcode:7", "leetcode:204"]
       stretch: ["leetcode:50"]
@@ -65,6 +75,10 @@ topics:
     hours: 3
     importance: 2
     must: true
+    learn:
+      primary: ops-pro-git
+      focus: "Read Ch 1 (1.1-1.6), Ch 2 Git Basics (2.1-2.5), Ch 3.1-3.2 and 3.5 (branching, merging, remote branches) and Ch 6.1-6.2 GitHub (account, contributing via pull requests). Skip rebasing, tagging and aliases. After: clone, branch, commit, push and open a PR."
+      minutes: 180
   - slug: fr-sorting
     title: "Sorting: bubble, selection, insertion, merge, quick"
     unit: "Core linear DSA"
@@ -76,6 +90,8 @@ topics:
     learn:
       primary: fr-striver-a2z-sheet
       alternates: [fr-abdul-bari-algorithms, fr-love-babbar-cpp-dsa-course]
+      focus: "Do the Sorting module: selection, bubble, insertion, merge and quick sort, coding each from scratch. Skip extra variants. After: code merge and quick sort from memory, state best/worst complexity and stability of each, and dry-run partition on paper."
+      minutes: 240
     practice:
       core: ["leetcode:75", "leetcode:88"]
       stretch: ["leetcode:912"]
@@ -90,6 +106,8 @@ topics:
     learn:
       primary: fr-striver-arrays-playlist
       alternates: [fr-love-babbar-cpp-dsa-course, fr-apna-college-java-dsa, fr-leetcode-top-interview-150]
+      focus: "Watch the easy-level array videos: largest/second largest, check sorted, remove duplicates, rotate by k, move zeros, union, missing number, max consecutive ones. Skip medium and hard. After: solve each brute force first, then in O(n), and explain prefix sums."
+      minutes: 300
     practice:
       core: ["leetcode:26", "leetcode:283", "leetcode:189", "leetcode:268", "leetcode:485"]
       stretch: ["leetcode:303"]
@@ -104,6 +122,8 @@ topics:
     learn:
       primary: fr-striver-a2z-sheet
       alternates: [fr-neetcode-roadmap]
+      focus: "Do the Hashing module: counting frequencies with arrays and maps, highest/lowest frequency element. Skip collision internals beyond the basics. After: solve frequency, two-sum and first-unique problems with a map/set and explain average vs worst-case O(1)."
+      minutes: 120
     practice:
       core: ["leetcode:1", "leetcode:217", "leetcode:242", "leetcode:49", "leetcode:347"]
       stretch: ["leetcode:128", "leetcode:560"]
@@ -118,6 +138,8 @@ topics:
     learn:
       primary: fr-striver-arrays-playlist
       alternates: [fr-neetcode-roadmap, fr-love-babbar-cpp-dsa-course, fr-striver-sde-sheet]
+      focus: "Watch the medium-level videos: two sum, sort 0s 1s 2s (Dutch flag), majority element, Kadane's max subarray, stock buy-sell, rearrange by sign, next permutation, leaders, longest consecutive, subarray sum equals K. Skip hard. After: code each optimal solution and its intuition."
+      minutes: 480
     practice:
       core: ["leetcode:53", "leetcode:169", "leetcode:31", "leetcode:238", "leetcode:121"]
       stretch: ["leetcode:15", "leetcode:152"]
@@ -132,6 +154,8 @@ topics:
     learn:
       primary: fr-striver-two-pointer-sliding-window-playlist
       alternates: [fr-neetcode-roadmap]
+      focus: "Watch the opening theory video on two-pointer and sliding-window patterns, then the two-pointer problems. Pair with NeetCode's Two Pointers list. After: recognise when sorted input or opposite-end pointers turn O(n^2) into O(n), and solve 3-sum and container-with-most-water."
+      minutes: 180
     practice:
       core: ["leetcode:125", "leetcode:167", "leetcode:11", "leetcode:15"]
       stretch: ["leetcode:42"]
@@ -146,6 +170,8 @@ topics:
     learn:
       primary: fr-striver-two-pointer-sliding-window-playlist
       alternates: [fr-aditya-verma-sliding-window-playlist]
+      focus: "Watch the same playlist's sliding-window problems: fixed-size windows, then variable windows like longest substring without repeats and max consecutive ones with k flips. After: write the expand-shrink template from memory and know when a window is valid."
+      minutes: 240
     practice:
       core: ["leetcode:643", "leetcode:3", "leetcode:1004", "leetcode:424", "leetcode:567"]
       stretch: ["leetcode:76", "leetcode:239"]
@@ -160,6 +186,8 @@ topics:
     learn:
       primary: fr-striver-binary-search-playlist
       alternates: [fr-aditya-verma-binary-search-playlist]
+      focus: "Watch the binary-search-on-arrays videos: basic search, lower/upper bound, first and last occurrence, rotated sorted array, minimum in rotated array, peak element. Skip search on answer for now. After: write a bug-free loop with correct bounds and no infinite loops."
+      minutes: 300
     practice:
       core: ["leetcode:704", "leetcode:35", "leetcode:34", "leetcode:33", "leetcode:153", "leetcode:74"]
       stretch: ["leetcode:162", "leetcode:4"]
@@ -174,6 +202,8 @@ topics:
     learn:
       primary: fr-striver-binary-search-playlist
       alternates: [fr-aditya-verma-binary-search-playlist]
+      focus: "Watch the binary-search-on-answers videos: square root, Koko eating bananas, minimum days for bouquets, ship packages, aggressive cows, book allocation, split array. After: spot a monotonic yes/no answer space and write the check function plus search in under 20 minutes."
+      minutes: 360
     practice:
       core: ["leetcode:69", "leetcode:875", "leetcode:1011"]
       stretch: ["leetcode:410"]
@@ -188,6 +218,8 @@ topics:
     learn:
       primary: fr-striver-a2z-sheet
       alternates: [fr-neetcode-roadmap, fr-love-babbar-cpp-dsa-course]
+      focus: "Do the Strings (Basic and Medium) module: reverse words, palindromes, anagrams, isomorphic strings, longest common prefix, roman numerals, string to integer. Skip Strings (Advanced Algo) like KMP and Z. After: solve string problems in O(n) with counting arrays and two pointers."
+      minutes: 240
     practice:
       core: ["leetcode:14", "leetcode:151", "leetcode:205", "leetcode:13", "leetcode:8"]
       stretch: ["leetcode:5", "leetcode:28"]
@@ -201,6 +233,8 @@ topics:
     requires: [fr-arrays-easy]
     learn:
       primary: fr-striver-arrays-playlist
+      focus: "Watch the matrix videos in this playlist: set matrix zeroes, rotate matrix by 90 degrees, spiral traversal, and Pascal's triangle. After: traverse a 2-D array by rows, columns and layers, rotate in place, and handle row/column index bugs confidently."
+      minutes: 180
     practice:
       core: ["leetcode:73", "leetcode:48", "leetcode:54", "leetcode:118"]
       stretch: ["leetcode:36"]
@@ -215,6 +249,8 @@ topics:
     learn:
       primary: fr-neetcode-roadmap
       alternates: [fr-striver-a2z-sheet, fr-striver-sde-sheet]
+      focus: "Open the Intervals node: insert interval, merge intervals, non-overlapping intervals and meeting rooms, watching the free solution video after each attempt. After: sort by start, merge overlaps in O(n log n), and explain the overlap check used."
+      minutes: 150
     practice:
       core: ["leetcode:56", "leetcode:57", "leetcode:435"]
   - slug: fr-bit-manipulation
@@ -242,6 +278,8 @@ topics:
     learn:
       primary: fr-striver-linked-list-playlist
       alternates: [fr-love-babbar-cpp-dsa-course, fr-apna-college-java-dsa]
+      focus: "Watch the introductory videos: singly list structure, traversal, insertion and deletion at head, tail and position, then the doubly linked list basics. Skip the medium/hard problems. After: build a list class and insert, delete, search and print without null pointer bugs."
+      minutes: 240
     practice:
       core: ["leetcode:707", "leetcode:876", "leetcode:206"]
   - slug: fr-linked-list-patterns
@@ -255,6 +293,8 @@ topics:
     learn:
       primary: fr-striver-linked-list-playlist
       alternates: [fr-neetcode-roadmap]
+      focus: "Watch the medium problems: middle of list, reverse (iterative and recursive), detect cycle and its start, palindrome list, remove Nth from end, merge sorted lists, intersection point. After: use fast/slow pointers and dummy nodes, and reverse a list from memory."
+      minutes: 360
     practice:
       core: ["leetcode:21", "leetcode:141", "leetcode:142", "leetcode:19", "leetcode:234", "leetcode:160"]
       stretch: ["leetcode:25", "leetcode:138", "leetcode:2"]
@@ -269,6 +309,8 @@ topics:
     learn:
       primary: fr-striver-stack-queue-playlist
       alternates: [fr-aditya-verma-stack-playlist]
+      focus: "Watch the opening videos: stack and queue concepts, implementing them with arrays and linked lists, stack using queues and vice versa, balanced parentheses, min stack, and infix/postfix conversion. After: implement both structures and solve valid parentheses and min stack."
+      minutes: 240
     practice:
       core: ["leetcode:20", "leetcode:155", "leetcode:232", "leetcode:225", "leetcode:150"]
   - slug: fr-monotonic-stack-queue
@@ -282,6 +324,8 @@ topics:
     learn:
       primary: fr-striver-stack-queue-playlist
       alternates: [fr-aditya-verma-stack-playlist]
+      focus: "Watch the monotonic stack videos: next greater element (I and II), previous smaller, stock span, asteroid collision, sum of subarray minimums, largest histogram rectangle, sliding window maximum (deque). After: keep a stack increasing or decreasing to solve these in O(n)."
+      minutes: 300
     practice:
       core: ["leetcode:496", "leetcode:739", "leetcode:901", "leetcode:735"]
       stretch: ["leetcode:84", "leetcode:42"]
@@ -310,6 +354,8 @@ topics:
     learn:
       primary: fr-striver-recursion-playlist
       alternates: [fr-aditya-verma-recursion-playlist]
+      focus: "Watch the opening videos: what recursion is, base case, call stack, printing with recursion, parameterised vs functional recursion, and multiple recursive calls (Fibonacci). After: draw the recursion tree for a call and convert a loop to recursion and back."
+      minutes: 180
     practice:
       core: ["leetcode:509", "leetcode:344", "leetcode:50"]
   - slug: fr-subsets-combinations-permutations
@@ -323,6 +369,8 @@ topics:
     learn:
       primary: fr-striver-recursion-playlist
       alternates: [fr-aditya-verma-recursion-playlist, fr-neetcode-roadmap]
+      focus: "Watch the subsequences pattern videos, then subset sum, combination sum, subsets with duplicates and all permutations. After: write the pick/not-pick template from memory, avoid duplicate results, and state the 2^n and n! complexity."
+      minutes: 360
     practice:
       core: ["leetcode:78", "leetcode:90", "leetcode:46", "leetcode:39", "leetcode:40", "leetcode:17"]
       stretch: ["leetcode:131", "leetcode:22"]
@@ -351,6 +399,8 @@ topics:
     learn:
       primary: fr-striver-tree-series
       alternates: [fr-love-babbar-cpp-dsa-course, fr-abdul-bari-algorithms]
+      focus: "Watch the opening tree videos: tree representation, preorder/inorder/postorder recursive and iterative, level-order BFS, and all traversals in one pass. After: code all four traversals both ways and rebuild a tree from inorder plus preorder on paper."
+      minutes: 240
     practice:
       core: ["leetcode:144", "leetcode:94", "leetcode:145", "leetcode:102", "leetcode:104"]
       stretch: ["leetcode:103"]
@@ -365,6 +415,8 @@ topics:
     learn:
       primary: fr-striver-tree-series
       alternates: [fr-neetcode-roadmap]
+      focus: "Watch the medium tree problems: height, balanced check, diameter, max path sum, identical trees, zigzag, boundary, top/bottom/left/right views, root-to-node path and LCA. After: solve each with one DFS returning a value up the tree, and explain the recursion."
+      minutes: 420
     practice:
       core: ["leetcode:110", "leetcode:543", "leetcode:226", "leetcode:100", "leetcode:199", "leetcode:236"]
       stretch: ["leetcode:124", "leetcode:105", "leetcode:297"]
@@ -379,6 +431,8 @@ topics:
     learn:
       primary: fr-striver-tree-series
       alternates: [fr-neetcode-roadmap]
+      focus: "Watch the BST videos: search, min/max, insert, delete, kth smallest, validate BST, LCA in BST, construct BST from preorder, inorder successor. After: use the BST property to cut search to O(h) and explain why inorder traversal gives sorted output."
+      minutes: 240
     practice:
       core: ["leetcode:700", "leetcode:701", "leetcode:98", "leetcode:230", "leetcode:235"]
       stretch: ["leetcode:450"]
@@ -393,6 +447,8 @@ topics:
     learn:
       primary: fr-striver-a2z-sheet
       alternates: [fr-aditya-verma-heap-playlist]
+      focus: "Do the Heaps module: heap basics and building a heap, then kth largest, top-K frequent, merge K sorted lists, task scheduler and median from a data stream. After: implement a heap, use the language's priority queue, and know when a heap beats sorting."
+      minutes: 240
     practice:
       core: ["leetcode:215", "leetcode:703", "leetcode:1046", "leetcode:347", "leetcode:23"]
       stretch: ["leetcode:295", "leetcode:621"]
@@ -421,6 +477,8 @@ topics:
     learn:
       primary: fr-striver-graph-series
       alternates: [fr-abdul-bari-algorithms, fr-neetcode-roadmap]
+      focus: "Watch the opening graph videos: graph types, adjacency matrix and list representation, connected components, BFS and DFS traversal. Skip shortest paths and MST. After: build an adjacency list from edge input and code BFS and DFS with a visited array."
+      minutes: 180
     practice:
       core: ["leetcode:547", "leetcode:733", "leetcode:133"]
   - slug: fr-grid-graphs-components
@@ -434,6 +492,8 @@ topics:
     learn:
       primary: fr-striver-graph-series
       alternates: [fr-neetcode-roadmap]
+      focus: "Watch the grid problems: number of provinces, number of islands, flood fill, rotten oranges, surrounded regions, distinct islands, and 0/1 matrix distance. After: treat a grid as a graph with 4-direction moves and choose BFS for distances, DFS for counting."
+      minutes: 300
     practice:
       core: ["leetcode:200", "leetcode:994", "leetcode:130", "leetcode:695"]
       stretch: ["leetcode:417", "leetcode:127"]
@@ -448,6 +508,8 @@ topics:
     learn:
       primary: fr-striver-graph-series
       alternates: [fr-neetcode-roadmap]
+      focus: "Watch cycle detection in undirected graphs (BFS and DFS) and directed graphs (DFS), then topological sort with DFS and Kahn's algorithm, and course schedule. After: detect a cycle in both graph types and produce a topological order or report none."
+      minutes: 240
     practice:
       core: ["leetcode:207", "leetcode:210", "leetcode:785"]
   - slug: fr-shortest-paths
@@ -489,6 +551,8 @@ topics:
     learn:
       primary: fr-striver-a2z-sheet
       alternates: [fr-neetcode-roadmap]
+      focus: "Do the Greedy Algorithms module: assign cookies, lemonade change, jump game, N meetings in one room, minimum platforms, job sequencing and fractional knapsack. After: justify a greedy choice (usually sort by end or ratio) and spot when greedy fails and DP is needed."
+      minutes: 240
     practice:
       core: ["leetcode:455", "leetcode:860", "leetcode:55", "leetcode:45", "leetcode:763"]
       stretch: ["leetcode:134", "leetcode:135"]
@@ -503,6 +567,8 @@ topics:
     learn:
       primary: fr-striver-dp-playlist
       alternates: [fr-love-babbar-cpp-dsa-course]
+      focus: "Watch the 1-D DP videos: intro via Fibonacci (memoization, then tabulation, then space optimisation), climbing stairs, frog jump, and house robber. After: turn any recursion with overlapping calls into memo, table and O(1)-space versions."
+      minutes: 240
     practice:
       core: ["leetcode:70", "leetcode:198", "leetcode:213", "leetcode:91"]
       stretch: ["leetcode:139"]
@@ -517,6 +583,8 @@ topics:
     learn:
       primary: fr-striver-dp-playlist
       alternates: [fr-neetcode-roadmap]
+      focus: "Watch the 2-D grid DP videos: unique paths, paths with obstacles, minimum path sum, triangle, and minimum falling path sum, plus the ninja training problem. After: define dp[i][j] in words, write the recurrence and tabulate with space optimisation."
+      minutes: 240
     practice:
       core: ["leetcode:62", "leetcode:63", "leetcode:64", "leetcode:120"]
       stretch: ["leetcode:931"]
@@ -531,6 +599,8 @@ topics:
     learn:
       primary: fr-striver-dp-playlist
       alternates: [fr-aditya-verma-dp-playlist]
+      focus: "Watch the DP-on-subsequences videos: subset sum, partition equal subset, count subsets with sum K, 0/1 knapsack, coin change (min coins and count ways), unbounded knapsack, rod cutting. After: tell 0/1 from unbounded and write both tables."
+      minutes: 360
     practice:
       core: ["leetcode:416", "leetcode:494", "leetcode:322", "leetcode:518"]
   - slug: fr-dp-strings
@@ -544,6 +614,8 @@ topics:
     learn:
       primary: fr-striver-dp-playlist
       alternates: [fr-aditya-verma-dp-playlist]
+      focus: "Watch the DP-on-strings videos: longest common subsequence and substring, longest palindromic subsequence, minimum insertions for palindrome, shortest common supersequence, edit distance. After: build the LCS table and derive the others from it."
+      minutes: 360
     practice:
       core: ["leetcode:1143", "leetcode:72", "leetcode:516", "leetcode:583"]
       stretch: ["leetcode:115", "leetcode:44"]
@@ -571,6 +643,8 @@ topics:
     learn:
       primary: fr-neso-os
       alternates: [fr-gate-smashers-os, fr-tuf-plus]
+      focus: "Watch the introduction, OS services, system calls, process concept, process states and PCB, and the threads/multithreading videos. Skip deep OS structure history. After: explain process vs thread, what a system call and context switch are, and fork() basics."
+      minutes: 180
   - slug: fr-os-cpu-scheduling
     title: "CPU scheduling (FCFS, SJF, round robin, with numericals)"
     unit: "Operating systems"
@@ -582,6 +656,8 @@ topics:
     learn:
       primary: fr-neso-os
       alternates: [fr-gate-smashers-os]
+      focus: "Watch the CPU scheduling videos: scheduling criteria, FCFS, SJF/SRTF, priority and round robin, with their solved problems. After: draw Gantt charts and compute average waiting and turnaround time by hand for each algorithm in exam time."
+      minutes: 180
   - slug: fr-os-synchronization
     title: "Synchronization: race conditions, mutex and semaphore, producer-consumer"
     unit: "Operating systems"
@@ -593,6 +669,8 @@ topics:
     learn:
       primary: fr-neso-os
       alternates: [fr-gate-smashers-os]
+      focus: "Watch the process synchronization videos: critical section problem, Peterson's solution, mutex locks, semaphores, and the classic producer-consumer (bounded buffer) problem. After: explain a race condition with an example and solve producer-consumer with semaphores."
+      minutes: 180
   - slug: fr-os-deadlock
     title: "Deadlock: conditions, prevention, Banker's algorithm"
     unit: "Operating systems"
@@ -604,6 +682,8 @@ topics:
     learn:
       primary: fr-neso-os
       alternates: [fr-gate-smashers-os]
+      focus: "Watch the deadlock videos: system model, the four necessary conditions, resource allocation graph, prevention, avoidance and Banker's algorithm with its solved example, then detection and recovery. After: run Banker's safety check on a given table by hand."
+      minutes: 150
   - slug: fr-os-memory-management
     title: "Memory management: paging, segmentation, virtual memory, page replacement, thrashing"
     unit: "Operating systems"
@@ -615,6 +695,8 @@ topics:
     learn:
       primary: fr-neso-os
       alternates: [fr-gate-smashers-os]
+      focus: "Watch the memory management videos: contiguous allocation, fragmentation, paging, page tables and TLB, segmentation, then virtual memory, demand paging, FIFO/LRU/optimal page replacement and thrashing. After: count page faults by hand and convert logical to physical addresses."
+      minutes: 300
   - slug: fr-dbms-er-model-keys
     title: "DBMS basics, ER model and keys"
     unit: "DBMS and SQL"
@@ -625,6 +707,8 @@ topics:
     learn:
       primary: fr-neso-dbms
       alternates: [fr-gate-smashers-dbms, fr-tuf-plus]
+      focus: "Watch the introductory DBMS videos, then the ER model (entities, attributes, relationships, cardinality) and the keys videos: super, candidate, primary, foreign keys. After: draw an ER diagram for a small app, map it to tables, and identify each key type."
+      minutes: 180
   - slug: fr-dbms-normalization
     title: "Normalization (1NF to BCNF)"
     unit: "DBMS and SQL"
@@ -636,6 +720,8 @@ topics:
     learn:
       primary: fr-neso-dbms
       alternates: [fr-gate-smashers-dbms]
+      focus: "Watch the functional dependency and normalization videos: closure, 1NF, 2NF, 3NF and BCNF, with solved examples. After: find candidate keys from FDs and tell which normal form a table is in and how to decompose it."
+      minutes: 180
   - slug: fr-dbms-transactions-acid
     title: "Transactions, ACID, concurrency control and isolation levels"
     unit: "DBMS and SQL"
@@ -647,6 +733,8 @@ topics:
     learn:
       primary: fr-neso-dbms
       alternates: [fr-gate-smashers-dbms]
+      focus: "Watch the transaction videos: ACID properties, transaction states, schedules and serializability, then concurrency control (locking, two-phase locking). Read isolation levels by subject. After: explain ACID with a bank transfer and dirty, non-repeatable and phantom reads."
+      minutes: 180
   - slug: fr-dbms-indexing
     title: "Indexing (B and B+ trees)"
     unit: "DBMS and SQL"
@@ -658,6 +746,8 @@ topics:
     learn:
       primary: fr-neso-dbms
       alternates: [fr-gate-smashers-dbms, use-the-index-luke]
+      focus: "Watch the indexing and file organisation videos: primary, clustered and secondary indexes, then B-tree and B+ tree structure and why databases use B+ trees. After: explain how an index speeds a WHERE query, its write cost, and B vs B+ tree."
+      minutes: 120
   - slug: fr-sql-basics
     title: "SQL basics: SELECT, WHERE, ORDER BY, GROUP BY, HAVING"
     unit: "DBMS and SQL"
@@ -669,6 +759,8 @@ topics:
     learn:
       primary: fr-leetcode-top-sql-50
       alternates: [fr-tuf-plus]
+      focus: "Solve the Select (5), Basic Aggregate Functions (8) and Sorting and Grouping (7) sections. Skip joins for now. After: write SELECT with WHERE, ORDER BY, GROUP BY and HAVING without help, and explain WHERE vs HAVING."
+      minutes: 240
     practice:
       core: ["leetcode:1757", "leetcode:595", "leetcode:182", "leetcode:176"]
   - slug: fr-sql-joins-subqueries
@@ -682,6 +774,8 @@ topics:
     learn:
       primary: fr-leetcode-top-sql-50
       alternates: [fr-tuf-plus]
+      focus: "Solve the Basic Joins (9), Advanced Select and Joins (7) and Subqueries (7) sections. Skip Advanced String Functions / Regex / Clause. After: choose INNER, LEFT or self join correctly, write correlated and non-correlated subqueries, and find the Nth highest salary."
+      minutes: 360
     practice:
       core: ["leetcode:175", "leetcode:181", "leetcode:183", "leetcode:184"]
   - slug: fr-sql-window-functions-nosql
@@ -707,6 +801,8 @@ topics:
     learn:
       primary: fr-neso-cn
       alternates: [fr-gate-smashers-cn, fr-tuf-plus]
+      focus: "Watch the introductory videos, network topologies basics, then the OSI reference model and TCP/IP model videos, layer by layer. After: name each layer, its job, a protocol and a device at that layer, and compare OSI with TCP/IP."
+      minutes: 150
   - slug: fr-cn-ip-subnetting
     title: "IP addressing and subnetting basics"
     unit: "Computer networks"
@@ -729,6 +825,8 @@ topics:
     learn:
       primary: fr-neso-cn
       alternates: [fr-gate-smashers-cn]
+      focus: "Watch the transport layer videos: process-to-process delivery and ports, UDP, TCP features, TCP segment header, connection establishment (3-way handshake) and termination. After: compare TCP vs UDP with uses and draw the SYN, SYN-ACK, ACK exchange."
+      minutes: 150
   - slug: fr-cn-http-dns-url-flow
     title: "HTTP/HTTPS, DNS and what happens when you type a URL"
     unit: "Computer networks"
@@ -740,6 +838,8 @@ topics:
     learn:
       primary: fr-neso-cn
       alternates: [fr-gate-smashers-cn]
+      focus: "Watch the application layer videos on DNS and HTTP (and HTTPS/TLS if present). Then join the pieces by subject: DNS lookup, TCP handshake, TLS, HTTP request/response, rendering. After: explain end-to-end what happens when you type a URL in 3 minutes."
+      minutes: 150
   - slug: fr-oop-classes-four-pillars
     title: "Classes and objects, the 4 pillars of OOP with code"
     unit: "OOP and design basics"
@@ -751,6 +851,8 @@ topics:
     learn:
       primary: fr-kunal-java-dsa-course
       alternates: [fr-love-babbar-cpp-dsa-course, fr-interviewbit-oops-questions]
+      focus: "Watch the OOP videos: classes and objects, constructors, this, static, packages, then inheritance, encapsulation, abstraction and access modifiers. After: write classes showing all four pillars in code and explain each in one line."
+      minutes: 360
   - slug: fr-oop-polymorphism
     title: "Polymorphism details: overloading, overriding, virtual functions, abstract class vs interface"
     unit: "OOP and design basics"
@@ -762,6 +864,8 @@ topics:
     learn:
       primary: fr-kunal-java-dsa-course
       alternates: [fr-love-babbar-cpp-dsa-course, fr-interviewbit-oops-questions]
+      focus: "Watch the polymorphism, abstract classes and interfaces videos of the OOP part. After: show compile-time (overloading) vs runtime (overriding) polymorphism with code, explain dynamic dispatch (virtual functions in C++), and when to use abstract class vs interface."
+      minutes: 180
   - slug: fr-solid-design-patterns
     title: "SOLID and basic design patterns (singleton, factory, observer)"
     unit: "OOP and design basics"
@@ -793,6 +897,8 @@ topics:
     must: true
     learn:
       primary: fr-indiabix-aptitude
+      focus: "Do Numbers, Problems on Numbers, Problems on H.C.F and L.C.M, Simplification, Decimal Fraction and Square Root and Cube Root, reading the formulas page first. Skip Logarithm and Surds for now. After: solve divisibility, remainder and HCF/LCM questions in under 1 minute each."
+      minutes: 240
   - slug: fr-apt-percentages-profit-interest
     title: "Percentages, profit and loss, simple and compound interest"
     unit: "Aptitude"
@@ -803,6 +909,8 @@ topics:
     requires: [fr-apt-number-system]
     learn:
       primary: fr-indiabix-aptitude
+      focus: "Do Percentage, Profit and Loss, Simple Interest and Compound Interest: formulas page, then the general questions. Skip Stocks and Shares and True/Banker's Discount. After: solve successive percentage, discount and CI vs SI difference questions in about 1 minute."
+      minutes: 300
   - slug: fr-apt-ratio-averages-mixtures
     title: "Ratio, averages, mixtures and alligation, ages, partnership"
     unit: "Aptitude"
@@ -813,6 +921,8 @@ topics:
     requires: [fr-apt-number-system]
     learn:
       primary: fr-indiabix-aptitude
+      focus: "Do Ratio and Proportion, Average, Alligation or Mixture, Problems on Ages and Partnership: formulas first, then the general questions. After: apply the alligation cross rule and ratio shortcuts to solve each type in about 1 minute."
+      minutes: 300
   - slug: fr-apt-time-work-speed-distance
     title: "Time and work, pipes and cisterns, time-speed-distance, trains, boats and streams"
     unit: "Aptitude"
@@ -823,6 +933,8 @@ topics:
     requires: [fr-apt-ratio-averages-mixtures]
     learn:
       primary: fr-indiabix-aptitude
+      focus: "Do Time and Work, Pipes and Cistern, Time and Distance, Problems on Trains and Boats and Streams. Skip Races and Games and Height and Distance. After: use LCM-of-work and relative-speed methods to solve each type in about 1 minute."
+      minutes: 360
   - slug: fr-apt-permutation-probability
     title: "Permutation, combination and probability"
     unit: "Aptitude"
@@ -833,6 +945,8 @@ topics:
     requires: [fr-apt-number-system]
     learn:
       primary: fr-indiabix-aptitude
+      focus: "Do Permutation and Combination, then Probability: formulas page, then the general questions. After: tell arrangement from selection, handle repeats and circular cases, and solve coin, dice and card probability questions quickly."
+      minutes: 240
   - slug: fr-apt-logical-reasoning
     title: "Logical reasoning: series, coding-decoding, blood relations, directions, seating, syllogisms, data sufficiency"
     unit: "Aptitude"
@@ -842,6 +956,8 @@ topics:
     must: true
     learn:
       primary: fr-indiabix-home
+      focus: "Use Verbal and Reasoning > Logical Reasoning (indiabix.com/logical-reasoning/questions-and-answers/): number and letter series, coding-decoding, blood relations, directions, seating, syllogisms, data sufficiency, then its online test. After: about 1 minute per question."
+      minutes: 420
   - slug: fr-apt-verbal-ability
     title: "Verbal ability: reading comprehension, error spotting, sentence completion, para jumbles"
     unit: "Aptitude"
@@ -851,6 +967,8 @@ topics:
     must: true
     learn:
       primary: fr-indiabix-home
+      focus: "Use Verbal and Reasoning > Verbal Ability (indiabix.com/verbal-ability/questions-and-answers/): spotting errors, sentence completion, ordering of sentences, comprehension. Skip idioms lists. Then a Verbal Ability online test. After: score 70%+ in timed verbal sections."
+      minutes: 300
   - slug: fr-apt-timed-mocks
     title: "Timed aptitude mocks in company patterns (TCS NQT, Infosys, Accenture, Cognizant)"
     unit: "Aptitude"
@@ -862,6 +980,8 @@ topics:
     learn:
       primary: fr-prepinsta-tcs-nqt-syllabus
       alternates: [fr-tuf-plus]
+      focus: "Read the TCS NQT pattern: Foundation (Numerical 20 Q/25 min, Verbal 25 Q/26 min, Reasoning 20 Q/25 min) and Advanced (quant + reasoning, 2 coding Qs in 90 min). Then take 3+ timed mocks in that pattern. After: finish each section on time and know weak areas."
+      minutes: 480
   - slug: fr-web-basics
     title: "Web basics: HTML/CSS/JS, REST and one backend framework"
     unit: "Projects, resume, interviews"
@@ -872,6 +992,8 @@ topics:
     requires: [fr-syntax-io-control-flow-functions]
     learn:
       primary: fr-cs50x-2026
+      focus: "Do Week 8 HTML, CSS, JavaScript and Week 9 Flask (lecture plus problem set). Skip the earlier C weeks if you already code. After: build a small page with a form, and a Flask app with routes, templates and a SQL-backed list, and explain request/response and REST."
+      minutes: 720
   - slug: fr-project-1
     title: "Project 1: full-stack CRUD app with auth (build)"
     unit: "Projects, resume, interviews"
@@ -880,6 +1002,10 @@ topics:
     importance: 4
     must: true
     requires: [fr-web-basics, fr-git-github-basics]
+    learn:
+      primary: fr-res-odin-nodejs-course
+      focus: "Do Express (routes, controllers, views, PostgreSQL), the Inventory Application project, Authentication Basics and the Members Only project. Skip ORMs, testing and later projects. After: deploy a CRUD app with login, sessions and hashed passwords, and explain it in an interview."
+      minutes: 1800
   - slug: fr-project-2-deploy
     title: "Project 2: build and deploy (DSA or systems-flavoured)"
     unit: "Projects, resume, interviews"
@@ -896,6 +1022,10 @@ topics:
     importance: 5
     must: true
     requires: [fr-project-1]
+    learn:
+      primary: fr-res-tih-resume-guide
+      focus: "Read ATS-friendly setup, then how to write skills, education and projects. Skip cover letter and senior examples. After: a one-page ATS resume with quantified project bullets; reuse the same headline, skills and projects on your LinkedIn and Naukri profiles."
+      minutes: 180
   - slug: fr-hr-behavioural
     title: "HR and behavioural: STAR stories, tell me about yourself, relocation and bond questions"
     unit: "Projects, resume, interviews"
@@ -903,6 +1033,10 @@ topics:
     hours: 4
     importance: 5
     must: true
+    learn:
+      primary: fe-tih-behavioral
+      focus: "Read Learn the STAR answer format, Organize your key stories and Prepare answers to the Big Three Questions, then the linked self introduction page. Skip senior-candidate pages. After: tell me about yourself in 90 seconds, 5 STAR stories, and honest relocation/bond answers."
+      minutes: 150
   - slug: fr-mock-interviews-revision
     title: "Mock interviews and quick revision before the drive"
     unit: "Projects, resume, interviews"
@@ -914,3 +1048,5 @@ topics:
     learn:
       primary: fr-prepinsta-interview-experiences
       alternates: [fr-naukri-campus-interview-experiences, fr-gfg-interview-experiences]
+      focus: "Read 5-10 recent experiences for your target companies to learn round order and repeat questions. Then do 2 timed mock interviews with a friend (coding + CS core + HR) and revise from your own notes. After: know each round's pattern and walk in with a 1-page revision sheet."
+      minutes: 360

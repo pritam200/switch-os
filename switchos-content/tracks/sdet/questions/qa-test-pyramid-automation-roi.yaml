@@ -1,0 +1,80 @@
+topic: qa-test-pyramid-automation-roi
+questions:
+  - id: pyramid-layers
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the test pyramid and why it is shaped that way."
+    key_points:
+      - "Many unit tests at the base, fewer integration/API tests, few UI end-to-end tests"
+      - "Lower layers are faster, cheaper and more stable"
+      - "UI tests give user-level confidence but are slow and brittle"
+      - "Shape is guidance, not a strict ratio"
+  - id: what-to-automate
+    kind: concept
+    difficulty: easy
+    prompt: "Which test cases are good candidates for automation and which are not?"
+    key_points:
+      - "Good: stable, repetitive regression, smoke, data-driven, critical paths"
+      - "Good: checks needing many data combinations or environments"
+      - "Poor: one-off, rapidly changing UI, exploratory or usability checks"
+      - "Poor: tests where automation cost exceeds the value of running them"
+  - id: ice-cream-cone
+    kind: scenario
+    difficulty: medium
+    prompt: "Your project has 1200 Selenium UI tests, 40 API tests and few unit tests. The suite takes 5 hours and fails 8% of runs. What would you propose?"
+    key_points:
+      - "Identify it as an inverted pyramid (ice-cream cone)"
+      - "Push business-rule checks down to API/unit level"
+      - "Keep a lean UI suite for critical user journeys"
+      - "Quarantine and fix flaky tests; track flakiness rate"
+      - "Parallelise and tag a fast smoke subset for PRs"
+  - id: roi-calc
+    kind: hands_on
+    difficulty: medium
+    prompt: "Estimate ROI for automating a 40-case regression that takes a tester 2 days per release, 24 releases a year. Automation costs 15 days to build and 20% of build effort per year to maintain. Done when you state the break-even point."
+    key_points:
+      - "Manual cost: 48 tester-days per year"
+      - "Automation cost year one: 15 build + 3 maintenance = 18 days, plus triage time"
+      - "Break-even after about 8 releases (15 / 2 days saved, ignoring maintenance)"
+      - "Mention non-cost benefits: faster feedback, more frequent runs"
+      - "State assumptions explicitly"
+  - id: flaky-economics
+    kind: design
+    difficulty: medium
+    prompt: "Why are flaky tests expensive even if they pass on retry? How would you set a policy for them?"
+    key_points:
+      - "Erode trust; people ignore real failures"
+      - "Retries hide real race conditions in the product"
+      - "Waste CI time and engineer triage time"
+      - "Policy: detect, quarantine with an owner and deadline, fix or delete"
+      - "Track flake rate per test as a metric"
+  - id: flaky-before-release
+    kind: scenario
+    difficulty: medium
+    prompt: "Release is tomorrow. The regression suite shows 30 failures, most of which pass on re-run. Your manager wants a go/no-go. What do you do?"
+    key_points:
+      - "Separate consistent failures from intermittent ones quickly"
+      - "Triage consistent failures as potential product bugs first"
+      - "For flaky ones, check logs/screenshots for real issues before dismissing"
+      - "Manually verify critical paths affected by failing tests"
+      - "Report risk clearly; do not mark green by re-running until it passes"
+  - id: contract-tests-design
+    kind: design
+    difficulty: hard
+    prompt: "Microservices teams complain end-to-end tests across 6 services are slow and break whenever any service deploys. Where do contract tests fit in the pyramid and what do they replace?"
+    key_points:
+      - "Contract tests verify consumer-provider API agreements in isolation (e.g., Pact)"
+      - "Replace many cross-service E2E tests with fast, independent checks"
+      - "Each service runs them in its own pipeline"
+      - "Keep a small number of E2E journeys for wiring and configuration"
+      - "Trade-off: contracts must be maintained and do not catch all integration issues"
+  - id: trophy-vs-pyramid
+    kind: concept
+    difficulty: hard
+    prompt: "Some teams prefer the 'testing trophy' over the pyramid. What is the difference and when would you argue for each?"
+    key_points:
+      - "Trophy emphasises integration tests as the biggest layer, with static checks at the base"
+      - "Popular for frontend apps where unit tests of components give low confidence"
+      - "Pyramid fits logic-heavy backends with rich unit-testable code"
+      - "Both agree on few slow E2E tests"
+      - "Choose based on where bugs actually occur in your system"

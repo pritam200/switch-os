@@ -1,0 +1,74 @@
+topic: fr-apt-number-system
+questions:
+  - id: hcf-lcm
+    kind: output
+    difficulty: easy
+    prompt: "Find the HCF and LCM of 36 and 84. Verify your answer."
+    key_points:
+      - "36 = 2^2 x 3^2, 84 = 2^2 x 3 x 7"
+      - "HCF = lowest powers: 2^2 x 3 = 12"
+      - "LCM = highest powers: 2^2 x 3^2 x 7 = 252"
+      - "Check: 12 x 252 = 3024 = 36 x 84"
+  - id: unit-digit
+    kind: output
+    difficulty: easy
+    prompt: "Find the unit digit of 7^95."
+    key_points:
+      - "Unit digits of powers of 7 cycle 7, 9, 3, 1 (length 4)"
+      - "95 mod 4 = 3"
+      - "Third term of the cycle"
+      - "Answer: 3"
+  - id: bodmas-error
+    kind: debugging
+    difficulty: easy
+    prompt: "A student evaluates 18 / 3 x 2 + 4^2 - 6 and gets 13. Find the mistake and the correct value."
+    key_points:
+      - "They did 3 x 2 first: 18/6 = 3, then 3 + 16 - 6 = 13"
+      - "Division and multiplication go left to right"
+      - "18 / 3 = 6, 6 x 2 = 12"
+      - "12 + 16 - 6 = 22"
+  - id: remainder-condition
+    kind: output
+    difficulty: medium
+    prompt: "Find the smallest number that leaves remainder 3 when divided by 4, 6 or 9, and is divisible by 7."
+    key_points:
+      - "LCM(4, 6, 9) = 36, so number = 36k + 3"
+      - "36k + 3 mod 7 = k + 3 mod 7"
+      - "k = 4 makes it 0"
+      - "Answer: 147"
+  - id: trailing-zeros
+    kind: output
+    difficulty: medium
+    prompt: "How many trailing zeros does 100! have?"
+    key_points:
+      - "Zeros come from pairs of 2 and 5; 5s are scarcer"
+      - "floor(100/5) = 20"
+      - "floor(100/25) = 4"
+      - "Answer: 24"
+  - id: hcf-lcm-trap
+    kind: concept
+    difficulty: medium
+    prompt: "Is HCF x LCM = product of the numbers always true? Check with 2, 4 and 6."
+    key_points:
+      - "True for exactly two numbers"
+      - "For 2, 4, 6: HCF 2, LCM 12, product 24 vs 48"
+      - "Fails for three or more numbers in general"
+      - "Use prime factorisation instead"
+  - id: factor-count
+    kind: output
+    difficulty: hard
+    prompt: "How many positive divisors does 360 have, and what is their sum?"
+    key_points:
+      - "360 = 2^3 x 3^2 x 5"
+      - "Count = (3+1)(2+1)(1+1) = 24"
+      - "Sum = (1+2+4+8)(1+3+9)(1+5) = 15 x 13 x 6"
+      - "Sum = 1170"
+  - id: hcf-lcm-pair
+    kind: output
+    difficulty: hard
+    prompt: "Two numbers have HCF 16 and LCM 192, and their sum is 112. Find them."
+    key_points:
+      - "Write as 16a and 16b with a, b coprime"
+      - "16 x a x b = 192, so ab = 12"
+      - "16(a + b) = 112, so a + b = 7"
+      - "a, b = 3, 4: numbers 48 and 64"

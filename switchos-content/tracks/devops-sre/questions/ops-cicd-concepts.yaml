@@ -1,0 +1,74 @@
+topic: ops-cicd-concepts
+questions:
+  - id: ci-vs-cd
+    kind: concept
+    difficulty: easy
+    prompt: "Explain continuous integration, continuous delivery and continuous deployment. Where is the human gate in each?"
+    key_points:
+      - "CI: frequent merges with automated build and test"
+      - "Delivery: always releasable, manual approval to prod"
+      - "Deployment: every passing change goes to prod automatically"
+      - "Small batches reduce risk"
+  - id: pipeline-stages
+    kind: design
+    difficulty: medium
+    prompt: "Design pipeline stages for a containerised microservice from commit to production."
+    key_points:
+      - "Lint, unit test, build once, scan, push immutable artifact"
+      - "Integration tests and deploy to staging"
+      - "Promote the same artifact by digest, not rebuild"
+      - "Progressive production deploy with automated rollback signals"
+  - id: build-once
+    kind: concept
+    difficulty: medium
+    prompt: "Why should you build an artifact once and promote it through environments instead of rebuilding per environment?"
+    key_points:
+      - "Rebuild can pull different dependencies leading to untested artifact"
+      - "Promotion by digest guarantees what was tested is deployed"
+      - "Environment config injected at deploy time"
+      - "Enables traceability from commit to prod"
+  - id: flaky-tests
+    kind: scenario
+    difficulty: medium
+    prompt: "Your main pipeline fails 30% of the time due to flaky tests and devs now hit re-run without reading. How do you fix this?"
+    key_points:
+      - "Measure flakiness per test"
+      - "Quarantine flaky tests with owners and deadlines"
+      - "Fix root causes: shared state, timing, network"
+      - "Make failures readable; protect trust in red builds"
+  - id: slow-pipeline
+    kind: debugging
+    difficulty: hard
+    prompt: "The pipeline grew from 8 to 35 minutes over a year. How do you find where time goes and cut it?"
+    key_points:
+      - "Stage timing breakdown and critical path"
+      - "Dependency and Docker layer caching"
+      - "Parallelise test shards; run only affected tests in monorepos"
+      - "Remove duplicate steps; use larger runners where it pays"
+  - id: lab-local-pipeline
+    kind: hands_on
+    difficulty: easy
+    prompt: "Lab: create a small app repo with a Makefile defining lint, test, build and image targets so CI just calls make. Run it locally end to end."
+    key_points:
+      - "Makefile targets with fail-fast behaviour"
+      - "Image tagged with git commit SHA"
+      - "Same commands usable in any CI"
+      - "Done when make all passes locally and a failing test makes it exit non-zero"
+  - id: lab-promotion
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: push an image to a free registry (GHCR or Docker Hub) and promote it from staging to prod tags by digest without rebuilding."
+    key_points:
+      - "Build and push with commit SHA tag"
+      - "Get digest with docker buildx imagetools inspect or crane"
+      - "Retag the same digest as staging then prod"
+      - "Done when both tags resolve to identical digest"
+  - id: db-migrations
+    kind: scenario
+    difficulty: hard
+    prompt: "A deploy runs a DB migration that drops a column the old app version still reads. The rollout fails halfway. How should migrations be handled in CD?"
+    key_points:
+      - "Expand and contract pattern across releases"
+      - "Migrations backward compatible with previous version"
+      - "Run migrations as separate step with locks"
+      - "Rollback plan for app independent of schema"

@@ -1,0 +1,78 @@
+topic: qa-java-basics-control-flow
+questions:
+  - id: primitive-vs-wrapper
+    kind: concept
+    difficulty: easy
+    prompt: "What are Java's primitive types and how do they differ from wrapper classes like Integer? Give one place a tester hits this difference."
+    key_points:
+      - "8 primitives: byte, short, int, long, float, double, char, boolean"
+      - "Wrappers are objects, can be null, and are required in collections"
+      - "Autoboxing converts between them automatically"
+      - "Unboxing a null Integer throws NullPointerException, e.g. reading a missing map value"
+  - id: int-division-output
+    kind: output
+    difficulty: easy
+    prompt: "What does this print?\nint passed = 7, total = 8;\ndouble rate = passed / total * 100;\nSystem.out.println(rate);"
+    key_points:
+      - "Prints 0.0"
+      - "passed / total is integer division and yields 0 before widening"
+      - "Fix by casting: (double) passed / total * 100 gives 87.5"
+      - "Common bug in pass-percentage calculations in reports"
+  - id: integer-cache-output
+    kind: output
+    difficulty: medium
+    prompt: "Predict the output:\nInteger a = 127, b = 127;\nInteger c = 128, d = 128;\nSystem.out.println(a == b);\nSystem.out.println(c == d);"
+    key_points:
+      - "Prints true then false (with default JVM settings)"
+      - "Integer caches values -128 to 127, so a and b are the same object"
+      - "128 creates distinct objects, so == compares references and fails"
+      - "Always compare wrappers with equals() or unbox first"
+  - id: switch-expression
+    kind: concept
+    difficulty: medium
+    prompt: "How does a modern switch expression (arrow syntax) differ from the classic switch statement? Rewrite a browser-name to driver mapping as a switch expression."
+    key_points:
+      - "Arrow cases do not fall through, so no break is needed"
+      - "switch expression returns a value and can be assigned"
+      - "Compiler forces exhaustiveness when switching on enums or sealed types (or a default)"
+      - "Example: WebDriver d = switch (name) { case \"chrome\" -> new ChromeDriver(); ... default -> throw ... };"
+      - "yield is used inside block-bodied cases"
+  - id: retry-loop-handson
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a Java method `boolean retry(Supplier<Boolean> check, int attempts, long delayMs)` that retries a check until it returns true or attempts run out. Done when it returns true on success and false after exhausting attempts."
+    key_points:
+      - "Uses a for or while loop bounded by attempts"
+      - "Returns immediately on first success"
+      - "Sleeps between attempts only, not after the last one"
+      - "Handles InterruptedException by restoring the interrupt flag"
+      - "Mentions that for UI waits WebDriverWait is preferred over hand-rolled loops"
+  - id: off-by-one-debug
+    kind: debugging
+    difficulty: medium
+    prompt: "A test iterating over table rows throws IndexOutOfBoundsException on the last iteration:\nfor (int i = 0; i <= rows.size(); i++) { check(rows.get(i)); }\nExplain and fix."
+    key_points:
+      - "Loop condition uses <= so i reaches rows.size(), which is out of range"
+      - "Valid indices are 0 to size()-1; use i < rows.size()"
+      - "Better: enhanced for loop avoids index errors entirely"
+      - "If index is needed for messages, keep < and log i+1 for human row numbers"
+  - id: string-equality-branch
+    kind: scenario
+    difficulty: hard
+    prompt: "A colleague's test uses `if (status == \"Active\")` to compare text read from the UI, and it fails intermittently even when the UI shows Active. Explain why and what else could still break after the fix."
+    key_points:
+      - "== compares references; strings from getText() are new objects, not interned literals"
+      - "Use \"Active\".equals(status) to avoid NPE when status is null"
+      - "Whitespace or invisible characters may remain: trim or normalize"
+      - "Case or localisation differences may need equalsIgnoreCase or a locale-aware check"
+      - "Prefer assertion libraries that show expected vs actual on failure"
+  - id: floating-point-assert
+    kind: design
+    difficulty: hard
+    prompt: "You are asserting that a cart total equals 0.1 + 0.2 = 0.3 using doubles and the test fails. How should money values be handled in test code and assertions?"
+    key_points:
+      - "Binary floating point cannot represent 0.1 exactly, so 0.1+0.2 != 0.3"
+      - "Use BigDecimal built from strings for currency calculations"
+      - "Compare BigDecimal with compareTo, not equals, when scale may differ"
+      - "If doubles are unavoidable, assert with a delta/tolerance"
+      - "Parse UI currency text carefully (symbols, commas, locale)"

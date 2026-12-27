@@ -1,0 +1,74 @@
+topic: ops-incident-response
+questions:
+  - id: roles
+    kind: concept
+    difficulty: easy
+    prompt: "What roles exist in a well-run incident, and why separate incident commander from the person fixing?"
+    key_points:
+      - "Incident commander coordinates and decides"
+      - "Ops/tech lead investigates and fixes"
+      - "Communications lead updates stakeholders"
+      - "Scribe keeps timeline; separation avoids tunnel vision"
+  - id: severity
+    kind: concept
+    difficulty: easy
+    prompt: "How would you define severity levels for incidents? Give criteria for SEV1 vs SEV3."
+    key_points:
+      - "Based on user impact, scope and revenue/data risk"
+      - "SEV1: major outage or data loss, all hands"
+      - "SEV3: minor degradation, business hours"
+      - "Severity drives response and comms"
+  - id: first-15
+    kind: scenario
+    difficulty: medium
+    prompt: "You are paged at 2 am: checkout error rate is 30%. Walk through your first 15 minutes."
+    key_points:
+      - "Acknowledge, assess impact, declare incident and severity"
+      - "Open channel, assign roles if needed"
+      - "Check recent changes; mitigate (rollback, failover) before root cause"
+      - "Post status update with next update time"
+  - id: comms
+    kind: scenario
+    difficulty: medium
+    prompt: "During a long outage, executives keep asking engineers directly for updates in the incident channel. How do you handle communication?"
+    key_points:
+      - "Comms lead posts regular updates on a cadence"
+      - "Separate stakeholder channel from working channel"
+      - "Status page for customers"
+      - "Clear known/unknown/next steps"
+  - id: lab-gameday
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: run a mini game day on kind: one person breaks something (scale to 0, bad config), the other responds using a written runbook and a timeline doc."
+    key_points:
+      - "Prepare 2 failure injections and a runbook"
+      - "Responder declares, mitigates, logs timeline"
+      - "Measure time to detect and mitigate"
+      - "Done when you have a timeline and 3 runbook improvements"
+  - id: lab-chaos
+    kind: hands_on
+    difficulty: hard
+    prompt: "Lab: install Chaos Mesh or LitmusChaos on kind and inject pod-kill on a deployment while a load test runs; verify the SLI holds."
+    key_points:
+      - "Install chaos tool via Helm"
+      - "Define pod-kill experiment on labelled pods"
+      - "Run k6 or curl loop measuring errors"
+      - "Done when you can show error rate during chaos and justify replica count"
+  - id: mitigate-unknown
+    kind: debugging
+    difficulty: medium
+    prompt: "Latency doubled 20 minutes ago. No deploy happened. Logs show more DB timeouts. What do you check and how do you mitigate quickly?"
+    key_points:
+      - "Check DB metrics: connections, slow queries, locks"
+      - "Look for config changes, traffic shifts, batch jobs, dependency issues"
+      - "Mitigate: kill runaway query, scale, shed load"
+      - "Keep timeline notes"
+  - id: oncall-design
+    kind: design
+    difficulty: hard
+    prompt: "Design a sustainable on-call system for a 6-person team supporting 15 services."
+    key_points:
+      - "Rotation with primary/secondary, handoffs"
+      - "Pages limited to actionable alerts; review weekly"
+      - "Compensation and time off after heavy nights"
+      - "Runbooks, escalation paths, follow-the-sun if possible"

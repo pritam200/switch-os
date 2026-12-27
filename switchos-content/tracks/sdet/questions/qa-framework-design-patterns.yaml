@@ -1,0 +1,75 @@
+topic: qa-framework-design-patterns
+questions:
+  - id: singleton
+    kind: concept
+    difficulty: easy
+    prompt: "What is the Singleton pattern and where is it used in test frameworks? What is the risk?"
+    key_points:
+      - "One instance shared globally (e.g. config reader)"
+      - "Good for read-only config"
+      - "Risk: shared mutable state breaks parallel runs"
+      - "WebDriver singleton fails in parallel execution"
+  - id: threadlocal-driver
+    kind: concept
+    difficulty: easy
+    prompt: "Why is ThreadLocal<WebDriver> used in Selenium frameworks?"
+    key_points:
+      - "Each thread gets its own driver instance"
+      - "Enables safe parallel execution"
+      - "Must call remove() after quit to avoid leaks"
+      - "Not needed in Playwright Test because workers isolate state"
+  - id: factory-hands-on
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement a DriverFactory that returns Chrome, Firefox or a remote Grid driver based on config. Done when switching browser is a config change only."
+    key_points:
+      - "Switch on browser name from config"
+      - "Return WebDriver interface"
+      - "Remote option uses RemoteWebDriver with grid URL and options"
+      - "Selenium Manager handles driver binaries in Selenium 4.6+"
+  - id: builder-pattern
+    kind: concept
+    difficulty: medium
+    prompt: "How does the Builder pattern help test data creation? Give an example."
+    key_points:
+      - "Builds complex objects step by step with readable chaining"
+      - "Defaults for valid object; override only what matters"
+      - "User.builder().role(ADMIN).build()"
+      - "Reduces telescoping constructors"
+  - id: threadlocal-leak
+    kind: debugging
+    difficulty: medium
+    prompt: "Parallel Selenium tests sometimes act on another test's browser. The code stores driver in a static WebDriver field. Explain and fix."
+    key_points:
+      - "Static field shared across threads"
+      - "Threads overwrite each other's driver"
+      - "Use ThreadLocal or pass driver explicitly"
+      - "Quit and remove in @AfterMethod"
+  - id: strategy-pattern
+    kind: scenario
+    difficulty: medium
+    prompt: "Payment tests must cover card, UPI and net banking with different UI flows. Which design pattern fits and why?"
+    key_points:
+      - "Strategy pattern: PaymentMethod interface with implementations"
+      - "Test selects strategy by data"
+      - "New method means new class, not if-else growth"
+      - "Factory can create the right strategy"
+  - id: framework-from-scratch
+    kind: design
+    difficulty: hard
+    prompt: "You join a company with no automation. Design a framework structure for UI + API tests. Name layers and patterns."
+    key_points:
+      - "Layers: tests, page/components, API clients, data builders, utilities, config"
+      - "Patterns: POM, Factory, Builder, fixtures/DI"
+      - "Reporting, logging, CI integration from day one"
+      - "Conventions documented; small, working slice first"
+      - "Choose tools by team skill and app stack"
+  - id: dependency-injection
+    kind: scenario
+    difficulty: hard
+    prompt: "How does dependency injection (e.g. PicoContainer in Cucumber or Playwright fixtures) improve a framework over static helpers?"
+    key_points:
+      - "Objects get dependencies passed in, not global lookups"
+      - "Shares state per scenario safely"
+      - "Easier to test and replace components"
+      - "Lifecycle managed by container or runner"

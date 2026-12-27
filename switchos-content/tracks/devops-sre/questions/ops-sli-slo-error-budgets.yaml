@@ -1,0 +1,74 @@
+topic: ops-sli-slo-error-budgets
+questions:
+  - id: definitions
+    kind: concept
+    difficulty: easy
+    prompt: "Define SLI, SLO and SLA with an example for an e-commerce API."
+    key_points:
+      - "SLI: measured ratio, e.g. good requests / total"
+      - "SLO: internal target, e.g. 99.9% over 30 days"
+      - "SLA: contract with penalties, looser than SLO"
+      - "Pick SLIs that reflect user experience"
+  - id: budget-math
+    kind: output
+    difficulty: easy
+    prompt: "A service has a 99.9% availability SLO over 30 days. How many minutes of full downtime is the error budget, and what about 99.99%?"
+    key_points:
+      - "99.9%: about 43 minutes per 30 days"
+      - "99.99%: about 4.3 minutes"
+      - "Budget also spent by partial failures as ratio"
+      - "Each extra nine is 10x harder and costlier"
+  - id: budget-policy
+    kind: concept
+    difficulty: medium
+    prompt: "What is an error budget policy, and what happens when the budget is exhausted?"
+    key_points:
+      - "Agreed in advance between product and engineering"
+      - "Exhausted: freeze risky launches, focus on reliability work"
+      - "Healthy budget allows faster shipping"
+      - "Exceptions and escalation path documented"
+  - id: lab-slo-recording
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: for a sample app scraped by Prometheus, write recording rules for a 30-day availability SLI and remaining error budget, and graph them in Grafana."
+    key_points:
+      - "Recording rule for error ratio over windows"
+      - "Budget remaining = 1 - (error ratio / (1 - SLO))"
+      - "Grafana stat panel for remaining budget"
+      - "Done when injecting errors visibly reduces the budget panel"
+  - id: lab-sloth
+    kind: hands_on
+    difficulty: hard
+    prompt: "Lab: define an SLO in an SLO-as-code tool (Sloth or Pyrra) and generate burn-rate alerts; load them into Prometheus on kind."
+    key_points:
+      - "Write SLO spec with SLI queries and objective"
+      - "Generate rules or use the operator"
+      - "Verify rules load in Prometheus"
+      - "Done when an error spike moves the alert to pending/firing"
+  - id: choose-sli
+    kind: scenario
+    difficulty: medium
+    prompt: "A product manager wants '100% uptime' for a new payments feature. How do you negotiate a realistic SLO?"
+    key_points:
+      - "100% is impossible and blocks change"
+      - "Look at user expectations and dependency SLOs"
+      - "Cost of each nine"
+      - "Start with measured baseline, iterate quarterly"
+  - id: misleading-sli
+    kind: debugging
+    difficulty: medium
+    prompt: "The SLO dashboard shows 99.98% availability, yet customers complain loudly. What might be wrong with the SLI?"
+    key_points:
+      - "Measured at server, not including LB or client failures"
+      - "Health checks counted as traffic"
+      - "Latency not included in the SLI"
+      - "Averaging across endpoints hides critical flows"
+  - id: dependency-slo
+    kind: design
+    difficulty: hard
+    prompt: "Your service depends on three internal services each at 99.9%. Can you promise 99.95%? Design around it."
+    key_points:
+      - "Serial dependencies multiply availability: roughly 99.7%"
+      - "Add caching, retries with budgets, graceful degradation"
+      - "Async processing for non-critical paths"
+      - "Negotiate dependency SLOs"

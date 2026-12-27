@@ -1,0 +1,82 @@
+topic: fe-sec-cors
+questions:
+  - id: cors-purpose
+    kind: concept
+    difficulty: easy
+    prompt: "What problem does CORS solve and who enforces it?"
+    key_points:
+      - "Same-origin policy blocks reading cross-origin responses by default"
+      - "CORS lets the server opt in via Access-Control-Allow-* headers"
+      - "Enforced by the browser, not the server; curl ignores it"
+      - "It is not an authentication or CSRF defence by itself"
+      - "Origin = scheme + host + port"
+  - id: preflight-rules
+    kind: concept
+    difficulty: easy
+    prompt: "When does a browser send a preflight request, and what does it contain?"
+    key_points:
+      - "Simple requests (GET/HEAD/POST with safelisted headers and form/text content types) skip preflight"
+      - "Content-Type application/json, custom headers or PUT/DELETE trigger preflight"
+      - "OPTIONS with Origin, Access-Control-Request-Method and Access-Control-Request-Headers"
+      - "Server replies with allowed methods, headers and optional Max-Age"
+      - "Preflight result is cached per URL for Max-Age"
+  - id: wildcard-credentials
+    kind: debugging
+    difficulty: medium
+    prompt: "Console error: the value of Access-Control-Allow-Origin must not be '*' when credentials mode is 'include'. Explain and fix."
+    key_points:
+      - "Credentialed requests (cookies) cannot use the wildcard"
+      - "Server must echo a specific allowed origin from an allowlist"
+      - "Also send Access-Control-Allow-Credentials: true"
+      - "Add Vary: Origin so caches do not mix responses"
+      - "Client must use credentials: 'include' only when needed"
+  - id: preflight-latency
+    kind: scenario
+    difficulty: medium
+    prompt: "Every API call from your SPA is preceded by an OPTIONS request, doubling latency on mobile. What can you do?"
+    key_points:
+      - "Set Access-Control-Max-Age (browsers cap it, e.g. Chromium at 2 hours)"
+      - "Serve the API from the same origin via reverse proxy or BFF to remove CORS entirely"
+      - "Avoid unnecessary custom headers"
+      - "Preflight caching is per URL, so many unique URLs still preflight"
+      - "Measure before and after with real-user data"
+  - id: dev-proxy
+    kind: hands_on
+    difficulty: medium
+    prompt: "Locally the frontend on localhost:5173 calls an API on localhost:8080 and hits CORS errors. Configure a dev proxy and explain why it works."
+    key_points:
+      - "Vite server.proxy maps /api to http://localhost:8080 (changeOrigin, optional rewrite)"
+      - "Browser talks only to the dev server origin, so no cross-origin request occurs"
+      - "Dev server forwards server-to-server, where CORS does not apply"
+      - "Production needs a real solution: same-origin routing or proper CORS headers"
+      - "Keep the API base URL in config, not hardcoded"
+  - id: no-cors-output
+    kind: output
+    difficulty: medium
+    prompt: "What logs, and does this fix a CORS error?\nfetch('https://other.example/api', { mode: 'no-cors' }).then(r => console.log(r.type, r.status, r.ok));"
+    key_points:
+      - "Logs: opaque 0 false"
+      - "Opaque responses hide status, headers and body from JS"
+      - "Useful only for fire-and-forget or caching opaque resources"
+      - "Does not fix CORS; the server must allow the origin"
+      - "JSON content type is not allowed in no-cors requests"
+  - id: reflected-origin
+    kind: debugging
+    difficulty: hard
+    prompt: "A security review flags that the API echoes any request Origin into Access-Control-Allow-Origin with credentials allowed. Why is that serious and how do you fix it?"
+    key_points:
+      - "Any website can read authenticated responses with the victim's cookies"
+      - "Use an exact allowlist; avoid naive checks like endsWith('example.com')"
+      - "Do not allow the 'null' origin (sandboxed iframes, file URLs)"
+      - "Send Vary: Origin to avoid cache poisoning"
+      - "Load the allowlist per environment from configuration"
+  - id: multi-client-cors
+    kind: design
+    difficulty: hard
+    prompt: "Design the CORS policy for one API used by your web app, an admin app on another subdomain, and partner sites calling it from the browser."
+    key_points:
+      - "First-party apps: exact origin allowlist with credentials"
+      - "Partners: token-based auth without cookies, no credentials allowed"
+      - "Expose only needed response headers via Access-Control-Expose-Headers"
+      - "Restrict allowed methods/headers; set a sensible Max-Age"
+      - "Remember CORS limits browser reads only; still authorise every request server-side"

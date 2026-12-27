@@ -1,0 +1,74 @@
+topic: ops-terraform-state
+questions:
+  - id: why-remote
+    kind: concept
+    difficulty: easy
+    prompt: "Why store Terraform state remotely, and what does state locking prevent?"
+    key_points:
+      - "Shared source of truth for team"
+      - "Local state lost or diverges"
+      - "Locking prevents concurrent applies corrupting state"
+      - "State contains secrets: encrypt and restrict access"
+  - id: lab-remote-backend
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: set up a remote backend locally using MinIO in Docker (S3-compatible) and migrate local state to it."
+    key_points:
+      - "Run MinIO and create a bucket"
+      - "Configure s3 backend with endpoint and path-style options"
+      - "terraform init -migrate-state"
+      - "Done when state object exists in bucket and local terraform.tfstate is gone or empty"
+  - id: lab-import
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: create a Docker container manually, then bring it under Terraform management using an import block, and reach a clean plan."
+    key_points:
+      - "docker run a container by hand"
+      - "Write import block with container ID and matching resource"
+      - "Use plan with config generation or write config by hand"
+      - "Done when terraform plan shows no changes"
+  - id: lock-stuck
+    kind: debugging
+    difficulty: easy
+    prompt: "terraform plan fails with 'Error acquiring the state lock'. Nobody seems to be running Terraform. What do you do?"
+    key_points:
+      - "Check lock info: who, when, which operation"
+      - "Confirm no running CI job"
+      - "force-unlock with the lock ID only if safe"
+      - "Investigate why the previous run died"
+  - id: drift
+    kind: scenario
+    difficulty: medium
+    prompt: "Someone changed a security group in the console during an incident. The next plan wants to revert it. How do you handle drift?"
+    key_points:
+      - "Decide if change should be kept; codify it in config"
+      - "Use plan -refresh-only to review drift"
+      - "Scheduled drift detection in CI"
+      - "Restrict console write access; break-glass process"
+  - id: state-split
+    kind: design
+    difficulty: hard
+    prompt: "Your single state file has 2000 resources and plans take 15 minutes. How would you split it?"
+    key_points:
+      - "Split by lifecycle and blast radius: network, data, apps"
+      - "Per environment states"
+      - "Share outputs via remote state data source or SSM parameters"
+      - "Move resources with state mv or removed/import blocks"
+  - id: secret-in-state
+    kind: concept
+    difficulty: medium
+    prompt: "A DB password is set via a sensitive variable. Is it safe from the state file?"
+    key_points:
+      - "sensitive hides from CLI output only"
+      - "Value still stored in plain text in state"
+      - "Encrypt backend, restrict access"
+      - "Prefer generating secrets in secrets manager; use ephemeral values/write-only args where supported"
+  - id: corrupt-state
+    kind: scenario
+    difficulty: hard
+    prompt: "After a failed apply, state is missing resources that exist in the cloud. Plan wants to create duplicates. How do you recover?"
+    key_points:
+      - "Stop applies; back up current state"
+      - "Restore earlier version from backend versioning"
+      - "Import missing resources"
+      - "Validate with clean plan before resuming"

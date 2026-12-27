@@ -1,0 +1,78 @@
+topic: qa-test-design-techniques
+questions:
+  - id: ep-bva
+    kind: concept
+    difficulty: easy
+    prompt: "An age field accepts 18 to 60. Derive test values using equivalence partitioning and boundary value analysis."
+    key_points:
+      - "Partitions: below 18 (invalid), 18-60 (valid), above 60 (invalid)"
+      - "EP picks one value per partition, e.g. 10, 35, 70"
+      - "BVA: 17, 18, 60, 61 (optionally 19 and 59)"
+      - "Also consider non-numeric, empty and decimal input"
+  - id: why-techniques
+    kind: concept
+    difficulty: easy
+    prompt: "Why use formal test design techniques instead of just testing what comes to mind?"
+    key_points:
+      - "Systematic coverage with fewer cases"
+      - "Finds defects at boundaries and in combinations where bugs cluster"
+      - "Makes coverage explainable and reviewable"
+      - "Reduces duplicate or redundant test cases"
+  - id: decision-table
+    kind: hands_on
+    difficulty: medium
+    prompt: "Build a decision table for loan eligibility: salaried (Y/N), credit score >= 750 (Y/N), existing loan (Y/N). Approve only if salaried and good score and no existing loan; refer to manual review if salaried with good score and existing loan. Done when every rule has an outcome."
+    key_points:
+      - "3 binary conditions give 8 combinations"
+      - "Each column maps to Approve, Manual review, or Reject"
+      - "Collapse rules with don't-care values where outcome is the same"
+      - "Each remaining rule becomes at least one test case"
+  - id: state-transition
+    kind: concept
+    difficulty: medium
+    prompt: "Model an order's states: Placed, Paid, Shipped, Delivered, Cancelled. How do you derive tests from a state transition diagram, including invalid transitions?"
+    key_points:
+      - "List states, events and valid transitions"
+      - "Cover every valid transition at least once (0-switch coverage)"
+      - "Test invalid ones, e.g. cancel after Delivered or ship before Paid"
+      - "Consider sequences of transitions for deeper coverage"
+      - "A state table makes missing transitions visible"
+  - id: pairwise
+    kind: design
+    difficulty: medium
+    prompt: "You must test a checkout across 4 browsers, 3 OS, 3 payment methods and 2 user types (72 combinations). How does pairwise testing help and what is the risk?"
+    key_points:
+      - "Covers every pair of parameter values with far fewer cases (around 12)"
+      - "Based on most defects being triggered by one or two factors"
+      - "Use a tool such as PICT to generate the set"
+      - "Risk: defects needing three-way interactions may be missed"
+      - "Add specific high-risk combinations manually"
+  - id: bva-bug-scenario
+    kind: scenario
+    difficulty: medium
+    prompt: "Free delivery applies to orders of Rs 499 or more. Customers report Rs 499.00 orders are charged delivery. Which technique would have caught this and what test values would you use?"
+    key_points:
+      - "Boundary value analysis on the threshold"
+      - "Values: 498.99, 499.00, 499.01"
+      - "Likely bug: > used instead of >="
+      - "Also test rounding with taxes and discounts applied before comparison"
+  - id: combined-design
+    kind: design
+    difficulty: hard
+    prompt: "Design tests for a password field: 8-64 chars, at least one uppercase, one digit, one special char, cannot contain the username. Which techniques would you combine and how many tests would you aim for?"
+    key_points:
+      - "BVA on length: 7, 8, 64, 65"
+      - "EP per rule: missing each required char class individually"
+      - "Decision table or one-rule-violated-at-a-time approach for combinations"
+      - "Username substring case, including case-insensitivity"
+      - "Unicode, spaces and leading/trailing whitespace as edge cases"
+  - id: technique-debug
+    kind: debugging
+    difficulty: hard
+    prompt: "A date-range filter passed all your tests (1-Jan to 31-Jan, 5-Mar to 20-Mar), yet production shows orders from the end date missing. What did the test design miss?"
+    key_points:
+      - "Inclusive vs exclusive end boundary was not tested"
+      - "End date likely compared as midnight, dropping same-day records with later times"
+      - "Test data must include records at boundary timestamps (23:59:59)"
+      - "Time zones (IST vs UTC storage) can shift the boundary"
+      - "Apply BVA to time, not just to dates"

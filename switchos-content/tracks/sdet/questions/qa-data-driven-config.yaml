@@ -1,0 +1,76 @@
+topic: qa-data-driven-config
+questions:
+  - id: dataprovider
+    kind: concept
+    difficulty: easy
+    prompt: "What is data-driven testing? Show how TestNG @DataProvider and Playwright parameterized loops achieve it."
+    key_points:
+      - "Same test logic run with multiple data sets"
+      - "TestNG: @DataProvider returns Object[][] and test uses dataProvider name"
+      - "Playwright: for (const d of data) test(`case ${d.name}`, ...)"
+      - "Each data row reported as separate test"
+  - id: env-config
+    kind: concept
+    difficulty: easy
+    prompt: "How do you switch a test suite between dev, QA and staging environments without code changes?"
+    key_points:
+      - "Config files per env (properties, JSON, YAML, .env)"
+      - "Select via env variable or system property (-Denv=qa)"
+      - "Env vars override file values for secrets"
+      - "Single config reader class used everywhere"
+  - id: excel-poi-hands-on
+    kind: hands_on
+    difficulty: medium
+    prompt: "Read test data from an Excel sheet with Apache POI and feed it into a TestNG DataProvider. Done when each row runs as one test."
+    key_points:
+      - "WorkbookFactory.create on FileInputStream"
+      - "Iterate rows skipping header; DataFormatter to read cell text"
+      - "Return Object[][] or Iterator<Object[]>"
+      - "Close workbook; handle empty cells"
+  - id: excel-vs-json
+    kind: design
+    difficulty: medium
+    prompt: "Your manager wants test data in Excel so business users can edit it. What are the trade-offs versus JSON or CSV?"
+    key_points:
+      - "Excel friendly for non-technical users"
+      - "Binary file: poor diffs and merge conflicts in git"
+      - "Type coercion issues (numbers, dates)"
+      - "JSON/CSV diffable and simpler to parse"
+      - "Compromise: CSV or export Excel to JSON in a build step"
+  - id: parallel-data-conflict
+    kind: debugging
+    difficulty: medium
+    prompt: "Data-driven tests all use the same email from the CSV and fail with 'already exists' when run in parallel. Fix it."
+    key_points:
+      - "Shared static data collides across parallel runs"
+      - "Generate unique values at runtime (UUID, timestamp)"
+      - "Keep CSV for shape and rules, not unique identifiers"
+      - "Clean up created data"
+  - id: faker-data
+    kind: scenario
+    difficulty: medium
+    prompt: "When do you use generated data (e.g. Faker) versus fixed data sets?"
+    key_points:
+      - "Generated for uniqueness and broad coverage"
+      - "Fixed for known boundary and regression cases"
+      - "Seed random generator to reproduce failures"
+      - "Log generated values for debugging"
+  - id: config-design
+    kind: design
+    difficulty: hard
+    prompt: "Design a config layer supporting environments, browsers, feature flags and secrets for local and CI runs."
+    key_points:
+      - "Layered precedence: defaults, env file, env vars, CLI flags"
+      - "Typed config object validated at startup"
+      - "Secrets only from env or vault"
+      - "Fail fast on missing required config"
+      - "Same mechanism in local and CI"
+  - id: dataprovider-parallel
+    kind: output
+    difficulty: hard
+    prompt: "@DataProvider(parallel = true) returns 20 rows; suite thread count is 5 and data-provider-thread-count is default. How many rows run concurrently?"
+    key_points:
+      - "data-provider-thread-count defaults to 10"
+      - "Up to 10 rows run concurrently regardless of suite thread-count"
+      - "Set data-provider-thread-count in testng.xml to control it"
+      - "Test code must be thread safe"

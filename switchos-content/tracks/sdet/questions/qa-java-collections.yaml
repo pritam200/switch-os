@@ -1,0 +1,79 @@
+topic: qa-java-collections
+questions:
+  - id: list-set-map
+    kind: concept
+    difficulty: easy
+    prompt: "When would you pick a List, a Set and a Map in automation code? Give one testing example for each."
+    key_points:
+      - "List: ordered, allows duplicates, e.g. table cell texts in display order"
+      - "Set: unique elements, e.g. window handles or deduplicated links"
+      - "Map: key-value, e.g. header name to column index or config values"
+      - "Mention common implementations: ArrayList, HashSet, HashMap"
+  - id: hashset-order-output
+    kind: output
+    difficulty: easy
+    prompt: "A test collects menu items into a HashSet and asserts the printed order matches the UI. Will this work reliably? What would you use instead?"
+    key_points:
+      - "HashSet does not guarantee iteration order"
+      - "Test may pass by accident and break across JDK versions or data"
+      - "Use LinkedHashSet to keep insertion order or List if duplicates matter"
+      - "TreeSet when sorted order is required"
+  - id: hashmap-internals
+    kind: concept
+    difficulty: medium
+    prompt: "Explain at a basic level how HashMap stores and finds an entry. What role do hashCode and equals play?"
+    key_points:
+      - "Key's hashCode picks a bucket in an internal array"
+      - "Collisions stored in a linked list, converted to a tree when a bucket grows large"
+      - "equals identifies the exact key within a bucket"
+      - "Resizes when size exceeds capacity times load factor (default 0.75)"
+      - "Mutable keys whose hashCode changes become unfindable"
+  - id: cme-debug
+    kind: debugging
+    difficulty: medium
+    prompt: "This code throws ConcurrentModificationException:\nfor (String id : ids) { if (id.startsWith(\"tmp\")) ids.remove(id); }\nWhy, and give two fixes."
+    key_points:
+      - "Modifying a list during for-each invalidates its iterator (fail-fast)"
+      - "Fix 1: ids.removeIf(id -> id.startsWith(\"tmp\"))"
+      - "Fix 2: use an explicit Iterator and iterator.remove()"
+      - "Not about threads here, despite the name"
+  - id: word-count-handson
+    kind: hands_on
+    difficulty: medium
+    prompt: "Given all product names scraped from a listing page as a List<String>, produce a Map of brand (first word) to count, sorted by count descending. Done when printing shows the top brand first."
+    key_points:
+      - "Uses HashMap with merge or getOrDefault to count"
+      - "Sorts entries via a comparator on value, reversed"
+      - "Collects into LinkedHashMap to preserve sorted order"
+      - "Handles blank names or trims whitespace"
+      - "Optional: Collectors.groupingBy with counting()"
+  - id: sorting-verification
+    kind: scenario
+    difficulty: medium
+    prompt: "You need to verify that a 'Sort by price: low to high' option actually sorts 50 products correctly. Describe the check in Java."
+    key_points:
+      - "Read displayed prices into a List of BigDecimal"
+      - "Copy the list and sort the copy"
+      - "Assert the original equals the sorted copy"
+      - "Watch pagination and lazy loading so all items are captured"
+      - "Decide how ties and missing prices should behave"
+  - id: hashmap-thread-safety
+    kind: design
+    difficulty: hard
+    prompt: "Your parallel test run shares a static HashMap to store test results for reporting. Results sometimes go missing. What are the options and trade-offs?"
+    key_points:
+      - "HashMap is not thread-safe; concurrent puts can lose entries"
+      - "ConcurrentHashMap gives safe concurrent access with good performance"
+      - "Collections.synchronizedMap locks the whole map; slower under contention"
+      - "Better design: per-thread data merged at the end, or a listener writing to a thread-safe reporter"
+      - "Compound actions still need atomic methods like compute/merge"
+  - id: equals-hash-key-bug
+    kind: debugging
+    difficulty: hard
+    prompt: "You use a custom TestCaseKey(name, browser) as a HashMap key. `map.get(new TestCaseKey(\"login\",\"chrome\"))` returns null though you put the same values. The class overrides equals only. Explain."
+    key_points:
+      - "Without hashCode override, equal objects get different hash codes"
+      - "Lookup goes to the wrong bucket, so equals is never even consulted"
+      - "Override hashCode with the same fields as equals (Objects.hash)"
+      - "A record would generate both correctly"
+      - "Keys should be immutable"

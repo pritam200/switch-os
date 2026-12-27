@@ -1,0 +1,76 @@
+topic: ops-container-security-scanning
+questions:
+  - id: why-nonroot
+    kind: concept
+    difficulty: easy
+    prompt: "Why should containers run as a non-root user, and does running as root in a container equal root on the host?"
+    key_points:
+      - "Container root is UID 0 on the host unless user namespaces remap it"
+      - "A breakout or mounted host path gives root-level impact"
+      - "Set USER in Dockerfile and runAsNonRoot in Kubernetes securityContext"
+      - "Combine with dropping capabilities and read-only root filesystem"
+  - id: distroless-tradeoffs
+    kind: concept
+    difficulty: medium
+    prompt: "Compare distroless, Alpine and full Debian base images for a Go service. What do you gain and lose with distroless?"
+    key_points:
+      - "Distroless: no shell or package manager, tiny attack surface and fewer CVEs"
+      - "Alpine uses musl which can break some binaries and DNS behaviour"
+      - "Debugging harder without shell; use kubectl debug ephemeral containers"
+      - "Static Go binary fits well with distroless static or scratch"
+  - id: lab-trivy-scan
+    kind: hands_on
+    difficulty: easy
+    prompt: "Lab: install Trivy, scan node:18 and a distroless Node image, and compare HIGH/CRITICAL counts. Then make the scan fail on CRITICAL."
+    key_points:
+      - "trivy image with severity filter on both images; record counts"
+      - "Note which findings have fixes available"
+      - "Use exit-code option so CRITICAL findings return non-zero"
+      - "Done when you have a before/after table and a command that fails the build on CRITICAL"
+  - id: lab-harden-image
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: take a sample Python Flask Dockerfile running as root and harden it: multi-stage, non-root, pinned base digest, no secrets in layers. Prove it with tools."
+    key_points:
+      - "Multi-stage build; runtime stage slim or distroless"
+      - "Create user and set USER; pin base by digest"
+      - "docker history and trivy config/secret scan show no secrets"
+      - "Done when docker run --user check shows non-root (id) and Trivy shows fewer vulns than original"
+  - id: cve-in-prod
+    kind: scenario
+    difficulty: medium
+    prompt: "A critical CVE in OpenSSL is announced on Friday evening. You run 40 services in containers. How do you find what is affected and roll out fixes?"
+    key_points:
+      - "Use SBOMs or registry scanning to list images containing the vulnerable package"
+      - "Prioritise internet-facing and exploitable paths"
+      - "Rebuild from patched base images through normal CI, not manual hotfixes"
+      - "Track remediation status; communicate to stakeholders; consider WAF/mitigations meanwhile"
+  - id: secret-in-layer
+    kind: debugging
+    difficulty: medium
+    prompt: "A security scan flags an AWS key inside your image, but the Dockerfile has 'RUN rm /app/.env' after copying it. Why is the key still there and what must be done?"
+    key_points:
+      - "Each layer is immutable; deleting in a later layer leaves it in the earlier one"
+      - "Anyone pulling the image can extract the layer"
+      - "Rotate the key immediately; it is compromised"
+      - "Use BuildKit secret mounts or runtime injection; add .env to .dockerignore"
+  - id: supply-chain
+    kind: design
+    difficulty: hard
+    prompt: "Design a container supply-chain security pipeline for an org: from build to running in Kubernetes. What controls do you put at each stage?"
+    key_points:
+      - "Build: pinned bases, SBOM generation, scanning with fail thresholds"
+      - "Sign images (cosign/Sigstore) and attach provenance attestations (SLSA)"
+      - "Registry: private, immutable tags, continuous rescanning"
+      - "Admission: policy engine (Kyverno/Gatekeeper) verifying signatures, non-root, no latest tag"
+      - "Runtime: Pod Security Standards restricted, runtime detection like Falco"
+  - id: pss-reject
+    kind: debugging
+    difficulty: hard
+    prompt: "Pods in a namespace labelled pod-security.kubernetes.io/enforce=restricted are rejected. Events mention allowPrivilegeEscalation and capabilities. What do you change in the pod spec?"
+    key_points:
+      - "Set allowPrivilegeEscalation: false"
+      - "Drop ALL capabilities in securityContext"
+      - "runAsNonRoot: true and a non-zero runAsUser"
+      - "seccompProfile type RuntimeDefault"
+      - "Verify with kubectl apply --dry-run=server to see admission warnings"

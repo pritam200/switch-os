@@ -1,0 +1,77 @@
+topic: ops-osi-tcp-udp-handshake
+questions:
+  - id: tcp-vs-udp
+    kind: concept
+    difficulty: easy
+    prompt: "Compare TCP and UDP. Give two real protocols that use each and why."
+    key_points:
+      - "TCP: connection-oriented, reliable, ordered, flow and congestion control"
+      - "UDP: connectionless, no delivery guarantees, low overhead"
+      - "TCP examples: HTTP/1.1, SSH, databases"
+      - "UDP examples: DNS queries, QUIC/HTTP3, video/VoIP"
+      - "QUIC builds reliability on top of UDP"
+  - id: osi-layers
+    kind: concept
+    difficulty: easy
+    prompt: "Map the OSI layers to the TCP/IP model and say at which layer each of these works: switch, router, L4 load balancer, ALB, TLS."
+    key_points:
+      - "Switch: L2, router: L3"
+      - "L4 LB: transport, ports and IPs"
+      - "ALB: L7, HTTP aware"
+      - "TLS sits between transport and application"
+      - "Use the model for troubleshooting from the bottom up"
+  - id: handshake-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Capture a TCP three-way handshake and teardown with tcpdump or Wireshark while curling a local HTTP server. Identify SYN, SYN-ACK, ACK and FIN or RST packets."
+    key_points:
+      - "Run a local server, e.g. python http.server"
+      - "Capture on loopback filtered by port"
+      - "Identify flags and sequence numbers"
+      - "Done when you can annotate each handshake and teardown packet in the capture"
+  - id: tcp-states-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Generate many short HTTP connections against a local server and observe TIME_WAIT sockets. Explain why they exist and which side holds them."
+    key_points:
+      - "Use a loop of curl requests"
+      - "Count states with ss filtered by state"
+      - "The side that closes first holds TIME_WAIT"
+      - "Done when you show counts before and after and explain the 2xMSL purpose"
+  - id: connection-refused-vs-timeout
+    kind: debugging
+    difficulty: medium
+    prompt: "Curl to a server's port 8080 gives 'Connection refused' in one environment and hangs until timeout in another. What does each tell you?"
+    key_points:
+      - "Refused: host reachable, got RST, nothing listening or rejected"
+      - "Timeout: packets dropped by firewall, security group or routing"
+      - "Check listener with ss on the server"
+      - "Check firewall rules, SG/NACLs, route path"
+  - id: time-wait-exhaustion
+    kind: scenario
+    difficulty: hard
+    prompt: "A service making many outbound HTTP calls starts failing with 'cannot assign requested address'. What is the cause and how do you fix it?"
+    key_points:
+      - "Ephemeral port exhaustion due to many short connections in TIME_WAIT"
+      - "Use connection pooling and keep-alive"
+      - "Widen the ephemeral port range"
+      - "Spread across more destination IPs or add NAT capacity"
+      - "Avoid disabling TIME_WAIT protections blindly"
+  - id: handshake-output
+    kind: output
+    difficulty: medium
+    prompt: "A client sends SYN to a port where nothing listens on a reachable host. What packet does it get back? What if a firewall silently drops it?"
+    key_points:
+      - "Closed port on reachable host returns RST"
+      - "Silent drop: client retransmits SYN with backoff, then times out"
+      - "Firewall reject can return RST or ICMP unreachable"
+      - "This is why refused is fast and drop is slow"
+  - id: mtu-issue
+    kind: debugging
+    difficulty: hard
+    prompt: "Small requests to a service over a VPN work, but large responses hang. SSH connects but stalls when output is large. What is likely wrong?"
+    key_points:
+      - "MTU/MSS problem: large packets dropped"
+      - "PMTU discovery broken because ICMP is blocked"
+      - "Test with ping using do-not-fragment and varying sizes"
+      - "Fix with MSS clamping, lower MTU, or allowing ICMP fragmentation-needed"

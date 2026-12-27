@@ -1,0 +1,81 @@
+topic: hld-cases-d
+questions:
+  - id: typeahead-basic
+    kind: design
+    difficulty: easy
+    prompt: "Design typeahead suggestions for a search box: what data structure and what latency target?"
+    key_points:
+      - "Trie or prefix index with top-K suggestions cached per prefix"
+      - "Target under ~100 ms end to end; debounce on client"
+      - "Build from query logs offline, refresh periodically"
+      - "Cache popular prefixes at CDN/edge"
+  - id: video-upload
+    kind: concept
+    difficulty: easy
+    prompt: "What happens after a creator uploads a video on a YouTube-like platform?"
+    key_points:
+      - "Upload to object storage via pre-signed/resumable upload"
+      - "Event triggers transcoding pipeline"
+      - "Transcode into multiple bitrates and resolutions, segment into HLS/DASH"
+      - "Thumbnails and metadata extraction"
+      - "Publish to CDN; status updates to creator"
+  - id: abr-streaming
+    kind: concept
+    difficulty: medium
+    prompt: "Explain adaptive bitrate streaming and why videos are segmented."
+    key_points:
+      - "Video split into short segments (2-6 s) at multiple bitrates"
+      - "Manifest (HLS .m3u8 / DASH .mpd) lists renditions"
+      - "Player switches bitrate per segment based on bandwidth and buffer"
+      - "Segments cache well on CDNs"
+      - "Reduces rebuffering on mobile networks"
+  - id: dropbox-sync
+    kind: design
+    difficulty: medium
+    prompt: "Design file sync for a Dropbox-like service. How do you upload only changes?"
+    key_points:
+      - "Split files into chunks (e.g. 4 MB) with content hashes"
+      - "Upload only chunks whose hashes are not already stored (dedupe)"
+      - "Metadata DB maps file version to chunk list"
+      - "Sync service notifies other devices (long poll/WebSocket)"
+      - "Conflict handling: keep both copies with conflict naming"
+  - id: search-indexing
+    kind: hands_on
+    difficulty: medium
+    prompt: "Set up a minimal product search: index 10k products into OpenSearch/Elasticsearch from a Spring Boot app and support prefix search on name."
+    key_points:
+      - "Define mapping with text field and edge_ngram or search_as_you_type"
+      - "Bulk index API for initial load"
+      - "Query with match_bool_prefix or multi_match type bool_prefix"
+      - "Keep index updated via events/CDC"
+      - "Use aliases for zero-downtime reindex"
+  - id: transcode-backlog
+    kind: scenario
+    difficulty: medium
+    prompt: "Transcoding jobs pile up after a big creator event, with uploads waiting hours. How do you handle it?"
+    key_points:
+      - "Queue-based workers autoscaled on queue depth (KEDA)"
+      - "Prioritise: transcode lower resolutions first so video is watchable sooner"
+      - "Parallelise by splitting into segments"
+      - "Use spot instances for cost with retry on preemption"
+      - "Show processing status to users"
+  - id: dropbox-consistency
+    kind: debugging
+    difficulty: hard
+    prompt: "Users report files reverting to older versions after editing on two devices offline. What is wrong in the sync design?"
+    key_points:
+      - "Last-write-wins by device clock causes silent overwrite"
+      - "Use server-assigned version numbers and base version on upload"
+      - "Reject conflicting update when base version is stale; create conflicted copy"
+      - "Do not trust client clocks"
+      - "Keep version history for recovery"
+  - id: typeahead-scale
+    kind: design
+    difficulty: hard
+    prompt: "Scale typeahead to 50k QPS across languages with personalised and trending suggestions."
+    key_points:
+      - "Shard prefix index by prefix range or hash"
+      - "Global top-K precomputed; trending from streaming counts (Kafka + Flink) with decay"
+      - "Personalisation as a re-rank step with user history"
+      - "Multilingual: transliteration (e.g. Hindi in Latin script) and normalisation"
+      - "Cache hot prefixes; fall back gracefully"

@@ -1,0 +1,80 @@
+topic: java-util-concurrent
+questions:
+  - id: executor-types
+    kind: concept
+    difficulty: easy
+    prompt: "What executors does the Executors factory give you, and why do many teams ban Executors.newFixedThreadPool and newCachedThreadPool in production code?"
+    key_points:
+      - "Fixed, cached, single-thread, scheduled, work-stealing, and newVirtualThreadPerTaskExecutor (Java 21)"
+      - "newFixedThreadPool uses an unbounded LinkedBlockingQueue: backlog can grow until OOM"
+      - "newCachedThreadPool has unbounded max threads: a spike can create thousands of threads"
+      - "Prefer an explicit ThreadPoolExecutor with bounded queue, named threads, and a rejection policy"
+      - "Always shut down executors (or use try-with-resources since Java 19)"
+  - id: latch-vs-barrier
+    kind: concept
+    difficulty: easy
+    prompt: "Compare CountDownLatch, CyclicBarrier and Semaphore with a real use for each."
+    key_points:
+      - "CountDownLatch: one-shot, threads wait until count reaches zero (wait for N init tasks)"
+      - "CyclicBarrier: N parties wait for each other, reusable, optional barrier action (phased simulations)"
+      - "Semaphore: permits limit concurrent access (cap calls to a downstream)"
+      - "Phaser is the flexible, dynamic-party alternative"
+  - id: tpe-parameters
+    kind: concept
+    difficulty: medium
+    prompt: "Explain corePoolSize, maximumPoolSize, the work queue and rejection policies in ThreadPoolExecutor. In what order are they used when tasks arrive?"
+    key_points:
+      - "Below core: always create a new thread; then enqueue; only if the queue is full grow up to max; then reject"
+      - "So with an unbounded queue maximumPoolSize is never used"
+      - "keepAliveTime trims threads above core (and core if allowCoreThreadTimeOut)"
+      - "Policies: AbortPolicy (default, throws), CallerRunsPolicy (natural back-pressure), Discard, DiscardOldest"
+      - "Size CPU-bound near core count; I/O-bound larger, based on wait/compute ratio"
+  - id: cf-fanout
+    kind: hands_on
+    difficulty: medium
+    prompt: "Build a product-page aggregator that calls price, stock and reviews services in parallel with CompletableFuture, applies a 500 ms overall timeout, and uses a fallback for reviews only."
+    key_points:
+      - "supplyAsync with a dedicated bounded executor (not commonPool) for blocking calls"
+      - "reviews future gets completeOnTimeout(emptyReviews, ...) or exceptionally fallback"
+      - "CompletableFuture.allOf(...).orTimeout(500, MILLISECONDS) then join each"
+      - "thenCombine for two-way joins; handle CompletionException unwrapping"
+      - "Propagate MDC/trace context into async tasks explicitly"
+  - id: cf-common-pool
+    kind: scenario
+    difficulty: medium
+    prompt: "After adding CompletableFuture.supplyAsync(() -> restClient.call()) in several services, unrelated parallel streams and async tasks become slow under load. What happened?"
+    key_points:
+      - "supplyAsync without an executor uses ForkJoinPool.commonPool, sized cores - 1"
+      - "Blocking HTTP calls occupy those few threads and everything sharing the pool queues"
+      - "Fix: pass a dedicated executor sized for I/O, or virtual threads with a concurrency limit"
+      - "Monitor pool queue size and active threads via Micrometer ExecutorServiceMetrics"
+  - id: nested-submit-deadlock
+    kind: debugging
+    difficulty: hard
+    prompt: "A fixed pool of 8 threads runs report tasks. Each task submits 3 sub-tasks to the same pool and calls get() on them. Under load the system freezes with no CPU usage. Root cause and fixes?"
+    key_points:
+      - "Thread starvation deadlock: all 8 threads block in get() waiting for subtasks queued behind them"
+      - "Thread dump shows all pool threads WAITING in FutureTask.get"
+      - "Fix: separate pools for parent and child tasks, or compose non-blockingly with thenCompose/allOf"
+      - "ForkJoinPool with fork/join compensates via work stealing; virtual threads avoid fixed thread limits"
+      - "Always use timeouts on get() so failures surface instead of hanging"
+  - id: semaphore-limit
+    kind: design
+    difficulty: medium
+    prompt: "A partner API allows at most 10 concurrent requests. Your service has 200 Tomcat threads. How do you enforce the limit, and what happens to requests over the limit?"
+    key_points:
+      - "Semaphore(10): tryAcquire with timeout, release in finally"
+      - "Decide behaviour on timeout: fail fast with 503/429, queue briefly, or fallback"
+      - "Resilience4j Bulkhead gives the same with metrics and config"
+      - "Per-instance limit; with N pods either divide the limit or use a distributed limiter"
+      - "Concurrency limit is different from rate limit (requests per second)"
+  - id: lock-choice
+    kind: design
+    difficulty: hard
+    prompt: "You have an in-memory config cache read thousands of times per second and refreshed every minute. Compare synchronized, ReentrantReadWriteLock, StampedLock and a volatile immutable snapshot."
+    key_points:
+      - "synchronized serialises all readers; simplest but worst under read-heavy load"
+      - "ReadWriteLock allows concurrent readers; has bookkeeping overhead and possible writer starvation (non-fair mode)"
+      - "StampedLock optimistic reads are cheap but it is non-reentrant and has no Conditions"
+      - "Best here: build a new immutable map and publish via a volatile reference (copy-on-write); readers take no lock"
+      - "ReentrantLock adds tryLock, timed and interruptible acquisition, fairness, multiple Conditions"

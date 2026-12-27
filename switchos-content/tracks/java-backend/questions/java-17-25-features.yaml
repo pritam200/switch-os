@@ -1,0 +1,80 @@
+topic: java-17-25-features
+questions:
+  - id: records-basics
+    kind: concept
+    difficulty: easy
+    prompt: "What do records give you, what are their limits, and when would you not use one?"
+    key_points:
+      - "Final class with private final fields, canonical constructor, accessors, equals/hashCode/toString"
+      - "Compact constructor for validation and normalisation"
+      - "Cannot extend another class or add instance fields; can implement interfaces and have static members"
+      - "Shallow immutability: a List component must be copied (List.copyOf)"
+      - "Poor fit for JPA entities (need no-arg constructor, mutability, proxies); great for DTOs and value objects"
+  - id: text-block-length
+    kind: output
+    difficulty: easy
+    prompt: "What is printed?\nString s = \"\"\"\n    Hi\n      there\n    \"\"\";\nSystem.out.print(s.length());"
+    key_points:
+      - "Prints 11"
+      - "Incidental indentation is stripped based on the least-indented line, including the closing delimiter"
+      - "Content is 'Hi\\n  there\\n': 2 + 1 + 7 + 1"
+      - "Closing delimiter on its own line adds a trailing newline; trailing spaces are stripped"
+  - id: sealed-types
+    kind: concept
+    difficulty: medium
+    prompt: "Explain sealed classes and interfaces. What must permitted subclasses declare, and what does the compiler gain?"
+    key_points:
+      - "sealed ... permits lists the allowed direct subtypes (can be omitted if in the same file)"
+      - "Each permitted subtype must be final, sealed, or non-sealed"
+      - "Subtypes in the same module (or same package if unnamed module)"
+      - "Enables exhaustive pattern-matching switch without default; adding a subtype causes compile errors where cases are missing"
+      - "Models closed domain hierarchies such as payment methods or API results"
+  - id: pattern-switch-fees
+    kind: hands_on
+    difficulty: medium
+    prompt: "Model PaymentMethod as a sealed interface with records Card(network, international), Upi(vpa) and NetBanking(bank). Write a fee calculator using a switch with record patterns and guards."
+    key_points:
+      - "sealed interface PaymentMethod permits Card, Upi, NetBanking with record implementations"
+      - "switch (pm) { case Card(var n, var intl) when intl -> ...; case Card c -> ...; case Upi u -> ...; ... }"
+      - "No default so the compiler enforces exhaustiveness"
+      - "More specific guarded case must come before the general one or it is a dominance compile error"
+      - "Use BigDecimal for fee arithmetic"
+  - id: switch-vs-polymorphism
+    kind: design
+    difficulty: medium
+    prompt: "With sealed types and pattern switch, when would you choose a switch over polymorphic methods or the Visitor pattern?"
+    key_points:
+      - "Polymorphism: behaviour belongs to the type and new types are added often"
+      - "Pattern switch: closed set of data types, many operations defined outside them (data-oriented programming)"
+      - "Switch replaces Visitor boilerplate while keeping compile-time exhaustiveness"
+      - "Adding a subtype forces updates in every switch, which is the intended safety"
+      - "Avoid switching on open hierarchies with default branches that hide new cases"
+  - id: switch-null
+    kind: output
+    difficulty: medium
+    prompt: "What happens here?\nObject o = null;\nswitch (o) {\n  case String s -> System.out.println(\"str\");\n  default -> System.out.println(\"default\");\n}"
+    key_points:
+      - "Throws NullPointerException; default does not match null"
+      - "Pattern switch only handles null with an explicit case null (or case null, default)"
+      - "Keeps old switch behaviour backward compatible"
+      - "Same rule for switch expressions"
+  - id: upgrade-17-to-25
+    kind: scenario
+    difficulty: hard
+    prompt: "Your team is upgrading a Spring Boot service from Java 17 to Java 25. What do you check, and what kinds of breakages do you expect?"
+    key_points:
+      - "Bump build plugins, Lombok, Mockito/ByteBuddy, Jacoco, ASM-based tools to versions supporting class file 69"
+      - "Security Manager is permanently disabled since JDK 24; remove any reliance"
+      - "Dynamically loaded agents print warnings (JEP 451); add -XX:+EnableDynamicAgentLoading or load agents at startup"
+      - "Run jdeps --jdk-internals and jdeprscan; check removed or deprecated APIs"
+      - "Re-baseline GC and memory; try opt-in compact object headers (JEP 519); roll out with canaries"
+  - id: java-21-25-language
+    kind: concept
+    difficulty: hard
+    prompt: "Beyond records and sealed types, which language features landed final between Java 21 and 25, and which would you actually use in backend code?"
+    key_points:
+      - "Java 21: record patterns and pattern matching for switch final; virtual threads; sequenced collections (getFirst, reversed)"
+      - "Java 22: unnamed variables and patterns with _"
+      - "Java 25: flexible constructor bodies (JEP 513), module import declarations (JEP 511), compact source files and instance main (JEP 512)"
+      - "Java 25: scoped values final; primitive types in patterns still preview"
+      - "Practical wins: exhaustive switches on sealed results, _ for unused catch/lambda params, validation before super()"

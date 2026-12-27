@@ -1,0 +1,81 @@
+topic: msg-kafka-internals
+questions:
+  - id: partitions-groups
+    kind: concept
+    difficulty: easy
+    prompt: "How do topics, partitions and consumer groups work together in Kafka? What happens with 6 partitions and 8 consumers in one group?"
+    key_points:
+      - "Topic split into partitions, each an ordered append-only log"
+      - "Within a group each partition is assigned to exactly one consumer"
+      - "6 partitions and 8 consumers: 2 consumers idle"
+      - "Different groups each get all messages independently"
+      - "Key hashing (murmur2) maps keys to partitions"
+  - id: offsets
+    kind: concept
+    difficulty: easy
+    prompt: "Where does Kafka store consumer offsets, and what do enable.auto.commit and auto.offset.reset control?"
+    key_points:
+      - "Committed offsets stored in internal topic __consumer_offsets per group and partition"
+      - "enable.auto.commit commits periodically (auto.commit.interval.ms 5s) during poll; can commit unprocessed records"
+      - "Manual commitSync/commitAsync after processing for at-least-once"
+      - "auto.offset.reset (earliest/latest/none) applies only when no valid committed offset exists"
+  - id: replication-isr
+    kind: concept
+    difficulty: medium
+    prompt: "Explain Kafka replication: leader, followers, ISR and high watermark. Which settings give no data loss when a broker dies?"
+    key_points:
+      - "Each partition has a leader and followers; followers fetch from the leader"
+      - "ISR = replicas caught up within replica.lag.time.max.ms (30s default)"
+      - "High watermark: highest offset replicated to all ISR; consumers read only up to it"
+      - "No-loss setup: RF=3, min.insync.replicas=2, acks=all, unclean.leader.election.enable=false"
+      - "If ISR drops below min.insync.replicas, acks=all producers get NotEnoughReplicas errors"
+  - id: idempotent-producer
+    kind: concept
+    difficulty: medium
+    prompt: "How does Kafka's idempotent producer prevent duplicates on retry, and what does it not protect against?"
+    key_points:
+      - "Broker assigns a producer id; producer adds per-partition sequence numbers"
+      - "Broker rejects duplicate sequences from retries, keeping one copy in order"
+      - "Enabled by default since Kafka 3.0 (enable.idempotence=true, acks=all)"
+      - "Ordering is kept with max.in.flight.requests.per.connection up to 5"
+      - "Does not dedupe across producer restarts without transactions, or application-level resends"
+  - id: ordering-broken
+    kind: debugging
+    difficulty: medium
+    prompt: "Events for the same order are occasionally processed out of order by the consumer. List the possible causes on the producer, broker and consumer sides."
+    key_points:
+      - "Producer: no key set, so events spread across partitions"
+      - "Partition count increased, remapping keys to different partitions mid-stream"
+      - "Retries with idempotence disabled and multiple in-flight requests"
+      - "Consumer: processing records in a thread pool without per-key ordering"
+      - "Retry topics or DLT replays delivering older events later"
+  - id: broker-failure-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "On a local 3-broker Kafka cluster in KRaft mode, create a topic with RF=3 and min.insync.replicas=2, then kill brokers one at a time while producing with acks=all. Describe what you observe."
+    key_points:
+      - "kafka-topics.sh --create --replication-factor 3 --config min.insync.replicas=2; --describe shows leader, replicas, ISR"
+      - "Kill one broker: leader moves if needed, ISR shrinks to 2, produces still succeed"
+      - "Kill a second: ISR 1 < 2, producers get NotEnoughReplicasException; consumers can still read"
+      - "Restart brokers: they catch up and rejoin ISR"
+      - "Kafka 4.0 removed ZooKeeper; KRaft controllers manage metadata"
+  - id: transactions
+    kind: concept
+    difficulty: hard
+    prompt: "How do Kafka transactions provide exactly-once for a read-process-write pipeline? Explain transactional.id, fencing and read_committed."
+    key_points:
+      - "Producer with transactional.id; initTransactions registers it and bumps an epoch, fencing zombie instances"
+      - "beginTransaction, send outputs, sendOffsetsToTransaction for consumed offsets, commitTransaction"
+      - "Coordinator writes commit/abort markers to partitions"
+      - "Consumers with isolation.level=read_committed read only committed data up to the last stable offset"
+      - "Only covers Kafka-to-Kafka; external side effects need other patterns"
+  - id: partition-count
+    kind: design
+    difficulty: hard
+    prompt: "How do you choose the number of partitions for a new high-volume topic, and what are the costs of too few or too many?"
+    key_points:
+      - "Size from target throughput divided by per-partition throughput for producer and consumer"
+      - "Partitions cap consumer parallelism in a group"
+      - "Can increase later but not decrease; increasing remaps keys and breaks key ordering"
+      - "Too many: more open files, slower leader election and recovery, more metadata, larger rebalances"
+      - "Leave headroom for 1-2 years of growth"

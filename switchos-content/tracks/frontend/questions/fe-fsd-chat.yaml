@@ -1,0 +1,82 @@
+topic: fe-fsd-chat
+questions:
+  - id: chat-requirements
+    kind: concept
+    difficulty: easy
+    prompt: "What requirements would you clarify before designing a web chat app?"
+    key_points:
+      - "One-to-one vs group chats; message types (text, media, reactions)"
+      - "Delivery/read receipts, typing indicators, presence"
+      - "History length, search, offline support"
+      - "Multi-device and multi-tab behaviour"
+      - "Scale of users and messages per second"
+  - id: chat-transport
+    kind: concept
+    difficulty: easy
+    prompt: "Which transport would you choose for chat: WebSocket, SSE plus POST, or long polling? Why?"
+    key_points:
+      - "WebSocket: bidirectional, low overhead per message, common default"
+      - "SSE for receiving plus HTTP POST for sending is simpler and HTTP-friendly"
+      - "Long polling as fallback where streaming is blocked"
+      - "All need reconnect, heartbeat and resync logic"
+      - "Consider proxies, load balancers and auth on long-lived connections"
+  - id: message-ordering
+    kind: design
+    difficulty: medium
+    prompt: "How do you guarantee correct ordering and no duplicates of messages on the client?"
+    key_points:
+      - "Server assigns a per-conversation sequence number or ordered id"
+      - "Client sends a temporary client id; replace it when the server acknowledges"
+      - "Insert by sequence, not by arrival time"
+      - "Dedupe by server id and client id"
+      - "Detect gaps in sequence and backfill via REST"
+  - id: optimistic-send
+    kind: scenario
+    difficulty: medium
+    prompt: "A user sends a message on a flaky network. What states does the message go through in the UI and how do you handle failures?"
+    key_points:
+      - "States: pending, sent, delivered, read, failed"
+      - "Show immediately with pending indicator (optimistic)"
+      - "Retry with backoff; manual retry button on failure"
+      - "Persist an outbox (IndexedDB) so pending messages survive reload"
+      - "Idempotent send using client message id"
+  - id: missed-after-sleep
+    kind: debugging
+    difficulty: medium
+    prompt: "Users report missing messages after their laptop wakes from sleep, even though the socket looks connected. Diagnose and fix."
+    key_points:
+      - "Socket can be half-open: client thinks it is connected but server dropped it"
+      - "Heartbeat ping/pong with timeout to detect dead connections"
+      - "Listen to online, offline and visibilitychange to trigger checks"
+      - "On reconnect, resync from the last seen sequence via REST"
+      - "Show a reconnecting banner while catching up"
+  - id: chat-scroll-list
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement a chat message list that auto-scrolls to new messages only if the user is already at the bottom, and loads older messages on scroll up without jumping."
+    key_points:
+      - "Track whether user is near bottom (scrollHeight - scrollTop - clientHeight below a threshold)"
+      - "On new message, scroll to bottom only if near bottom; else show a 'new messages' button"
+      - "On prepend, record scrollHeight before, then add the difference to scrollTop in useLayoutEffect"
+      - "IntersectionObserver sentinel at top to load older pages"
+      - "Use stable keys; consider virtualisation for long histories"
+  - id: multi-tab-chat
+    kind: design
+    difficulty: hard
+    prompt: "A user opens your chat in five tabs. How do you avoid five sockets, duplicate notifications and inconsistent unread counts?"
+    key_points:
+      - "Elect a leader tab (Web Locks API or BroadcastChannel) or use a SharedWorker to own one socket"
+      - "Broadcast incoming messages to other tabs"
+      - "Show desktop notifications only from one tab, and not when a chat tab is focused"
+      - "Sync unread counts and read state across tabs"
+      - "Handle leader tab closing: re-elect and reconnect"
+  - id: typing-presence-receipts
+    kind: design
+    difficulty: hard
+    prompt: "Design typing indicators, read receipts and online presence so they stay accurate without flooding the server."
+    key_points:
+      - "Throttle typing events (e.g. every few seconds) and expire them on the receiver"
+      - "Batch read receipts: send the latest read sequence, not one per message"
+      - "Presence via heartbeats with TTL; mark away on hidden tab"
+      - "Fan-out limits in large groups (aggregate or disable some signals)"
+      - "These signals are ephemeral and need not be stored or retried"

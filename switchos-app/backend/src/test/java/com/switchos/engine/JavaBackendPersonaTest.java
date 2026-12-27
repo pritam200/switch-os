@@ -42,7 +42,8 @@ class JavaBackendPersonaTest {
         print("Java 5y", r);
 
         assertThat(r.feasibility().status()).isIn(Status.GREEN, Status.AMBER);
-        assertThat(r.topics().subList(0, 10)).extracting(PlannedTopic::competency).contains("hld", "dsa");
+        assertThat(r.topics().getFirst().unit()).isEqualTo("Core Java");
+        assertThat(r.topics().subList(0, 10)).extracting(PlannedTopic::competency).contains("dsa").doesNotContain("hld");
         assertThat(hours(r, "java-collections-internals")).isLessThan(5.0);
         assertThat(reason(r, "msg-kafka-internals")).contains("job description asks for kafka");
         assertThat(r.jdMatched()).contains("kafka", "redis", "spring boot", "microservices", "system design");
@@ -57,6 +58,31 @@ class JavaBackendPersonaTest {
         assertThat(r.feasibility().status()).isEqualTo(Status.RED);
         assertThat(r.feasibility().options()).hasSize(3);
         assertThat(r.cutIndex()).isLessThan(r.topics().size());
+    }
+
+    @Test
+    void newAccountFollowsCurriculumWithDsaAlongsideAndDesignLate() {
+        var newbie = new Profile(3, null, "product", 10, START, START.plusWeeks(24), Map.of(), Set.of(), null);
+        PlanResult r = RoadmapEngine.build(graph, newbie, synonyms, 1);
+        print("New account", r);
+        List<PlannedTopic> kept = r.topics().subList(0, r.cutIndex());
+        assertThat(kept.getFirst().unit()).isEqualTo("Core Java");
+        int firstHld = indexOfUnit(kept, "High-level design");
+        int firstLld = indexOfUnit(kept, "Low-level design");
+        assertThat(firstHld).isGreaterThan(indexOfUnit(kept, "Spring")).isGreaterThan(indexOfUnit(kept, "Databases"));
+        assertThat(firstHld).isGreaterThan(kept.size() / 2);
+        assertThat(firstLld).isGreaterThan(indexOfUnit(kept, "Spring"));
+        assertThat(indexOfUnit(kept, "DSA patterns")).isLessThan(kept.size() / 5);
+        assertThat(indexOfUnit(kept, "Behavioural")).isGreaterThan(firstHld);
+    }
+
+    static int indexOfUnit(List<PlannedTopic> topics, String unit) {
+        for (int i = 0; i < topics.size(); i++) {
+            if (unit.equals(topics.get(i).unit())) {
+                return i;
+            }
+        }
+        return Integer.MAX_VALUE;
     }
 
     static double hours(PlanResult r, String slug) {

@@ -1,0 +1,81 @@
+topic: fr-cycle-detection-topo-sort
+questions:
+  - id: topo-meaning
+    kind: concept
+    difficulty: easy
+    prompt: "What is a topological ordering of a directed graph? Why does it exist only for DAGs, and can a graph have more than one?"
+    key_points:
+      - "A linear order where for every edge u -> v, u comes before v"
+      - "A cycle would need some vertex to come before itself, which is impossible"
+      - "Every DAG has at least one topological order"
+      - "Multiple orders are common when vertices are independent"
+      - "Computed in O(V + E) with Kahn's algorithm or DFS"
+  - id: course-schedule
+    kind: scenario
+    difficulty: easy
+    prompt: "There are n courses and pairs saying course a needs course b first. Decide whether all courses can be finished, and if so give a valid order. Which algorithm, and what is the complexity?"
+    key_points:
+      - "Build a directed graph with edge b -> a"
+      - "Courses can all be finished iff the graph has no cycle"
+      - "Kahn's algorithm (BFS on indegree 0) or DFS topological sort"
+      - "If fewer than n courses are output, a cycle exists"
+      - "O(V + E) time and space"
+  - id: kahn-trace
+    kind: output
+    difficulty: easy
+    prompt: "Edges in this order: 5->2, 5->0, 4->0, 4->1, 2->3, 3->1. Run Kahn's algorithm with a FIFO queue, initially holding the indegree-0 vertices in increasing order, and neighbours processed in the edge order above. What order is produced?"
+    key_points:
+      - "Initial indegrees: 0:2, 1:2, 2:1, 3:1, 4:0, 5:0; queue [4, 5]"
+      - "Pop 4 (indegrees of 0 and 1 drop to 1), pop 5 (2 and 0 reach 0, pushed in that order)"
+      - "Pop 2 (push 3), pop 0, pop 3 (push 1), pop 1"
+      - "Order: 4 5 2 0 3 1"
+  - id: undirected-cycle
+    kind: concept
+    difficulty: medium
+    prompt: "How do you detect a cycle in an undirected graph with DFS? Why does the same 'already visited' check give false positives on a directed graph?"
+    key_points:
+      - "Undirected DFS: a visited neighbour that is not the parent means a cycle"
+      - "Skip the parent edge, since every undirected edge appears in both directions"
+      - "Directed graph: reaching an already finished vertex through another path is not a cycle (e.g. a diamond)"
+      - "Directed cycle needs a back edge to a vertex currently on the recursion stack"
+      - "Union-find also detects undirected cycles: an edge joining two vertices already in the same set"
+  - id: visited-only-directed
+    kind: debugging
+    difficulty: medium
+    prompt: "def has_cycle(u):\n    visited.add(u)\n    for v in adj[u]:\n        if v in visited: return True\n        if has_cycle(v): return True\n    return False\nThis is used on a directed graph. Give an input where it is wrong and fix it."
+    key_points:
+      - "Diamond A->B, A->C, B->D, C->D: D is visited via B, then reached again via C and reported as a cycle, but none exists"
+      - "Fix: three states (unvisited, in progress, done); a cycle only when v is in progress"
+      - "Mark u done after exploring all its neighbours"
+      - "Run from every unvisited vertex to cover disconnected parts"
+      - "O(V + E) time"
+  - id: dfs-topo
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a function that returns a topological order of a directed graph with n vertices and an edge list, or an empty list if the graph contains a cycle. Use DFS with three colours."
+    key_points:
+      - "Colours: 0 unvisited, 1 on stack, 2 done"
+      - "On meeting a colour-1 vertex, report a cycle"
+      - "After exploring all neighbours, colour 2 and append the vertex to a post-order list"
+      - "Reverse the post-order list to get the topological order"
+      - "O(V + E) time; use an iterative version for deep graphs"
+  - id: alien-order
+    kind: scenario
+    difficulty: hard
+    prompt: "You get a list of words sorted according to an unknown alphabet order of lowercase letters. Derive one valid letter order or report that the list is inconsistent. Explain how edges are built and the tricky case."
+    key_points:
+      - "Compare each adjacent pair of words; the first differing letters give an edge first -> second"
+      - "Only the first difference matters; stop comparing after it"
+      - "Invalid: a word appears before its own proper prefix (e.g. 'abc' before 'ab')"
+      - "Topologically sort the letters that appear; a cycle means inconsistent"
+      - "O(total characters + 26^2) time"
+  - id: kahn-vs-dfs
+    kind: design
+    difficulty: hard
+    prompt: "Compare Kahn's algorithm and DFS-based topological sort. Which would you use to get the lexicographically smallest order, to detect a cycle, and on a graph with a 10^5-long chain?"
+    key_points:
+      - "Both O(V + E) and both detect cycles (Kahn: output size < V; DFS: back edge)"
+      - "Lexicographically smallest order: Kahn with a min-heap instead of a queue, O((V + E) log V)"
+      - "Long chains: recursive DFS can overflow the stack; Kahn is iterative by nature"
+      - "Kahn also gives levels (e.g. minimum semesters) by processing in layers"
+      - "DFS is concise and gives post-order for other uses (e.g. SCC)"

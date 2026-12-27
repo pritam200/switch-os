@@ -1,0 +1,78 @@
+topic: fe-accessibility
+questions:
+  - id: aria-first-rule
+    kind: concept
+    difficulty: easy
+    prompt: "What is the first rule of ARIA? When is ARIA actually needed?"
+    key_points:
+      - "Prefer native HTML elements with built-in semantics over ARIA"
+      - "ARIA changes the accessibility tree only, not behaviour"
+      - "Needed for custom widgets (tabs, combobox) and live updates"
+      - "Wrong ARIA is worse than no ARIA"
+  - id: alt-text
+    kind: concept
+    difficulty: easy
+    prompt: "How do you decide the alt text for images on a product page: product photo, decorative divider, and an icon-only button?"
+    key_points:
+      - "Informative images: describe content/purpose concisely"
+      - "Decorative images: alt='' so screen readers skip them"
+      - "Icon-only buttons need an accessible name via aria-label or visually hidden text"
+      - "Do not start with 'image of'"
+  - id: modal-focus
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement focus management for a custom modal: initial focus, focus trap, Escape to close, and restoring focus."
+    key_points:
+      - "Move focus into the modal on open (first field or heading)"
+      - "Trap Tab/Shift+Tab within the modal, or mark background inert"
+      - "Escape closes the modal"
+      - "Return focus to the triggering element on close"
+      - "role='dialog', aria-modal='true' and aria-labelledby"
+  - id: tabs-widget
+    kind: hands_on
+    difficulty: medium
+    prompt: "Build an accessible tabs component following the ARIA authoring practices pattern."
+    key_points:
+      - "tablist, tab and tabpanel roles with aria-controls/aria-labelledby"
+      - "aria-selected on active tab"
+      - "Roving tabindex: active tab 0, others -1"
+      - "Arrow keys move between tabs; Home/End jump"
+      - "Only the active panel is visible"
+  - id: live-region
+    kind: scenario
+    difficulty: medium
+    prompt: "When a user adds an item to cart, a toast appears but screen reader users get no feedback. How do you fix it?"
+    key_points:
+      - "Use an aria-live region (polite) or role='status' that exists before updates"
+      - "Inject the message text into the existing region"
+      - "Use assertive/role='alert' only for urgent errors"
+      - "Do not move focus for non-critical updates"
+  - id: focus-outline-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "A CSS reset includes *:focus { outline: none } and keyboard users complain they cannot see where they are. How do you fix it without annoying mouse users?"
+    key_points:
+      - "Removing focus indicators fails WCAG focus-visible requirements"
+      - "Use :focus-visible to show rings for keyboard navigation only"
+      - "Ensure sufficient contrast for the focus indicator"
+      - "Never remove outline without a visible replacement"
+  - id: spa-route-a11y
+    kind: design
+    difficulty: hard
+    prompt: "In a client-side routed app, screen reader users do not notice page changes. How would you design route change announcements and focus handling?"
+    key_points:
+      - "Client navigation does not trigger a page load announcement"
+      - "Move focus to the new page h1 (tabindex=-1) or main region"
+      - "Update document.title per route"
+      - "Optionally announce via a live region"
+      - "Next.js App Router includes a route announcer; verify it suits your pages"
+  - id: audit-process
+    kind: scenario
+    difficulty: hard
+    prompt: "Leadership wants the checkout to meet WCAG 2.2 AA before a big sale. How do you audit and fix it in two weeks?"
+    key_points:
+      - "Automated scans (axe, Lighthouse) catch only part of issues"
+      - "Manual keyboard-only pass and screen reader testing (NVDA, VoiceOver, TalkBack)"
+      - "Check contrast, labels, errors, focus order, target size (2.5.8)"
+      - "Prioritise blockers on the critical path first"
+      - "Add axe checks to CI and component tests to prevent regressions"

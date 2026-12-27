@@ -1,0 +1,23 @@
+topic: arrays
+questions:
+  - id: two-sum-hashmap
+    kind: concept
+    difficulty: easy
+    prompt: "Why does a hash map make two-sum O(n)?"
+    key_points:
+      - "One pass, store value to index"
+      - "Look up target minus current before inserting"
+  - id: duplicate-window
+    kind: scenario
+    difficulty: medium
+    prompt: "Detect a duplicate within k positions."
+    key_points:
+      - "Sliding window set of size k"
+      - "Evict the element leaving the window"
+  - id: group-anagrams
+    kind: hands_on
+    difficulty: medium
+    prompt: "Group anagrams from a list of words."
+    key_points:
+      - "Key by sorted letters or a count array"
+      - "O(n k log k) with sorting"

@@ -1,0 +1,81 @@
+topic: fr-greedy
+questions:
+  - id: greedy-when
+    kind: concept
+    difficulty: easy
+    prompt: "What makes a problem solvable by a greedy algorithm? Explain the greedy-choice property and optimal substructure, and how you would convince an interviewer that your greedy is correct."
+    key_points:
+      - "Greedy-choice property: a locally best choice can be extended to a global optimum"
+      - "Optimal substructure: after the choice, the remaining problem is a smaller instance of the same problem"
+      - "Prove with an exchange argument: swap the greedy choice into any optimal solution without making it worse"
+      - "Try small counterexamples before committing"
+      - "If greedy fails, consider DP"
+  - id: activity-selection
+    kind: scenario
+    difficulty: easy
+    prompt: "You want to attend as many non-overlapping talks as possible from a list of (start, end) times. Which greedy rule works, and why do 'earliest start' and 'shortest duration' fail?"
+    key_points:
+      - "Sort by end time; pick a talk if it starts at or after the last chosen end"
+      - "Earliest end leaves the most time for the rest"
+      - "Earliest start fails: one long early talk can block many short ones"
+      - "Shortest duration fails: a short talk overlapping two compatible talks removes both"
+      - "O(n log n) time"
+  - id: greedy-coins-output
+    kind: output
+    difficulty: easy
+    prompt: "Coins available: {1, 3, 4} (unlimited). The greedy method repeatedly takes the largest coin not exceeding the remaining amount. How many coins does it use for amount 6, and what is the optimal count?"
+    key_points:
+      - "Greedy picks 4 + 1 + 1 = 3 coins"
+      - "Optimal is 3 + 3 = 2 coins"
+      - "Greedy works for canonical systems like Indian currency but not arbitrary coin sets"
+      - "Use DP for general coin change: O(amount * number of coins)"
+  - id: rope-joining
+    kind: hands_on
+    difficulty: medium
+    prompt: "You have ropes with given lengths. Joining two ropes costs the sum of their lengths, and the result is one rope. Find the minimum total cost to join all ropes into one. Example [4, 3, 2, 6] costs 29. Write it."
+    key_points:
+      - "Always join the two shortest ropes (same idea as Huffman coding)"
+      - "Use a min-heap: pop two, add their sum to the cost, push the sum back"
+      - "Example: 2+3=5, 4+5=9, 6+9=15, total 29"
+      - "O(n log n) time, O(n) space"
+      - "Use 64-bit for the total cost"
+  - id: knapsack-sort-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "A fractional knapsack solution sorts items by value descending and takes as much of each as fits. Items (value, weight): (60, 10), (100, 20), (120, 30); capacity 50. What does it return, what is correct, and what is the fix?"
+    key_points:
+      - "Sorted by value it takes 120 (w 30) and 100 (w 20): total 220"
+      - "Correct is 240: take 60 and 100 fully (w 30), then 20/30 of the 120 item = 80"
+      - "Fix: sort by value/weight ratio descending"
+      - "O(n log n) time"
+      - "Compare ratios with cross-multiplication to avoid floating-point issues"
+  - id: greedy-vs-dp
+    kind: design
+    difficulty: medium
+    prompt: "Why does greedy by value/weight ratio solve fractional knapsack but not 0/1 knapsack? How do you decide between greedy and DP for a new problem?"
+    key_points:
+      - "Fractional: any leftover capacity can be filled with part of the next best item, so the best ratio is always safe"
+      - "0/1: taking the best-ratio item can waste capacity; e.g. capacity 50 with items (60,10), (100,20), (120,30) gives 160 greedily vs 220 optimal"
+      - "0/1 knapsack needs DP in O(n * W)"
+      - "Decide by trying to prove an exchange argument, or find a small counterexample"
+      - "Greedy is usually O(n log n); DP is pseudo-polynomial"
+  - id: min-jumps
+    kind: scenario
+    difficulty: hard
+    prompt: "Each array element says the maximum jump length from that index. Find the minimum number of jumps to reach the last index (it is reachable). Explain an O(n) greedy and why it is correct."
+    key_points:
+      - "Treat it like BFS by levels: current range [start, end] is reachable with j jumps"
+      - "Track the farthest index reachable from within the current range"
+      - "When i reaches the current end, increment jumps and set end = farthest"
+      - "Stop before processing the last index"
+      - "O(n) time, O(1) space; correct because each level is the full set reachable with that many jumps"
+  - id: job-deadlines
+    kind: hands_on
+    difficulty: hard
+    prompt: "Each job takes one unit of time and has a deadline and a profit; only one job runs at a time and a job earns profit only if finished by its deadline. Choose jobs to maximize total profit (n up to 10^5). Write it."
+    key_points:
+      - "Sort jobs by profit descending"
+      - "Place each job in the latest free time slot at or before its deadline; skip if none"
+      - "Naive slot search is O(n * maxDeadline)"
+      - "Union-find over slots (find latest free slot, then link it to slot - 1) makes it near O(n log n) overall"
+      - "Alternative: sort by deadline and keep a min-heap of chosen profits, dropping the smallest when over capacity"

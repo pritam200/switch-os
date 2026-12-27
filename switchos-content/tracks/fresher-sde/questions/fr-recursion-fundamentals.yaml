@@ -1,0 +1,78 @@
+topic: fr-recursion-fundamentals
+questions:
+  - id: base-case-stack
+    kind: concept
+    difficulty: easy
+    prompt: "What are the base case and recursive case of a recursive function? What happens on the call stack during recursion, and what causes a stack overflow?"
+    key_points:
+      - "Base case stops recursion without further calls"
+      - "Recursive case reduces the problem toward the base case"
+      - "Each call pushes a stack frame with its parameters, locals and return address"
+      - "Frames are popped as calls return, in reverse order"
+      - "Missing or unreachable base case, or very deep recursion, exhausts the stack (Python default limit is about 1000)"
+  - id: print-before-after
+    kind: output
+    difficulty: easy
+    prompt: "def f(n):\n    if n == 0: return\n    print(n, end=\" \")\n    f(n - 1)\n    print(n, end=\" \")\nf(3)\nWhat is printed?"
+    key_points:
+      - "Output: 3 2 1 1 2 3"
+      - "The first print runs on the way down (before the recursive call)"
+      - "The second print runs on the way back up as frames return"
+      - "Total of 4 calls: f(3), f(2), f(1), f(0)"
+  - id: factorial-base
+    kind: debugging
+    difficulty: easy
+    prompt: "int fact(int n) {\n  if (n == 1) return 1;\n  return n * fact(n - 1);\n}\nWhat happens for fact(0) and fact(-2)? Fix it, and mention one more problem for fact(20) in int."
+    key_points:
+      - "fact(0) calls fact(-1), fact(-2), ... and never reaches n == 1: stack overflow"
+      - "Fix: base case if (n <= 1) return 1 (and reject negatives explicitly if required)"
+      - "0! is defined as 1"
+      - "fact(13) already overflows 32-bit int; 20! needs 64-bit (fits up to 20!)"
+  - id: fib-call-count
+    kind: output
+    difficulty: medium
+    prompt: "def fib(n):\n    if n < 2: return n\n    return fib(n - 1) + fib(n - 2)\nHow many times is fib called in total for fib(5), including the first call? What does this say about its complexity?"
+    key_points:
+      - "15 calls in total"
+      - "Calls C(n) = 1 + C(n-1) + C(n-2) with C(0) = C(1) = 1: C(2)=3, C(3)=5, C(4)=9, C(5)=15"
+      - "fib(5) returns 5"
+      - "Call count grows exponentially (about 1.618^n); memoization reduces it to O(n)"
+  - id: fast-pow-recursive
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a recursive function pow(x, n) for a double x and an integer n (can be negative, |n| up to 2^31) in O(log n) time. Explain the recurrence and edge cases."
+    key_points:
+      - "pow(x, n) = pow(x, n/2)^2, times x if n is odd; compute the half once"
+      - "Base case n == 0 returns 1"
+      - "Negative n: return 1 / pow(x, -n); negate in 64-bit since -(-2^31) overflows int"
+      - "Time O(log n), stack O(log n)"
+      - "Calling pow(x, n/2) twice would make it O(n)"
+  - id: recursion-vs-iteration
+    kind: design
+    difficulty: medium
+    prompt: "When would you write a solution recursively versus iteratively? Discuss readability, stack limits, tail recursion support in Java, Python and C++, and performance."
+    key_points:
+      - "Recursion is natural for trees, divide and conquer and backtracking"
+      - "Deep recursion (10^5 levels or more) risks stack overflow; iterative with an explicit stack avoids it"
+      - "Java and Python do not optimise tail calls; C++ compilers may at higher optimisation levels but it is not guaranteed"
+      - "Function call overhead makes recursion slightly slower"
+      - "Python: sys.setrecursionlimit raises the limit but can still crash on the C stack"
+  - id: hanoi-moves
+    kind: hands_on
+    difficulty: hard
+    prompt: "Write a recursive function that prints the moves to transfer n disks from peg A to peg C using peg B (Tower of Hanoi). How many moves does n = 3 need, and what are the time and space complexities?"
+    key_points:
+      - "Move n-1 disks A to B (using C), move the largest disk A to C, move n-1 disks B to C (using A)"
+      - "Base case n == 0 does nothing (or n == 1 moves directly)"
+      - "Moves M(n) = 2M(n-1) + 1 = 2^n - 1, so n = 3 needs 7 moves"
+      - "Time O(2^n), stack depth O(n)"
+  - id: halving-tree
+    kind: concept
+    difficulty: hard
+    prompt: "def g(n):\n    if n <= 1: return 1\n    return g(n // 2) + g(n // 2)\nHow many calls does g(8) make in total? Give time and space complexity in general, and explain the recursion tree. What changes if you store g(n // 2) in a variable?"
+    key_points:
+      - "g(8) makes 1 + 2 + 4 + 8 = 15 calls"
+      - "Recursion tree has depth log2(n) and doubles each level: about 2n calls, so O(n) time"
+      - "Space O(log n) for the maximum stack depth"
+      - "Computing g(n // 2) once and doubling gives O(log n) time"
+      - "Recurrence T(n) = 2T(n/2) + O(1) gives O(n)"

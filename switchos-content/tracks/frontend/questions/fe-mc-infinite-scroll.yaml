@@ -1,0 +1,82 @@
+topic: fe-mc-infinite-scroll
+questions:
+  - id: sentinel-basic
+    kind: hands_on
+    difficulty: easy
+    prompt: "Implement infinite scroll for a list using an IntersectionObserver sentinel."
+    key_points:
+      - "Sentinel element after the last item; observe it"
+      - "When intersecting and not already loading and hasMore, fetch next page"
+      - "Append results immutably"
+      - "Disconnect the observer on unmount"
+      - "Show loading indicator and end-of-list message"
+  - id: scroll-vs-io
+    kind: concept
+    difficulty: easy
+    prompt: "Why is IntersectionObserver better than a scroll event listener for infinite scroll?"
+    key_points:
+      - "Scroll handlers fire very often and need throttling"
+      - "Reading layout in scroll handlers can force synchronous layout"
+      - "IO is computed by the browser and calls back only on threshold changes"
+      - "rootMargin lets you prefetch before the user reaches the end"
+      - "Works with nested scroll containers via root"
+  - id: use-infinite-hook
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a usePaginatedList(fetchPage) hook returning items, loadMore, hasMore, loading, error."
+    key_points:
+      - "Track cursor/page, items, loading, error, hasMore"
+      - "Guard with a ref to prevent concurrent loadMore calls"
+      - "Append and update cursor from response"
+      - "Abort or ignore results if the component unmounts or the query changes"
+      - "Reset state when filters change"
+  - id: stall-or-duplicate
+    kind: debugging
+    difficulty: medium
+    prompt: "Two bugs: on large screens the first page does not fill the viewport and nothing more loads; elsewhere the same page loads twice. Explain both."
+    key_points:
+      - "IO fires on change only: if the sentinel stays visible after load, no new callback fires"
+      - "Fix: after each load, check if the sentinel is still visible and load again, or re-observe"
+      - "Duplicates come from missing loading guard or stale closures"
+      - "StrictMode double effects in dev can create two observers without cleanup"
+      - "Use a ref-based loading flag and dedupe by item id"
+  - id: numbered-pagination
+    kind: hands_on
+    difficulty: medium
+    prompt: "Build a pagination control that shows pages like 1 ... 4 5 6 ... 20, with previous and next buttons."
+    key_points:
+      - "Always show first and last, current with siblings on each side"
+      - "Ellipsis only when a gap exists"
+      - "Disable prev on first and next on last page"
+      - "aria-current='page' on the current button; nav with aria-label"
+      - "Handle small totals (no ellipsis) and clamp out-of-range pages"
+  - id: scroll-restore
+    kind: scenario
+    difficulty: medium
+    prompt: "Users scroll to item 200, open a detail page, press Back, and land at the top with only page 1 loaded. How do you fix it?"
+    key_points:
+      - "Keep loaded pages in a cache that survives navigation (query cache or store)"
+      - "Save scroll position or anchor item id in history.state or sessionStorage"
+      - "Restore after data renders; history.scrollRestoration = 'manual' if needed"
+      - "Alternatively open detail as a modal route over the list"
+      - "Virtualised lists need index-based restoration"
+  - id: bidirectional-load
+    kind: hands_on
+    difficulty: hard
+    prompt: "Support loading older items when scrolling up (like a chat or timeline) without the visible content jumping."
+    key_points:
+      - "Sentinel at the top triggers loadPrevious"
+      - "Record scrollHeight before prepend; after render add the delta to scrollTop"
+      - "Do the adjustment in useLayoutEffect before paint"
+      - "overflow-anchor can help but is not supported everywhere"
+      - "Variable-height virtualisation complicates offset maths"
+  - id: infinite-pitfalls
+    kind: scenario
+    difficulty: hard
+    prompt: "The product manager wants infinite scroll on the search results page. What problems would you raise, and what alternatives?"
+    key_points:
+      - "Footer becomes unreachable"
+      - "Accessibility: announce loads, role=feed with aria-busy and aria-setsize"
+      - "SEO and shareable positions need crawlable paginated URLs"
+      - "Memory and DOM growth without virtualisation"
+      - "A 'Load more' button or classic pagination gives users control"

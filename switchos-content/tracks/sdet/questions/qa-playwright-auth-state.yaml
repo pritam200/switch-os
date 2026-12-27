@@ -1,0 +1,81 @@
+topic: qa-playwright-auth-state
+questions:
+  - id: storage-state-concept
+    kind: concept
+    difficulty: easy
+    prompt: "What is storageState in Playwright and why reuse it instead of logging in through the UI in every test?"
+    key_points:
+      - "storageState stores cookies and localStorage (optionally IndexedDB) as JSON"
+      - "Loading it into a context skips the login UI"
+      - "Saves minutes on large suites and removes a common flakiness source"
+      - "Login itself should still be covered by a dedicated test"
+  - id: setup-project-hands-on
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement auth reuse with a setup project: auth.setup.ts logs in and saves to playwright/.auth/user.json; the chromium project depends on it. Done when tests start already logged in."
+    key_points:
+      - "Setup test calls page.context().storageState({ path })"
+      - "Config project { name: 'setup', testMatch: /.*\\.setup\\.ts/ }"
+      - "Main project has dependencies: ['setup'] and use: { storageState: path }"
+      - "Add the .auth folder to .gitignore"
+      - "Setup project appears in reports and traces, unlike globalSetup"
+  - id: global-setup-vs-project
+    kind: concept
+    difficulty: easy
+    prompt: "Compare globalSetup with a setup project dependency for authentication. Which does Playwright recommend today and why?"
+    key_points:
+      - "globalSetup runs once before everything as a plain function"
+      - "Setup projects are real tests: get fixtures, traces, retries and reports"
+      - "Docs recommend project dependencies for most setups"
+      - "globalSetup still fine for non-browser tasks like seeding a DB"
+  - id: multi-role-auth
+    kind: design
+    difficulty: medium
+    prompt: "Your app has admin and viewer roles and some tests need both in one test (admin grants, viewer sees). How do you handle auth state?"
+    key_points:
+      - "Save one storage state file per role in setup"
+      - "Use test.use({ storageState }) per file or describe for single-role tests"
+      - "For two roles in one test, create two contexts with browser.newContext({ storageState })"
+      - "Or define adminPage/viewerPage fixtures that wrap those contexts"
+      - "Close extra contexts in fixture teardown"
+  - id: expired-token
+    kind: debugging
+    difficulty: medium
+    prompt: "Tests pass locally but on a nightly run the last 200 tests fail redirected to login. Setup ran 90 minutes earlier. What is happening and what do you do?"
+    key_points:
+      - "Session or token in the saved state expired mid-run"
+      - "Check token TTL in the app and compare with suite duration"
+      - "Options: per-worker auth fixtures, re-authenticate when stale, or longer-lived test tokens"
+      - "Do not commit storage state files; they are environment and time dependent"
+      - "Add a guard that detects the login redirect and fails with a clear message"
+  - id: per-worker-accounts
+    kind: scenario
+    difficulty: medium
+    prompt: "Tests mutate account-level settings so sharing one logged-in user across workers causes conflicts. How do you authenticate one distinct account per worker?"
+    key_points:
+      - "Worker-scoped fixture that picks account by testInfo.parallelIndex"
+      - "Log in once per worker and save state to a file keyed by index"
+      - "Override storageState fixture to return that file"
+      - "Pool of pre-created accounts or create via API"
+      - "Keeps login cost per worker, not per test"
+  - id: api-login-state
+    kind: hands_on
+    difficulty: hard
+    prompt: "Login UI has a slow MFA-free flow but the backend exposes POST /api/login returning a session cookie. Write setup that authenticates via API and produces a storage state file."
+    key_points:
+      - "Use the request fixture to POST credentials from env vars, not hardcoded"
+      - "Assert response ok before saving"
+      - "request.storageState({ path }) persists cookies from the API context"
+      - "If app needs localStorage tokens, set them via page.evaluate or addInitScript then save page context state"
+      - "Keep a UI login test elsewhere so the real flow stays covered"
+  - id: sso-mfa-strategy
+    kind: scenario
+    difficulty: hard
+    prompt: "The app uses corporate SSO with MFA. Automation keeps breaking at the identity provider. What strategies do you propose?"
+    key_points:
+      - "Do not automate third-party IdP UI in every test"
+      - "Ask for a test-only auth bypass or service account in non-prod environments"
+      - "Generate TOTP codes from a test secret if MFA must be exercised"
+      - "Use API or token injection to create sessions"
+      - "Keep one end-to-end SSO smoke test, monitored separately"
+      - "Store secrets in CI secret store, never in repo"

@@ -1,0 +1,77 @@
+topic: qa-test-strategy
+questions:
+  - id: strategy-contents
+    kind: concept
+    difficulty: easy
+    prompt: "What goes into a test strategy document?"
+    key_points:
+      - "Scope and objectives"
+      - "Test levels and types"
+      - "Environments, data and tools"
+      - "Entry/exit criteria and risks"
+      - "Roles, reporting, schedule"
+  - id: test-pyramid
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the test pyramid and how it guides automation investment."
+    key_points:
+      - "Many unit tests, fewer integration/API, few UI end-to-end"
+      - "Lower levels faster and cheaper"
+      - "UI tests for critical journeys only"
+      - "Avoid ice-cream cone anti-pattern"
+  - id: risk-based
+    kind: scenario
+    difficulty: medium
+    prompt: "Release in 2 days, 400 test cases, time for 100. How do you prioritise?"
+    key_points:
+      - "Risk = likelihood x impact"
+      - "Prioritise payment, auth, data integrity and changed areas"
+      - "Use defect history and usage analytics"
+      - "Communicate what is not tested and accept risk with stakeholders"
+  - id: what-to-automate
+    kind: concept
+    difficulty: medium
+    prompt: "How do you decide which test cases to automate?"
+    key_points:
+      - "Repetitive, stable, high-value regression cases"
+      - "Data-heavy and multi-config cases"
+      - "Avoid unstable features and one-off checks"
+      - "Consider ROI and maintenance cost"
+  - id: test-environments
+    kind: design
+    difficulty: medium
+    prompt: "Your shared QA environment is always broken by deployments. Propose an environment and test data strategy."
+    key_points:
+      - "Ephemeral per-PR environments where feasible"
+      - "Containerized dependencies or service virtualization"
+      - "Seeded known data sets, reset routines"
+      - "Environment health checks before test runs"
+  - id: microservices-strategy
+    kind: design
+    difficulty: medium
+    prompt: "Outline a test strategy for a microservices system with 15 services."
+    key_points:
+      - "Unit and component tests per service"
+      - "Contract tests (e.g. Pact) between consumers and providers"
+      - "API integration tests per service"
+      - "Few end-to-end journeys"
+      - "Observability for production checks"
+  - id: strategy-hands-on
+    kind: hands_on
+    difficulty: hard
+    prompt: "Draft a one-page test strategy for a new UPI payment feature. Done when it lists scope, risks, levels, data and exit criteria."
+    key_points:
+      - "Scope: flows, failures, refunds, limits"
+      - "Risks: duplicate debit, timeouts, reconciliation"
+      - "Levels: unit, API, UI, contract with gateway sandbox"
+      - "Data: test VPAs, sandbox accounts"
+      - "Exit criteria: critical tests pass, no open P1"
+  - id: shift-left-right
+    kind: scenario
+    difficulty: hard
+    prompt: "How do shift-left and shift-right testing fit into your strategy?"
+    key_points:
+      - "Shift-left: reviews, testability, early API tests"
+      - "Shift-right: monitoring, synthetic tests, canary releases"
+      - "Feature flags to limit blast radius"
+      - "Feedback from production into regression"

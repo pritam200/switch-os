@@ -1,0 +1,81 @@
+topic: ms-resilience
+questions:
+  - id: timeouts-first
+    kind: concept
+    difficulty: easy
+    prompt: "Why are timeouts considered the most important resilience setting, and how do you pick values?"
+    key_points:
+      - "Without timeouts a slow dependency consumes threads and connections indefinitely"
+      - "Set connect timeout short; read timeout from downstream p99 plus margin"
+      - "Caller timeout must exceed callee timeout plus retries, not the reverse"
+      - "Timeouts at every hop: HTTP clients, DB, pools, gateways"
+  - id: cb-states
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the states of a circuit breaker and Resilience4j's main configuration knobs."
+    key_points:
+      - "CLOSED passes calls and records outcomes; OPEN fails fast; HALF_OPEN allows trial calls"
+      - "Sliding window count- or time-based; failureRateThreshold default 50%"
+      - "minimumNumberOfCalls (default 100) before rates are evaluated"
+      - "waitDurationInOpenState (default 60s); permittedNumberOfCallsInHalfOpenState (default 10)"
+      - "slowCallRateThreshold and slowCallDurationThreshold treat slow calls as failures"
+  - id: bulkhead
+    kind: concept
+    difficulty: medium
+    prompt: "What is the bulkhead pattern? Compare semaphore and thread-pool bulkheads in Resilience4j."
+    key_points:
+      - "Isolate resources per dependency so one failure cannot exhaust everything"
+      - "Semaphore bulkhead caps concurrent calls on the caller's thread"
+      - "Thread-pool bulkhead runs calls in a dedicated pool with bounded queue; returns CompletionStage"
+      - "Size from Little's law: concurrency = throughput x latency"
+      - "Combine with timeouts so slots free up"
+  - id: decorator-order
+    kind: design
+    difficulty: medium
+    prompt: "You combine Retry, CircuitBreaker, TimeLimiter and Bulkhead on one call. In what order should they wrap the call, and why?"
+    key_points:
+      - "Resilience4j Spring Boot default aspect order: Retry(CircuitBreaker(RateLimiter(TimeLimiter(Bulkhead(call)))))"
+      - "Retry outermost so each attempt is counted by the circuit breaker"
+      - "When the breaker is OPEN, retries fail fast; avoid retrying CallNotPermittedException"
+      - "TimeLimiter inside so each attempt has its own timeout"
+      - "Order configurable via *AspectOrder properties"
+  - id: add-resilience4j
+    kind: hands_on
+    difficulty: medium
+    prompt: "Add Resilience4j to a client calling pricing-service: circuit breaker with fallback, retry with backoff, and verify behaviour by stopping the downstream."
+    key_points:
+      - "resilience4j-spring-boot3 plus AOP starter"
+      - "@CircuitBreaker(name, fallbackMethod) and @Retry(name) with config in application.yml"
+      - "Fallback signature matches plus a Throwable parameter"
+      - "Expose state via actuator health and metrics (resilience4j_circuitbreaker_state)"
+      - "Load-test with downstream stopped and confirm OPEN then HALF_OPEN recovery"
+  - id: cb-never-opens
+    kind: debugging
+    difficulty: medium
+    prompt: "A circuit breaker is configured on a call to a failing downstream, but it never opens in staging. What do you check?"
+    key_points:
+      - "minimumNumberOfCalls not reached at low staging traffic"
+      - "Exceptions caught inside the method before the aspect sees them"
+      - "Thrown exceptions not in recordExceptions or listed in ignoreExceptions"
+      - "Self-invocation or private method bypassing the proxy"
+      - "Slow responses not counted without slowCall settings"
+  - id: fallback-design
+    kind: scenario
+    difficulty: hard
+    prompt: "Pricing service is down during checkout. What fallback options exist, and when is a fallback dangerous?"
+    key_points:
+      - "Options: last-known cached price, default, degrade feature, or fail fast with clear error"
+      - "For money, stale prices may be unacceptable; fail rather than charge wrongly"
+      - "Fallbacks hide outages: emit metrics and alerts when they trigger"
+      - "Write operations: queue for later processing with idempotency instead of pretending success"
+      - "Test fallbacks regularly (chaos testing)"
+  - id: load-shedding
+    kind: design
+    difficulty: hard
+    prompt: "During a sale, traffic triples and your service slows, queues grow, then it collapses entirely. How do you keep it serving at least part of the traffic?"
+    key_points:
+      - "Overload increases latency, queues grow, timeouts cause retries, causing collapse"
+      - "Bound queues and concurrency; reject early with 503/429 instead of queuing"
+      - "Adaptive concurrency limits (Netflix concurrency-limits) based on latency"
+      - "Prioritise critical traffic (checkout over recommendations)"
+      - "Autoscaling lags, so shedding must work first; pre-scale for known events"

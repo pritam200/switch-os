@@ -1,0 +1,74 @@
+topic: ops-gitops-argo-cd
+questions:
+  - id: gitops-principles
+    kind: concept
+    difficulty: easy
+    prompt: "What are the core principles of GitOps, and how does pull-based deployment differ from a CI pipeline running kubectl apply?"
+    key_points:
+      - "Desired state declared and versioned in Git"
+      - "Agent in cluster pulls and reconciles continuously"
+      - "CI no longer needs cluster credentials"
+      - "Drift detected and corrected; Git history is the audit log"
+  - id: sync-status
+    kind: output
+    difficulty: medium
+    prompt: "An Argo CD Application shows 'Synced' but 'Degraded'. Another shows 'OutOfSync' but 'Healthy'. What does each combination mean?"
+    key_points:
+      - "Sync compares live state with Git; health checks resource status"
+      - "Synced/Degraded: manifests applied but pods failing"
+      - "OutOfSync/Healthy: live differs from Git but running fine"
+      - "Investigate diff or resource events accordingly"
+  - id: lab-argocd-install
+    kind: hands_on
+    difficulty: easy
+    prompt: "Lab: install Argo CD on kind, connect a public Git repo with a Kustomize app and sync it via the UI or CLI."
+    key_points:
+      - "Install from official manifests in argocd namespace"
+      - "Port-forward the server; get initial admin secret"
+      - "Create Application pointing to repo path"
+      - "Done when app shows Synced and Healthy and pods are running"
+  - id: lab-self-heal
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: enable automated sync with prune and selfHeal, then manually scale the deployment and delete a resource. Observe Argo CD's reaction."
+    key_points:
+      - "syncPolicy automated with prune and selfHeal"
+      - "kubectl scale changes replicas; Argo reverts"
+      - "Remove a manifest from Git; resource gets pruned"
+      - "Done when both reversions are visible in app history/events"
+  - id: drift-hpa
+    kind: debugging
+    difficulty: medium
+    prompt: "An app is permanently OutOfSync because replicas differ from Git, and the deployment uses an HPA. What is happening and how do you fix it?"
+    key_points:
+      - "HPA changes replicas; Argo sees drift"
+      - "Remove replicas from manifest or use ignoreDifferences"
+      - "With selfHeal it may fight the HPA"
+      - "Server-side diff and managed fields considerations"
+  - id: app-of-apps
+    kind: design
+    difficulty: medium
+    prompt: "How do you manage 40 services across 3 environments with Argo CD? Compare app-of-apps and ApplicationSets."
+    key_points:
+      - "App-of-apps: parent app manages child Application manifests"
+      - "ApplicationSet generators: git directory, cluster, list, matrix"
+      - "Repo layout per environment overlays"
+      - "Projects (AppProject) to restrict repos and destinations"
+  - id: secret-in-git
+    kind: scenario
+    difficulty: hard
+    prompt: "A developer committed a plain Kubernetes Secret to the GitOps repo and Argo synced it. What do you do now and how do you design secrets for GitOps?"
+    key_points:
+      - "Rotate the secret immediately; history keeps it"
+      - "Remove from repo; consider history rewrite but assume exposed"
+      - "Use Sealed Secrets, SOPS or External Secrets Operator"
+      - "Pre-commit secret scanning"
+  - id: promotion-flow
+    kind: design
+    difficulty: hard
+    prompt: "Design an image promotion flow from dev to prod in a GitOps setup without humans editing YAML by hand."
+    key_points:
+      - "CI builds and pushes image, then opens PR updating dev tag"
+      - "Image updater or automation bumps tags"
+      - "Promotion to prod via PR with approval"
+      - "Sync windows, rollback by reverting commit"

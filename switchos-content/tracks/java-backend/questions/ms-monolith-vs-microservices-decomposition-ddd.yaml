@@ -1,0 +1,80 @@
+topic: ms-monolith-vs-microservices-decomposition-ddd
+questions:
+  - id: tradeoffs
+    kind: concept
+    difficulty: easy
+    prompt: "What do you gain and lose by moving from a monolith to microservices?"
+    key_points:
+      - "Gains: independent deploys, team autonomy, independent scaling, fault isolation, tech flexibility"
+      - "Costs: network latency and failures, distributed data consistency, observability, ops overhead"
+      - "Needs mature CI/CD, monitoring and on-call"
+      - "Small teams and early products usually move faster with a monolith"
+  - id: modular-monolith
+    kind: concept
+    difficulty: easy
+    prompt: "What is a modular monolith and why do many teams prefer it as a starting point?"
+    key_points:
+      - "Single deployable with strictly separated modules and explicit interfaces"
+      - "Modules own their data (separate schemas) and avoid reaching into each other's tables"
+      - "Enforce boundaries with ArchUnit or Spring Modulith"
+      - "Easier extraction into services later if needed"
+  - id: decompose
+    kind: design
+    difficulty: medium
+    prompt: "How would you decide service boundaries for a food-delivery platform? Bring in bounded contexts."
+    key_points:
+      - "Decompose by business capability/subdomain (ordering, restaurant catalog, delivery, payments), not technical layers"
+      - "Bounded context: model and ubiquitous language valid within a boundary (Order means different things to kitchen and delivery)"
+      - "Each service owns its data; no shared tables"
+      - "Minimise synchronous coupling; high cohesion within a service"
+      - "Align with team ownership (Conway's law)"
+  - id: strangler
+    kind: scenario
+    difficulty: medium
+    prompt: "Your company has a 10-year-old Java monolith. Leadership wants microservices. How do you migrate without a big-bang rewrite?"
+    key_points:
+      - "Strangler fig: route specific endpoints to new services via a gateway, grow gradually"
+      - "Start with a low-risk, well-bounded capability with clear value"
+      - "Anti-corruption layer to translate between old and new models"
+      - "Data migration: sync via CDC or dual writes, then switch ownership"
+      - "Measure success; stop if the remaining monolith is fine"
+  - id: context-map
+    kind: hands_on
+    difficulty: medium
+    prompt: "Given a monolith with modules orders, inventory, payments, notifications and reporting, produce a context map and an API contract for the first service you would extract."
+    key_points:
+      - "List each context, its owned data, and upstream/downstream relationships"
+      - "Mark interactions as sync calls or events; identify shared tables to break"
+      - "Pick an extraction candidate with few inbound dependencies (often notifications)"
+      - "Write the OpenAPI/AsyncAPI contract with event schemas"
+      - "Define how data ownership transfers"
+  - id: shared-db
+    kind: scenario
+    difficulty: medium
+    prompt: "Two services read and write the same customers table. One team wants to change its schema and the other team keeps breaking. How do you untangle it?"
+    key_points:
+      - "Assign a single owning service for the data"
+      - "Other service accesses via API or consumes events into its own read model"
+      - "Interim: DB views as a stable contract while migrating"
+      - "CDC to replicate into the other service's store"
+      - "Shared database is integration via implementation details"
+  - id: distributed-monolith
+    kind: debugging
+    difficulty: hard
+    prompt: "Your 25 services must be deployed together, one slow service takes down the whole app, and every feature needs changes in 5 services. Diagnose the root cause and the fix."
+    key_points:
+      - "Distributed monolith: wrong boundaries plus tight coupling"
+      - "Symptoms: synchronous call chains, shared libraries with domain models, shared DB, lockstep releases"
+      - "Re-draw boundaries around business capabilities; merge chatty services"
+      - "Replace sync chains with events where eventual consistency is acceptable"
+      - "Versioned contracts and consumer-driven contract tests for independent deploys"
+  - id: aggregates
+    kind: design
+    difficulty: hard
+    prompt: "What is a DDD aggregate? How would you design Order and its items, and how do you keep consistency between Order and Inventory aggregates?"
+    key_points:
+      - "Aggregate is a consistency boundary with a root enforcing invariants"
+      - "Order root owns OrderLines; changes go through the root"
+      - "Keep aggregates small; reference other aggregates by id"
+      - "One transaction modifies one aggregate; cross-aggregate consistency via domain events"
+      - "Inventory reservation via events or saga, accepting eventual consistency"

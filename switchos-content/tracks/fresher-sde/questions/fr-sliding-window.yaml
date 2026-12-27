@@ -1,0 +1,81 @@
+topic: fr-sliding-window
+questions:
+  - id: fixed-vs-variable
+    kind: concept
+    difficulty: easy
+    prompt: "What is the difference between a fixed-size and a variable-size sliding window? Why is a variable window O(n) even though it has a loop inside a loop?"
+    key_points:
+      - "Fixed: window length k; add the new element and remove the one leaving at each step"
+      - "Variable: expand the right end, shrink the left end while a condition is violated (or satisfied)"
+      - "Each element enters once and leaves at most once, so total work is O(n)"
+      - "Requires the condition to be monotonic as the window grows or shrinks"
+      - "Typical state: running sum, counts in a map, number of distinct elements"
+  - id: fixed-window-trace
+    kind: output
+    difficulty: easy
+    prompt: "Find the maximum sum of any 3 consecutive elements in [2, 1, 5, 1, 3, 2] using a sliding window. List each window's sum and the answer."
+    key_points:
+      - "Window sums: 8, 7, 9, 6"
+      - "Answer: 9 (window [5, 1, 3])"
+      - "Each slide: sum += a[i] - a[i - 3]"
+      - "O(n) time instead of O(n*k)"
+  - id: spot-the-window
+    kind: scenario
+    difficulty: easy
+    prompt: "Which technique fits: 'find the longest substring that contains at most 2 distinct characters'? Explain what state the window keeps and when it shrinks."
+    key_points:
+      - "Variable-size sliding window"
+      - "Keep a map of character to count inside the window"
+      - "Expand right; while the map has more than 2 keys, decrement the left char and remove it at zero, move left"
+      - "Update best length after each expansion"
+      - "O(n) time, O(1) space for a fixed alphabet"
+  - id: if-instead-of-while
+    kind: debugging
+    difficulty: medium
+    prompt: "Shortest subarray with sum >= target (all positive):\nl = s = 0; best = INF\nfor r in range(n):\n  s += a[r]\n  if s >= target:\n    best = min(best, r - l + 1); s -= a[l]; l += 1\nWhat is wrong? Give a failing input and the expected answer."
+    key_points:
+      - "Shrinking must be a while loop, not if: one shrink per step can leave the window longer than needed"
+      - "Failing input: a = [1, 1, 1, 5], target = 5 returns 4; correct answer is 1"
+      - "Fix: while s >= target: update best, subtract a[l], l += 1"
+      - "Return 0 (or -1) if best stays INF"
+      - "Still O(n) because l only moves forward"
+  - id: negatives-break-window
+    kind: concept
+    difficulty: medium
+    prompt: "Why does the variable sliding window for 'subarray with sum >= target' break when the array has negative numbers? What would you use instead?"
+    key_points:
+      - "With negatives, extending the window can decrease the sum and shrinking can increase it"
+      - "So the rule 'shrink while sum >= target' no longer guarantees correctness"
+      - "Exact sum k with negatives: prefix sums + hash map in O(n)"
+      - "Shortest subarray with sum >= k with negatives: prefix sums + monotonic deque in O(n)"
+      - "Sliding window needs a monotonic property"
+  - id: distinct-per-window
+    kind: hands_on
+    difficulty: medium
+    prompt: "Given an array of n integers and k (n up to 10^5), output the number of distinct values in every window of size k. Write the solution."
+    key_points:
+      - "Hash map of value to count for the current window"
+      - "Add the incoming element; remove the outgoing one, deleting keys whose count reaches 0"
+      - "Distinct count = size of the map, recorded after each full window"
+      - "Output has n - k + 1 values"
+      - "O(n) average time, O(k) space"
+  - id: min-window-cover
+    kind: scenario
+    difficulty: hard
+    prompt: "Find the shortest substring of s that contains every character of t with at least the same multiplicity (|s|, |t| up to 10^5). Explain the window state, when it is valid, and complexity."
+    key_points:
+      - "Count needed characters of t in a map"
+      - "Track how many distinct characters currently meet their required count ('formed')"
+      - "Expand right; when formed equals the number of distinct chars in t, shrink left as long as the window stays valid, updating best"
+      - "Updating formed only when a count crosses the required value keeps each step O(1)"
+      - "Time O(|s| + |t|), space O(alphabet)"
+  - id: exactly-k-odds
+    kind: hands_on
+    difficulty: hard
+    prompt: "Count subarrays that contain exactly K odd numbers (n up to 10^5). Write an O(n) solution and explain why a direct 'exactly K' window is awkward."
+    key_points:
+      - "Exactly K = atMost(K) - atMost(K - 1)"
+      - "atMost(K): variable window; shrink while odd count > K; add (r - l + 1) for each r"
+      - "A direct window for exactly K is ambiguous because extra even numbers at the left can be dropped or kept"
+      - "Alternative: prefix count of odds with a hash map of counts"
+      - "O(n) time, O(1) space for the atMost approach; use 64-bit for the count"

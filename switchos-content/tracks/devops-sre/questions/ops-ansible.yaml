@@ -1,0 +1,74 @@
+topic: ops-ansible
+questions:
+  - id: idempotency
+    kind: concept
+    difficulty: easy
+    prompt: "What does idempotency mean in Ansible, and why is the shell module a common way to break it?"
+    key_points:
+      - "Running twice gives same result with no changes second time"
+      - "Modules check state before acting"
+      - "shell/command always report changed"
+      - "Use creates/removes or changed_when, or a proper module"
+  - id: inventory
+    kind: concept
+    difficulty: easy
+    prompt: "Explain static and dynamic inventories, groups and group_vars."
+    key_points:
+      - "Static INI/YAML hosts with groups"
+      - "Dynamic inventory plugins query cloud APIs"
+      - "group_vars and host_vars directories"
+      - "Variable precedence matters"
+  - id: roles
+    kind: design
+    difficulty: medium
+    prompt: "How would you structure a role for installing and configuring nginx so it is reusable across projects?"
+    key_points:
+      - "Standard layout: tasks, handlers, templates, defaults, vars"
+      - "Defaults for overridable settings"
+      - "Handlers to reload on config change"
+      - "Test with Molecule"
+  - id: lab-docker-hosts
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: run two SSH-enabled containers as targets and write a playbook that installs nginx and deploys a templated index page."
+    key_points:
+      - "Containers with SSH or use docker connection plugin"
+      - "Inventory with a web group"
+      - "template module plus handler to restart"
+      - "Done when curl shows templated page and second run reports changed=0"
+  - id: lab-vault
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: store a DB password using ansible-vault and use it in a template without exposing it in logs."
+    key_points:
+      - "ansible-vault encrypt_string or encrypted vars file"
+      - "Run with vault password file"
+      - "no_log on sensitive tasks"
+      - "Done when playbook works and -v output does not show the secret"
+  - id: handler-not-run
+    kind: debugging
+    difficulty: medium
+    prompt: "You changed a config template but nginx kept the old config. The task reported changed. Why might the handler not run?"
+    key_points:
+      - "Handler name mismatch in notify"
+      - "Play failed before handlers flushed at end"
+      - "Use meta: flush_handlers when needed"
+      - "Handlers run once at end even if notified multiple times"
+  - id: slow-playbook
+    kind: scenario
+    difficulty: hard
+    prompt: "A playbook against 500 servers takes 2 hours. How would you speed it up?"
+    key_points:
+      - "Increase forks; use free strategy where safe"
+      - "Disable or cache fact gathering"
+      - "Pipelining for SSH"
+      - "Avoid serial loops of package installs; batch with lists"
+  - id: ansible-vs-tf
+    kind: scenario
+    difficulty: hard
+    prompt: "Your team uses Ansible to create cloud VMs and also configure them, and runs keep creating duplicates. How would you split responsibilities?"
+    key_points:
+      - "Terraform for provisioning with state"
+      - "Ansible for configuration or image baking"
+      - "Immutable images (Packer) reduce config drift"
+      - "Dynamic inventory from cloud tags"

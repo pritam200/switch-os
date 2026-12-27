@@ -1,0 +1,79 @@
+topic: ops-lab-setup
+questions:
+  - id: wsl-vs-vm
+    kind: concept
+    difficulty: easy
+    prompt: "Compare WSL2, a full VM (VirtualBox/UTM) and a cloud VM as a Linux practice environment. When is each the right choice?"
+    key_points:
+      - "WSL2 runs a real Linux kernel in a lightweight VM, fast file access inside the Linux filesystem"
+      - "Full VM gives full systemd, networking control, snapshots"
+      - "Cloud VM teaches real networking, SSH and security groups but costs money if left running"
+      - "Apple Silicon Macs need ARM images or UTM/OrbStack-style tools"
+  - id: ssh-key-types
+    kind: concept
+    difficulty: easy
+    prompt: "Why are ed25519 keys generally preferred today over RSA for new SSH keys, and what does the passphrase on a private key actually protect?"
+    key_points:
+      - "ed25519: small keys, fast, strong modern curve"
+      - "RSA still works but needs at least 3072 bits for comparable strength"
+      - "Passphrase encrypts the private key file at rest"
+      - "ssh-agent holds decrypted keys in memory so you type it once"
+      - "Never share the private key; only the .pub goes to servers"
+  - id: ssh-key-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Generate an ed25519 key pair, add the public key to your GitHub account, and push to a private repo over SSH. Then create an ~/.ssh/config entry so you can connect with a short alias."
+    key_points:
+      - "Key generated with a passphrase and loaded into ssh-agent"
+      - "Public key added under GitHub SSH keys"
+      - "ssh -T against GitHub prints a successful authentication greeting"
+      - "~/.ssh/config Host alias with HostName, User, IdentityFile works"
+      - "Done when git push over the SSH remote succeeds"
+  - id: dotfiles-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Build a reproducible dev environment: a dotfiles Git repo with shell config, aliases and an install script that sets up a fresh WSL2 or VM instance with your tools (git, jq, docker, aws cli, editor)."
+    key_points:
+      - "Script is idempotent: running it twice causes no errors or duplicates"
+      - "Installs packages via apt/brew and symlinks dotfiles"
+      - "Test it on a brand new WSL distro, VM or container"
+      - "Done when a fresh environment is usable in one command under 10 minutes"
+  - id: ssh-permission-denied
+    kind: debugging
+    difficulty: medium
+    prompt: "ssh to your new VM fails with 'Permission denied (publickey)'. The key is on the server. List the checks you would make in order."
+    key_points:
+      - "Run ssh with -v to see which keys are offered"
+      - "Check correct username for the image (ubuntu, ec2-user, etc.)"
+      - "Server side: ~/.ssh is 700 and authorized_keys is 600 and owned by the user"
+      - "Confirm the right IdentityFile is used and the agent has the key"
+      - "Check sshd logs via journalctl for the actual rejection reason"
+  - id: wsl-slow-files
+    kind: debugging
+    difficulty: medium
+    prompt: "A developer on WSL2 complains that npm install and git status take minutes. Their project lives under /mnt/c/Users/... What is happening and how do you fix it?"
+    key_points:
+      - "Access across the Windows/Linux filesystem boundary is slow in WSL2"
+      - "Move the project into the Linux filesystem, e.g. under ~/"
+      - "Use the editor's WSL remote integration to edit files in place"
+      - "Also check antivirus scanning and line-ending (core.autocrlf) issues"
+  - id: lab-cost-guardrails
+    kind: scenario
+    difficulty: hard
+    prompt: "A friend left a large EC2 instance and NAT gateway running in their personal AWS lab for a month and got a large bill. Design the guardrails you would set up on day one of your own lab account."
+    key_points:
+      - "Enable MFA on root and stop using root for daily work"
+      - "Create AWS Budgets with email alerts at low thresholds"
+      - "Prefer free-tier sizes and tag everything for cleanup"
+      - "Tear down with IaC destroy or scripts at the end of each session"
+      - "Know the usual cost traps: NAT gateways, idle load balancers, public IPv4 addresses, unattached volumes"
+  - id: multi-node-lab
+    kind: design
+    difficulty: hard
+    prompt: "Design a free local lab that lets you practise multi-machine work: SSH between hosts, a load balancer in front of two app servers, and a separate database host. Explain the tooling choice."
+    key_points:
+      - "Options: multiple VMs via Vagrant/Multipass, Docker Compose networks, or kind for Kubernetes"
+      - "Define hosts as code so the lab can be rebuilt"
+      - "Private network between nodes plus port forward for the LB"
+      - "Resource budget for an 8 to 16 GB laptop"
+      - "Snapshots or rebuild scripts to recover from mistakes"

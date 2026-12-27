@@ -1,0 +1,81 @@
+topic: qa-playwright-architecture
+questions:
+  - id: pw-vs-selenium
+    kind: concept
+    difficulty: easy
+    prompt: "How does Playwright's architecture differ from Selenium's WebDriver approach?"
+    key_points:
+      - "Playwright talks to browsers over a persistent connection (CDP for Chromium, patched protocols for Firefox/WebKit)"
+      - "Selenium uses the W3C WebDriver HTTP protocol via drivers"
+      - "Playwright bundles specific browser builds tied to its version"
+      - "Built-in auto-waiting, tracing and test runner"
+      - "Selenium has broader language and real-browser vendor support"
+  - id: browser-context
+    kind: concept
+    difficulty: easy
+    prompt: "What is a BrowserContext in Playwright, and why is it cheaper than launching a new browser per test?"
+    key_points:
+      - "An isolated incognito-like session with its own cookies and storage"
+      - "Many contexts share one browser process"
+      - "Creating a context takes milliseconds"
+      - "Playwright Test gives each test a fresh context by default"
+  - id: auto-waiting
+    kind: concept
+    difficulty: medium
+    prompt: "What actionability checks does Playwright perform before clicking? Does this make explicit waits unnecessary?"
+    key_points:
+      - "Checks element is attached, visible, stable, enabled and receives events"
+      - "Retries until timeout"
+      - "Removes most manual waits for element states"
+      - "Still need waits for app-level conditions like network responses or data"
+      - "Web-first assertions also auto-retry"
+  - id: storage-state-handson
+    kind: hands_on
+    difficulty: medium
+    prompt: "Automate login once using a setup project in Playwright and reuse the authenticated state for all tests. Done when tests start on the dashboard without visiting the login page."
+    key_points:
+      - "Setup test logs in and saves context.storageState to a file"
+      - "playwright.config defines a setup project and dependencies"
+      - "Other projects set use.storageState to that file"
+      - "Keep the auth file out of git"
+      - "Use separate state files for different roles"
+  - id: isolation-scenario
+    kind: scenario
+    difficulty: medium
+    prompt: "Migrating from Selenium, your tests depended on a shared logged-in browser and run order. In Playwright they fail randomly when run in parallel. What principle is involved?"
+    key_points:
+      - "Playwright Test runs each test in isolation with a new context"
+      - "Tests must not depend on order or shared state"
+      - "Set up required state per test via fixtures or API calls"
+      - "Use storageState for auth instead of a shared session"
+      - "Workers run in parallel across files by default"
+  - id: trace-debug
+    kind: debugging
+    difficulty: medium
+    prompt: "A Playwright test fails only on CI with a timeout. How do you investigate without reproducing locally?"
+    key_points:
+      - "Enable trace: 'on-first-retry' or 'retain-on-failure' in config"
+      - "Open the trace with npx playwright show-trace or trace.playwright.dev"
+      - "Inspect DOM snapshots, network, console and action timeline"
+      - "Also capture video and screenshots on failure"
+      - "Compare CI resources and worker count to local"
+  - id: fixtures-design
+    kind: design
+    difficulty: hard
+    prompt: "Design custom Playwright fixtures for a test suite that needs a logged-in page, a seeded test customer created via API, and cleanup after each test."
+    key_points:
+      - "Extend test with test.extend<{...}>"
+      - "Fixture creates the customer via request API, yields it with use(), deletes it after"
+      - "Page fixtures can depend on other fixtures"
+      - "Worker-scoped fixtures for expensive shared setup"
+      - "Fixtures are lazy: created only when a test asks for them"
+  - id: when-not-playwright
+    kind: design
+    difficulty: hard
+    prompt: "A manager wants to migrate a stable 2000-test Selenium Java suite to Playwright because it is 'modern'. Make a balanced case."
+    key_points:
+      - "Benefits: auto-waiting, tracing, speed, isolation, built-in API testing"
+      - "Costs: rewrite effort, retraining, rebuilding framework utilities"
+      - "Playwright has a Java binding but the richest ecosystem is TypeScript"
+      - "Consider writing new tests in Playwright and migrating flaky areas first"
+      - "Decide using data: flake rate, maintenance hours, run time"

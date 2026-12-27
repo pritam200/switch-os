@@ -1,0 +1,80 @@
+topic: qa-java-exceptions-file-io
+questions:
+  - id: checked-unchecked
+    kind: concept
+    difficulty: easy
+    prompt: "Explain checked vs unchecked exceptions and classify: IOException, NoSuchElementException (Selenium), TimeoutException (Selenium), NullPointerException."
+    key_points:
+      - "Checked extend Exception (not RuntimeException) and must be handled or declared"
+      - "Unchecked extend RuntimeException; compiler does not force handling"
+      - "IOException is checked"
+      - "Selenium's NoSuchElementException and TimeoutException extend WebDriverException, a RuntimeException"
+      - "NPE is unchecked"
+  - id: finally-output
+    kind: output
+    difficulty: easy
+    prompt: "What does this method return?\nint f() {\n  try { return 1; }\n  finally { System.out.print(\"cleanup \"); }\n}"
+    key_points:
+      - "Prints cleanup and returns 1"
+      - "finally runs even after a return in try"
+      - "A return inside finally would override the try's return (bad practice)"
+      - "finally is skipped only by System.exit or JVM crash"
+  - id: try-with-resources
+    kind: concept
+    difficulty: medium
+    prompt: "What is try-with-resources and why should file readers in a test-data loader use it?"
+    key_points:
+      - "Automatically closes resources implementing AutoCloseable"
+      - "Closes even if an exception is thrown"
+      - "Suppressed exceptions are attached rather than lost"
+      - "Avoids file handle leaks in long CI runs"
+  - id: properties-handson
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a ConfigReader that loads config.properties from the test classpath, lets system properties override file values, and throws a clear error for missing keys. Done when `-Dbase.url=...` overrides the file value."
+    key_points:
+      - "Loads via getClassLoader().getResourceAsStream, not absolute path"
+      - "Uses try-with-resources around the stream"
+      - "Checks System.getProperty first, then file value"
+      - "Missing key throws an exception naming the key"
+      - "Loads once and caches"
+  - id: custom-exception-design
+    kind: design
+    difficulty: medium
+    prompt: "Should your framework define custom exceptions like FrameworkConfigException or PageNotLoadedException? When do they help and when are they noise?"
+    key_points:
+      - "Help when they add context: which page, which config key, which environment"
+      - "Extend RuntimeException to avoid throws clauses everywhere"
+      - "Always pass the original cause to keep the stack trace"
+      - "Noise if they just rename an existing exception without new info"
+      - "Make failure messages readable in CI reports"
+  - id: swallowed-exception
+    kind: debugging
+    difficulty: medium
+    prompt: "A test passes but the feature is broken. You find:\ntry { submitBtn.click(); } catch (Exception e) { }\nWhat is wrong and how should it be written?"
+    key_points:
+      - "Empty catch swallows the failure so the test silently continues"
+      - "Catching Exception hides unrelated bugs"
+      - "Either let it propagate or catch a specific exception and handle meaningfully"
+      - "If retrying, log and rethrow after attempts are exhausted"
+      - "Add assertions on the expected outcome after the action"
+  - id: download-verify-scenario
+    kind: scenario
+    difficulty: hard
+    prompt: "A test downloads a CSV report and must verify its rows. On CI it sometimes reads an empty or partial file. How do you make file verification reliable?"
+    key_points:
+      - "Download into a unique per-test directory set via browser preferences"
+      - "Wait until the file exists and the temp extension (.crdownload/.part) disappears"
+      - "Also wait until size stops changing, with a timeout"
+      - "Read with explicit charset (UTF-8) and handle BOM"
+      - "Clean up files after the test"
+  - id: exception-chain-debug
+    kind: debugging
+    difficulty: hard
+    prompt: "CI log shows `RuntimeException: Failed to init test data` with no further details. The code is `catch (IOException e) { throw new RuntimeException(\"Failed to init test data\"); }`. What is lost and how do you fix it?"
+    key_points:
+      - "The original exception is dropped, so the root cause is invisible"
+      - "Pass e as the cause: new RuntimeException(msg, e)"
+      - "Include context like the file path in the message"
+      - "Logs then show 'Caused by:' with the real reason"
+      - "Avoid logging and rethrowing the same exception twice"

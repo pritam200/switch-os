@@ -1,0 +1,80 @@
+topic: lld-classic-lld-ii
+questions:
+  - id: tic-tac-toe
+    kind: hands_on
+    difficulty: easy
+    prompt: "Design and code tic-tac-toe for an N x N board with O(1) win check per move."
+    key_points:
+      - "Classes: Game, Board, Player, Move"
+      - "Track row counts, column counts, diagonal and anti-diagonal per player"
+      - "+1 for player 1, -1 for player 2; win when abs == N"
+      - "Validate moves on occupied cells and game over"
+  - id: snake-ladder
+    kind: concept
+    difficulty: easy
+    prompt: "What classes would you create for snake and ladder, and how do you make the dice and board configurable?"
+    key_points:
+      - "Game, Board, Player, Dice, Snake, Ladder (or Jump with start/end)"
+      - "Board maps cell -> destination via HashMap"
+      - "Dice interface to allow multiple dice or loaded dice for tests"
+      - "Turn queue of players; win when reaching last cell exactly (rule clarified)"
+  - id: splitwise
+    kind: design
+    difficulty: medium
+    prompt: "Design Splitwise: users, groups, expenses split equally, exactly or by percentage, and balances. How do you model splits?"
+    key_points:
+      - "Expense with payer, amount, list of Split"
+      - "Split types: EqualSplit, ExactSplit, PercentSplit via strategy with validation"
+      - "Balance sheet Map<User, Map<User, Amount>>"
+      - "Use BigDecimal and handle rounding remainder"
+      - "Simplify debts as a follow-up feature"
+  - id: bookmyshow-locking
+    kind: scenario
+    difficulty: medium
+    prompt: "In BookMyShow LLD, two users select the same seat. How do you hold seats temporarily and prevent double booking?"
+    key_points:
+      - "Seat states: AVAILABLE, HELD, BOOKED"
+      - "Hold with expiry (e.g. 10 minutes) atomically"
+      - "In-memory: ConcurrentHashMap compute per seat key"
+      - "DB: unique constraint on (show_id, seat_id) for bookings or conditional update"
+      - "Background or lazy release of expired holds"
+  - id: rate-limiter-lld
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement a token bucket rate limiter class in Java supporting per-user limits. Make it thread-safe."
+    key_points:
+      - "Fields: capacity, refill rate, tokens, lastRefill timestamp"
+      - "Refill lazily on each request based on elapsed time"
+      - "Synchronize per bucket or use AtomicLong CAS"
+      - "ConcurrentHashMap<userId, Bucket> with computeIfAbsent"
+      - "Clock injection for tests; evict idle buckets"
+  - id: logging-framework
+    kind: design
+    difficulty: medium
+    prompt: "Design a logging framework with levels, multiple appenders (console, file, remote) and formatters."
+    key_points:
+      - "Logger, LogLevel, LogMessage, Appender interface, Formatter interface"
+      - "Level filtering before formatting to save cost"
+      - "Chain or list of appenders; each with its own level"
+      - "Async appender with bounded queue to avoid blocking callers"
+      - "Singleton/LoggerFactory with per-class loggers"
+  - id: simplify-debts
+    kind: concept
+    difficulty: hard
+    prompt: "Explain how Splitwise's 'simplify debts' can minimise the number of transactions and its complexity."
+    key_points:
+      - "Compute net balance per user"
+      - "Greedy: match largest creditor with largest debtor using two heaps"
+      - "Reduces to at most n-1 transactions"
+      - "True minimum is NP-hard (subset sum structure); greedy is a practical approximation"
+      - "Exact via backtracking feasible for small groups"
+  - id: bms-scale-debug
+    kind: debugging
+    difficulty: hard
+    prompt: "Your BookMyShow solution uses synchronized on the whole BookingService. Under load test, throughput collapses. How do you fix it while staying correct?"
+    key_points:
+      - "Global lock serialises all shows"
+      - "Lock per show or per seat (striped locks or ConcurrentHashMap compute)"
+      - "Acquire multiple seat locks in a consistent order to avoid deadlock"
+      - "Or optimistic: CAS on seat state and roll back partial holds"
+      - "Load test again to verify"

@@ -1,0 +1,80 @@
+topic: fe-react-state-management
+questions:
+  - id: client-vs-server-state
+    kind: concept
+    difficulty: easy
+    prompt: "What is the difference between client state and server state? Why treat them differently?"
+    key_points:
+      - "Server state is owned remotely, async, can be stale and shared"
+      - "Client state is UI-local: modals, form drafts, selections"
+      - "Server state needs caching, refetching, dedupe, invalidation"
+      - "Query libraries handle server state; stores/useState handle client state"
+  - id: rtk-basics
+    kind: concept
+    difficulty: easy
+    prompt: "What does Redux Toolkit provide over plain Redux?"
+    key_points:
+      - "configureStore with good defaults and devtools"
+      - "createSlice generates actions and reducers"
+      - "Immer allows mutable-looking immutable updates"
+      - "RTK Query for data fetching and caching"
+      - "Less boilerplate"
+  - id: tanstack-query
+    kind: concept
+    difficulty: medium
+    prompt: "Explain staleTime, gcTime, query keys and invalidation in TanStack Query."
+    key_points:
+      - "Query key identifies and caches data; include all params"
+      - "staleTime: how long data is fresh with no refetch"
+      - "gcTime: how long unused data stays in cache"
+      - "invalidateQueries marks stale and refetches active queries"
+      - "Refetch on window focus/reconnect by default"
+  - id: zustand-store
+    kind: hands_on
+    difficulty: medium
+    prompt: "Create a Zustand store for a cart with selectors and show how to avoid re-renders when unrelated slices change."
+    key_points:
+      - "create((set, get) => ({ items, add, remove }))"
+      - "Subscribe with selectors: useCart(s => s.items.length)"
+      - "Use useShallow for object/array selections"
+      - "Actions outside components via getState"
+      - "Persist middleware for localStorage"
+  - id: duplicate-server-state
+    kind: debugging
+    difficulty: medium
+    prompt: "An app copies API data into Redux, and after editing an order on one page, the list page still shows the old status. What is the architectural issue?"
+    key_points:
+      - "Server data duplicated across stores without invalidation"
+      - "No single source of truth for remote data"
+      - "Move to query cache with invalidation on mutation"
+      - "Or update cache entries after mutation response"
+      - "Normalise by id if keeping it in Redux"
+  - id: optimistic-mutation
+    kind: hands_on
+    difficulty: medium
+    prompt: "With TanStack Query, implement an optimistic 'mark as read' mutation with rollback on error."
+    key_points:
+      - "onMutate: cancel queries, snapshot previous data, set optimistic data"
+      - "Return context with snapshot"
+      - "onError: restore snapshot"
+      - "onSettled: invalidate to sync with server"
+  - id: choose-state-tool
+    kind: design
+    difficulty: hard
+    prompt: "You are starting a new dashboard app with auth, filters, real-time notifications and lots of API data. Which state tools would you pick and why?"
+    key_points:
+      - "Server data in TanStack Query or RTK Query"
+      - "URL search params for filters (shareable)"
+      - "Local state for component UI"
+      - "Small store (Zustand) or context for auth/session and notifications"
+      - "Avoid a single global store for everything"
+  - id: websocket-cache-sync
+    kind: scenario
+    difficulty: hard
+    prompt: "Order statuses arrive via WebSocket while the order list is fetched via a query library. How do you keep them in sync without refetch storms?"
+    key_points:
+      - "Update query cache directly with setQueryData on socket messages"
+      - "Or invalidate specific keys in batches"
+      - "Handle reconnect with a refetch to fill gaps"
+      - "Dedupe by order id and version/timestamp"
+      - "Throttle UI updates for bursts"

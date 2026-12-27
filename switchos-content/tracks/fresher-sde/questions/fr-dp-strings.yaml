@@ -1,0 +1,76 @@
+topic: fr-dp-strings
+questions:
+  - id: lcs-recurrence
+    kind: concept
+    difficulty: easy
+    prompt: "Define the DP for the longest common subsequence of strings a and b, including base case and complexity."
+    key_points:
+      - "dp[i][j] = LCS of a[:i] and b[:j]"
+      - "Match: dp[i-1][j-1] + 1"
+      - "Mismatch: max(dp[i-1][j], dp[i][j-1])"
+      - "Row 0 and column 0 are 0; O(m*n) time"
+  - id: lcs-trace
+    kind: output
+    difficulty: easy
+    prompt: "Find the length of the LCS of 'ABCBDAB' and 'BDCABA' and give one such subsequence."
+    key_points:
+      - "Answer: 4"
+      - "One LCS: BCBA (others: BDAB, BCAB)"
+      - "Backtrack from dp[m][n] following matches"
+      - "Multiple valid LCS strings can exist"
+  - id: edit-distance-trace
+    kind: output
+    difficulty: easy
+    prompt: "What is the edit distance (insert, delete, replace, each cost 1) from 'horse' to 'ros'? Give the operations."
+    key_points:
+      - "Answer: 3"
+      - "horse -> rorse (replace h with r)"
+      - "rorse -> rose (delete r)"
+      - "rose -> ros (delete e)"
+  - id: substring-vs-subsequence
+    kind: debugging
+    difficulty: medium
+    prompt: "Code for longest common substring copies the LCS recurrence and returns dp[m][n]. Outputs are too large. Fix it."
+    key_points:
+      - "On mismatch the substring length must reset to 0"
+      - "dp[i][j] = dp[i-1][j-1] + 1 only on a match"
+      - "Answer is the max over all cells, not dp[m][n]"
+      - "Track the end index to return the substring itself"
+  - id: lps-insertions
+    kind: output
+    difficulty: medium
+    prompt: "Longest palindromic subsequence of 'bbbab'? And minimum insertions to make 'abcd' a palindrome?"
+    key_points:
+      - "LPS('bbbab') = 4 ('bbbb')"
+      - "LPS(s) = LCS(s, reverse(s))"
+      - "Min insertions = n - LPS"
+      - "'abcd': LPS 1, so 3 insertions (e.g. dcbabcd)"
+  - id: palindromic-substring
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write longest_palindrome(s) returning the longest palindromic substring. Done when 'babad' gives 'bab' or 'aba' and 'cbbd' gives 'bb'. State complexity."
+    key_points:
+      - "Expand around each centre: 2n-1 centres (odd and even)"
+      - "O(n^2) time, O(1) space"
+      - "DP alternative: is_pal[i][j] = s[i]==s[j] and is_pal[i+1][j-1]"
+      - "Handle empty and single-char strings"
+  - id: word-break
+    kind: design
+    difficulty: hard
+    prompt: "Word break: can s be split into dictionary words? Compare recursion, memoised recursion and bottom-up DP. What changes for a dictionary of 10^5 words?"
+    key_points:
+      - "Plain recursion is exponential"
+      - "dp[i] = true if some j < i has dp[j] and s[j:i] in dict"
+      - "Put dict in a hash set; limit j to max word length"
+      - "A trie avoids building many substrings"
+      - "O(n * L) checks with length bound L"
+  - id: wildcard-match
+    kind: concept
+    difficulty: hard
+    prompt: "Pattern matching where '?' matches one char and '*' matches any sequence (including empty). Give the DP transitions and base cases."
+    key_points:
+      - "dp[i][j] = s[:i] matches p[:j]"
+      - "'?' or equal char: dp[i-1][j-1]"
+      - "'*': dp[i][j-1] (empty) or dp[i-1][j] (consume one char)"
+      - "dp[0][j] true only while p[:j] is all '*'"
+      - "O(m*n) time"

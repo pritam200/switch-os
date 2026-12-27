@@ -1,0 +1,82 @@
+topic: hld-cases-a
+questions:
+  - id: url-shortener-core
+    kind: design
+    difficulty: easy
+    prompt: "Design a URL shortener's core: API, ID generation and redirect path."
+    key_points:
+      - "POST /urls returns short code; GET /{code} returns 301/302"
+      - "301 cached by browsers (less analytics); 302 for tracking"
+      - "Base62 encoding of unique ID; 7 chars ~ 3.5 trillion"
+      - "Key-value lookup with cache in front for hot links"
+      - "Custom aliases checked for uniqueness"
+  - id: rate-limit-algos
+    kind: concept
+    difficulty: easy
+    prompt: "Compare rate limiting algorithms: fixed window, sliding log, sliding window counter, token bucket, leaky bucket."
+    key_points:
+      - "Fixed window: simple, bursts at window edges"
+      - "Sliding log: precise, memory heavy"
+      - "Sliding window counter: weighted approximation, cheap"
+      - "Token bucket: allows bursts up to capacity at steady rate"
+      - "Leaky bucket: smooths output rate"
+  - id: distributed-rate-limiter
+    kind: design
+    difficulty: medium
+    prompt: "Design a distributed rate limiter for an API gateway with 50 instances, limits per API key."
+    key_points:
+      - "Central counters in Redis; atomic Lua script for token bucket"
+      - "Key per api_key with TTL"
+      - "Return 429 with Retry-After and rate-limit headers"
+      - "Fail-open vs fail-closed decision if Redis down"
+      - "Local pre-check to reduce Redis calls for very high QPS"
+  - id: snowflake
+    kind: concept
+    difficulty: medium
+    prompt: "Explain Snowflake-style 64-bit unique ID generation and its failure modes."
+    key_points:
+      - "1 sign bit, 41 bits timestamp ms, 10 bits machine id, 12 bits sequence"
+      - "~4096 IDs per ms per machine, ~69 years range from custom epoch"
+      - "Roughly time-sortable"
+      - "Clock going backwards causes duplicates: refuse or wait"
+      - "Machine id assignment via config or ZooKeeper/etcd"
+  - id: id-options
+    kind: design
+    difficulty: medium
+    prompt: "Compare UUIDv4, UUIDv7, DB sequences and Snowflake IDs as primary keys for a high-write PostgreSQL table."
+    key_points:
+      - "UUIDv4 random: index fragmentation and poor locality"
+      - "UUIDv7 time-ordered: good insert locality, 128-bit; native uuidv7() in PostgreSQL 18"
+      - "Sequences: compact, ordered, single DB coordination, guessable"
+      - "Snowflake: 64-bit, ordered, distributed, needs machine id"
+      - "Exposed IDs should not be enumerable"
+  - id: shortener-hands-on
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement base62 encode/decode for a long ID in Java and generate a short code for ID 125."
+    key_points:
+      - "Alphabet 0-9a-zA-Z (62 chars)"
+      - "Encode: repeatedly id % 62, prepend char, id /= 62"
+      - "125 = 2*62 + 1 -> '21' with this alphabet"
+      - "Decode: fold result = result * 62 + index(char)"
+      - "Handle id 0 and use long"
+  - id: hot-url
+    kind: scenario
+    difficulty: hard
+    prompt: "A short link goes viral during an IPL match with 200k redirects per second. Your service and DB struggle. What do you do?"
+    key_points:
+      - "Cache mapping in local in-memory cache plus Redis"
+      - "CDN/edge caching of redirects with 301 or cache headers"
+      - "Async analytics: write click events to Kafka, not DB per click"
+      - "Scale read replicas; DB not on hot path"
+      - "Rate limit abusive clients"
+  - id: limiter-debug
+    kind: debugging
+    difficulty: hard
+    prompt: "Your Redis rate limiter uses GET then INCR then EXPIRE from Java. Under load, users exceed limits and some keys never expire. Why?"
+    key_points:
+      - "Non-atomic read-modify-write lets concurrent requests pass"
+      - "If process dies between INCR and EXPIRE, key lives forever"
+      - "Use a Lua script or INCR then EXPIRE with NX flag atomically in a MULTI or script"
+      - "Or SET key 0 EX ttl NX followed by INCR"
+      - "Test with concurrent load"

@@ -1,0 +1,80 @@
+topic: fr-binary-search-trees
+questions:
+  - id: bst-property
+    kind: concept
+    difficulty: easy
+    prompt: "What is the BST property? What are the costs of search, insert and delete, and why can a BST degrade to linked-list performance?"
+    key_points:
+      - "Every key in the left subtree < node key < every key in the right subtree (define how duplicates go)"
+      - "Search/insert/delete are O(h)"
+      - "Balanced: h = O(log n); skewed (e.g. inserting sorted keys) h = O(n)"
+      - "Self-balancing trees like AVL and red-black keep h = O(log n)"
+  - id: bst-build-output
+    kind: output
+    difficulty: easy
+    prompt: "Insert 50, 30, 70, 20, 40, 60, 80, 35 into an empty BST in that order. Give the inorder traversal, the nodes visited when searching for 35, and the height in edges."
+    key_points:
+      - "Inorder: 20 30 35 40 50 60 70 80"
+      - "Search path for 35: 50 -> 30 -> 40 -> 35"
+      - "Height = 3 edges (50 - 30 - 40 - 35)"
+      - "35 becomes the left child of 40"
+  - id: inorder-sorted
+    kind: concept
+    difficulty: easy
+    prompt: "Why does inorder traversal of a BST produce sorted keys? Give two problems this fact solves easily."
+    key_points:
+      - "Inorder visits the entire left subtree (smaller keys), then the node, then the right subtree (larger keys)"
+      - "kth smallest: stop at the kth inorder visit, O(h + k)"
+      - "Validate a BST: inorder must be strictly increasing"
+      - "Two-sum in a BST or merging two BSTs via sorted sequences"
+      - "O(n) time for a full traversal"
+  - id: validate-local-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "def valid(n):\n    if not n: return True\n    if n.left and n.left.val >= n.val: return False\n    if n.right and n.right.val <= n.val: return False\n    return valid(n.left) and valid(n.right)\nWhy is this wrong? Give a counterexample and fix it."
+    key_points:
+      - "It only checks parent-child pairs, not the whole subtree range"
+      - "Counterexample: root 10, left child 5, and 5 has right child 15: passes, but 15 is in the left subtree of 10"
+      - "Fix: pass bounds down: valid(n, lo, hi) with lo < n.val < hi; left gets (lo, n.val), right gets (n.val, hi)"
+      - "Or check that inorder is strictly increasing"
+      - "O(n) time, O(h) space"
+  - id: bst-delete
+    kind: concept
+    difficulty: medium
+    prompt: "Explain the three cases of deleting a node from a BST. Which replacement do you use for a node with two children, and why does it keep the BST valid?"
+    key_points:
+      - "Leaf: just remove it"
+      - "One child: replace the node with its child"
+      - "Two children: copy the inorder successor (minimum of the right subtree) into it, then delete the successor (it has at most one child)"
+      - "Successor is larger than everything on the left and smaller than the rest of the right, so order is preserved"
+      - "O(h) time"
+  - id: lca-bst
+    kind: hands_on
+    difficulty: medium
+    prompt: "Given a BST and two keys p and q that both exist, return their lowest common ancestor iteratively in O(h) time and O(1) space. Write it."
+    key_points:
+      - "Start at the root"
+      - "If both keys are smaller than the node, go left; if both larger, go right"
+      - "Otherwise the node splits them (or equals one): it is the LCA"
+      - "No recursion needed, so O(1) space"
+      - "O(h) time"
+  - id: balanced-vs-plain
+    kind: design
+    difficulty: hard
+    prompt: "Compare a plain BST, a self-balancing BST (AVL or red-black) and a hash table for storing 10^6 keys with inserts, lookups, deletes and occasional 'all keys between a and b' queries. Which would you choose and why?"
+    key_points:
+      - "Plain BST: O(log n) on random input but O(n) on sorted or adversarial input"
+      - "Balanced BST: guaranteed O(log n) operations and supports ordered and range queries in O(log n + k)"
+      - "Hash table: O(1) average lookups but no ordering; range queries need a full scan"
+      - "With range queries, choose a balanced BST (std::map / set, Java TreeMap)"
+      - "AVL is more strictly balanced (faster lookups); red-black does fewer rotations on updates"
+  - id: recover-swapped
+    kind: hands_on
+    difficulty: hard
+    prompt: "In a BST, exactly two nodes had their values swapped by mistake. Restore the tree without changing its structure. Write it and explain how you find the two nodes."
+    key_points:
+      - "Inorder traversal should be increasing; the swap creates one or two descents (prev > cur)"
+      - "First descent: first = prev; every descent: second = cur"
+      - "Adjacent swap gives one descent; non-adjacent gives two"
+      - "Swap the values of first and second"
+      - "O(n) time; O(h) stack, or O(1) with Morris traversal"

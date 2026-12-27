@@ -1,0 +1,74 @@
+topic: ops-k8s-troubleshooting
+questions:
+  - id: crashloop
+    kind: debugging
+    difficulty: easy
+    prompt: "A pod is in CrashLoopBackOff. List your first commands and what each tells you."
+    key_points:
+      - "kubectl describe pod for events, last state, exit code"
+      - "kubectl logs --previous for the crashed container"
+      - "Exit codes: 1 app error, 137 killed/OOM, 143 SIGTERM"
+      - "Check config, env, secrets, command args and probes"
+  - id: imagepull
+    kind: debugging
+    difficulty: easy
+    prompt: "Pods show ImagePullBackOff with 'pull access denied'. What are the possible causes?"
+    key_points:
+      - "Wrong image name or tag"
+      - "Private registry without imagePullSecrets or node IAM permission"
+      - "Registry rate limits"
+      - "Architecture mismatch gives a different error but check manifest platforms"
+  - id: node-notready
+    kind: scenario
+    difficulty: medium
+    prompt: "A node goes NotReady and its pods show Unknown or Terminating. What do you investigate and what does Kubernetes do automatically?"
+    key_points:
+      - "Check kubelet status, disk/memory pressure, network to apiserver"
+      - "Node lifecycle controller taints node; pods evicted after toleration seconds"
+      - "StatefulSet pods are not force-recreated to avoid split brain"
+      - "Replace node; use describe node conditions"
+  - id: dns-slow
+    kind: debugging
+    difficulty: medium
+    prompt: "Apps report intermittent 5-second delays calling external APIs. CoreDNS pods are healthy. What could explain a 5-second pattern?"
+    key_points:
+      - "ndots 5 causes several search-domain lookups first"
+      - "conntrack race on UDP DNS causes dropped packets and 5s timeout"
+      - "Use FQDN with trailing dot or lower ndots"
+      - "NodeLocal DNSCache reduces this"
+  - id: lab-break-fix
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: on kind, deploy four broken workloads (bad image, wrong command, missing ConfigMap, too-high requests) and diagnose each using only kubectl."
+    key_points:
+      - "Create each deliberately from short manifests"
+      - "Identify status for each: ImagePullBackOff, CrashLoopBackOff, CreateContainerConfigError, Pending"
+      - "Write one-line root cause and the command that revealed it"
+      - "Done when all four are fixed and Running"
+  - id: lab-debug-ephemeral
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: run a distroless app pod and use kubectl debug to attach an ephemeral container to inspect its network and process."
+    key_points:
+      - "Distroless has no shell so exec fails"
+      - "kubectl debug with --target to share process namespace"
+      - "Use busybox or netshoot tools to curl localhost and view processes"
+      - "Done when you see the app process and get a response from inside"
+  - id: evicted-disk
+    kind: scenario
+    difficulty: hard
+    prompt: "Dozens of pods show status Evicted with message about ephemeral-storage on several nodes. What happened and how do you stop it recurring?"
+    key_points:
+      - "Node disk pressure from logs, emptyDir or image cache"
+      - "Kubelet evicts pods exceeding ephemeral-storage or by ranking"
+      - "Set ephemeral-storage requests/limits, log rotation, image GC"
+      - "Clean up evicted pods; monitor node filesystem"
+  - id: terminating-forever
+    kind: debugging
+    difficulty: hard
+    prompt: "A namespace has been stuck in Terminating for an hour. How do you find the cause without just force-removing everything?"
+    key_points:
+      - "Inspect namespace status conditions for remaining resources"
+      - "Finalizers on objects whose controller is gone"
+      - "Unavailable aggregated API services block discovery"
+      - "Fix controller or remove specific finalizers knowingly"

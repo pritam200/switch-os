@@ -1,0 +1,74 @@
+topic: ops-troubleshooting-method-drills
+questions:
+  - id: method
+    kind: concept
+    difficulty: easy
+    prompt: "Describe a systematic troubleshooting method you would use under interview pressure."
+    key_points:
+      - "Clarify symptoms, scope and when it started"
+      - "Check recent changes"
+      - "Form hypotheses, test cheapest first"
+      - "Divide and conquer through layers; communicate as you go"
+  - id: drill-502
+    kind: scenario
+    difficulty: medium
+    prompt: "Timed drill (10 min): users get 502 from the load balancer for one service; other services fine. Talk through your investigation."
+    key_points:
+      - "LB target health: are backends healthy?"
+      - "Pods running and ready; service endpoints present"
+      - "App listening on correct port and bind address"
+      - "Check recent deploy, timeouts, logs"
+  - id: drill-disk
+    kind: debugging
+    difficulty: medium
+    prompt: "A Linux VM reports disk full, but du shows only 40% used. Explain and fix."
+    key_points:
+      - "Deleted files still held open by a process"
+      - "lsof +L1 to find them"
+      - "Restart or truncate via /proc fd"
+      - "Also check inodes exhausted with df -i"
+  - id: drill-dns
+    kind: debugging
+    difficulty: medium
+    prompt: "A pod can curl 10.0.5.20 but not 'api.internal.example.com'. Walk through how you isolate the problem."
+    key_points:
+      - "Check resolv.conf and nslookup/dig from pod"
+      - "Test CoreDNS directly and its logs"
+      - "Forwarding config for internal zone"
+      - "NetworkPolicy blocking DNS"
+  - id: lab-broken-compose
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: ask a friend (or write a script) to break a working compose app in 3 hidden ways; fix all within 20 minutes using logs and inspection only."
+    key_points:
+      - "Ideas: wrong env var, port mismatch, missing volume"
+      - "Use docker compose logs, ps, exec, inspect"
+      - "Write root cause for each"
+      - "Done when app works and all three causes are documented in time"
+  - id: lab-k8s-drill
+    kind: hands_on
+    difficulty: hard
+    prompt: "Lab: use a free break-fix scenario environment (e.g. Killercoda or a local scripted kind cluster) to solve 3 Kubernetes failures in 30 minutes."
+    key_points:
+      - "Pick scenarios covering networking, scheduling and config"
+      - "Time yourself"
+      - "Record commands used"
+      - "Done when all three pass checks within the time limit"
+  - id: high-load
+    kind: scenario
+    difficulty: hard
+    prompt: "A server's load average is 40 on 8 cores but CPU usage is low. What does that tell you?"
+    key_points:
+      - "Load includes tasks waiting on I/O (D state)"
+      - "Check iowait, vmstat, iostat"
+      - "Likely disk or NFS bottleneck"
+      - "Find processes in D state with ps"
+  - id: explain-thinking
+    kind: concept
+    difficulty: easy
+    prompt: "Why do interviewers care more about your troubleshooting narration than reaching the answer?"
+    key_points:
+      - "They assess structure and hypotheses"
+      - "Communication matters during incidents"
+      - "Shows when you ask for data vs assume"
+      - "Safe actions first: mitigate before deep dive"

@@ -1,0 +1,77 @@
+topic: fr-os-synchronization
+questions:
+  - id: mutex-vs-semaphore
+    kind: concept
+    difficulty: easy
+    prompt: "Differentiate a mutex from a semaphore. When would you use each?"
+    key_points:
+      - "Mutex: lock with ownership, only the locker unlocks"
+      - "Semaphore: integer counter with wait (P) and signal (V)"
+      - "Counting semaphore controls access to N identical resources"
+      - "Binary semaphore has no ownership, so it can be used for signalling between threads"
+  - id: cs-requirements
+    kind: concept
+    difficulty: easy
+    prompt: "What three requirements must a solution to the critical section problem satisfy?"
+    key_points:
+      - "Mutual exclusion: at most one process inside"
+      - "Progress: if nobody is inside, the choice is not postponed indefinitely"
+      - "Bounded waiting: limit on how often others can enter before a waiting process"
+      - "Should not assume anything about relative speeds"
+  - id: semaphore-value
+    kind: output
+    difficulty: easy
+    prompt: "A counting semaphore starts at 7. Twenty wait (P) and fifteen signal (V) operations complete in some order. What is the final value?"
+    key_points:
+      - "Each P subtracts 1, each V adds 1"
+      - "7 - 20 + 15 = 2"
+      - "Order does not change the final value once all complete"
+      - "A negative value in some implementations counts blocked processes"
+  - id: lost-increment
+    kind: scenario
+    difficulty: medium
+    prompt: "Two threads each run count++ 1000 times on a shared int with no lock. Final count is often below 2000. Explain and give two fixes."
+    key_points:
+      - "count++ is load, add, store: not atomic"
+      - "Interleaving lets one thread overwrite the other's update"
+      - "Fix 1: mutex around the increment"
+      - "Fix 2: atomic increment (AtomicInteger, std::atomic)"
+      - "This is a race condition on a critical section"
+  - id: producer-consumer
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write pseudocode for bounded-buffer producer-consumer with semaphores. Done when no overflow, underflow or busy waiting is possible."
+    key_points:
+      - "empty = N, full = 0, mutex = 1"
+      - "Producer: wait(empty), wait(mutex), add, signal(mutex), signal(full)"
+      - "Consumer: wait(full), wait(mutex), remove, signal(mutex), signal(empty)"
+      - "Counting semaphores block instead of spinning"
+  - id: swapped-waits
+    kind: debugging
+    difficulty: medium
+    prompt: "In a producer-consumer solution the producer does wait(mutex) then wait(empty). The system hangs when the buffer is full. Why?"
+    key_points:
+      - "Producer holds mutex and blocks on empty"
+      - "Consumer needs mutex to remove an item, so it blocks too"
+      - "Neither proceeds: deadlock"
+      - "Fix: acquire the counting semaphore first, then mutex"
+  - id: readers-writers
+    kind: design
+    difficulty: hard
+    prompt: "Many readers, few writers on a shared config. Compare reader-preference and writer-preference solutions. Which would you pick and why?"
+    key_points:
+      - "Readers can share; writers need exclusive access"
+      - "Reader-preference can starve writers under steady reads"
+      - "Writer-preference can starve readers"
+      - "Fair version: queue/turnstile so arrivals are served in order"
+      - "Read-write locks (ReentrantReadWriteLock, pthread_rwlock) implement this"
+  - id: priority-inversion
+    kind: scenario
+    difficulty: hard
+    prompt: "A low-priority task holds a lock needed by a high-priority task, while a medium-priority task keeps running. What is this, and how is it fixed?"
+    key_points:
+      - "Priority inversion: high waits on low, medium preempts low"
+      - "High priority task is effectively blocked by medium"
+      - "Priority inheritance: low temporarily gets high's priority"
+      - "Priority ceiling protocol is an alternative"
+      - "Famous case: Mars Pathfinder resets in 1997"

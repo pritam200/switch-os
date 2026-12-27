@@ -1,0 +1,81 @@
+topic: fr-strings
+questions:
+  - id: anagram-check
+    kind: concept
+    difficulty: easy
+    prompt: "How do you check if two strings are anagrams? Compare the sorting approach with a counting approach, including complexity and what changes for Unicode input."
+    key_points:
+      - "Sort both and compare: O(n log n) time"
+      - "Count array of 26 (lowercase) or hash map: O(n) time, O(1) or O(k) space"
+      - "Different lengths means not anagrams"
+      - "Unicode or large alphabets: use a hash map; normalise case if required"
+      - "Increment for one string and decrement for the other, then check all zero"
+  - id: string-methods-output
+    kind: output
+    difficulty: easy
+    prompt: "s = \"Interview\"\nprint(s[::-1][:3], s.lower().count(\"e\"), s.find(\"view\"))\nWhat is printed?"
+    key_points:
+      - "Output: wei 2 5"
+      - "s[::-1] is 'weivretnI'; first 3 chars are 'wei'"
+      - "'interview' contains 'e' twice"
+      - "find returns the starting index 5; it returns -1 when not found (index would raise)"
+  - id: title-case
+    kind: hands_on
+    difficulty: easy
+    prompt: "Write a function that makes the first letter of every word uppercase and the rest lowercase, keeping the original spaces exactly (including multiple spaces). Example: '  hELLO   woRLD' becomes '  Hello   World'."
+    key_points:
+      - "Iterate character by character"
+      - "A letter is a word start if it is the first char or the previous char is a space"
+      - "Uppercase word starts, lowercase all other letters, copy spaces as-is"
+      - "Avoid split() since it loses repeated spaces"
+      - "O(n) time, O(n) for the output"
+  - id: expand-center
+    kind: concept
+    difficulty: medium
+    prompt: "Explain the expand-around-center method for the longest palindromic substring. Why are there 2n - 1 centers, and what are the time and space costs?"
+    key_points:
+      - "Each palindrome mirrors around a center: a character (odd length) or a gap between characters (even length)"
+      - "n odd centers + (n - 1) even centers = 2n - 1"
+      - "Expand while both ends match, track the longest"
+      - "Time O(n^2), space O(1)"
+      - "Manacher's algorithm achieves O(n) if needed"
+  - id: char-to-int-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "int parse(String s) {\n  int num = 0;\n  for (char c : s.toCharArray()) num = num * 10 + c;\n  return num;\n}\nWhat does parse(\"123\") return? Fix it, and list the other cases a robust parser must handle."
+    key_points:
+      - "Returns 5451, because c adds the character code ('1' is 49)"
+      - "Trace: 49, 49*10+50 = 540, 540*10+51 = 5451"
+      - "Fix: num * 10 + (c - '0')"
+      - "Handle leading sign, non-digit characters, empty input and leading spaces"
+      - "Detect overflow before multiplying (num > (MAX - d) / 10)"
+  - id: permutation-in-string
+    kind: scenario
+    difficulty: medium
+    prompt: "Decide whether string s2 contains some rearrangement of string s1 as a contiguous substring (lengths up to 10^5, lowercase). Which technique and why?"
+    key_points:
+      - "Fixed-size sliding window of length |s1| over s2"
+      - "Compare character counts of the window with counts of s1"
+      - "Slide by adding one char and removing one char"
+      - "Track the number of matching letters to make each comparison O(1), else O(26) per step"
+      - "Total O(|s1| + |s2|) time, O(1) space"
+  - id: decode-nested
+    kind: hands_on
+    difficulty: hard
+    prompt: "Expand an encoded string where k{...} means repeat the inside k times, braces may nest and k may have several digits. Example: '3{ab}2{c}' gives 'abababcc' and '2{a3{b}}' gives 'abbbabbb'. Input is valid. Write it."
+    key_points:
+      - "Use a stack of (previous string, repeat count), or recursion"
+      - "Accumulate multi-digit numbers: k = k * 10 + digit"
+      - "On '{' push the current string and k, then reset both"
+      - "On '}' pop and set current = previous + current * count"
+      - "Time proportional to output length; stack depth = nesting depth"
+  - id: rolling-hash
+    kind: concept
+    difficulty: hard
+    prompt: "Explain Rabin-Karp substring search. How does a rolling hash update in O(1), what are collisions and how are they handled, and how does it compare with KMP?"
+    key_points:
+      - "Hash of a window = sum of char * base^power mod a large prime"
+      - "Slide: remove the leading char's contribution, multiply by base, add the new char (all mod p)"
+      - "Equal hashes may be collisions: verify with a direct comparison, or use double hashing"
+      - "Average O(n + m), worst O(n * m) with many collisions"
+      - "KMP is deterministic O(n + m) using the failure (LPS) array; Rabin-Karp extends easily to many patterns"

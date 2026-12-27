@@ -1,0 +1,77 @@
+topic: fe-react-jsx-components-props
+questions:
+  - id: jsx-compiles-to
+    kind: concept
+    difficulty: easy
+    prompt: "What does JSX compile to? Why do components need to start with a capital letter?"
+    key_points:
+      - "JSX compiles to jsx()/jsxs() calls from react/jsx-runtime (automatic runtime)"
+      - "Produces plain objects describing elements"
+      - "Lowercase tags are treated as host elements (strings)"
+      - "Capitalised names are referenced as component variables"
+  - id: props-immutability
+    kind: concept
+    difficulty: easy
+    prompt: "Why are props read-only? What do you do if a child needs to change data passed from its parent?"
+    key_points:
+      - "Components should be pure functions of props and state"
+      - "Mutating props breaks one-way data flow and render predictability"
+      - "Parent owns state and passes down a callback"
+      - "Child calls callback; parent updates state and re-renders"
+  - id: thinking-in-react
+    kind: design
+    difficulty: medium
+    prompt: "Walk through how you would break down a filterable product table (search box, in-stock checkbox, category rows) into components and decide where state lives."
+    key_points:
+      - "Split UI into a component hierarchy by responsibility"
+      - "Build a static version first with props only"
+      - "Identify minimal state; derive the rest (filtered list)"
+      - "Lift state to the closest common parent of components that need it"
+      - "Pass setters down for inverse data flow"
+  - id: conditional-render-bug
+    kind: output
+    difficulty: medium
+    prompt: "What renders?\nfunction Cart({ items }) {\n  return <div>{items.length && <List items={items} />}</div>;\n}\n// items = []"
+    key_points:
+      - "Renders a literal 0 in the div"
+      - "&& returns the left operand when falsy; 0 is rendered by React"
+      - "false/null/undefined render nothing but numbers render"
+      - "Use items.length > 0 && or a ternary"
+  - id: composition-children
+    kind: hands_on
+    difficulty: medium
+    prompt: "Build a Card component that supports header, body and footer slots. Compare using children vs named props vs compound components."
+    key_points:
+      - "children for the main content"
+      - "Named props (header, footer) accept ReactNode for slots"
+      - "Compound components (Card.Header) share context for flexible layouts"
+      - "Composition avoids prop drilling and boolean prop explosion"
+  - id: derived-state-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "A component does const [name, setName] = useState(props.user.name). When the parent switches to a different user, the input still shows the old name. Why?"
+    key_points:
+      - "useState initial value is used only on first mount"
+      - "Changing props does not reset state"
+      - "Pass key={user.id} to remount with fresh state"
+      - "Or avoid duplicating props into state; derive or control it"
+  - id: prop-explosion
+    kind: scenario
+    difficulty: hard
+    prompt: "Your shared Button has grown to 25 props (isPrimary, isDanger, isSmall, iconLeft...). Engineers keep adding more. How would you redesign its API?"
+    key_points:
+      - "Replace booleans with variant and size enums"
+      - "Use composition for icons/content rather than props"
+      - "Forward native button props via ComponentProps<'button'>"
+      - "Consider asChild/polymorphism for links"
+      - "Document with Storybook and deprecate old props gradually"
+  - id: pure-render
+    kind: concept
+    difficulty: hard
+    prompt: "What does it mean for a React component to be pure, and what kinds of side effects during render cause bugs, especially with Strict Mode and concurrent rendering?"
+    key_points:
+      - "Same inputs produce the same JSX; no mutation of external values during render"
+      - "Render may run multiple times or be discarded in concurrent mode"
+      - "Strict Mode double-invokes render in development to surface impurity"
+      - "Side effects belong in event handlers or effects"
+      - "Local mutation of objects created during render is fine"

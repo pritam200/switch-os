@@ -1,0 +1,82 @@
+topic: fe-mc-modal-focus-trap
+questions:
+  - id: basic-modal
+    kind: hands_on
+    difficulty: easy
+    prompt: "Build a Modal component with open and onClose props, rendered through a portal."
+    key_points:
+      - "createPortal into document.body (or a modal root)"
+      - "Overlay click and Escape key call onClose"
+      - "role=dialog, aria-modal=true, aria-labelledby the title"
+      - "Return null when closed; clean up keydown listener"
+      - "Close button with accessible label"
+  - id: native-dialog
+    kind: concept
+    difficulty: easy
+    prompt: "What does the native <dialog> element with showModal() give you for free compared with a custom modal?"
+    key_points:
+      - "Renders in the top layer, above everything regardless of z-index"
+      - "Background becomes inert automatically"
+      - "Escape fires cancel and closes the dialog"
+      - "::backdrop pseudo-element for the overlay"
+      - "Initial focus handling and focus return on close in modern browsers"
+  - id: focus-trap
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement a focus trap for your modal."
+    key_points:
+      - "On open, focus the first focusable element or the dialog itself"
+      - "On Tab from the last element, wrap to first; Shift+Tab from first wraps to last"
+      - "Focusable selector covers links, buttons, inputs, tabindex >= 0, excluding disabled/hidden"
+      - "Restore focus to the triggering element on close"
+      - "Alternative: set inert on the rest of the page"
+  - id: scroll-lock
+    kind: hands_on
+    difficulty: medium
+    prompt: "Prevent the page behind the modal from scrolling while it is open."
+    key_points:
+      - "Set overflow: hidden on html/body while open, restore on close"
+      - "Compensate scrollbar width (padding or scrollbar-gutter: stable) to avoid layout shift"
+      - "iOS Safari may need extra handling (position fixed with saved scroll offset)"
+      - "Use a counter for nested modals so closing one does not unlock"
+      - "overscroll-behavior: contain on the modal content"
+  - id: stacked-modals
+    kind: scenario
+    difficulty: medium
+    prompt: "Your edit modal opens a confirm modal on top. What must you handle?"
+    key_points:
+      - "A modal stack manager tracking order"
+      - "Escape and overlay click close only the topmost"
+      - "Focus moves into the top modal and returns to the previous modal on close"
+      - "Lower modals inert; z-index or top layer ordering"
+      - "Scroll lock released only when the last modal closes"
+  - id: overlay-closes
+    kind: debugging
+    difficulty: medium
+    prompt: "Clicking inside the modal content closes the modal, and selecting text then releasing outside also closes it. Fix both."
+    key_points:
+      - "Click on content bubbles to the overlay's onClick"
+      - "Close only when e.target === e.currentTarget (overlay itself)"
+      - "Track the mousedown target; close only if both mousedown and click were on the overlay"
+      - "Avoid blanket stopPropagation that breaks other listeners"
+      - "Test with keyboard as well as pointer"
+  - id: portal-bubbling
+    kind: output
+    difficulty: hard
+    prompt: "What logs when the button is clicked?\n<div onClick={() => console.log('parent')}>\n  {createPortal(<button onClick={() => console.log('btn')}>x</button>, document.body)}\n</div>"
+    key_points:
+      - "Logs 'btn' then 'parent'"
+      - "React events propagate through the React component tree, not the DOM tree"
+      - "The button is not a DOM descendant of the div, yet the handler fires"
+      - "Native DOM listeners on the div would not fire"
+      - "Use stopPropagation in the portal content if that bubbling is unwanted"
+  - id: modal-api
+    kind: design
+    difficulty: hard
+    prompt: "Design a modal API for a large app: declarative <Modal open> vs an imperative confirm() that returns a promise. Which do you provide and how?"
+    key_points:
+      - "Declarative is simple and fits React state; good for forms and complex content"
+      - "Imperative confirm() resolving true/false suits quick confirmations"
+      - "Implement imperative via a provider rendering a modal host and a hook exposing the function"
+      - "Both share accessibility, focus, scroll lock and stacking logic"
+      - "Handle exit animations before unmount and SSR safety"

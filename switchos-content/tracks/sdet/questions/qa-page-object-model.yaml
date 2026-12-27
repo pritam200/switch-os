@@ -1,0 +1,76 @@
+topic: qa-page-object-model
+questions:
+  - id: pom-concept
+    kind: concept
+    difficulty: easy
+    prompt: "What is the Page Object Model and what problems does it solve?"
+    key_points:
+      - "Class per page or component encapsulates locators and actions"
+      - "Tests read as user intent, not selectors"
+      - "Locator change fixed in one place"
+      - "Reduces duplication across tests"
+  - id: pagefactory-critique
+    kind: concept
+    difficulty: easy
+    prompt: "What is Selenium PageFactory with @FindBy, and why do many teams avoid it now?"
+    key_points:
+      - "Lazy proxies initialized with PageFactory.initElements"
+      - "Proxies can cause StaleElementReferenceException surprises"
+      - "Hides when lookup happens, harder debugging"
+      - "Selenium docs discourage it; plain By locators or Playwright locators preferred"
+  - id: assertions-in-pom
+    kind: design
+    difficulty: medium
+    prompt: "Should page objects contain assertions? Argue your view."
+    key_points:
+      - "Common guidance: keep assertions in tests"
+      - "Page objects expose state and actions"
+      - "Exception: verifying the page loaded (isAt checks)"
+      - "Avoid hiding what a test verifies"
+  - id: component-objects
+    kind: hands_on
+    difficulty: medium
+    prompt: "The app has a data table used on 6 pages. Build a TableComponent object usable from any page. Done when two page objects reuse it."
+    key_points:
+      - "Constructor takes a root locator"
+      - "Methods scoped to root: rowByText, cellValue, sortBy"
+      - "Pages compose it as a field"
+      - "No duplicated table code across pages"
+  - id: fluent-pom
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement login so that loginPage.login(user) returns DashboardPage and invalid login returns LoginPage with an error. Show method signatures."
+    key_points:
+      - "login(user): DashboardPage navigates on success"
+      - "loginExpectingError(user): LoginPage"
+      - "Return types guide valid flows"
+      - "Avoid one method returning different pages unpredictably"
+  - id: bloated-pom
+    kind: debugging
+    difficulty: medium
+    prompt: "Your CheckoutPage class is 1200 lines with 150 locators. What would you do?"
+    key_points:
+      - "Split into components (address form, payment, summary)"
+      - "Remove dead locators and methods"
+      - "Move business flows into step or workflow helpers"
+      - "Keep pages thin, composition over inheritance"
+  - id: base-page-trap
+    kind: scenario
+    difficulty: hard
+    prompt: "A BasePage holds waits, driver, utilities, header actions and 40 helper methods; every page inherits it. What is wrong and how do you refactor?"
+    key_points:
+      - "God class with deep inheritance"
+      - "Changes ripple across all pages"
+      - "Prefer composition: Header component, utilities as separate classes"
+      - "Keep base minimal (driver/page reference)"
+      - "Refactor incrementally with tests passing"
+  - id: pom-vs-screenplay
+    kind: design
+    difficulty: hard
+    prompt: "Compare Page Object Model with the Screenplay pattern. When would you consider Screenplay?"
+    key_points:
+      - "Screenplay models actors, abilities, tasks, questions"
+      - "Better for very large suites with many roles and workflows"
+      - "Higher learning curve and boilerplate"
+      - "POM sufficient for most teams"
+      - "Serenity BDD implements Screenplay in Java"

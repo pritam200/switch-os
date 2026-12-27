@@ -1,0 +1,79 @@
+topic: fr-oop-polymorphism
+questions:
+  - id: compile-vs-runtime
+    kind: concept
+    difficulty: easy
+    prompt: "Explain compile-time vs runtime polymorphism with one example of each."
+    key_points:
+      - "Compile-time: method overloading, chosen by argument types"
+      - "Runtime: method overriding, chosen by actual object type"
+      - "Runtime uses dynamic dispatch (vtable in C++)"
+      - "Operator overloading in C++ is also compile-time"
+  - id: overload-vs-override
+    kind: concept
+    difficulty: easy
+    prompt: "List the differences between overloading and overriding: signature, return type, class relation and binding."
+    key_points:
+      - "Overloading: same name, different parameter lists, same or sub class"
+      - "Overriding: same signature in a subclass"
+      - "Return type alone cannot overload"
+      - "Overriding allows covariant return types"
+      - "Overloading is static binding, overriding dynamic"
+  - id: abstract-vs-interface
+    kind: concept
+    difficulty: easy
+    prompt: "When would you use an abstract class instead of an interface in Java?"
+    key_points:
+      - "Abstract class: shared state and partial implementation"
+      - "Interface: contract only; a class can implement many"
+      - "Abstract class can have constructors and non-final fields"
+      - "Java 8+ interfaces have default and static methods"
+      - "Choose interface for capability, abstract class for a common base"
+  - id: static-hiding
+    kind: output
+    difficulty: medium
+    prompt: "Java. What prints?\nclass A { static void s(){p(\"A-s\");} void i(){p(\"A-i\");} }\nclass B extends A { static void s(){p(\"B-s\");} void i(){p(\"B-i\");} }\nA x = new B(); x.s(); x.i();"
+    key_points:
+      - "Output: A-s B-i"
+      - "Static methods are hidden, not overridden"
+      - "Static call is resolved by the reference type A"
+      - "Instance method uses the runtime type B"
+  - id: cpp-virtual
+    kind: output
+    difficulty: medium
+    prompt: "C++. Base has void show(){cout<<\"Base\";} without virtual; Derived overrides show. Base* p = new Derived(); p->show(); What prints? What if show is virtual?"
+    key_points:
+      - "Without virtual: Base (static binding by pointer type)"
+      - "With virtual: Derived (dynamic binding)"
+      - "virtual adds a vptr to each object pointing to the class vtable"
+      - "Java methods are virtual by default"
+  - id: override-rules
+    kind: concept
+    difficulty: medium
+    prompt: "What rules must an overriding method follow in Java regarding access, return type, exceptions and final/static?"
+    key_points:
+      - "Same name and parameter list"
+      - "Access cannot be more restrictive"
+      - "Return type same or covariant subtype"
+      - "Cannot throw broader checked exceptions"
+      - "final and static methods cannot be overridden; use @Override"
+  - id: virtual-destructor
+    kind: debugging
+    difficulty: hard
+    prompt: "C++: Base* p = new Derived(); delete p; Derived allocates a buffer in its constructor and frees it in its destructor. Memory leaks. Why?"
+    key_points:
+      - "Base destructor is not virtual"
+      - "delete through Base* calls only ~Base"
+      - "~Derived never runs, so the buffer leaks (undefined behaviour)"
+      - "Fix: virtual ~Base()"
+      - "Rule: polymorphic base classes need virtual destructors"
+  - id: payment-design
+    kind: design
+    difficulty: hard
+    prompt: "Design payment handling for UPI, card and wallet so new methods can be added without editing checkout code. Interface or abstract class? Show the call site."
+    key_points:
+      - "PaymentMethod interface with pay(amount) and refund(id)"
+      - "UpiPayment, CardPayment, WalletPayment implement it"
+      - "Checkout depends only on the interface (open/closed principle)"
+      - "Abstract base can hold shared retry/logging logic"
+      - "Factory picks the implementation at runtime"

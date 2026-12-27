@@ -1,0 +1,80 @@
+topic: fe-browser-event-loop-rendering
+questions:
+  - id: raf-basics
+    kind: concept
+    difficulty: easy
+    prompt: "What is requestAnimationFrame and why is it preferred over setInterval for JS animations?"
+    key_points:
+      - "Callback runs just before the browser's next paint"
+      - "Matches the display refresh rate instead of a fixed timer"
+      - "Throttled or paused in background tabs, saving battery"
+      - "Use the timestamp argument for frame-rate independent motion"
+      - "Several rAF callbacks in a frame are batched together"
+  - id: long-task
+    kind: concept
+    difficulty: easy
+    prompt: "What is a long task, and how does it hurt user experience?"
+    key_points:
+      - "Any main-thread task over 50 ms"
+      - "Input events and rendering wait until it finishes"
+      - "Directly worsens INP and makes scrolling or typing janky"
+      - "Observe with PerformanceObserver for longtask or long-animation-frame entries"
+  - id: frame-order-output
+    kind: output
+    difficulty: medium
+    prompt: "In a browser, what order do these log in?\nsetTimeout(() => console.log('timeout'));\nrequestAnimationFrame(() => console.log('raf'));\nPromise.resolve().then(() => console.log('micro'));\nconsole.log('sync');"
+    key_points:
+      - "'sync' first, then 'micro' (microtasks drain right after the script)"
+      - "Order of 'timeout' and 'raf' is not guaranteed"
+      - "rAF runs in the rendering step before the next paint, which depends on frame timing"
+      - "Timer runs as a separate task, often but not always before the next frame"
+  - id: yield-main-thread
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement processInChunks(items, fn, budgetMs = 8) that processes a large array without blocking input."
+    key_points:
+      - "Process items until the time budget is used (performance.now())"
+      - "Yield with await scheduler.yield() when available"
+      - "Fallback: await a setTimeout(0) or MessageChannel promise"
+      - "Support cancellation with an AbortSignal"
+      - "Return a promise that resolves when done"
+  - id: animation-jank
+    kind: debugging
+    difficulty: medium
+    prompt: "A progress bar updates style.width every 16ms from setInterval and stutters on low-end phones. Identify the causes and fix it."
+    key_points:
+      - "Animating width triggers layout and paint on every update"
+      - "setInterval is not aligned with frames and drifts when main thread is busy"
+      - "Animate transform: scaleX with transform-origin left instead"
+      - "Use CSS transitions/animations or rAF tied to progress"
+      - "Compositor-driven animation survives main-thread work"
+  - id: idle-callback
+    kind: concept
+    difficulty: medium
+    prompt: "When would you use requestIdleCallback, and what are its caveats?"
+    key_points:
+      - "Runs callbacks when the browser has idle time in a frame"
+      - "Good for low-priority work: analytics batching, prefetch, cache warmup"
+      - "Use deadline.timeRemaining() and stop when low"
+      - "Pass a timeout so work eventually runs on busy pages"
+      - "Feature-detect and fall back to setTimeout where unsupported"
+  - id: web-worker
+    kind: design
+    difficulty: hard
+    prompt: "A spreadsheet-like pricing tool recalculates thousands of formulas on every edit and freezes the UI. Would you move this to a Web Worker? Walk through the design."
+    key_points:
+      - "Workers run JS off the main thread, keeping input responsive"
+      - "No DOM access; communicate via postMessage with structured clone"
+      - "Large data copies cost time; use transferable objects (ArrayBuffer) or SharedArrayBuffer"
+      - "Cancel or ignore stale results using request ids"
+      - "Libraries like Comlink simplify the RPC layer"
+  - id: loaf-debugging
+    kind: scenario
+    difficulty: hard
+    prompt: "RUM shows p75 INP of 400ms on the listing page but you cannot reproduce it locally. How do you find which scripts are responsible?"
+    key_points:
+      - "Collect INP with attribution (web-vitals library) including target element and phases"
+      - "Use the Long Animation Frames API to get script source URLs and durations"
+      - "Segment by device class; test with CPU throttling"
+      - "Check third-party tags (chat, analytics, A/B) and defer or isolate them"
+      - "Fix top offenders and track the metric after release"

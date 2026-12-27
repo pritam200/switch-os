@@ -1,0 +1,76 @@
+topic: fr-os-memory-management
+questions:
+  - id: paging-vs-segmentation
+    kind: concept
+    difficulty: easy
+    prompt: "Compare paging and segmentation in terms of unit size, fragmentation and the programmer's view."
+    key_points:
+      - "Paging: fixed-size pages and frames, invisible to programmer"
+      - "Segmentation: variable-size logical units like code, stack, heap"
+      - "Paging has internal fragmentation, no external"
+      - "Segmentation has external fragmentation"
+      - "Segmented paging combines both"
+  - id: fragmentation
+    kind: concept
+    difficulty: easy
+    prompt: "Define internal and external fragmentation and one remedy for each."
+    key_points:
+      - "Internal: wasted space inside an allocated block"
+      - "External: free memory exists but is not contiguous"
+      - "Smaller pages or better size classes reduce internal"
+      - "Compaction or paging remove external fragmentation"
+  - id: address-translation
+    kind: output
+    difficulty: easy
+    prompt: "Page size 4 KB. Logical address 13000. Page 3 maps to frame 5. Find page number, offset and physical address."
+    key_points:
+      - "Page = 13000 / 4096 = 3"
+      - "Offset = 13000 - 12288 = 712"
+      - "Physical = 5 * 4096 + 712"
+      - "Answer: 21192"
+  - id: lru-trace
+    kind: output
+    difficulty: medium
+    prompt: "3 frames, reference string 2 3 2 1 5 2 4 5 3 2 5 2. Count page faults for LRU, FIFO and Optimal."
+    key_points:
+      - "LRU: 7 faults"
+      - "FIFO: 9 faults"
+      - "Optimal: 6 faults"
+      - "Optimal is a lower bound but needs future knowledge"
+  - id: eat-tlb
+    kind: output
+    difficulty: medium
+    prompt: "TLB lookup 20 ns, memory access 100 ns, TLB hit ratio 80%, single-level page table. Effective access time?"
+    key_points:
+      - "Hit: 20 + 100 = 120 ns"
+      - "Miss: 20 + 100 (page table) + 100 = 220 ns"
+      - "EAT = 0.8*120 + 0.2*220"
+      - "Answer: 140 ns"
+  - id: page-fault-steps
+    kind: concept
+    difficulty: medium
+    prompt: "What happens step by step when a process touches a page not in memory under demand paging?"
+    key_points:
+      - "MMU finds invalid bit and traps to the OS"
+      - "OS checks the access is legal, else kills the process"
+      - "Find a free frame or evict a victim (write back if dirty)"
+      - "Read page from disk, update page table, restart the instruction"
+  - id: thrashing
+    kind: scenario
+    difficulty: hard
+    prompt: "A server becomes extremely slow when more processes start; CPU utilisation drops and disk is at 100%. Diagnose and propose fixes."
+    key_points:
+      - "Thrashing: processes lack frames for their working set"
+      - "Constant page faults keep disk busy and CPU idle"
+      - "Naive scheduler adds more processes as CPU looks idle, making it worse"
+      - "Fix: reduce degree of multiprogramming, working set model, page fault frequency control"
+      - "Add RAM or reduce memory footprint"
+  - id: belady
+    kind: output
+    difficulty: hard
+    prompt: "FIFO replacement on 1 2 3 4 1 2 5 1 2 3 4 5. Faults with 3 frames vs 4 frames? What is this called and why does LRU not show it?"
+    key_points:
+      - "3 frames: 9 faults"
+      - "4 frames: 10 faults"
+      - "Belady's anomaly: more frames, more faults"
+      - "LRU and Optimal are stack algorithms: set in n frames is a subset of set in n+1"

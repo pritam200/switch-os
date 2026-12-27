@@ -1,0 +1,74 @@
+topic: ops-prometheus-promql
+questions:
+  - id: pull-model
+    kind: concept
+    difficulty: easy
+    prompt: "How does Prometheus collect metrics, and when do you need the Pushgateway?"
+    key_points:
+      - "Pulls by scraping /metrics endpoints on intervals"
+      - "Service discovery finds targets (k8s, files)"
+      - "Pushgateway for short-lived batch jobs only"
+      - "Not for pushing from long-running services"
+  - id: metric-types
+    kind: concept
+    difficulty: medium
+    prompt: "Explain counter, gauge, histogram and summary, and why rate() must be used on counters."
+    key_points:
+      - "Counter only increases, resets on restart"
+      - "rate handles resets and gives per-second"
+      - "Gauge goes up and down"
+      - "Histograms aggregate across instances; summaries do not"
+  - id: rate-vs-irate
+    kind: output
+    difficulty: medium
+    prompt: "What does 'sum by (status) (rate(http_requests_total[5m]))' return, and how would irate differ on a graph?"
+    key_points:
+      - "Per-second request rate averaged over 5m per status code"
+      - "Instance and other labels summed away"
+      - "irate uses last two samples: spikier"
+      - "Use rate for alerts"
+  - id: p95-query
+    kind: output
+    difficulty: hard
+    prompt: "Write a PromQL expression for the 95th percentile latency per service from a histogram http_request_duration_seconds, and explain why 'le' must be kept."
+    key_points:
+      - "histogram_quantile(0.95, sum by (le, service) (rate(..._bucket[5m])))"
+      - "le label identifies buckets needed for interpolation"
+      - "Accuracy depends on bucket boundaries"
+      - "Native histograms simplify this"
+  - id: lab-prom-compose
+    kind: hands_on
+    difficulty: easy
+    prompt: "Lab: run Prometheus and node_exporter in Docker Compose and query CPU usage percentage for your machine."
+    key_points:
+      - "prometheus.yml with node_exporter target"
+      - "Targets page shows UP"
+      - "Query 100 - avg(rate(node_cpu_seconds_total{mode=\"idle\"}[5m]))*100"
+      - "Done when the graph rises when you run a CPU stress command"
+  - id: lab-kube-prom
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: install kube-prometheus-stack via Helm on kind and add a ServiceMonitor for your own app."
+    key_points:
+      - "Helm install the chart"
+      - "App exposes /metrics with a Service"
+      - "ServiceMonitor labels matching the release selector"
+      - "Done when the target appears UP in Prometheus targets"
+  - id: target-down
+    kind: debugging
+    difficulty: medium
+    prompt: "Your ServiceMonitor exists but the target never appears in Prometheus. List likely causes."
+    key_points:
+      - "ServiceMonitor labels do not match Prometheus serviceMonitorSelector"
+      - "Namespace selector excludes it"
+      - "Service port name mismatch"
+      - "NetworkPolicy blocking scrape"
+  - id: long-term
+    kind: scenario
+    difficulty: hard
+    prompt: "Prometheus keeps 15 days of data and runs single-instance. Leadership wants a year of metrics and HA. What do you propose?"
+    key_points:
+      - "Run HA pairs with deduplication"
+      - "remote_write to Thanos, Mimir, VictoriaMetrics or managed service"
+      - "Object storage for retention; downsampling"
+      - "Recording rules to reduce query cost"

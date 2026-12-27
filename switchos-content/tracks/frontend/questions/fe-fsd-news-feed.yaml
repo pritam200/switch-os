@@ -1,0 +1,82 @@
+topic: fe-fsd-news-feed
+questions:
+  - id: feed-requirements
+    kind: concept
+    difficulty: easy
+    prompt: "What requirements would you clarify before designing a social news feed?"
+    key_points:
+      - "Post types: text, images, video, links"
+      - "Interactions: like, comment, share, and whether they update in real time"
+      - "Infinite scroll vs pagination; new-post behaviour"
+      - "Devices and network conditions; offline support"
+      - "Performance targets and accessibility"
+  - id: cursor-pagination
+    kind: concept
+    difficulty: easy
+    prompt: "Why do feeds use cursor-based pagination instead of offset-based?"
+    key_points:
+      - "New posts shift offsets, causing duplicates or skipped items"
+      - "Cursor (opaque token or last id/timestamp) is stable under inserts"
+      - "Better database performance for deep pages"
+      - "Server returns next cursor and hasMore"
+      - "Offset still fine for static, numbered page lists"
+  - id: feed-data-model
+    kind: design
+    difficulty: medium
+    prompt: "Design the client data model for a feed with posts, authors and comments."
+    key_points:
+      - "Normalised entities: posts, users, comments by id"
+      - "Feed is an ordered list of post ids plus cursor"
+      - "Updating a user or like count updates every place it appears"
+      - "Track request status per page"
+      - "Cache eviction for long sessions"
+  - id: feed-infinite-scroll
+    kind: design
+    difficulty: medium
+    prompt: "How do you implement infinite scroll for a feed that stays fast after hundreds of posts?"
+    key_points:
+      - "IntersectionObserver sentinel with rootMargin to prefetch the next page"
+      - "Virtualise with variable-height measurement"
+      - "Guard against duplicate requests while loading"
+      - "Restore scroll position and loaded pages on back navigation"
+      - "Error and retry states for failed pages"
+  - id: new-posts-pill
+    kind: scenario
+    difficulty: medium
+    prompt: "New posts arrive while the user is reading mid-feed. How do you show them without the content jumping?"
+    key_points:
+      - "Do not insert above the viewport automatically"
+      - "Show an 'N new posts' pill; prepend and scroll to top on click"
+      - "If inserting, keep scroll anchored (overflow-anchor or manual scrollTop adjustment)"
+      - "Receive via polling or SSE; dedupe by post id"
+      - "Announce politely to screen readers"
+  - id: optimistic-like
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement an optimistic like button that updates instantly and rolls back on failure."
+    key_points:
+      - "Update liked state and count immediately (useOptimistic or local state)"
+      - "Send the request; on failure revert and show a toast"
+      - "Ignore or coalesce rapid repeated clicks"
+      - "Reconcile with the server's returned count"
+      - "Accessible: aria-pressed on the toggle button"
+  - id: feed-memory-leak
+    kind: debugging
+    difficulty: hard
+    prompt: "After 30 minutes of scrolling, the feed tab uses 1.5GB of memory and scrolling janks. How do you investigate and fix it?"
+    key_points:
+      - "Take heap snapshots and compare; look for detached DOM nodes"
+      - "Unbounded DOM: virtualise the list"
+      - "Pause and unload offscreen videos; revoke object URLs"
+      - "Remove listeners, observers and intervals on unmount"
+      - "Cap cached pages in memory"
+  - id: feed-media
+    kind: design
+    difficulty: hard
+    prompt: "Design autoplay video and image handling for a feed on mobile networks."
+    key_points:
+      - "IntersectionObserver: autoplay muted when more than 50% visible, pause when not; one playing at a time"
+      - "preload='none' or 'metadata'; poster image; adaptive streaming (HLS/DASH)"
+      - "Reserve aspect ratio space to avoid CLS"
+      - "Respect Save-Data and reduced motion; tap to play on slow networks"
+      - "Responsive images with lazy loading below the fold"

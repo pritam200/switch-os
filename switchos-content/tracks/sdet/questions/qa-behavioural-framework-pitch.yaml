@@ -1,0 +1,78 @@
+topic: qa-behavioural-framework-pitch
+questions:
+  - id: switch-story
+    kind: scenario
+    difficulty: easy
+    prompt: "Why are you looking to switch jobs? Answer in a way that is honest and positive."
+    key_points:
+      - "Focus on growth and what you want next"
+      - "Do not criticise current employer"
+      - "Link to the role's tech and scope"
+      - "Keep it under a minute"
+  - id: framework-pitch
+    kind: scenario
+    difficulty: easy
+    prompt: "Explain the automation framework you built or work on in 2 minutes."
+    key_points:
+      - "Context: product, team, why built"
+      - "Architecture: layers, tools, patterns"
+      - "CI, reporting, parallelism"
+      - "Impact numbers: runtime, coverage, bugs caught"
+      - "Your specific contribution"
+  - id: bug-advocacy
+    kind: scenario
+    difficulty: medium
+    prompt: "Tell me about a time a developer rejected your bug as not a bug. What did you do?"
+    key_points:
+      - "Situation and bug details"
+      - "Gathered evidence: logs, steps, user impact"
+      - "Referred to requirements or product owner"
+      - "Result: fixed or agreed decision documented"
+      - "What you learned about communication"
+  - id: missed-bug
+    kind: scenario
+    difficulty: medium
+    prompt: "Describe a production bug that you missed. How did you handle it?"
+    key_points:
+      - "Own it without blame"
+      - "Immediate actions to help fix"
+      - "Root cause of the miss"
+      - "Process or test changes added"
+      - "Outcome and learning"
+  - id: deadline-pressure
+    kind: scenario
+    difficulty: medium
+    prompt: "Tell me about a time you had to deliver testing under a tight deadline."
+    key_points:
+      - "Situation and constraint"
+      - "Risk-based prioritisation"
+      - "Communicated coverage and risks"
+      - "Result with release quality"
+  - id: improve-process
+    kind: scenario
+    difficulty: medium
+    prompt: "Give an example where you improved a team process or reduced test time."
+    key_points:
+      - "Problem with measurable baseline"
+      - "Action you led"
+      - "Stakeholder buy-in"
+      - "Result in numbers"
+  - id: framework-pitch-prep
+    kind: hands_on
+    difficulty: hard
+    prompt: "Prepare a written 150-word framework pitch with one diagram sketch. Done when you can deliver it in 2 minutes without notes."
+    key_points:
+      - "Problem, solution, impact structure"
+      - "Concrete metrics"
+      - "One trade-off you made"
+      - "Practice aloud and time it"
+  - id: conflict-lead
+    kind: scenario
+    difficulty: hard
+    prompt: "Tell me about a disagreement with your lead on test approach. How was it resolved?"
+    key_points:
+      - "Respectful disagreement with data"
+      - "Proposed a small experiment"
+      - "Accepted outcome or decision"
+      - "Relationship maintained"
+      - "Learning applied later"

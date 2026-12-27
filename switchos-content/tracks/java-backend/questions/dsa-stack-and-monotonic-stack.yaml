@@ -1,0 +1,75 @@
+topic: dsa-stack-and-monotonic-stack
+questions:
+  - id: valid-parentheses
+    kind: hands_on
+    difficulty: easy
+    prompt: "Check whether a string of brackets ()[]{} is balanced."
+    key_points:
+      - "Push opening brackets; on closing check the top matches"
+      - "Fail on empty stack at closing or non-empty at end"
+      - "Use ArrayDeque, not legacy Stack (synchronised, extends Vector)"
+      - "O(n) time and space"
+  - id: monotonic-concept
+    kind: concept
+    difficulty: easy
+    prompt: "What is a monotonic stack, and what kinds of problems does it solve?"
+    key_points:
+      - "Stack kept increasing or decreasing; pop elements that break the order"
+      - "Solves next/previous greater or smaller element, spans, histogram areas"
+      - "Each element pushed and popped once: O(n)"
+      - "Store indices to compute distances"
+  - id: next-greater
+    kind: hands_on
+    difficulty: medium
+    prompt: "For each element in a circular array, find the next greater element (or -1)."
+    key_points:
+      - "Monotonic decreasing stack of indices"
+      - "Iterate 2n times using i % n to simulate circularity"
+      - "Only push indices during the first pass"
+      - "O(n) time"
+  - id: next-greater-output
+    kind: output
+    difficulty: medium
+    prompt: "What does this print?\nint[] a = {2, 1, 2, 4, 3}; int[] r = new int[5]; Arrays.fill(r, -1);\nDeque<Integer> st = new ArrayDeque<>();\nfor (int i = 0; i < 5; i++) {\n  while (!st.isEmpty() && a[st.peek()] < a[i]) r[st.pop()] = a[i];\n  st.push(i);\n}\nSystem.out.print(Arrays.toString(r));"
+    key_points:
+      - "Prints [4, 2, 4, -1, -1]"
+      - "Strict < means equal values (the two 2s) do not resolve each other"
+      - "Index 1 resolved by the second 2; indices 0 and 2 resolved by 4"
+      - "4 and 3 never see a greater element"
+  - id: min-stack
+    kind: hands_on
+    difficulty: medium
+    prompt: "Design a stack that supports push, pop, top and getMin, all in O(1)."
+    key_points:
+      - "Second stack tracking current minimum (push when value <= current min)"
+      - "Or store pairs (value, minSoFar)"
+      - "Using <= handles duplicate minimums correctly"
+      - "Discuss thread-safety and empty-stack behaviour"
+  - id: recursion-overflow
+    kind: debugging
+    difficulty: medium
+    prompt: "A recursive DFS over a tree built from user data works in tests but throws StackOverflowError in production on a degenerate (linked-list shaped) tree of 1 million nodes. Fix it."
+    key_points:
+      - "Recursion depth equals tree height; each frame uses stack space"
+      - "Convert to iterative DFS with an explicit ArrayDeque"
+      - "Raising -Xss or thread stack size only postpones the problem"
+      - "Balanced structures or BFS limit depth"
+  - id: largest-rectangle
+    kind: hands_on
+    difficulty: hard
+    prompt: "Find the largest rectangle area in a histogram."
+    key_points:
+      - "Increasing stack of indices"
+      - "When popping index j because h[i] < h[j], width = i - (new top) - 1 or i if stack empty"
+      - "Append a sentinel 0 height to flush the stack at the end"
+      - "O(n) time; also the core of the maximal rectangle in a binary matrix"
+  - id: undo-redo
+    kind: design
+    difficulty: hard
+    prompt: "Design undo/redo for a document editor. What breaks when multiple users edit the same document concurrently?"
+    key_points:
+      - "Two stacks of commands; new action pushes to undo and clears redo"
+      - "Command pattern with execute/undo, or snapshots/mementos for complex state"
+      - "Bound memory: cap history, coalesce keystrokes"
+      - "Concurrent editing: positions shift, so naive undo corrupts others' edits"
+      - "Needs operational transformation or CRDTs, undoing only your own operations"

@@ -1,0 +1,81 @@
+topic: db-nosql-families-and-selection
+questions:
+  - id: families
+    kind: concept
+    difficulty: easy
+    prompt: "Describe the main NoSQL families with an example product and a typical use case for each."
+    key_points:
+      - "Key-value: Redis, DynamoDB; sessions, caches, lookups by key"
+      - "Document: MongoDB, Couchbase; flexible JSON aggregates like catalogs"
+      - "Wide-column: Cassandra, ScyllaDB, HBase; massive write throughput, time-series by partition"
+      - "Graph: Neo4j; relationship-heavy queries like recommendations"
+      - "Search engines (Elasticsearch/OpenSearch) for full-text, often alongside a primary store"
+  - id: when-not-nosql
+    kind: concept
+    difficulty: easy
+    prompt: "When is a relational database the better choice over NoSQL?"
+    key_points:
+      - "Need multi-row/multi-entity ACID transactions and strong consistency"
+      - "Ad-hoc queries, joins and reporting across entities"
+      - "Data integrity enforced by constraints"
+      - "Modern PostgreSQL scales far for most products and supports JSONB for semi-structured data"
+  - id: cap-pacelc
+    kind: concept
+    difficulty: medium
+    prompt: "Explain CAP and PACELC. How does Cassandra let you tune consistency?"
+    key_points:
+      - "CAP: during a network partition choose consistency or availability"
+      - "PACELC: else (no partition) trade latency against consistency"
+      - "Cassandra per-query consistency levels: ONE, QUORUM, LOCAL_QUORUM, ALL"
+      - "Strong read-after-write when R + W > RF (e.g. QUORUM writes and reads with RF=3)"
+      - "DynamoDB offers eventually consistent reads by default and strongly consistent reads at higher cost"
+  - id: mongo-embed-ref
+    kind: design
+    difficulty: medium
+    prompt: "Modelling orders and products in MongoDB: embed or reference? What limits drive the decision?"
+    key_points:
+      - "Embed data read together and owned by the parent (order line items with price snapshot)"
+      - "Reference shared or independently updated data (product catalog)"
+      - "16 MB document limit; unbounded arrays (all reviews) grow and slow updates"
+      - "Design from access patterns; $lookup exists but is not a join engine"
+      - "Single-document writes are atomic, encouraging aggregate-shaped documents"
+  - id: cassandra-messages
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write the CQL table for a chat app that must fetch the latest 50 messages for a conversation and page backwards. Explain your key choices."
+    key_points:
+      - "Query-first design: one table per access pattern"
+      - "PRIMARY KEY ((conversation_id, bucket), message_ts) with CLUSTERING ORDER BY (message_ts DESC); timeuuid for uniqueness"
+      - "Bucket by month or size to keep partitions bounded (well under ~100 MB)"
+      - "Page with paging state or WHERE message_ts < :last"
+      - "No joins; denormalise sender name or fetch separately"
+  - id: choose-store
+    kind: scenario
+    difficulty: medium
+    prompt: "Pick data stores for: user sessions, a product catalog with varied attributes per category, IoT telemetry at 200k writes/s, and order payments. Justify each."
+    key_points:
+      - "Sessions: Redis with TTL"
+      - "Catalog: PostgreSQL with JSONB or MongoDB; plus search engine for faceted search"
+      - "Telemetry: Cassandra/ScyllaDB or a time-series DB, partitioned by device and time bucket"
+      - "Payments: relational DB with ACID and constraints"
+      - "Mention operational cost of running many different databases"
+  - id: hot-partition
+    kind: debugging
+    difficulty: hard
+    prompt: "A DynamoDB table is throttling writes even though consumed capacity is far below provisioned. The partition key is event_date. Diagnose and fix."
+    key_points:
+      - "All writes for a day hit one partition: hot key"
+      - "Per-partition limits (about 1000 WCU and 3000 RCU) apply regardless of table capacity"
+      - "Adaptive capacity helps but cannot fix extreme skew"
+      - "Write sharding: append a random or calculated suffix (event_date#0..N) and scatter-read"
+      - "Pick high-cardinality keys like device_id or user_id; check CloudWatch Contributor Insights"
+  - id: mongo-consistency
+    kind: design
+    difficulty: hard
+    prompt: "MongoDB supports multi-document transactions. Why do experienced teams still design around single-document atomicity, and what read and write concerns would you choose for a wallet feature?"
+    key_points:
+      - "Transactions add latency and lock contention, and have time limits (60s default)"
+      - "Aggregate-shaped documents give atomicity without transactions"
+      - "writeConcern majority ensures writes survive primary failover"
+      - "readConcern majority/linearizable for correct reads; secondary reads can be stale"
+      - "For money, consider a relational store or a ledger design with idempotent entries"

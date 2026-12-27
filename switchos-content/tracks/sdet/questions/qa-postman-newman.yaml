@@ -1,0 +1,79 @@
+topic: qa-postman-newman
+questions:
+  - id: variable-scopes
+    kind: concept
+    difficulty: easy
+    prompt: "Explain Postman variable scopes and their precedence."
+    key_points:
+      - "Scopes: global, collection, environment, data, local"
+      - "Narrower scope wins: local over data over environment over collection over global"
+      - "Environment for per-env values like baseUrl"
+      - "Initial vs current values; secrets should not be synced as initial values"
+      - "Use pm.environment.set / pm.collectionVariables.set"
+  - id: test-script-basics
+    kind: hands_on
+    difficulty: easy
+    prompt: "Write a Postman test script asserting status 200, response time under 500 ms, and that body.data is a non-empty array."
+    key_points:
+      - "pm.test('status', () => pm.response.to.have.status(200))"
+      - "pm.expect(pm.response.responseTime).to.be.below(500)"
+      - "const body = pm.response.json()"
+      - "pm.expect(body.data).to.be.an('array').that.is.not.empty"
+  - id: chain-token
+    kind: hands_on
+    difficulty: medium
+    prompt: "In a collection, the login request returns a token. Make every later request use it automatically. Done when requests pass without manual copying."
+    key_points:
+      - "In login Tests: pm.environment.set('token', pm.response.json().token)"
+      - "Set collection-level auth to Bearer {{token}}"
+      - "Requests inherit auth from parent"
+      - "Or a collection pre-request script that logs in if token missing or expired"
+  - id: newman-ci
+    kind: hands_on
+    difficulty: medium
+    prompt: "Run a Postman collection in CI with Newman against staging and publish an HTML report. Give the command and key flags."
+    key_points:
+      - "newman run collection.json -e staging.json"
+      - "--reporters cli,junit,htmlextra with export paths"
+      - "-d data.csv for iterations if data driven"
+      - "Non-zero exit on failure fails the pipeline"
+      - "Inject secrets via --env-var from CI secrets"
+  - id: data-driven-postman
+    kind: scenario
+    difficulty: medium
+    prompt: "You need to run the same create-user request with 50 rows of test data. How do you do it in Postman and Newman?"
+    key_points:
+      - "Use CSV or JSON data file with Collection Runner or newman -d"
+      - "Reference columns as {{column}} in request"
+      - "Access in scripts via pm.iterationData.get('col')"
+      - "Each row is one iteration; assertions run per iteration"
+  - id: flaky-collection
+    kind: debugging
+    difficulty: medium
+    prompt: "Newman run fails intermittently on a GET right after a POST create, returning 404. What do you check?"
+    key_points:
+      - "Eventual consistency or async processing after create"
+      - "Id extracted incorrectly or variable scope collision"
+      - "Add polling with setNextRequest or retry logic up to a limit"
+      - "Confirm with logs whether the resource exists later"
+      - "Raise if API should be read-after-write consistent"
+  - id: postman-vs-code
+    kind: design
+    difficulty: hard
+    prompt: "Your team has 400 Postman requests. Leadership asks whether to keep Postman or move API tests to code (Rest Assured or Playwright). Make the case."
+    key_points:
+      - "Postman good for exploration and quick collaboration"
+      - "Code gives version control diffs, reviews, reuse, typed models and better abstraction"
+      - "Code integrates with the same reporting and CI as other tests"
+      - "Migration plan: keep exploratory collections, port regression set incrementally"
+      - "Consider Postman CLI or git-synced collections if staying"
+  - id: schema-in-postman
+    kind: scenario
+    difficulty: hard
+    prompt: "How do you validate the response structure against a JSON schema in Postman, and what are the pitfalls?"
+    key_points:
+      - "pm.response.to.have.jsonSchema(schema) uses Ajv"
+      - "Store schema in collection variable or file"
+      - "Set additionalProperties and required carefully or test passes vacuously"
+      - "Keep schema in sync with OpenAPI spec"
+      - "Schema checks shape, still assert key values separately"

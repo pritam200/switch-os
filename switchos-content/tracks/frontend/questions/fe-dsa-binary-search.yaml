@@ -1,0 +1,82 @@
+topic: fe-dsa-binary-search
+questions:
+  - id: basic-search
+    kind: hands_on
+    difficulty: easy
+    prompt: "Implement binary search returning the index of target in a sorted array, or -1."
+    key_points:
+      - "lo = 0, hi = n - 1, loop while lo <= hi"
+      - "mid = (lo + hi) >>> 1 or Math.floor"
+      - "Move lo = mid + 1 or hi = mid - 1"
+      - "O(log n) time"
+      - "Test empty array and target at both ends"
+  - id: invariants
+    kind: concept
+    difficulty: easy
+    prompt: "What preconditions does binary search need, and how do you avoid off-by-one errors?"
+    key_points:
+      - "Sorted data or a monotonic predicate"
+      - "Choose inclusive [lo, hi] or half-open [lo, hi) and stay consistent"
+      - "Each iteration must shrink the range"
+      - "State the loop invariant out loud"
+      - "Verify termination with 1 and 2 element arrays"
+  - id: first-last-position
+    kind: hands_on
+    difficulty: medium
+    prompt: "Find the first and last positions of a target in a sorted array with duplicates."
+    key_points:
+      - "Lower bound: first index with value >= target"
+      - "Upper bound: first index with value > target, minus 1"
+      - "Two O(log n) searches"
+      - "Return [-1, -1] when absent"
+      - "Reuse one helper with a predicate"
+  - id: rotated-array
+    kind: hands_on
+    difficulty: medium
+    prompt: "Search for a target in a rotated sorted array with distinct values."
+    key_points:
+      - "At each mid, one half is sorted"
+      - "Check if target lies in the sorted half; search there, otherwise the other half"
+      - "O(log n)"
+      - "Handle no rotation and two-element arrays"
+      - "Discuss how duplicates break the guarantee"
+  - id: variable-height-rows
+    kind: scenario
+    difficulty: medium
+    prompt: "In a virtual list with variable row heights, how do you find the first visible row for a given scrollTop quickly?"
+    key_points:
+      - "Maintain a prefix sum array of row offsets"
+      - "Binary search for the last offset <= scrollTop"
+      - "O(log n) per scroll"
+      - "Update offsets when rows are measured"
+      - "Estimated heights for unmeasured rows"
+  - id: infinite-loop-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "This lower-bound search hangs on some inputs:\nwhile (lo < hi) { const mid = (lo + hi) >> 1; if (a[mid] < t) lo = mid; else hi = mid; }\nWhy, and fix it."
+    key_points:
+      - "When hi = lo + 1, mid equals lo, and lo = mid makes no progress"
+      - "Fix: lo = mid + 1 when a[mid] < t"
+      - "The range must shrink every iteration"
+      - "Alternatively use upper mid when assigning lo = mid"
+      - "Test with two-element arrays"
+  - id: capacity-search
+    kind: hands_on
+    difficulty: hard
+    prompt: "Packages with weights must ship in order within D days. Find the minimum ship capacity."
+    key_points:
+      - "Binary search on the answer between max(weight) and sum(weights)"
+      - "Feasibility check: greedy count of days for a given capacity"
+      - "Feasibility is monotonic, so search for the smallest feasible value"
+      - "O(n log(sum)) time"
+      - "Name the 'binary search on answer' pattern"
+  - id: text-fit
+    kind: scenario
+    difficulty: hard
+    prompt: "You must truncate a label to the longest prefix that fits in 240px, adding an ellipsis. CSS text-overflow is not an option because of a canvas render. How do you do it efficiently?"
+    key_points:
+      - "Measure with canvas measureText using the same font"
+      - "Binary search on prefix length with a 'fits' predicate including the ellipsis width"
+      - "O(log n) measurements instead of linear"
+      - "Split by graphemes so emoji are not cut in half"
+      - "Cache measurements; re-run on font load or resize"

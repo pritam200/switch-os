@@ -1,0 +1,77 @@
+topic: fe-js-scope-closures
+questions:
+  - id: closure-definition
+    kind: concept
+    difficulty: easy
+    prompt: "What is a closure? Give a practical example where closures are used in everyday frontend code."
+    key_points:
+      - "A function retains access to its lexical environment after the outer function returns"
+      - "Scope is decided by where code is written, not where it is called"
+      - "Examples: event handlers, debounce timers, module pattern, React hooks callbacks"
+      - "Closed-over variables are live references, not copies"
+  - id: counter-private
+    kind: hands_on
+    difficulty: easy
+    prompt: "Implement createCounter() returning an object with increment, decrement and value methods where the count cannot be modified directly from outside."
+    key_points:
+      - "Store count in a local variable of createCounter"
+      - "Returned methods close over that variable"
+      - "No property exposes count directly; value() returns it"
+      - "Each call to createCounter creates an independent count"
+  - id: settimeout-loop-output
+    kind: output
+    difficulty: medium
+    prompt: "Predict the output:\nfor (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}\nfor (let j = 0; j < 3; j++) {\n  setTimeout(() => console.log(j), 0);\n}"
+    key_points:
+      - "First loop logs 3 3 3: one shared function-scoped i"
+      - "Second loop logs 0 1 2: let gives a new binding per iteration"
+      - "Timers run after both loops complete synchronously"
+      - "Order is all of the first loop's logs then the second's"
+  - id: stale-closure-react
+    kind: debugging
+    difficulty: medium
+    prompt: "In a React component, setInterval(() => setCount(count + 1), 1000) inside useEffect with [] stops at 1. Explain using closures and fix it."
+    key_points:
+      - "Interval callback closes over count from the first render (0)"
+      - "Every tick sets 0 + 1, so the value stays 1"
+      - "Fix: functional update setCount(c => c + 1)"
+      - "Or include count in deps with cleanup, or read from a ref"
+      - "Always clear the interval in the effect cleanup"
+  - id: closure-memory-leak
+    kind: scenario
+    difficulty: medium
+    prompt: "A single-page app's heap grows each time a user opens and closes a product modal. Heap snapshot shows detached DOM nodes retained by closures. What is likely happening and how do you fix it?"
+    key_points:
+      - "Listeners or timers registered on window/document capture modal nodes in closure"
+      - "Not removing them on close keeps the whole subtree reachable"
+      - "Fix: removeEventListener / AbortController signal, clearInterval, unsubscribe"
+      - "Use DevTools heap snapshot comparison and retainers panel to confirm"
+      - "Avoid caching DOM references in long-lived module-level variables"
+  - id: once-function
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement once(fn) so the wrapped function runs only on the first call and returns the same result on later calls, preserving this and arguments."
+    key_points:
+      - "Closure holds a called flag and cached result"
+      - "Use fn.apply(this, args) inside a regular function to keep this"
+      - "Subsequent calls return cached result without invoking fn"
+      - "Optionally release fn reference after first call to allow GC"
+  - id: module-pattern-vs-esm
+    kind: design
+    difficulty: hard
+    prompt: "Compare the IIFE module pattern with ES modules for encapsulating state. When would shared module-level state in an ES module cause bugs, for example in SSR?"
+    key_points:
+      - "IIFE creates a private scope via closure; ESM gives module scope natively"
+      - "ESM exports are live bindings; module evaluated once per realm"
+      - "On a Node SSR server, module-level state is shared across all requests and users"
+      - "Leads to data leaks between users; keep per-request state in request scope or context"
+      - "Testing also suffers since state persists across tests unless modules are reset"
+  - id: closure-scope-chain-output
+    kind: output
+    difficulty: hard
+    prompt: "Predict the output:\nlet x = 1;\nfunction outer() {\n  let x = 2;\n  return function inner() { return x; };\n}\nfunction run(fn) { let x = 3; return fn(); }\nconsole.log(run(outer()));"
+    key_points:
+      - "Logs 2"
+      - "inner resolves x through its lexical scope: outer's x"
+      - "Calling site's x = 3 in run is irrelevant (lexical, not dynamic scope)"
+      - "Global x = 1 is shadowed by outer's x"

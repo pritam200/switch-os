@@ -1,0 +1,78 @@
+topic: spring-core
+questions:
+  - id: ioc-di
+    kind: concept
+    difficulty: easy
+    prompt: "What is Inversion of Control, and why is constructor injection preferred over field injection in Spring?"
+    key_points:
+      - "Container creates and wires objects; classes declare dependencies instead of constructing them"
+      - "Constructor injection allows final fields, guarantees full initialisation, and makes unit tests plain new calls"
+      - "Single constructor needs no @Autowired"
+      - "Field injection hides dependencies, needs reflection in tests, and makes huge constructors (a design smell) invisible"
+      - "Use setter injection only for optional dependencies"
+  - id: bean-scopes
+    kind: concept
+    difficulty: easy
+    prompt: "List Spring bean scopes and explain when each is appropriate. Are singleton beans thread-safe?"
+    key_points:
+      - "singleton (default, one per container), prototype (new per lookup)"
+      - "Web: request, session, application; websocket scope too"
+      - "Singleton is not automatically thread-safe: keep beans stateless or guard mutable state"
+      - "Container does not manage prototype destruction; destroy callbacks are not invoked"
+  - id: bean-lifecycle
+    kind: concept
+    difficulty: medium
+    prompt: "Walk through the lifecycle of a singleton bean from definition to destruction, including where proxies are created."
+    key_points:
+      - "Bean definitions loaded; BeanFactoryPostProcessors may modify definitions"
+      - "Instantiate, populate properties, Aware callbacks (BeanNameAware, ApplicationContextAware)"
+      - "BeanPostProcessor before-init, then @PostConstruct, afterPropertiesSet, custom init-method"
+      - "BeanPostProcessor after-init: AOP proxies (transactions, @Async, caching) are created here"
+      - "On shutdown: @PreDestroy, DisposableBean.destroy, destroy-method"
+  - id: prototype-in-singleton
+    kind: debugging
+    difficulty: medium
+    prompt: "A prototype-scoped ShoppingCartBuilder is injected into a singleton service, but every request seems to reuse the same builder and state leaks between users. Why, and how do you fix it?"
+    key_points:
+      - "Injection happens once when the singleton is created, so it holds one prototype instance forever"
+      - "Fix: inject ObjectProvider<T> and call getObject() per use"
+      - "Alternatives: @Lookup method injection, or scoped proxy (proxyMode = TARGET_CLASS)"
+      - "Often the better fix is to create the builder with new; not everything must be a bean"
+  - id: jdk-vs-cglib-proxy
+    kind: concept
+    difficulty: medium
+    prompt: "How does Spring AOP create proxies? Compare JDK dynamic proxies and CGLIB, and list what cannot be intercepted."
+    key_points:
+      - "JDK proxies implement the bean's interfaces; CGLIB generates a subclass"
+      - "Spring Boot defaults to class-based proxies (proxyTargetClass=true)"
+      - "Final classes/methods and private methods cannot be advised by CGLIB"
+      - "Calls on 'this' inside the bean bypass the proxy (self-invocation)"
+      - "Spring AOP is proxy-based and method-execution only; AspectJ weaving needed for fields/constructors"
+  - id: timing-aspect
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write an aspect that logs execution time of any method annotated with a custom @LogExecutionTime annotation, and show how you verify it works."
+    key_points:
+      - "Define a RUNTIME-retained annotation targeting METHOD"
+      - "@Aspect @Component with @Around(\"@annotation(LogExecutionTime)\") taking ProceedingJoinPoint"
+      - "Measure with System.nanoTime around pjp.proceed(), rethrow exceptions, log in finally"
+      - "Prefer Micrometer Timer/@Timed or @Observed over hand-rolled logs in production"
+      - "Test with a Spring context test; remember self-invocation and private methods are not advised"
+  - id: proxy-bean-methods
+    kind: concept
+    difficulty: hard
+    prompt: "In a @Configuration class, beanA() calls beanB() directly. Do you get one or two instances of B? What changes with @Configuration(proxyBeanMethods = false) or with @Component?"
+    key_points:
+      - "Full @Configuration classes are CGLIB-enhanced: inner @Bean calls return the container singleton"
+      - "With proxyBeanMethods=false or @Component (lite mode) the call is a plain method call creating a new instance"
+      - "Lite mode starts faster and is AOT/native friendly; Boot auto-configs use proxyBeanMethods=false"
+      - "In lite mode, inject dependencies as @Bean method parameters instead of calling methods"
+  - id: bpp-not-eligible
+    kind: debugging
+    difficulty: hard
+    prompt: "Startup logs show 'Bean X is not eligible for getting processed by all BeanPostProcessors'. Later @Transactional on X does not work. What happened?"
+    key_points:
+      - "A BeanPostProcessor (or BeanFactoryPostProcessor) depends on X, so X is created early before all BPPs are registered"
+      - "X misses later BPPs, including the auto-proxy creator, so no transaction proxy"
+      - "Common cause: @Bean method for a BPP is non-static in a config class that injects other beans"
+      - "Fix: declare BPP @Bean methods static, inject dependencies lazily (ObjectProvider), keep BPPs dependency-free"

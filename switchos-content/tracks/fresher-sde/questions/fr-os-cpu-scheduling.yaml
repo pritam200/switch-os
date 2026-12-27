@@ -1,0 +1,76 @@
+topic: fr-os-cpu-scheduling
+questions:
+  - id: convoy-effect
+    kind: concept
+    difficulty: easy
+    prompt: "What is the convoy effect in FCFS scheduling? Give an example."
+    key_points:
+      - "Short processes wait behind one long CPU-bound process"
+      - "Example: a 100 ms job ahead of several 1 ms jobs"
+      - "Raises average waiting time and lowers device utilisation"
+      - "FCFS is non-preemptive, so nothing interrupts the long job"
+  - id: fcfs-avg
+    kind: output
+    difficulty: easy
+    prompt: "FCFS. Arrival/burst: P1 0/5, P2 1/3, P3 2/8, P4 3/6. Find average waiting and turnaround time."
+    key_points:
+      - "Gantt: P1 0-5, P2 5-8, P3 8-16, P4 16-22"
+      - "Waiting: 0, 4, 6, 13; average 23/4 = 5.75"
+      - "Turnaround: 5, 7, 14, 19; average 45/4 = 11.25"
+      - "Waiting = start - arrival for non-preemptive"
+  - id: starvation-aging
+    kind: concept
+    difficulty: easy
+    prompt: "Which algorithms can cause starvation and how does aging solve it?"
+    key_points:
+      - "SJF/SRTF and priority scheduling can starve long or low-priority jobs"
+      - "Aging gradually raises the priority of waiting processes"
+      - "Eventually every process reaches the top priority"
+      - "FCFS and round robin do not starve"
+  - id: sjf-np
+    kind: output
+    difficulty: medium
+    prompt: "Non-preemptive SJF. Arrival/burst: P1 0/5, P2 1/3, P3 2/8, P4 3/6. Gantt chart and average waiting time?"
+    key_points:
+      - "Only P1 at t=0, so P1 runs 0-5"
+      - "At 5 pick shortest: P2 5-8, P4 8-14, P3 14-22"
+      - "Waiting: P1 0, P2 4, P3 12, P4 5"
+      - "Average waiting = 21/4 = 5.25"
+  - id: rr-q2
+    kind: output
+    difficulty: medium
+    prompt: "Round robin, quantum 2, all arrive at 0 in order P1, P2, P3 with bursts 5, 3, 1. Gantt chart and average waiting time?"
+    key_points:
+      - "Gantt: P1 0-2, P2 2-4, P3 4-5, P1 5-7, P2 7-8, P1 8-9"
+      - "Completion: P1 9, P2 8, P3 5"
+      - "Waiting = completion - burst: 4, 5, 4"
+      - "Average = 13/3 = 4.33"
+  - id: quantum-choice
+    kind: design
+    difficulty: medium
+    prompt: "How do you pick a time quantum for round robin? What happens if it is too small or too large?"
+    key_points:
+      - "Too large: behaves like FCFS, poor response time"
+      - "Too small: too many context switches, overhead dominates"
+      - "Rule of thumb: about 80% of CPU bursts finish within one quantum"
+      - "Quantum should be much larger than context switch time"
+  - id: srtf-trace
+    kind: output
+    difficulty: hard
+    prompt: "Preemptive SJF (SRTF). Arrival/burst: P1 0/5, P2 1/3, P3 2/8, P4 3/6. Gantt chart, average waiting and turnaround time?"
+    key_points:
+      - "Gantt: P1 0-1, P2 1-4, P1 4-8, P4 8-14, P3 14-22"
+      - "P2 preempts P1 at t=1 (3 < 4 remaining)"
+      - "Turnaround: 8, 3, 20, 11; average 42/4 = 10.5"
+      - "Waiting: 3, 0, 12, 5; average 20/4 = 5.0"
+      - "SRTF gives the minimum average waiting time"
+  - id: mlfq-design
+    kind: design
+    difficulty: hard
+    prompt: "Design a scheduler that favours interactive jobs without knowing burst times in advance. Explain multilevel feedback queues and how they avoid gaming and starvation."
+    key_points:
+      - "Several queues, higher priority gets smaller quanta"
+      - "New jobs start at top; using a full quantum demotes the job"
+      - "I/O-bound jobs stay high because they give up the CPU early"
+      - "Periodic priority boost prevents starvation"
+      - "Account total CPU used per level so jobs cannot game by yielding just before the quantum ends"

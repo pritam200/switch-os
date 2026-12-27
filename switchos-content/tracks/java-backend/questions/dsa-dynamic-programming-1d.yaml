@@ -1,0 +1,76 @@
+topic: dsa-dynamic-programming-1d
+questions:
+  - id: climbing-stairs
+    kind: concept
+    difficulty: easy
+    prompt: "Climbing stairs with 1 or 2 steps: explain the recurrence, then reduce memory to O(1)."
+    key_points:
+      - "f(n) = f(n-1) + f(n-2), f(0)=1, f(1)=1"
+      - "Naive recursion is O(2^n); memoisation or tabulation O(n)"
+      - "Keep only two previous values for O(1) space"
+      - "Overflow beyond n ~ 45 for int; use long or modulo"
+  - id: memo-vs-tab
+    kind: concept
+    difficulty: easy
+    prompt: "Compare top-down memoisation and bottom-up tabulation. Which do you prefer in Java and why?"
+    key_points:
+      - "Both compute each state once"
+      - "Memoisation is easier to derive but uses recursion stack; deep states can overflow"
+      - "Tabulation needs an evaluation order but allows space optimisation"
+      - "HashMap memo has boxing overhead; prefer arrays"
+  - id: house-robber
+    kind: hands_on
+    difficulty: medium
+    prompt: "House robber: maximise loot without robbing adjacent houses. Then solve the circular variant."
+    key_points:
+      - "dp[i] = max(dp[i-1], dp[i-2] + nums[i])"
+      - "O(n) time, O(1) space with two variables"
+      - "Circular: max of robbing [0..n-2] and [1..n-1]"
+      - "Edge case n == 1"
+  - id: coin-change
+    kind: concept
+    difficulty: medium
+    prompt: "Coin change: fewest coins to make an amount. Why does greedy fail and what is the DP?"
+    key_points:
+      - "Greedy fails for coins like {1,3,4} and amount 6"
+      - "dp[a] = min over coins c of dp[a - c] + 1"
+      - "Initialise to amount+1 as infinity, dp[0] = 0"
+      - "O(amount * coins)"
+      - "Counting ways variant loops coins outer to avoid permutations"
+  - id: lis
+    kind: concept
+    difficulty: medium
+    prompt: "Longest increasing subsequence: give O(n^2) DP and the O(n log n) approach."
+    key_points:
+      - "dp[i] = 1 + max dp[j] for j < i with a[j] < a[i]"
+      - "Patience sorting: tails array, binary search lower bound to replace"
+      - "tails length is LIS length; tails itself is not a valid subsequence"
+      - "Reconstruct with parent indices"
+  - id: decode-ways-debug
+    kind: debugging
+    difficulty: medium
+    prompt: "Decode ways ('1'->A ... '26'->Z) returns wrong counts for inputs like \"10\" and \"06\". What edge cases are mishandled?"
+    key_points:
+      - "A '0' cannot be decoded alone"
+      - "Two-digit decode valid only for 10..26"
+      - "Leading zero string returns 0"
+      - "dp[i] += dp[i-1] if s[i-1] != '0'; dp[i] += dp[i-2] if two-digit valid"
+  - id: word-break
+    kind: concept
+    difficulty: hard
+    prompt: "Word break: can a string be segmented into dictionary words? Discuss complexity and how to return all segmentations."
+    key_points:
+      - "dp[i] true if some j < i with dp[j] and s[j..i) in dictionary"
+      - "O(n^2) substring checks; bound j by max word length"
+      - "Trie avoids repeated substring creation"
+      - "All segmentations: memoised DFS; output can be exponential"
+  - id: pricing-scenario
+    kind: scenario
+    difficulty: hard
+    prompt: "A telecom wants the cheapest combination of 1-day, 7-day and 30-day passes covering a user's travel days in a year, computed for 20 million users nightly. Design the algorithm and the batch."
+    key_points:
+      - "dp over days: dp[d] = min(dp[d-1]+c1, dp[d-7]+c7, dp[d-30]+c30), skip non-travel days"
+      - "O(365) per user, 20M users is ~7*10^9 simple ops: fine in a parallel batch"
+      - "Partition users and run with Spring Batch or parallel streams per chunk"
+      - "Idempotent writes and restartability per chunk"
+      - "Cache results for users with unchanged travel plans"

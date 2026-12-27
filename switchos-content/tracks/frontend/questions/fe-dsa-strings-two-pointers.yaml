@@ -1,0 +1,82 @@
+topic: fe-dsa-strings-two-pointers
+questions:
+  - id: valid-palindrome
+    kind: hands_on
+    difficulty: easy
+    prompt: "Check whether a string is a palindrome considering only alphanumeric characters and ignoring case."
+    key_points:
+      - "Two pointers from both ends moving inward"
+      - "Skip non-alphanumeric characters"
+      - "Compare lower-cased characters"
+      - "O(n) time, O(1) extra space"
+      - "Empty string counts as a palindrome"
+  - id: reverse-words
+    kind: hands_on
+    difficulty: easy
+    prompt: "Reverse the order of words in a sentence, collapsing multiple spaces: '  hello   world ' becomes 'world hello'."
+    key_points:
+      - "trim and split on /\\s+/, reverse, join(' ')"
+      - "Manual version: scan from the end collecting words"
+      - "O(n) time"
+      - "Handle empty or all-space input"
+      - "Discuss in-place approach for character arrays"
+  - id: container-most-water
+    kind: hands_on
+    difficulty: medium
+    prompt: "Given heights, find two lines that with the x-axis hold the most water."
+    key_points:
+      - "Two pointers at both ends"
+      - "Area = min(h[l], h[r]) * (r - l)"
+      - "Move the pointer with the shorter height"
+      - "O(n) time, O(1) space"
+      - "Explain why moving the taller line cannot help"
+  - id: three-sum
+    kind: hands_on
+    difficulty: medium
+    prompt: "Find all unique triplets that sum to zero."
+    key_points:
+      - "Sort first"
+      - "Fix one element, two-pointer search for the remaining pair"
+      - "Skip duplicates for the fixed element and both pointers"
+      - "O(n^2) time"
+      - "Early exit when the fixed element is positive"
+  - id: unicode-reverse
+    kind: debugging
+    difficulty: medium
+    prompt: "str.split('').reverse().join('') breaks emojis and accented characters. Why, and how do you reverse correctly?"
+    key_points:
+      - "JS strings are UTF-16; split('') splits surrogate pairs"
+      - "Array.from(str) or [...str] iterates code points, fixing basic emoji"
+      - "Still breaks grapheme clusters (combining marks, ZWJ family emoji, flags)"
+      - "Use Intl.Segmenter with granularity 'grapheme' to split user-perceived characters"
+      - "length counts UTF-16 code units, which matters for character limits"
+  - id: string-building
+    kind: scenario
+    difficulty: medium
+    prompt: "You build a 5MB CSV export by doing result += row in a loop. Interviewer asks about complexity and memory. What do you say?"
+    key_points:
+      - "Naively, repeated concatenation is O(n^2) because strings are immutable"
+      - "Engines optimise with ropes, but flattening can still cost"
+      - "Collecting parts in an array and join() once is predictable"
+      - "For large exports, stream (Blob parts or streams) instead of one giant string"
+      - "Escape commas, quotes and newlines in CSV fields"
+  - id: longest-palindrome
+    kind: hands_on
+    difficulty: hard
+    prompt: "Find the longest palindromic substring."
+    key_points:
+      - "Expand around centre for each index, both odd and even centres"
+      - "Track best start and length"
+      - "O(n^2) time, O(1) space"
+      - "Mention Manacher's algorithm as O(n)"
+      - "Test single character and all-same-character strings"
+  - id: natural-sort
+    kind: scenario
+    difficulty: hard
+    prompt: "File names sort as file1, file10, file2. Product wants natural order (file1, file2, file10). How do you implement it?"
+    key_points:
+      - "Intl.Collator with { numeric: true } and use its compare function"
+      - "Reuse one collator instance for performance"
+      - "Manual approach: two pointers comparing digit runs numerically and other characters lexically"
+      - "sensitivity: 'base' for case-insensitive comparison"
+      - "Consider leading zeros and locale differences"

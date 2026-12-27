@@ -1,0 +1,80 @@
+topic: ms-distributed-transactions
+questions:
+  - id: why-not-2pc
+    kind: concept
+    difficulty: easy
+    prompt: "How does two-phase commit work, and why is it rarely used across microservices?"
+    key_points:
+      - "Coordinator asks participants to prepare (vote), then commit or abort"
+      - "Blocking: participants hold locks while waiting for the coordinator"
+      - "Coordinator failure can leave participants in doubt"
+      - "Many brokers and cloud services do not support XA; hurts availability and latency"
+  - id: saga-basics
+    kind: concept
+    difficulty: easy
+    prompt: "What is a saga and how do compensating transactions work?"
+    key_points:
+      - "Sequence of local transactions, each publishing an event or replying to the next step"
+      - "On failure, compensations semantically undo earlier steps (refund, release stock)"
+      - "Choreography or orchestration"
+      - "No isolation: intermediate states are visible, so design for it"
+  - id: outbox
+    kind: concept
+    difficulty: medium
+    prompt: "Explain the transactional outbox pattern and what problem it solves."
+    key_points:
+      - "Dual write problem: DB commit and broker publish can succeed or fail independently"
+      - "Write business change and event row to an outbox table in the same DB transaction"
+      - "Relay publishes via polling or CDC, then marks or deletes rows"
+      - "Gives at-least-once publishing; consumers must be idempotent"
+      - "Ordering per aggregate maintained by publishing in outbox order per key"
+  - id: dual-write
+    kind: debugging
+    difficulty: medium
+    prompt: "Some orders exist in the DB but downstream never received OrderCreated; other times an event arrived for an order that does not exist. The code saves then calls kafkaTemplate.send(). Explain."
+    key_points:
+      - "Crash or broker error after DB commit loses the event"
+      - "Sending inside the transaction before commit can publish for a rolled-back order"
+      - "Async send failures may be ignored if the future is not checked"
+      - "Fix with transactional outbox or CDC"
+      - "Add reconciliation to detect gaps"
+  - id: outbox-impl
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement an outbox in a Spring Boot + PostgreSQL service, including the relay that publishes to Kafka from multiple instances safely."
+    key_points:
+      - "Outbox table: id, aggregate_id, type, payload JSONB, created_at, published_at"
+      - "Insert in the same @Transactional method as the business change"
+      - "Relay: SELECT ... ORDER BY id LIMIT n FOR UPDATE SKIP LOCKED, publish, mark published"
+      - "Use aggregate_id as Kafka key; wait for send ack before marking"
+      - "Clean old rows; monitor outbox backlog age"
+  - id: cdc-debezium
+    kind: concept
+    difficulty: medium
+    prompt: "How does Debezium-based CDC work with PostgreSQL, and what operational risk does it bring?"
+    key_points:
+      - "Reads the WAL via a logical replication slot (pgoutput plugin)"
+      - "Emits change events to Kafka; outbox event router SMT turns outbox rows into domain events"
+      - "No polling load and preserves commit order"
+      - "Replication slot retains WAL while the connector is down, which can fill disk"
+      - "Monitor slot lag; handle schema changes and initial snapshots"
+  - id: order-saga
+    kind: design
+    difficulty: hard
+    prompt: "Design an orchestrated saga for placing an order: create order, reserve inventory, charge payment, confirm. Include compensations and how you handle concurrent anomalies."
+    key_points:
+      - "Order starts PENDING (semantic lock); orchestrator persists saga state"
+      - "Steps: reserve inventory, then charge payment (pivot), then confirm"
+      - "Compensations: release inventory if payment fails; cancel order"
+      - "Steps after the pivot must be retriable until success"
+      - "Idempotent steps with saga id as key; timeouts for missing replies"
+  - id: compensation-fails
+    kind: scenario
+    difficulty: hard
+    prompt: "A saga step fails, and the compensating refund call to the payment provider also times out. The customer has been charged for an order that will not ship. What do you do?"
+    key_points:
+      - "Treat compensation as retriable with backoff and idempotency key"
+      - "Persist saga state so recovery survives restarts"
+      - "Unknown outcomes: query provider status before retrying"
+      - "After retries exhausted, escalate to a manual queue with alerts"
+      - "Reconciliation job compares orders and payments daily"

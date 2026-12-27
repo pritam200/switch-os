@@ -1,0 +1,77 @@
+topic: qa-java-oop-pillars
+questions:
+  - id: four-pillars-framework
+    kind: concept
+    difficulty: easy
+    prompt: "Name the four OOP pillars and point to one concrete place each appears in a typical Selenium + TestNG framework."
+    key_points:
+      - "Encapsulation: private locators with public page methods"
+      - "Inheritance: page classes extend BasePage; tests extend BaseTest"
+      - "Polymorphism: WebDriver driver = new ChromeDriver() or FirefoxDriver()"
+      - "Abstraction: WebDriver interface hides browser-specific implementation"
+  - id: interface-vs-abstract
+    kind: concept
+    difficulty: easy
+    prompt: "Interface vs abstract class in Java 21: what can each contain, and which would you use for a BasePage?"
+    key_points:
+      - "Interfaces: abstract, default, static and private methods; constants only"
+      - "Abstract classes can hold state, constructors and protected members"
+      - "A class can implement many interfaces but extend one class"
+      - "BasePage usually abstract class because it shares the driver field and helpers"
+  - id: overload-override-output
+    kind: output
+    difficulty: medium
+    prompt: "What is printed?\nclass Page { void open() { System.out.print(\"Page \"); } }\nclass Login extends Page { void open() { System.out.print(\"Login \"); } }\nPage p = new Login();\np.open();"
+    key_points:
+      - "Prints: Login"
+      - "Method overriding is resolved at runtime on the actual object type"
+      - "Reference type decides which methods are visible at compile time"
+      - "Contrast with overloading, resolved at compile time from argument types"
+  - id: webdriver-polymorphism
+    kind: concept
+    difficulty: medium
+    prompt: "Why do we write `WebDriver driver = new ChromeDriver();` instead of `ChromeDriver driver = new ChromeDriver();`? What is lost and gained?"
+    key_points:
+      - "Programming to the interface lets tests switch browsers without code changes"
+      - "Enables a driver factory returning WebDriver"
+      - "Lose direct access to Chrome-only methods like executeCdpCommand without a cast"
+      - "RemoteWebDriver also implements WebDriver for grid runs"
+  - id: driver-factory-handson
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement a DriverFactory with a method `WebDriver create(String browser)` supporting chrome, firefox and edge, with headless controlled by a system property. Done when switching `-Dbrowser=firefox` changes the browser without code edits."
+    key_points:
+      - "Uses a switch on browser name returning WebDriver"
+      - "Configures options objects (ChromeOptions etc.) including headless flag"
+      - "Relies on Selenium Manager instead of hard-coded driver paths"
+      - "Throws a clear exception for unsupported values"
+      - "Reads config from System.getProperty with a default"
+  - id: composition-design
+    kind: design
+    difficulty: medium
+    prompt: "Your BasePage has grown to 2000 lines of helpers for tables, dates, uploads and modals, and every page inherits it. How would you refactor using composition?"
+    key_points:
+      - "Deep inheritance couples every page to every helper"
+      - "Extract components: TableComponent, DatePicker, Modal as separate classes"
+      - "Pages hold component instances (has-a) instead of inheriting (is-a)"
+      - "Smaller classes are easier to test and reuse"
+      - "Keep BasePage thin: driver, waits, common navigation"
+  - id: encapsulation-leak
+    kind: scenario
+    difficulty: hard
+    prompt: "Tests in your repo directly call `loginPage.usernameField.sendKeys(...)` because locators are public. A UI redesign breaks 300 tests. What principle was violated and how do you migrate safely?"
+    key_points:
+      - "Encapsulation violated: tests depend on page internals"
+      - "Make locators private and expose intent-level methods like enterUsername/login"
+      - "Migrate incrementally: add methods, deprecate fields, fix callers, then hide"
+      - "Locator changes then touch only the page class"
+      - "Add a static analysis or review rule to stop regressions"
+  - id: liskov-debug
+    kind: debugging
+    difficulty: hard
+    prompt: "A ReadOnlyGridPage extends GridPage and overrides `editRow()` to throw UnsupportedOperationException. A shared test that loops over all GridPage subclasses now fails. What design issue is this?"
+    key_points:
+      - "Violates the Liskov substitution principle: subclass cannot be used where parent is expected"
+      - "Inheritance used for code reuse, not true is-a"
+      - "Split into interfaces like ReadableGrid and EditableGrid"
+      - "Shared tests should target the narrowest interface they need"

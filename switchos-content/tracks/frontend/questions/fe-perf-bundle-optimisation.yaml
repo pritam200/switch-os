@@ -1,0 +1,82 @@
+topic: fe-perf-bundle-optimisation
+questions:
+  - id: code-splitting
+    kind: concept
+    difficulty: easy
+    prompt: "What is code splitting and how do you do it in a React app?"
+    key_points:
+      - "Split the bundle into chunks loaded on demand via dynamic import()"
+      - "React.lazy plus Suspense for components; route-level splitting first"
+      - "Reduces initial JS parse/execute cost"
+      - "Error boundary to handle chunk load failures"
+      - "Avoid splitting so finely that requests waterfall"
+  - id: tree-shaking
+    kind: concept
+    difficulty: easy
+    prompt: "What does tree shaking need to work, and what commonly defeats it?"
+    key_points:
+      - "Static ES module imports/exports"
+      - "package.json sideEffects: false (or listed files) so unused modules can be dropped"
+      - "CommonJS packages are hard to shake"
+      - "Barrel files and modules with top-level side effects defeat it"
+      - "Production mode minifier removes dead code"
+  - id: icon-barrel
+    kind: debugging
+    difficulty: medium
+    prompt: "Importing one icon with import { Search } from 'icons-lib' adds 800KB to the bundle. Why, and how do you fix it?"
+    key_points:
+      - "Library may ship CommonJS or mark itself as having side effects"
+      - "Barrel index re-exports everything and the bundler cannot prune"
+      - "Use direct path imports or the library's ESM build"
+      - "Framework options like optimizePackageImports can rewrite imports"
+      - "Confirm with a bundle analyser before and after"
+  - id: route-split-prefetch
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement route-level code splitting with React.lazy and prefetch the next route's chunk on hover or focus of its link."
+    key_points:
+      - "const Page = lazy(() => import('./Page')) with a Suspense fallback"
+      - "Store the import function so it can be called early on hover/focus"
+      - "Calling import() twice reuses the cached module promise"
+      - "Error boundary with retry for chunk load failure"
+      - "Avoid nested lazy components that create waterfalls"
+  - id: bundle-grew
+    kind: scenario
+    difficulty: medium
+    prompt: "The main bundle grew 40% in a quarter. How do you find what caused it and stop it recurring?"
+    key_points:
+      - "Analyse with a visualiser (rollup-plugin-visualizer, webpack-bundle-analyzer, source-map-explorer)"
+      - "Look for duplicated packages at different versions"
+      - "Find heavy dependencies (date libs with locales, full lodash) and replace or split"
+      - "Add size budgets in CI (size-limit or bundler budgets) on every PR"
+      - "Track compressed size, and JS execution cost, not just bytes"
+  - id: modern-targets
+    kind: concept
+    difficulty: medium
+    prompt: "How do browserslist targets and polyfills affect bundle size, and how do you serve less legacy code?"
+    key_points:
+      - "Transpile only for the browsers you support; modern targets need little transformation"
+      - "Polyfill on usage (core-js with usage mode) instead of importing everything"
+      - "Old module/nomodule split is mostly unnecessary now"
+      - "Review analytics before dropping browsers"
+      - "Large transpiled async/class code bloats output for old targets"
+  - id: third-party-scripts
+    kind: design
+    difficulty: hard
+    prompt: "Marketing wants six third-party scripts (analytics, chat, A/B testing, heatmaps, ads, pixel). Design how you load them without hurting LCP and INP."
+    key_points:
+      - "Load async/defer, after load or idle, unless truly critical"
+      - "Facades for heavy widgets (chat, video) loaded on interaction"
+      - "Gate on consent; govern additions via a tag manager review process"
+      - "A/B testing scripts that hide the page hurt LCP; prefer server-side or edge experiments"
+      - "Measure their cost with Long Animation Frames attribution and set budgets"
+  - id: chunk-strategy
+    kind: design
+    difficulty: hard
+    prompt: "Design the chunking strategy for a large SPA with 40 routes and many shared dependencies."
+    key_points:
+      - "One huge vendor chunk is invalidated by any dependency update"
+      - "Granular chunks by package and shared usage for better caching"
+      - "Avoid many tiny chunks: request overhead and worse compression"
+      - "Content hashes and stable module ids for long-term caching"
+      - "modulepreload for chunks of the current route to avoid waterfalls"

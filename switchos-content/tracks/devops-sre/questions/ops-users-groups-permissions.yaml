@@ -1,0 +1,78 @@
+topic: ops-users-groups-permissions
+questions:
+  - id: octal-perms
+    kind: output
+    difficulty: easy
+    prompt: "A file has mode 640 and owner alice:dev. Who can read, write or execute it? What changes with chmod 2750 on a directory?"
+    key_points:
+      - "640: owner rw, group r, others nothing"
+      - "Bob in group dev can read only"
+      - "2750 on a directory sets setgid: new files inherit the directory group"
+      - "Group can enter and list (rx), others nothing"
+  - id: umask-calc
+    kind: output
+    difficulty: easy
+    prompt: "With umask 027, what permissions do newly created files and directories get, and why are files not executable by default?"
+    key_points:
+      - "Directories: 777 minus 027 gives 750"
+      - "Files: 666 masked gives 640"
+      - "Files start from 666 so the execute bit is never set by default"
+      - "umask removes bits; it does not add them"
+  - id: sudoers-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "On a VM or container, create a deploy user who can restart only the nginx service via sudo without a password, and nothing else. Prove the restriction works."
+    key_points:
+      - "Create user and a drop-in file under /etc/sudoers.d"
+      - "Edit with visudo so syntax is validated"
+      - "Allow only the exact systemctl restart nginx command"
+      - "Check with sudo -l as the deploy user"
+      - "Done when restart works and any other sudo command is denied"
+  - id: shared-dir-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Set up a shared project directory where two users in a group can both create and edit files, but cannot delete each other's files. Verify with both users."
+    key_points:
+      - "Create a group and add both users"
+      - "chown root:group and chmod with setgid and sticky bits (e.g. 3770)"
+      - "Set umask or default ACLs so new files are group-writable"
+      - "Done when each user can edit the other's file but rm by the non-owner fails"
+  - id: permission-denied-app
+    kind: debugging
+    difficulty: medium
+    prompt: "An app running as user 'app' gets 'Permission denied' reading /srv/data/config/app.yml even though the file is 644. What else do you check?"
+    key_points:
+      - "Every parent directory needs execute permission for the user"
+      - "Check with namei -l to see permissions along the path"
+      - "SELinux/AppArmor may deny despite Unix permissions"
+      - "ACLs can restrict; check getfacl"
+      - "Confirm the process actually runs as the user you think"
+  - id: acl-concept
+    kind: concept
+    difficulty: medium
+    prompt: "When would you use POSIX ACLs instead of standard owner/group/other permissions, and what is the mask entry?"
+    key_points:
+      - "ACLs allow permissions for multiple specific users or groups"
+      - "setfacl/getfacl manage them; ls shows a plus sign"
+      - "Default ACLs on directories apply to new files"
+      - "Mask limits the maximum effective permission for named entries and the group"
+  - id: setuid-incident
+    kind: scenario
+    difficulty: hard
+    prompt: "A security scan finds a custom binary under /usr/local/bin with the setuid bit owned by root. What is the risk, how do you assess it, and what do you do?"
+    key_points:
+      - "Setuid root runs with root privileges for any user"
+      - "Bugs or shelling out can give privilege escalation"
+      - "Find all setuid files with find -perm and compare to a known baseline"
+      - "Check package ownership and who added it"
+      - "Remove the bit or replace with a scoped sudo rule or capabilities"
+  - id: access-model-design
+    kind: design
+    difficulty: hard
+    prompt: "Design user and access management for 30 engineers across 50 Linux servers without a commercial tool. Cover onboarding, offboarding, sudo and audit."
+    key_points:
+      - "Central identity: LDAP/SSSD, or config management pushing users and keys"
+      - "Groups mapped to roles with sudo rules per group"
+      - "Offboarding removes keys everywhere quickly; avoid shared accounts"
+      - "Audit via sudo logs and shipping auth logs centrally"
+      - "Consider short-lived SSH certificates or a session manager instead of static keys"

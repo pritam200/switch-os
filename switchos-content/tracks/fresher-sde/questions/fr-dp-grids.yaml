@@ -1,0 +1,76 @@
+topic: fr-dp-grids
+questions:
+  - id: unique-paths-recurrence
+    kind: concept
+    difficulty: easy
+    prompt: "A robot starts at the top-left of an m x n grid and moves only right or down. Define the DP state, recurrence and base cases for counting paths to the bottom-right."
+    key_points:
+      - "dp[i][j] = number of ways to reach cell (i, j)"
+      - "dp[i][j] = dp[i-1][j] + dp[i][j-1]"
+      - "First row and first column are all 1"
+      - "O(m*n) time; closed form C(m+n-2, m-1)"
+  - id: obstacle-3x3
+    kind: output
+    difficulty: easy
+    prompt: "3x3 grid, moves only right or down, the centre cell (1,1) is blocked. How many paths from (0,0) to (2,2)? Show the DP table."
+    key_points:
+      - "Without the block there are C(4,2) = 6 paths"
+      - "Blocked cell gets dp = 0"
+      - "Table rows: 1 1 1 / 1 0 1 / 1 1 2"
+      - "Answer: 2 paths (along the top edge or the left edge)"
+  - id: why-not-greedy
+    kind: scenario
+    difficulty: easy
+    prompt: "A friend solves minimum path sum on a grid by always stepping to the smaller of the right and down neighbours. Give a case where this fails and explain why DP is needed."
+    key_points:
+      - "Greedy commits early and cannot see costs further along"
+      - "Example: a cheap next step that leads into a row of large values"
+      - "DP considers the best of both predecessors at every cell"
+      - "Optimal substructure plus overlapping subproblems justify DP"
+  - id: min-path-sum-code
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write min_path_sum(grid) moving right or down only. Done when it returns 7 for [[1,3,1],[1,5,1],[4,2,1]] and handles a 1 x n grid."
+    key_points:
+      - "dp[i][j] = grid[i][j] + min(dp[i-1][j], dp[i][j-1])"
+      - "Fill first row and first column with prefix sums"
+      - "Optimal path 1-3-1-1-1 gives 7"
+      - "Can update grid in place or use one row for O(n) space"
+  - id: first-row-obstacle-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "Unique paths with obstacles: code sets dp[0][j] = 1 for every j where grid[0][j] == 0. It gives wrong answers on some inputs. Find the bug."
+    key_points:
+      - "Once an obstacle appears in the first row, every cell to its right is unreachable"
+      - "Fix: dp[0][j] = dp[0][j-1] if cell is free, else 0"
+      - "Same bug applies to the first column"
+      - "Also return 0 immediately if start or end is blocked"
+  - id: space-optimise
+    kind: design
+    difficulty: medium
+    prompt: "Your grid DP uses an m x n table and m, n can be 10^4. How do you cut memory, and what do you lose by doing so?"
+    key_points:
+      - "Only the previous row is needed, so keep a 1D array of size n"
+      - "dp[j] += dp[j-1] updates in place row by row"
+      - "Choose the smaller dimension for the array"
+      - "Trade-off: you can no longer reconstruct the actual path without extra storage"
+  - id: dungeon-reverse
+    kind: concept
+    difficulty: hard
+    prompt: "Dungeon problem: cells add or subtract health, health must stay at least 1, find minimum starting health. Why does a forward DP from the top-left fail, and how do you set up the DP instead?"
+    key_points:
+      - "Forward DP needs two quantities (current health and minimum so far) that conflict"
+      - "Go backwards: need[i][j] = minimum health needed on entering (i, j)"
+      - "need[i][j] = max(1, min(need[i+1][j], need[i][j+1]) - cell[i][j])"
+      - "Base: bottom-right needs max(1, 1 - cell)"
+      - "O(m*n) time"
+  - id: two-walkers
+    kind: design
+    difficulty: hard
+    prompt: "Collect maximum cherries going from top-left to bottom-right and back (same grid, a picked cherry is gone). Why does running max path twice fail, and what state works?"
+    key_points:
+      - "Two greedy passes are not jointly optimal: the first pass can ruin the second"
+      - "Model the return trip as a second walker moving forward at the same time"
+      - "State (step k, r1, r2) since c = k - r"
+      - "If both walkers land on one cell count it once"
+      - "O(n^3) time, O(n^2) space with rolling arrays"

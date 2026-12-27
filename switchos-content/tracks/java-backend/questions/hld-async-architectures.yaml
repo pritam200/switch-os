@@ -1,0 +1,80 @@
+topic: hld-async-architectures
+questions:
+  - id: queue-vs-stream
+    kind: concept
+    difficulty: easy
+    prompt: "Compare a message queue (RabbitMQ/SQS) with a log-based stream (Kafka)."
+    key_points:
+      - "Queue: messages deleted after ack, competing consumers, per-message routing"
+      - "Kafka: append-only log retained, consumers track offsets, replay possible"
+      - "Kafka ordering per partition; scale via partitions"
+      - "Queues good for task distribution; Kafka for event streaming and multiple consumer groups"
+  - id: why-async
+    kind: concept
+    difficulty: easy
+    prompt: "Why introduce asynchronous messaging between services? What do you lose?"
+    key_points:
+      - "Decoupling producers and consumers, absorbing spikes"
+      - "Better availability: producer works when consumer is down"
+      - "Lose immediate consistency and simple request/response"
+      - "Harder debugging; need tracing, idempotency, DLQs"
+  - id: outbox
+    kind: design
+    difficulty: medium
+    prompt: "Explain the transactional outbox pattern and why dual writes to DB and Kafka are dangerous."
+    key_points:
+      - "Dual write: DB commit succeeds but Kafka send fails (or vice versa) causes inconsistency"
+      - "Outbox: write event row in same DB transaction"
+      - "Relay publishes via polling or CDC (Debezium)"
+      - "At-least-once delivery; consumers must be idempotent"
+      - "Clean up outbox rows after publish"
+  - id: idempotent-consumer
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a Spring Kafka listener that processes payment events idempotently. Show how you dedupe."
+    key_points:
+      - "@KafkaListener with manual ack or default after-record commit"
+      - "Dedupe table with unique event_id inserted in same transaction as side effect"
+      - "On duplicate key, skip and ack"
+      - "Retry with DefaultErrorHandler and DeadLetterPublishingRecoverer"
+      - "Keyed by entity id for ordering"
+  - id: saga
+    kind: concept
+    difficulty: medium
+    prompt: "Explain choreography vs orchestration sagas for an order flow spanning order, payment and inventory services."
+    key_points:
+      - "Saga: sequence of local transactions with compensations"
+      - "Choreography: services react to events; simple but hard to see flow"
+      - "Orchestration: central coordinator (e.g. Temporal, Camunda) issues commands"
+      - "Compensations: refund payment, release inventory"
+      - "Need idempotency and timeouts"
+  - id: consumer-lag
+    kind: scenario
+    difficulty: medium
+    prompt: "Kafka consumer lag for the order-events topic grows to 2 million during peak. How do you investigate and fix it?"
+    key_points:
+      - "Check consumer throughput vs produce rate, processing time per record"
+      - "Scale consumers up to partition count; increase partitions if needed (affects key ordering)"
+      - "Batch processing, async I/O, tune max.poll.records"
+      - "Look for slow downstream calls or rebalances (max.poll.interval.ms)"
+      - "Monitor with lag exporter and alert"
+  - id: poison-pill
+    kind: debugging
+    difficulty: hard
+    prompt: "One malformed message makes your consumer throw on every retry, and the whole partition stops progressing. Fix it."
+    key_points:
+      - "Infinite retry blocks the partition (head-of-line)"
+      - "Use ErrorHandlingDeserializer for deserialisation failures"
+      - "Bounded retries with backoff then send to DLT"
+      - "Alert and tooling to inspect and replay DLT"
+      - "Non-blocking retry topics (@RetryableTopic) for transient errors"
+  - id: exactly-once
+    kind: design
+    difficulty: hard
+    prompt: "Product says payment events must be processed 'exactly once'. What can Kafka guarantee and what do you build?"
+    key_points:
+      - "Kafka EOS: idempotent producer plus transactions for read-process-write within Kafka"
+      - "External side effects (DB, payment gateway) are not covered"
+      - "Achieve effectively-once with idempotent consumers and dedupe keys"
+      - "Use idempotency keys with the payment provider"
+      - "Reconciliation jobs catch remaining discrepancies"

@@ -1,0 +1,74 @@
+topic: ops-terraform-basics
+questions:
+  - id: plan-apply
+    kind: concept
+    difficulty: easy
+    prompt: "Explain what terraform init, plan and apply do and what the state file is for."
+    key_points:
+      - "init downloads providers and configures backend"
+      - "plan diffs config against state and real resources"
+      - "apply executes the plan and updates state"
+      - "State maps config resources to real IDs"
+  - id: vars-outputs
+    kind: concept
+    difficulty: easy
+    prompt: "How do input variables, locals and outputs differ in Terraform? Give a use for each."
+    key_points:
+      - "Variables parameterise modules; set via tfvars or env"
+      - "Locals compute reusable expressions"
+      - "Outputs expose values to users or parent modules"
+      - "Mark sensitive values"
+  - id: count-foreach
+    kind: output
+    difficulty: medium
+    prompt: "You manage 3 buckets with count from a list [\"a\",\"b\",\"c\"] and remove \"a\" from the list. What does plan show, and how would for_each change it?"
+    key_points:
+      - "count uses index so b and c shift; plan destroys and recreates"
+      - "for_each keys by value so only a is destroyed"
+      - "Prefer for_each for named collections"
+      - "moved blocks can migrate addresses"
+  - id: lab-local-tf
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: using the local and random providers (no cloud), write config that creates files from a map variable and outputs their paths."
+    key_points:
+      - "Use local_file with for_each over a map"
+      - "random_pet for names"
+      - "Run init, plan, apply, then change a value and re-plan"
+      - "Done when plan shows the expected single-change diff and destroy cleans up"
+  - id: lab-docker-tf
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: use the Docker provider to run nginx and a network from Terraform. Change the published port and observe replacement vs update."
+    key_points:
+      - "Configure kreuzwerker/docker provider"
+      - "docker_image and docker_container resources"
+      - "Change ports; plan shows replace (forces new)"
+      - "Done when curl works on the new port and terraform destroy removes the container"
+  - id: dependency-error
+    kind: debugging
+    difficulty: medium
+    prompt: "Apply fails because a security group is referenced before the VPC exists, though both are in config. Why, and how should dependencies be expressed?"
+    key_points:
+      - "Implicit dependencies come from attribute references"
+      - "Hardcoded IDs or strings break the graph"
+      - "Reference resource attributes instead"
+      - "depends_on only when no data reference exists"
+  - id: destroy-surprise
+    kind: scenario
+    difficulty: hard
+    prompt: "A plan in CI shows '1 to destroy' on the production database after a refactor renamed the resource. How do you proceed?"
+    key_points:
+      - "Do not apply; resource address changed"
+      - "Use moved block or terraform state mv"
+      - "prevent_destroy lifecycle on critical resources"
+      - "Require plan review in PRs"
+  - id: provider-pinning
+    kind: design
+    difficulty: hard
+    prompt: "How do you manage provider and Terraform versions across a team to avoid surprise breakages?"
+    key_points:
+      - "required_version and required_providers constraints"
+      - "Commit .terraform.lock.hcl"
+      - "Upgrade deliberately with init -upgrade in a PR"
+      - "CI uses same version via tfenv or container"

@@ -1,0 +1,80 @@
+topic: qa-api-auth
+questions:
+  - id: auth-types
+    kind: concept
+    difficulty: easy
+    prompt: "Compare Basic auth, API keys and Bearer tokens. What are the security concerns with each?"
+    key_points:
+      - "Basic sends base64 username:password each request; needs HTTPS"
+      - "API keys identify an app, often long lived, can leak in URLs or logs"
+      - "Bearer tokens short lived, anyone holding them can use them"
+      - "All require TLS and safe storage"
+      - "Keys in headers, not query strings"
+  - id: jwt-structure
+    kind: concept
+    difficulty: easy
+    prompt: "What are the three parts of a JWT and what can a tester check by decoding one?"
+    key_points:
+      - "Header, payload (claims), signature, base64url encoded"
+      - "Payload is readable, not encrypted"
+      - "Check exp, iat, iss, aud, roles/scopes"
+      - "Signature ensures integrity; server must verify it"
+  - id: oauth-flows
+    kind: concept
+    difficulty: medium
+    prompt: "Explain the OAuth 2.0 authorization code flow with PKCE and the client credentials flow. Which one would your test framework use for service-to-service tests?"
+    key_points:
+      - "Auth code: user redirect, consent, code exchanged for tokens"
+      - "PKCE adds code verifier/challenge; recommended for public clients"
+      - "Client credentials: app gets token with client id/secret, no user"
+      - "Framework uses client credentials for machine tests or a test user via ROPC if allowed in test env"
+      - "Implicit and password grants are discouraged in OAuth 2.1"
+  - id: auth-negative-tests
+    kind: scenario
+    difficulty: medium
+    prompt: "List negative tests you would automate for a JWT-protected API."
+    key_points:
+      - "Missing token 401"
+      - "Expired token 401"
+      - "Tampered signature or alg none rejected"
+      - "Valid token wrong scope or role 403"
+      - "Token for another tenant cannot access data"
+  - id: token-refresh-hands-on
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement a token provider in your framework that fetches a client-credentials token, caches it, and refreshes 60 seconds before expiry. Done when 1000 tests share a handful of token calls."
+    key_points:
+      - "POST to token endpoint with client_id, client_secret, grant_type"
+      - "Cache token and computed expiry"
+      - "Refresh when now > expiry minus buffer"
+      - "Thread-safe under parallel execution"
+      - "Secrets from env or vault, never logged"
+  - id: idor-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "As user A you change /api/invoices/1001 to /1002 and see user B's invoice. What is this, how do you report it, and how do you automate a regression check?"
+    key_points:
+      - "Broken object level authorization (IDOR)"
+      - "Report as high severity security bug with steps and evidence"
+      - "Automate: create resources as two users, cross-access expect 403/404"
+      - "Cover list endpoints and filters too"
+  - id: secrets-management
+    kind: design
+    difficulty: hard
+    prompt: "How do you manage credentials for test users and API clients across local, CI and multiple environments?"
+    key_points:
+      - "Never commit secrets; use .env locally in gitignore"
+      - "CI secret store or vault injected as env vars"
+      - "Separate credentials per environment, least privilege"
+      - "Mask secrets in logs and reports"
+      - "Rotate regularly and detect leaks with secret scanning"
+  - id: jwt-expiry-test
+    kind: scenario
+    difficulty: hard
+    prompt: "Token expiry is 15 minutes. How do you test expiry behaviour without waiting 15 minutes in the suite?"
+    key_points:
+      - "Ask for configurable short TTL in test environment"
+      - "Generate a token with past exp signed with test key if available"
+      - "Mock clock on server side in test env"
+      - "Verify refresh token flow and that expired access token gets 401"
+      - "UI: mock 401 response and assert re-login or silent refresh"

@@ -121,6 +121,7 @@ public final class ContentLoader {
                     .update();
         }
         insertCheckpoints(releaseId, track);
+        insertQuestionBanks(releaseId, track);
         for (TopicDef t : track.topics()) {
             for (String req : t.requiresOrEmpty()) {
                 jdbc.sql("""
@@ -128,6 +129,11 @@ public final class ContentLoader {
                                 on conflict do nothing
                                 """)
                         .params(releaseId, t.slug(), req)
+                        .update();
+            }
+            if (t.learn() != null && (t.learn().focus() != null || t.learn().minutes() != null)) {
+                jdbc.sql("insert into topic_learn_guide (release_id, topic_slug, focus, minutes) values (?, ?, ?, ?) on conflict do nothing")
+                        .params(releaseId, t.slug(), t.learn().focus(), t.learn().minutes())
                         .update();
             }
             if (t.learn() != null && t.learn().primary() != null) {
@@ -154,6 +160,21 @@ public final class ContentLoader {
             jdbc.sql("insert into checkpoint (release_id, topic_slug, questions) values (?, ?, ?::jsonb) on conflict do nothing")
                     .params(releaseId, c.topic(), json.writeValueAsString(c.questions()))
                     .update();
+        }
+    }
+
+    private void insertQuestionBanks(long releaseId, Track track) {
+        for (ContentModel.QuestionBankDef bank : track.questionBanks()) {
+            int position = 0;
+            for (ContentModel.BankQuestionDef q : bank.questions()) {
+                jdbc.sql("""
+                                insert into topic_question (release_id, topic_slug, question_id, position, kind, difficulty, prompt, key_points)
+                                values (?, ?, ?, ?, ?, ?, ?, ?::jsonb) on conflict do nothing
+                                """)
+                        .params(releaseId, bank.topic(), q.id(), position++, q.kind(), q.difficulty(), q.prompt(),
+                                json.writeValueAsString(q.keyPoints()))
+                        .update();
+            }
         }
     }
 

@@ -1,0 +1,76 @@
+topic: fe-js-prototypes-classes
+questions:
+  - id: prototype-chain
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the prototype chain. How does property lookup work, and what is the difference between __proto__ and prototype?"
+    key_points:
+      - "Every object has an internal [[Prototype]] link, read via Object.getPrototypeOf"
+      - "Lookup walks the chain until found or reaching null"
+      - "prototype is a property on functions used as the [[Prototype]] of instances created with new"
+      - "__proto__ is a legacy accessor for [[Prototype]]; prefer Object.getPrototypeOf/setPrototypeOf"
+  - id: class-sugar
+    kind: concept
+    difficulty: easy
+    prompt: "Are JavaScript classes just syntactic sugar over prototypes? What do classes add beyond constructor functions?"
+    key_points:
+      - "Methods still live on the prototype; inheritance via prototype chain"
+      - "Classes are always strict and cannot be called without new"
+      - "Class declarations are in TDZ until evaluated"
+      - "Adds private #fields, static blocks, super, and non-enumerable methods"
+  - id: implement-new
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement myNew(Constructor, ...args) that mimics the new operator."
+    key_points:
+      - "Create object with Object.create(Constructor.prototype)"
+      - "Call Constructor with that object as this and args"
+      - "If constructor returns an object (non-null), return that instead"
+      - "Otherwise return the created object"
+  - id: shared-array-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "function Cart() {}\nCart.prototype.items = [];\nAdding an item to one cart shows it in every cart. Explain and fix."
+    key_points:
+      - "Arrays on the prototype are shared by all instances"
+      - "push mutates the shared array rather than creating an own property"
+      - "Initialise per-instance state in the constructor (this.items = [])"
+      - "Keep only methods and immutable defaults on the prototype"
+  - id: inheritance-es5
+    kind: hands_on
+    difficulty: medium
+    prompt: "Without class syntax, make Dog inherit from Animal so dog.speak() from Animal works and dog instanceof Animal is true. Then show the class equivalent."
+    key_points:
+      - "Call Animal.call(this, ...) inside Dog for instance fields"
+      - "Dog.prototype = Object.create(Animal.prototype)"
+      - "Restore Dog.prototype.constructor = Dog"
+      - "Class version: class Dog extends Animal with super() before using this"
+  - id: private-fields
+    kind: concept
+    difficulty: medium
+    prompt: "How do #private fields differ from closure-based privacy and from TypeScript's private modifier? How would you check if an object has a private field?"
+    key_points:
+      - "#fields are enforced at runtime by the engine; TS private is compile-time only"
+      - "Closure privacy needs per-instance functions; #fields work with prototype methods"
+      - "Accessing # on a wrong object throws TypeError"
+      - "Use '#field in obj' ergonomic brand check"
+      - "Private fields are not visible to Object.keys, proxies or subclasses"
+  - id: prototype-output
+    kind: output
+    difficulty: hard
+    prompt: "Predict the output:\nclass A { static who() { return 'A'; } hi() { return 'A' + this.constructor.who(); } }\nclass B extends A { static who() { return 'B'; } }\nconsole.log(new B().hi());\nconsole.log(Object.getPrototypeOf(B) === A);"
+    key_points:
+      - "Logs 'AB'"
+      - "this.constructor is B so the static who resolves to B's override"
+      - "Logs true: classes link the constructor chain too, so statics are inherited"
+      - "Instance prototype chain: B.prototype -> A.prototype"
+  - id: composition-vs-inheritance
+    kind: design
+    difficulty: hard
+    prompt: "You are building UI widgets (Modal, Drawer, Tooltip) with shared behaviours like focus trap, positioning and dismiss on escape. Would you use a class hierarchy, mixins, or composition? Justify."
+    key_points:
+      - "Deep hierarchies are brittle; behaviours do not fit a single tree"
+      - "Mixins can collide on names and hide where methods come from"
+      - "Composition of small units (functions/hooks/controllers) is easier to test and combine"
+      - "In React, custom hooks are the idiomatic composition mechanism"
+      - "Inheritance is fine for genuine is-a with stable base like Error subclasses"

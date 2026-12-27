@@ -1,0 +1,74 @@
+topic: ops-deployment-strategies
+questions:
+  - id: compare
+    kind: concept
+    difficulty: easy
+    prompt: "Compare rolling, blue-green and canary deployments on risk, cost and rollback speed."
+    key_points:
+      - "Rolling: gradual replacement, cheap, mixed versions during rollout"
+      - "Blue-green: full duplicate, instant switch, double cost"
+      - "Canary: small traffic percentage, metric-driven promotion"
+      - "All need backward-compatible schemas"
+  - id: feature-flags
+    kind: concept
+    difficulty: medium
+    prompt: "How do feature flags differ from deployment strategies, and what problems do they introduce?"
+    key_points:
+      - "Separate deploy from release"
+      - "Enable per user, percentage or tenant; kill switch"
+      - "Flag debt and combinatorial testing"
+      - "Need ownership, expiry and cleanup"
+  - id: canary-metrics
+    kind: design
+    difficulty: medium
+    prompt: "Design automated canary analysis for an API. Which metrics and thresholds decide promotion?"
+    key_points:
+      - "Compare canary vs baseline error rate and latency percentiles"
+      - "Enough traffic and time for significance"
+      - "Tools like Argo Rollouts or Flagger with Prometheus queries"
+      - "Automatic rollback on failure; business metrics where possible"
+  - id: lab-blue-green
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: on kind, run blue and green Deployments and switch a Service selector between them. Measure errors during the switch."
+    key_points:
+      - "Two deployments labelled version blue and green"
+      - "Service selector points to blue; curl loop running"
+      - "Patch selector to green"
+      - "Done when traffic flips with no errors and you can switch back instantly"
+  - id: lab-argo-rollouts
+    kind: hands_on
+    difficulty: hard
+    prompt: "Lab: install Argo Rollouts on kind and run a canary with steps 20%, pause, 50%, then promote using the kubectl plugin."
+    key_points:
+      - "Install controller and kubectl argo rollouts plugin"
+      - "Rollout resource with canary steps"
+      - "Update image and watch progress with get rollout --watch"
+      - "Done when you promote manually and also abort to see rollback"
+  - id: canary-false-pass
+    kind: debugging
+    difficulty: medium
+    prompt: "A canary passed all checks but the full rollout caused errors for a specific customer segment. Why did canary analysis miss it?"
+    key_points:
+      - "Canary traffic not representative (random users, segment absent)"
+      - "Too short analysis window or low volume"
+      - "Metrics aggregated hid segment errors"
+      - "Use header-based or tenant-based canaries"
+  - id: bg-db
+    kind: scenario
+    difficulty: hard
+    prompt: "You plan a blue-green switch but the new version requires a schema change. How do you make the switch safe and reversible?"
+    key_points:
+      - "Expand schema first, compatible with both versions"
+      - "Dual writes or backfill as needed"
+      - "Switch traffic; keep blue ready"
+      - "Contract only after green is stable"
+  - id: rollback-bad
+    kind: scenario
+    difficulty: easy
+    prompt: "A release passed staging but production error rate jumps after rollout. What is your first move and why?"
+    key_points:
+      - "Roll back or disable flag first; debug later"
+      - "Confirm correlation with deploy time"
+      - "Communicate in incident channel"
+      - "Investigate with logs and metrics after mitigation"

@@ -1,0 +1,78 @@
+topic: lld-behavioural-patterns
+questions:
+  - id: strategy
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the strategy pattern and how Java lambdas changed it."
+    key_points:
+      - "Encapsulate interchangeable algorithms behind an interface"
+      - "Context delegates to chosen strategy at runtime"
+      - "Functional interfaces let strategies be lambdas or method references"
+      - "Example: Comparator passed to sort"
+  - id: observer
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the observer pattern and how Spring application events implement it."
+    key_points:
+      - "Subject notifies registered observers of state changes"
+      - "Spring: ApplicationEventPublisher.publishEvent and @EventListener"
+      - "Synchronous by default in the publishing thread"
+      - "@Async or @TransactionalEventListener(phase = AFTER_COMMIT) change timing"
+  - id: state-machine
+    kind: hands_on
+    difficulty: medium
+    prompt: "Model an order lifecycle (CREATED, PAID, SHIPPED, DELIVERED, CANCELLED) using the state pattern in Java. Show how invalid transitions are prevented."
+    key_points:
+      - "OrderState interface or sealed hierarchy with methods pay(), ship(), cancel()"
+      - "Each state returns next state or throws IllegalStateException"
+      - "Enum with transition map is a lighter alternative"
+      - "Persist state with optimistic locking (@Version) to avoid concurrent transitions"
+      - "Spring Statemachine for complex flows"
+  - id: chain-of-responsibility
+    kind: concept
+    difficulty: medium
+    prompt: "Explain chain of responsibility with a real example in a Spring backend."
+    key_points:
+      - "Handlers process or pass request along the chain"
+      - "Servlet filters and Spring Security filter chain are examples"
+      - "Order matters: authentication before authorization"
+      - "Each handler can short-circuit (e.g. return 401)"
+      - "Use for validation pipelines: List<Validator> run in order"
+  - id: command
+    kind: design
+    difficulty: medium
+    prompt: "How would you use the command pattern to implement undo/redo in a document editor or retryable operations in a job system?"
+    key_points:
+      - "Command object encapsulates action and parameters with execute() and undo()"
+      - "Undo/redo stacks of executed commands"
+      - "For jobs, commands are serialised and queued, enabling retry and audit"
+      - "Idempotency key per command for safe retries"
+  - id: template-method
+    kind: concept
+    difficulty: medium
+    prompt: "Explain the template method pattern and compare it with strategy. Name a Spring class that uses it."
+    key_points:
+      - "Base class defines algorithm skeleton; subclasses override steps"
+      - "Strategy uses composition, template method uses inheritance"
+      - "JdbcTemplate/RestTemplate use callbacks to vary steps"
+      - "Template method risks rigid hierarchies; strategy is more flexible"
+  - id: observer-leak
+    kind: debugging
+    difficulty: hard
+    prompt: "A long-running service's heap grows steadily; heap dump shows thousands of listener objects retained by an event bus. What is happening and how do you fix it?"
+    key_points:
+      - "Lapsed listener problem: observers registered but never unregistered"
+      - "Strong references from subject keep them alive"
+      - "Unregister on lifecycle end (@PreDestroy) or use weak references"
+      - "Avoid registering per-request listeners on singleton buses"
+      - "Confirm with dominator tree in Eclipse MAT"
+  - id: notification-design
+    kind: scenario
+    difficulty: hard
+    prompt: "A notification module must choose email, SMS, WhatsApp or push per user preference, apply quiet hours and rate limits, and template content. Which behavioural patterns would you combine?"
+    key_points:
+      - "Strategy per channel sender"
+      - "Chain of responsibility for filters: preference, quiet hours, rate limit, dedupe"
+      - "Template method or template engine for content rendering steps"
+      - "Observer/event-driven trigger from domain events"
+      - "Keep it testable; avoid patterns for their own sake"

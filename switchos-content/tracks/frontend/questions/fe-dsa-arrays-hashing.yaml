@@ -1,0 +1,82 @@
+topic: fe-dsa-arrays-hashing
+questions:
+  - id: js-op-complexity
+    kind: concept
+    difficulty: easy
+    prompt: "Give the time complexity of these JS operations: push, pop, shift, unshift, includes, indexOf, Map.get, Set.has, sort, spread copy."
+    key_points:
+      - "push/pop O(1) amortised; shift/unshift O(n)"
+      - "includes/indexOf O(n)"
+      - "Map.get / Set.has O(1) average"
+      - "sort O(n log n); Array.prototype.sort is stable since ES2019"
+      - "Spread, slice and concat copy: O(n) time and space"
+  - id: two-sum
+    kind: hands_on
+    difficulty: easy
+    prompt: "Given an array of numbers and a target, return indexes of two numbers that add up to the target."
+    key_points:
+      - "Brute force O(n^2) as a baseline"
+      - "Single pass with a Map of value to index: check target - x before inserting x"
+      - "O(n) time, O(n) space"
+      - "Handle duplicates (e.g. [3, 3] with target 6)"
+      - "Clarify return when no pair exists"
+  - id: group-anagrams
+    kind: hands_on
+    difficulty: medium
+    prompt: "Group an array of strings into anagram groups, e.g. ['eat','tea','tan','ate','nat','bat']."
+    key_points:
+      - "Key each word by sorted letters (O(k log k)) or a 26-count signature (O(k))"
+      - "Map of key to array of words"
+      - "Return Array.from(map.values())"
+      - "Complexity O(n * k log k) or O(n * k)"
+      - "Clarify case sensitivity and non a-z characters"
+  - id: sort-parseint-output
+    kind: output
+    difficulty: medium
+    prompt: "Predict the output:\nconsole.log([10, 1, 2, 25].sort());\nconsole.log(['1', '2', '3'].map(parseInt));"
+    key_points:
+      - "[1, 10, 2, 25]: default sort compares string representations"
+      - "Use (a, b) => a - b for numeric sort"
+      - "[1, NaN, NaN]: map passes (value, index) and parseInt treats index as radix"
+      - "parseInt('2', 1) and parseInt('3', 2) are NaN"
+      - "Fix with map(Number) or map(s => parseInt(s, 10))"
+  - id: set-objects-dedupe
+    kind: debugging
+    difficulty: medium
+    prompt: "A teammate dedupes users with [...new Set(users)] but duplicates remain. Explain, then dedupe by id keeping the last occurrence while preserving first-seen order."
+    key_points:
+      - "Set compares objects by reference, not by content"
+      - "Use a Map keyed by id: map.set(u.id, u) keeps the last value"
+      - "Map preserves the insertion order of the first set for each key"
+      - "Return [...map.values()]; O(n)"
+      - "Clarify which duplicate should win"
+  - id: includes-in-loop
+    kind: scenario
+    difficulty: medium
+    prompt: "A filter step does items.filter(x => !removedIds.includes(x.id)) with 50,000 items and 20,000 removed ids, freezing the page. Fix and explain."
+    key_points:
+      - "Nested linear search is O(n * m), about a billion comparisons"
+      - "Build a Set of removedIds once, then Set.has is O(1)"
+      - "Overall O(n + m)"
+      - "Measure before and after with the Performance panel"
+      - "For very large data, consider a Web Worker or server-side filtering"
+  - id: top-k-frequent
+    kind: hands_on
+    difficulty: hard
+    prompt: "Return the k most frequent elements in an array. Aim for better than O(n log n)."
+    key_points:
+      - "Count frequencies with a Map"
+      - "Bucket sort: array of buckets indexed by frequency, read from highest: O(n)"
+      - "Alternative: min-heap of size k: O(n log k)"
+      - "Sorting all entries is O(n log n) baseline"
+      - "Clarify tie handling and output order"
+  - id: subarray-sum-k
+    kind: hands_on
+    difficulty: hard
+    prompt: "Count the number of contiguous subarrays whose sum equals k. The array may contain negative numbers."
+    key_points:
+      - "Prefix sums with a Map of prefix sum to count, initialised with {0: 1}"
+      - "For each prefix p, add count of (p - k) seen so far"
+      - "O(n) time, O(n) space"
+      - "Sliding window fails because of negative numbers"
+      - "Walk through a small example to verify"

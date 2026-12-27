@@ -1,0 +1,78 @@
+topic: fr-web-basics
+questions:
+  - id: box-model-semantic
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the CSS box model and why semantic HTML tags like header, nav and main matter."
+    key_points:
+      - "Box = content, padding, border, margin"
+      - "box-sizing: border-box includes padding and border in width"
+      - "Semantic tags convey meaning to browsers and screen readers"
+      - "Help accessibility and SEO; cleaner than div soup"
+  - id: rest-basics
+    kind: concept
+    difficulty: easy
+    prompt: "What makes an API RESTful? Map CRUD to HTTP methods for /api/notes."
+    key_points:
+      - "Resources identified by URLs; stateless requests"
+      - "GET /notes list, GET /notes/:id read"
+      - "POST /notes create, PUT/PATCH /notes/:id update"
+      - "DELETE /notes/:id delete"
+      - "GET, PUT, DELETE are idempotent; POST is not"
+  - id: js-concat
+    kind: output
+    difficulty: easy
+    prompt: "What does this print?\nconsole.log(1 + \"2\" + 3);\nconsole.log(1 + 2 + \"3\");"
+    key_points:
+      - "First: '123' (string concatenation from left)"
+      - "Second: '33' (1 + 2 = 3 first, then '3')"
+      - "+ with a string operand converts to string"
+      - "Evaluation is left to right"
+  - id: event-loop
+    kind: output
+    difficulty: medium
+    prompt: "What is the output order?\nconsole.log('A');\nsetTimeout(() => console.log('B'), 0);\nPromise.resolve().then(() => console.log('C'));\nconsole.log('D');"
+    key_points:
+      - "Output: A D C B"
+      - "Synchronous code runs first"
+      - "Promise callbacks are microtasks, run after the current task"
+      - "setTimeout is a macrotask, runs after microtasks drain"
+  - id: cors
+    kind: debugging
+    difficulty: medium
+    prompt: "Your React app on localhost:3000 calls your API on localhost:8080 and the browser console shows a CORS error, but Postman works. Explain and fix."
+    key_points:
+      - "Different port = different origin; browser enforces same-origin policy"
+      - "Postman is not a browser, so no CORS check"
+      - "Server must send Access-Control-Allow-Origin for the frontend origin"
+      - "Handle preflight OPTIONS for non-simple requests"
+      - "Or use a dev proxy; avoid '*' with credentials"
+  - id: todo-api
+    kind: hands_on
+    difficulty: medium
+    prompt: "Build a REST API for todos in Express, Flask or Spring Boot backed by a database. Done when create, list, update and delete work via curl, invalid input returns 400 and missing ids return 404."
+    key_points:
+      - "Four routes with correct methods and status codes (201 on create)"
+      - "Validate request body"
+      - "Persist in SQLite/Postgres/MongoDB, not memory"
+      - "Return JSON with consistent shape"
+      - "README lists the curl commands"
+  - id: var-let-closure
+    kind: output
+    difficulty: hard
+    prompt: "What prints, and why does changing var to let change it?\nfor (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}"
+    key_points:
+      - "With var: 3 3 3"
+      - "var is function-scoped: one i shared by all callbacks"
+      - "Callbacks run after the loop ends when i = 3"
+      - "With let: 0 1 2, a new binding per iteration"
+  - id: session-vs-jwt
+    kind: design
+    difficulty: hard
+    prompt: "For login in a college project, would you use server sessions with cookies or JWTs? Compare security and scaling."
+    key_points:
+      - "Sessions: server stores state, cookie holds session id; easy to revoke"
+      - "JWT: stateless, signed token; hard to revoke before expiry"
+      - "Store tokens in httpOnly, Secure, SameSite cookies, not localStorage"
+      - "Sessions need shared store (Redis) when scaling out"
+      - "Short-lived access token plus refresh token is a common JWT pattern"

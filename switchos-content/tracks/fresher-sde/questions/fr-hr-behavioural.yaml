@@ -1,0 +1,77 @@
+topic: fr-hr-behavioural
+questions:
+  - id: tell-me-about-yourself
+    kind: hands_on
+    difficulty: easy
+    prompt: "Write and record a 60-90 second answer to 'Tell me about yourself.' Done when it covers present, past, and why this role, and you can say it without reading."
+    key_points:
+      - "Present: final-year student, branch, focus area"
+      - "Past: one or two highlights (project, internship, achievement)"
+      - "Future: why this company and role"
+      - "Avoid reciting the resume or personal history"
+      - "Record, time it, cut filler"
+  - id: why-hire-you
+    kind: scenario
+    difficulty: easy
+    prompt: "Answer: 'Why should we hire you?'"
+    key_points:
+      - "Match two or three of your strengths to the role"
+      - "Back each with evidence (project, result)"
+      - "Show willingness to learn their stack"
+      - "Keep it confident, under a minute"
+  - id: strengths-weakness
+    kind: scenario
+    difficulty: easy
+    prompt: "Answer 'What is your biggest weakness?' without giving a fake answer like 'I am a perfectionist.'"
+    key_points:
+      - "Pick a real, non-critical weakness"
+      - "Give an example of its impact"
+      - "Explain the concrete steps you are taking"
+      - "Show progress since then"
+  - id: team-conflict
+    kind: scenario
+    difficulty: medium
+    prompt: "Tell me about a time you disagreed with a teammate on a project. Answer in STAR format."
+    key_points:
+      - "Situation: project, team size, deadline"
+      - "Task: the decision in dispute"
+      - "Action: listened, compared options with data, agreed on a criterion"
+      - "Result: outcome and relationship afterwards"
+      - "Avoid blaming the teammate"
+  - id: relocation
+    kind: scenario
+    difficulty: medium
+    prompt: "HR asks: 'Are you willing to relocate to any location and work in shifts?' You prefer Bengaluru. How do you answer?"
+    key_points:
+      - "Be honest but flexible: state openness"
+      - "Mention a preference without making it a condition"
+      - "Ask about location allocation policy if unclear"
+      - "Do not say yes if you would actually reject the offer"
+  - id: service-bond
+    kind: scenario
+    difficulty: medium
+    prompt: "The company has a 2-year service agreement with a penalty for leaving early. HR asks if you are comfortable with it. How do you respond?"
+    key_points:
+      - "Ask for the exact terms: duration, penalty amount, training cost"
+      - "State commitment if you agree, since you plan to grow there"
+      - "Do not commit to terms you have not read"
+      - "Discuss concerns before signing, not after joining"
+  - id: other-offers
+    kind: scenario
+    difficulty: hard
+    prompt: "HR asks: 'You have another offer. If we select you, why would you not leave for a better package later?' Answer."
+    key_points:
+      - "Acknowledge the other offer honestly"
+      - "Explain what attracts you here: role, learning, team, domain"
+      - "Show long-term intent with specifics"
+      - "Avoid badmouthing the other company"
+  - id: failure-story
+    kind: scenario
+    difficulty: hard
+    prompt: "Tell me about a time you failed. Answer in STAR and make the learning concrete."
+    key_points:
+      - "Situation: real failure, e.g. missed hackathon submission"
+      - "Task: what you owned"
+      - "Action: what went wrong and what you did to recover"
+      - "Result: outcome plus a measurable change in how you work now"
+      - "Own it; do not shift blame"

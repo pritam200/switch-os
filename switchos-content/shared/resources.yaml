@@ -183,13 +183,13 @@ resources:
     verified: true
   - id: ops-helsinki-devops-with-docker
     title: "University of Helsinki: DevOps with Docker"
-    url: https://devopswithdocker.com/
+    url: https://courses.mooc.fi/org/uh-cs/courses/devops-with-docker-spring-2026
     provider: "University of Helsinki"
     type: course
     language: en
     free: true
     recorded_year: 2024
-    verified: false
+    verified: true
   - id: ops-google-sre-book
     title: "Google SRE Book (free online)"
     url: https://sre.google/sre-book/table-of-contents/
@@ -262,7 +262,7 @@ resources:
     type: lab
     language: en
     free: true
-    verified: false
+    verified: true
   - id: ops-grafana-opentelemetry-demo
     title: "grafana/opentelemetry-demo"
     url: https://github.com/grafana/opentelemetry-demo
@@ -281,7 +281,7 @@ resources:
     verified: true
   - id: ops-pagerduty-incident-response
     title: "PagerDuty Incident Response documentation"
-    url: https://response.pagerduty.com
+    url: https://docs.pagerduty.com/ops-guides/incident-response-guide
     provider: "PagerDuty"
     type: docs
     language: en
@@ -565,13 +565,13 @@ resources:
     free: true
     verified: true
   - id: fr-striver-sde-sheet
-    title: "Striver SDE Sheet"
-    url: https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems/
+    title: "Striver's 180 DSA Sheet: Master Patterns"
+    url: https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns
     provider: "takeUforward"
     type: problem_set
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fr-neetcode-roadmap
     title: "NeetCode roadmap (pattern-wise problems with free video solutions)"
     url: https://neetcode.io/roadmap
@@ -595,7 +595,7 @@ resources:
     type: problem_set
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fr-striver-arrays-playlist
     title: "Striver: Arrays playlist, basics to advanced"
     url: https://www.youtube.com/playlist?list=PLgUwDviBIf0rENwdL0nEH0uGom9no0nyB
@@ -880,7 +880,7 @@ resources:
     type: problem_set
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fr-prepinsta-tcs-nqt-syllabus
     title: "PrepInsta: TCS NQT syllabus and pattern"
     url: https://prepinsta.com/tcs-nqt/syllabus/
@@ -912,7 +912,7 @@ resources:
     type: article
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fr-tuf-plus
     title: "takeUforward TUF+ (paid passes: DSA, core subjects + SQL, LLD + OOP, aptitude)"
     url: https://takeuforward.org/pricing
@@ -938,7 +938,7 @@ resources:
     type: article
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-javascript-info-bind
     title: "javascript.info: Function binding"
     url: https://javascript.info/bind
@@ -946,7 +946,7 @@ resources:
     type: article
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-javascript-info-prototypes
     title: "javascript.info: Prototypes, inheritance"
     url: https://javascript.info/prototypes
@@ -954,7 +954,7 @@ resources:
     type: article
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-javascript-info-event-loop
     title: "javascript.info: Event loop, microtasks and macrotasks"
     url: https://javascript.info/event-loop
@@ -962,7 +962,7 @@ resources:
     type: article
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-javascript-info-async
     title: "javascript.info: Promises, async/await"
     url: https://javascript.info/async
@@ -970,7 +970,7 @@ resources:
     type: article
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-javascript-info-decorators
     title: "javascript.info: Decorators and forwarding, call/apply"
     url: https://javascript.info/call-apply-decorators
@@ -978,7 +978,7 @@ resources:
     type: article
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-javascript-info-modules
     title: "javascript.info: Modules, introduction"
     url: https://javascript.info/modules-intro
@@ -1010,7 +1010,7 @@ resources:
     type: article
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-javascript-info-event-delegation
     title: "javascript.info: Event delegation"
     url: https://javascript.info/event-delegation
@@ -1018,7 +1018,7 @@ resources:
     type: article
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-mdn-closures
     title: "MDN: Closures"
     url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures
@@ -1034,7 +1034,7 @@ resources:
     type: docs
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-mdn-promise-all
     title: "MDN: Promise.all()"
     url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all
@@ -1042,7 +1042,7 @@ resources:
     type: docs
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-mdn-web-storage
     title: "MDN: Web Storage API"
     url: https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API
@@ -1050,7 +1050,7 @@ resources:
     type: docs
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-mdn-raf
     title: "MDN: Window.requestAnimationFrame()"
     url: https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame
@@ -1058,7 +1058,7 @@ resources:
     type: docs
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-mdn-intersection-observer
     title: "MDN: Intersection Observer API"
     url: https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API
@@ -1066,7 +1066,7 @@ resources:
     type: docs
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-mdn-http
     title: "MDN: HTTP"
     url: https://developer.mozilla.org/en-US/docs/Web/HTTP
@@ -1074,7 +1074,7 @@ resources:
     type: docs
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-mdn-abortcontroller
     title: "MDN: AbortController"
     url: https://developer.mozilla.org/en-US/docs/Web/API/AbortController
@@ -1082,15 +1082,15 @@ resources:
     type: docs
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-mdn-cors
     title: "MDN: Cross-Origin Resource Sharing (CORS)"
-    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
     provider: "MDN"
     type: docs
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-mdn-learn-html
     title: "MDN Learn: Structuring content with HTML"
     url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content
@@ -1099,7 +1099,7 @@ resources:
     language: en
     free: true
     recorded_year: 2025
-    verified: false
+    verified: true
   - id: fe-namaste-js-s1
     title: "Namaste JavaScript, Season 1 (Akshay Saini)"
     url: https://www.youtube.com/playlist?list=PLlasXeu85E9cQ32gLCvAvr9vNaUccPVNP
@@ -1108,7 +1108,7 @@ resources:
     language: en
     free: true
     recorded_year: 2021
-    verified: false
+    verified: true
   - id: fe-namaste-js-s2
     title: "Namaste JavaScript, Season 2 (Akshay Saini)"
     url: https://www.youtube.com/playlist?list=PLlasXeu85E9eWOpw9jxHOQyGMRiBZ60aX
@@ -1117,7 +1117,7 @@ resources:
     language: en
     free: true
     recorded_year: 2023
-    verified: false
+    verified: true
   - id: fe-chai-aur-javascript
     title: "Chai aur Javascript (Hitesh Choudhary, Hindi)"
     url: https://www.youtube.com/playlist?list=PLu71SKxNbfoBuX3f4EOACle2y-tRC5Q37
@@ -1126,7 +1126,7 @@ resources:
     language: hi
     free: true
     recorded_year: 2023
-    verified: false
+    verified: true
   - id: fe-chai-aur-react-repo
     title: "Chai aur React: code repo for the Hindi React series"
     url: https://github.com/hiteshchoudhary/chai-aur-react
@@ -1144,7 +1144,7 @@ resources:
     language: en
     free: true
     recorded_year: 2020
-    verified: false
+    verified: true
   - id: fe-roadside-coder-fe-questions
     title: "Roadside Coder: frontend interview questions repo"
     url: https://github.com/piyush-eon/frontend-interview-questions
@@ -1152,7 +1152,7 @@ resources:
     type: repo
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-gfe-js-questions
     title: "GreatFrontEnd: JavaScript coding interview questions"
     url: https://www.greatfrontend.com/questions/javascript-coding-interview-questions
@@ -1225,14 +1225,6 @@ resources:
     language: en
     free: true
     verified: true
-  - id: fe-patterns-dev
-    title: "patterns.dev: design, rendering and performance patterns"
-    url: https://patterns.dev/
-    provider: "patterns.dev"
-    type: book
-    language: en
-    free: true
-    verified: true
   - id: fe-roadmap-sh-react
     title: "roadmap.sh: React roadmap (orientation only)"
     url: https://roadmap.sh/react
@@ -1289,7 +1281,7 @@ resources:
     type: docs
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-type-challenges
     title: "type-challenges"
     url: https://github.com/type-challenges/type-challenges
@@ -1297,7 +1289,7 @@ resources:
     type: repo
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-react-ts-cheatsheet
     title: "React TypeScript Cheatsheet"
     url: https://react-typescript-cheatsheet.netlify.app/
@@ -1305,7 +1297,7 @@ resources:
     type: docs
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-web-dev-learn-css
     title: "web.dev Learn CSS"
     url: https://web.dev/learn/css
@@ -1314,7 +1306,7 @@ resources:
     language: en
     free: true
     recorded_year: 2022
-    verified: false
+    verified: true
   - id: fe-flexbox-froggy
     title: "Flexbox Froggy"
     url: https://flexboxfroggy.com/
@@ -1322,7 +1314,7 @@ resources:
     type: lab
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-web-dev-learn-design
     title: "web.dev Learn Responsive Design"
     url: https://web.dev/learn/design
@@ -1331,7 +1323,7 @@ resources:
     language: en
     free: true
     recorded_year: 2021
-    verified: false
+    verified: true
   - id: fe-web-dev-learn-accessibility
     title: "web.dev Learn Accessibility"
     url: https://web.dev/learn/accessibility
@@ -1340,7 +1332,7 @@ resources:
     language: en
     free: true
     recorded_year: 2022
-    verified: false
+    verified: true
   - id: fe-wai-aria-apg
     title: "WAI-ARIA Authoring Practices Guide: patterns"
     url: https://www.w3.org/WAI/ARIA/apg/
@@ -1348,7 +1340,7 @@ resources:
     type: docs
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-react-dev-learn
     title: "react.dev Learn React"
     url: https://react.dev/learn
@@ -1357,7 +1349,7 @@ resources:
     language: en
     free: true
     version_tag: react-19
-    verified: false
+    verified: true
   - id: fe-react-dev-thinking-in-react
     title: "react.dev: Thinking in React"
     url: https://react.dev/learn/thinking-in-react
@@ -1366,7 +1358,7 @@ resources:
     language: en
     free: true
     version_tag: react-19
-    verified: false
+    verified: true
   - id: fe-react-dev-state-snapshot
     title: "react.dev: State as a Snapshot"
     url: https://react.dev/learn/state-as-a-snapshot
@@ -1375,7 +1367,7 @@ resources:
     language: en
     free: true
     version_tag: react-19
-    verified: false
+    verified: true
   - id: fe-react-dev-queueing-updates
     title: "react.dev: Queueing a Series of State Updates"
     url: https://react.dev/learn/queueing-a-series-of-state-updates
@@ -1384,7 +1376,7 @@ resources:
     language: en
     free: true
     version_tag: react-19
-    verified: false
+    verified: true
   - id: fe-react-dev-no-effect
     title: "react.dev: You Might Not Need an Effect"
     url: https://react.dev/learn/you-might-not-need-an-effect
@@ -1393,7 +1385,7 @@ resources:
     language: en
     free: true
     version_tag: react-19
-    verified: false
+    verified: true
   - id: fe-react-dev-sync-effects
     title: "react.dev: Synchronizing with Effects"
     url: https://react.dev/learn/synchronizing-with-effects
@@ -1402,7 +1394,7 @@ resources:
     language: en
     free: true
     version_tag: react-19
-    verified: false
+    verified: true
   - id: fe-react-dev-usememo
     title: "react.dev reference: useMemo"
     url: https://react.dev/reference/react/useMemo
@@ -1411,7 +1403,7 @@ resources:
     language: en
     free: true
     version_tag: react-19
-    verified: false
+    verified: true
   - id: fe-react-dev-compiler
     title: "react.dev: React Compiler"
     url: https://react.dev/learn/react-compiler
@@ -1420,7 +1412,7 @@ resources:
     language: en
     free: true
     version_tag: react-19
-    verified: false
+    verified: true
   - id: fe-react-dev-preserving-state
     title: "react.dev: Preserving and Resetting State"
     url: https://react.dev/learn/preserving-and-resetting-state
@@ -1429,7 +1421,7 @@ resources:
     language: en
     free: true
     version_tag: react-19
-    verified: false
+    verified: true
   - id: fe-react-dev-rendering-lists
     title: "react.dev: Rendering Lists"
     url: https://react.dev/learn/rendering-lists
@@ -1438,7 +1430,7 @@ resources:
     language: en
     free: true
     version_tag: react-19
-    verified: false
+    verified: true
   - id: fe-react-dev-custom-hooks
     title: "react.dev: Reusing Logic with Custom Hooks"
     url: https://react.dev/learn/reusing-logic-with-custom-hooks
@@ -1447,7 +1439,7 @@ resources:
     language: en
     free: true
     version_tag: react-19
-    verified: false
+    verified: true
   - id: fe-react-dev-context
     title: "react.dev: Passing Data Deeply with Context"
     url: https://react.dev/learn/passing-data-deeply-with-context
@@ -1456,7 +1448,7 @@ resources:
     language: en
     free: true
     version_tag: react-19
-    verified: false
+    verified: true
   - id: fe-react-dev-reducer
     title: "react.dev: Extracting State Logic into a Reducer"
     url: https://react.dev/learn/extracting-state-logic-into-a-reducer
@@ -1465,7 +1457,7 @@ resources:
     language: en
     free: true
     version_tag: react-19
-    verified: false
+    verified: true
   - id: fe-react-dev-input-state
     title: "react.dev: Reacting to Input with State"
     url: https://react.dev/learn/reacting-to-input-with-state
@@ -1474,7 +1466,7 @@ resources:
     language: en
     free: true
     version_tag: react-19
-    verified: false
+    verified: true
   - id: fe-react-dev-suspense
     title: "react.dev reference: Suspense"
     url: https://react.dev/reference/react/Suspense
@@ -1483,7 +1475,7 @@ resources:
     language: en
     free: true
     version_tag: react-19
-    verified: false
+    verified: true
   - id: fe-react-dev-profiler
     title: "react.dev reference: Profiler"
     url: https://react.dev/reference/react/Profiler
@@ -1492,7 +1484,7 @@ resources:
     language: en
     free: true
     version_tag: react-19
-    verified: false
+    verified: true
   - id: fe-react-dev-server-components
     title: "react.dev reference: Server Components"
     url: https://react.dev/reference/rsc/server-components
@@ -1527,15 +1519,15 @@ resources:
     type: docs
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-redux-toolkit-docs
     title: "Redux Toolkit documentation"
-    url: https://redux-toolkit.js.org/
+    url: https://redux.js.org/toolkit/
     provider: "Redux"
     type: docs
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-tanstack-query-docs
     title: "TanStack Query documentation"
     url: https://tanstack.com/query/latest
@@ -1543,7 +1535,7 @@ resources:
     type: docs
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-tanstack-virtual-docs
     title: "TanStack Virtual documentation"
     url: https://tanstack.com/virtual/latest
@@ -1551,7 +1543,7 @@ resources:
     type: docs
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-react-hook-form-docs
     title: "React Hook Form documentation"
     url: https://react-hook-form.com/
@@ -1559,7 +1551,7 @@ resources:
     type: docs
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-josh-comeau-rsc
     title: "Josh Comeau: Making Sense of React Server Components"
     url: https://www.joshwcomeau.com/react/server-components/
@@ -1662,7 +1654,7 @@ resources:
     type: article
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-web-dev-samesite
     title: "web.dev: SameSite cookies explained"
     url: https://web.dev/articles/samesite-cookies-explained
@@ -1670,7 +1662,7 @@ resources:
     type: article
     language: en
     free: true
-    verified: false
+    verified: true
   - id: fe-web-dev-learn-pwa
     title: "web.dev Learn PWA"
     url: https://web.dev/learn/pwa
@@ -1756,7 +1748,7 @@ resources:
     type: article
     language: en
     free: true
-    verified: false
+    verified: true
   - id: qa-playwright-docs
     title: Playwright documentation (Node.js / TypeScript)
     url: https://playwright.dev/docs/intro
@@ -1894,11 +1886,11 @@ resources:
     verified: true
   - id: qa-tutorialspoint-java-for-testers
     title: "Tutorialspoint: Java for Testers"
-    url: https://www.tutorialspoint.com/java_for_testers/index.asp
+    url: https://market.tutorialspoint.com/course/java_for_testers/index.asp
     provider: Tutorialspoint
     type: article
     language: en
-    free: true
+    free: false
     verified: true
   - id: qa-sqlbolt
     title: "SQLBolt: interactive SQL lessons"
@@ -1970,5 +1962,319 @@ resources:
     provider: SmartBear
     type: lab
     language: en
+    free: true
+    verified: true
+  - id: jb-oracle-concurrency-tutorial
+    title: "The Java Tutorials: Concurrency lesson"
+    url: https://docs.oracle.com/javase/tutorial/essential/concurrency/
+    provider: "Oracle"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jb-oracle-gc-tuning-21
+    title: "HotSpot VM Garbage Collection Tuning Guide (JDK 21)"
+    url: https://docs.oracle.com/en/java/javase/21/gctuning/
+    provider: "Oracle"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jb-spring-ioc-container
+    title: "Spring Framework reference: The IoC Container"
+    url: https://docs.spring.io/spring-framework/reference/core/beans.html
+    provider: "Spring"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jb-spring-boot-own-autoconfig
+    title: "Spring Boot reference: Creating Your Own Auto-configuration"
+    url: https://docs.spring.io/spring-boot/reference/features/developing-auto-configuration.html
+    provider: "Spring"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jb-baeldung-rest-error-handling
+    title: "Baeldung: Error Handling for REST with Spring"
+    url: https://www.baeldung.com/exception-handling-for-rest-with-spring
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jb-spring-using-transactional
+    title: "Spring Framework reference: Using @Transactional"
+    url: https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html
+    provider: "Spring"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jb-spring-boot-testing-apps
+    title: "Spring Boot reference: Testing Spring Boot Applications"
+    url: https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html
+    provider: "Spring"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jb-postgres-sql-tutorial
+    title: "PostgreSQL tutorial: The SQL Language"
+    url: https://www.postgresql.org/docs/current/tutorial-sql.html
+    provider: "PostgreSQL"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jb-ms-learn-normalization
+    title: "Microsoft Learn: Database normalization description"
+    url: https://learn.microsoft.com/en-us/office/troubleshoot/access/database-normalization-description
+    provider: "Microsoft"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jb-postgres-transaction-isolation
+    title: "PostgreSQL docs: Transaction Isolation"
+    url: https://www.postgresql.org/docs/current/transaction-iso.html
+    provider: "PostgreSQL"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jb-spring-kafka-retry-topics
+    title: "Spring for Apache Kafka reference: Non-Blocking Retries"
+    url: https://docs.spring.io/spring-kafka/reference/retrytopic.html
+    provider: "Spring"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jb-baeldung-resilience4j
+    title: "Baeldung: Guide to Resilience4j"
+    url: https://www.baeldung.com/resilience4j
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jb-spring-boot-observability
+    title: "Spring Boot reference: Observability"
+    url: https://docs.spring.io/spring-boot/reference/actuator/observability.html
+    provider: "Spring"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jb-hello-interview-cap-theorem
+    title: "Hello Interview: CAP Theorem"
+    url: https://www.hellointerview.com/learn/system-design/core-concepts/cap-theorem
+    provider: "Hello Interview"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jb-hello-interview-api-design
+    title: "Hello Interview: API Design"
+    url: https://www.hellointerview.com/learn/system-design/core-concepts/api-design
+    provider: "Hello Interview"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jb-hello-interview-caching
+    title: "Hello Interview: Caching"
+    url: https://www.hellointerview.com/learn/system-design/core-concepts/caching
+    provider: "Hello Interview"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jb-hello-interview-data-modeling
+    title: "Hello Interview: Data Modeling"
+    url: https://www.hellointerview.com/learn/system-design/core-concepts/data-modeling
+    provider: "Hello Interview"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jb-hello-interview-delivery-framework
+    title: "Hello Interview: System Design Delivery Framework"
+    url: https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery
+    provider: "Hello Interview"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jb-microservices-io-patterns
+    title: "microservices.io: A pattern language for microservices"
+    url: https://microservices.io/patterns/index.html
+    provider: "microservices.io"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jb-aced-peer-mocks
+    title: "Aced (formerly Exponent/Pramp): free peer mock interviews"
+    url: https://www.aced.io/practice
+    provider: "Aced"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: jb-jobrise-notice-period-india
+    title: "JobRise: Notice Period Negotiation guide for India"
+    url: https://jobrise.io/en/blog/notice-period-negotiation-india/
+    provider: "JobRise"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fe-react-19-blog
+    title: "React v19 release post (react.dev blog)"
+    url: https://react.dev/blog/2024/12/05/react-19
+    provider: "react.dev"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fe2-mdn-how-browsers-work
+    title: "MDN: How browsers work (navigation, parsing, rendering)"
+    url: https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fe2-web-dev-learn-performance
+    title: "web.dev: Learn Performance course"
+    url: https://web.dev/learn/performance
+    provider: "web.dev (Google)"
+    type: course
+    language: en
+    recorded_year: 2023
+    free: true
+    verified: true
+  - id: fe2-web-dev-rendering-on-the-web
+    title: "web.dev: Rendering on the Web"
+    url: https://web.dev/articles/rendering-on-the-web
+    provider: "web.dev (Google)"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fe2-apg-dialog-modal
+    title: "WAI-ARIA APG: Dialog (Modal) pattern"
+    url: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
+    provider: "W3C WAI"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fe2-mdn-kanban-dnd
+    title: "MDN: Kanban board with drag and drop"
+    url: https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/Kanban_board
+    provider: "MDN"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fe2-roadside-autosuggestion
+    title: "Roadside Coder: autosuggestion component (source)"
+    url: https://github.com/piyush-eon/frontend-interview-questions/tree/master/frontend-system-design-questions/autosuggestion-component
+    provider: "Roadside Coder (GitHub)"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: fe2-roadside-nested-comments
+    title: "Roadside Coder: nested comments (source)"
+    url: https://github.com/piyush-eon/frontend-interview-questions/tree/master/frontend-system-design-questions/nested-comments
+    provider: "Roadside Coder (GitHub)"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: fe2-roadside-countdown-timer
+    title: "Roadside Coder: countdown timer (source)"
+    url: https://github.com/piyush-eon/frontend-interview-questions/tree/master/machine-coding-interview-questions/countdown-timer
+    provider: "Roadside Coder (GitHub)"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: ops-res-jq-manual
+    title: "jq manual (official)"
+    url: https://jqlang.org/manual/
+    provider: "jq project"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: ops-res-k8s-secrets-good-practices
+    title: "Kubernetes docs: Good practices for Kubernetes Secrets"
+    url: https://kubernetes.io/docs/concepts/security/secrets-good-practices/
+    provider: "Kubernetes"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: ops-res-aws-well-architected-reliability
+    title: "AWS Well-Architected Framework: Reliability Pillar"
+    url: https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html
+    provider: "AWS"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qa-res-istqb-ctfl-syllabus
+    title: "ISTQB Certified Tester Foundation Level syllabus v4.0.1 (PDF)"
+    url: https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf
+    provider: "ISTQB"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qa-res-maven-in-5-minutes
+    title: "Apache Maven: Maven in 5 Minutes"
+    url: https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html
+    provider: "Apache Software Foundation"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qa-res-testng-docs
+    title: "TestNG Documentation (official)"
+    url: https://testng.org/
+    provider: "TestNG"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qa-res-apache-poi-quick-guide
+    title: "Apache POI: Busy Developers' Guide to HSSF and XSSF Features"
+    url: https://poi.apache.org/components/spreadsheet/quick-guide.html
+    provider: "Apache Software Foundation"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fr-res-tih-resume-guide
+    title: "Tech Interview Handbook: practical guide to software engineer resumes"
+    url: https://www.techinterviewhandbook.org/resume/
+    provider: "Tech Interview Handbook"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fr-res-odin-nodejs-course
+    title: "The Odin Project: NodeJS course (Express, PostgreSQL, authentication, projects)"
+    url: https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs
+    provider: "The Odin Project"
+    type: course
+    language: en
+    recorded_year: 2026
     free: true
     verified: true

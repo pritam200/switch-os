@@ -1,0 +1,76 @@
+topic: fe-ts-typing-react
+questions:
+  - id: props-typing
+    kind: concept
+    difficulty: easy
+    prompt: "How do you type component props in React with TypeScript, including children and optional props? Is React.FC recommended?"
+    key_points:
+      - "Type props with an interface/type on the function parameter"
+      - "children: React.ReactNode for anything renderable"
+      - "Optional props with ? and defaults via destructuring"
+      - "React.FC is allowed but unnecessary; plain functions are the common convention"
+  - id: event-typing
+    kind: concept
+    difficulty: easy
+    prompt: "How do you type an input onChange handler and a form onSubmit handler?"
+    key_points:
+      - "React.ChangeEvent<HTMLInputElement> for input changes"
+      - "React.FormEvent<HTMLFormElement> for submit"
+      - "Or type the handler as React.ChangeEventHandler<HTMLInputElement>"
+      - "e.currentTarget is typed to the element; e.target is less precise"
+  - id: generic-list
+    kind: hands_on
+    difficulty: medium
+    prompt: "Build a generic <Select<T>> component taking options: T[], getLabel(item: T), value: T | null and onChange(item: T)."
+    key_points:
+      - "Declare function Select<T>(props: SelectProps<T>)"
+      - "T inferred from options at call site"
+      - "In .tsx, arrow generics need <T,> or extends to parse"
+      - "onChange callback receives the typed item, not a string"
+  - id: useref-typing
+    kind: concept
+    difficulty: medium
+    prompt: "How do you type useRef for a DOM element versus a mutable value, and how does ref as a prop work in React 19 typings?"
+    key_points:
+      - "useRef<HTMLDivElement>(null) gives RefObject<HTMLDivElement | null> in React 19 types"
+      - "useRef<number>(0) for mutable values"
+      - "React 19 function components accept ref as a regular prop; forwardRef no longer needed"
+      - "Type it via React.Ref<HTMLButtonElement> or ComponentProps<'button'>"
+      - "React 19 types require an argument to useRef"
+  - id: polymorphic-component
+    kind: design
+    difficulty: hard
+    prompt: "Design a polymorphic <Box as='a' href='...'> or <Button as={Link}> component that accepts the props of the chosen element. What are the trade-offs?"
+    key_points:
+      - "Generic E extends React.ElementType with as?: E"
+      - "Props = OwnProps & Omit<ComponentPropsWithoutRef<E>, keyof OwnProps>"
+      - "Ref typing adds complexity; React 19 ref-as-prop simplifies"
+      - "Heavy generics slow type checking and produce cryptic errors"
+      - "Alternative: asChild/Slot pattern"
+  - id: context-typing
+    kind: hands_on
+    difficulty: medium
+    prompt: "Create a typed AuthContext and a useAuth hook that throws a helpful error when used outside the provider, so consumers never see undefined."
+    key_points:
+      - "createContext<AuthValue | null>(null)"
+      - "useAuth reads context and throws if null"
+      - "Return type of useAuth is AuthValue, no optional chaining needed"
+      - "Memoise provider value to avoid needless re-renders"
+  - id: discriminated-props
+    kind: scenario
+    difficulty: medium
+    prompt: "A Button component accepts href for links and onClick for buttons, and people pass both or neither. How do you enforce valid combinations with types?"
+    key_points:
+      - "Use a discriminated union of prop shapes"
+      - "Mark the forbidden prop as ?: never in each variant"
+      - "Narrow inside the component to render a or button"
+      - "Errors appear at call site rather than at runtime"
+  - id: hook-return-tuple
+    kind: debugging
+    difficulty: hard
+    prompt: "A custom hook returns [value, setValue] but callers get (string | Dispatch<...>)[] and cannot call setValue. Explain and fix."
+    key_points:
+      - "TS infers array literals as arrays of a union, not tuples"
+      - "Use as const or an explicit tuple return type"
+      - "Return an object for hooks with more than two values"
+      - "Explicit return types document the hook's API"

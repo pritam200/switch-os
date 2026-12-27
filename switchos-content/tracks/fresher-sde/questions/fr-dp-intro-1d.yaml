@@ -1,0 +1,81 @@
+topic: fr-dp-intro-1d
+questions:
+  - id: dp-when
+    kind: concept
+    difficulty: easy
+    prompt: "What two properties make a problem suitable for dynamic programming? Explain the difference between memoization (top-down) and tabulation (bottom-up)."
+    key_points:
+      - "Overlapping subproblems: the same subproblem is solved many times by plain recursion"
+      - "Optimal substructure: the answer is built from optimal answers to subproblems"
+      - "Memoization: recursion plus a cache; computes only the states that are needed"
+      - "Tabulation: fill a table in dependency order with loops; no recursion overhead"
+      - "Both usually give time = number of states * work per state"
+  - id: stairs-output
+    kind: output
+    difficulty: easy
+    prompt: "dp = [0] * 5; dp[0] = 1\nfor i in range(1, 5):\n    for s in (1, 2, 3):\n        if i - s >= 0: dp[i] += dp[i - s]\nprint(dp)\nWhat is printed, and what does dp[4] count?"
+    key_points:
+      - "Output: [1, 1, 2, 4, 7]"
+      - "dp[4] = 7: number of ways to climb 4 steps taking 1, 2 or 3 steps at a time"
+      - "dp[i] = dp[i-1] + dp[i-2] + dp[i-3]"
+      - "O(n) time; O(1) space if only the last three values are kept"
+  - id: space-optimise
+    kind: concept
+    difficulty: easy
+    prompt: "Many 1-D DP solutions like Fibonacci or the non-adjacent maximum sum use an O(n) array. How and when can you reduce the space to O(1)?"
+    key_points:
+      - "If dp[i] depends only on a fixed number of previous states (e.g. dp[i-1] and dp[i-2])"
+      - "Keep just those values in variables and roll them forward"
+      - "Update order matters: compute the new value before overwriting the old ones"
+      - "Space O(1), time unchanged"
+      - "Not possible if you must reconstruct the chosen elements later (unless you store choices)"
+  - id: non-adjacent-sum
+    kind: hands_on
+    difficulty: medium
+    prompt: "Given an array of integers (may include negatives), return the maximum sum of elements with no two adjacent, where picking nothing (sum 0) is allowed. Write an O(n) time, O(1) space solution."
+    key_points:
+      - "State: best sum using the first i elements"
+      - "dp[i] = max(dp[i-1], dp[i-2] + a[i])"
+      - "Base: dp before any element = 0, so negatives are simply skipped"
+      - "Keep two variables (prev2, prev1)"
+      - "O(n) time, O(1) space"
+  - id: memo-zero-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "memo = [0] * (n + 1)\ndef ways(i):  # ways to form i from parts of size 4 and 6\n    if i < 0: return 0\n    if i == 0: return 1\n    if memo[i]: return memo[i]\n    memo[i] = ways(i - 4) + ways(i - 6)\n    return memo[i]\nways(81) takes forever. Why? Fix it."
+    key_points:
+      - "Every odd i has 0 ways (4 and 6 are even), and if memo[i] treats a cached 0 as not computed"
+      - "So odd states are never reused; each call branches twice, giving exponential time"
+      - "Fix: initialise memo with -1 (or None) and test memo[i] != -1"
+      - "Python alternative: functools.lru_cache caches zeros correctly"
+      - "With correct memoization it is O(n) time and O(n) space"
+  - id: frog-energy
+    kind: scenario
+    difficulty: medium
+    prompt: "A frog on stone 0 wants to reach stone n-1; from stone i it can jump to i+1 or i+2, paying |h[i] - h[j]| energy. Define the DP state and transition, give the answer for h = [10, 20, 30, 10], and state the complexity."
+    key_points:
+      - "dp[i] = minimum energy to reach stone i; dp[0] = 0"
+      - "dp[i] = min(dp[i-1] + |h[i] - h[i-1]|, dp[i-2] + |h[i] - h[i-2]|)"
+      - "For [10, 20, 30, 10]: dp = [0, 10, 20, 20], answer 20 (jump 0->1->3)"
+      - "Greedy choosing the cheaper next jump can fail; DP considers both"
+      - "O(n) time, O(1) space with two variables"
+  - id: top-down-vs-bottom-up
+    kind: design
+    difficulty: hard
+    prompt: "When would you choose top-down memoization over bottom-up tabulation, and vice versa? Discuss recursion depth, states actually visited, iteration order and constant factors."
+    key_points:
+      - "Top-down is easier to write from the recurrence and visits only reachable states"
+      - "Top-down risks stack overflow for n around 10^5 or more and has call overhead"
+      - "Bottom-up needs a correct evaluation order but avoids recursion and is usually faster"
+      - "Bottom-up makes rolling-array space optimisation easy"
+      - "Convert by ordering states so dependencies are filled first"
+  - id: digit-decodings
+    kind: hands_on
+    difficulty: hard
+    prompt: "A digit string encodes letters with '1' = A to '26' = Z. Count the ways to decode it; codes like '06' or '0' alone are invalid. For example '226' has 3 decodings and '2101' has 1. Write an O(n) solution."
+    key_points:
+      - "dp[i] = number of ways to decode the first i characters; dp[0] = 1"
+      - "Single digit: if s[i-1] != '0', add dp[i-1]"
+      - "Two digits: if s[i-2..i-1] is between 10 and 26, add dp[i-2]"
+      - "'2101' works only as 2-10-1, since '01' and a lone '0' are invalid"
+      - "O(n) time, O(1) space with two variables; result can be 0"

@@ -7,8 +7,9 @@ topics:
     importance: 2
     must: true
     learn:
-      primary: qa-tutorialspoint-java-for-testers
-      alternates: [dev-java-learn]
+      primary: dev-java-learn
+      focus: "In dev.java 'Your First Steps in Java', do 'Your first Java code' and 'Using IDEs'; skip JShell. Afterwards, create, run and debug a Java class in IntelliJ on JDK 21+ and explain what the JDK provides."
+      minutes: 60
   - slug: qa-java-basics-control-flow
     title: "Variables, data types, operators, control flow"
     unit: Programming foundations (Java)
@@ -18,8 +19,9 @@ topics:
     must: true
     requires: [qa-java-setup-ide-maven]
     learn:
-      primary: qa-tutorialspoint-java-for-testers
-      alternates: [dev-java-learn]
+      primary: dev-java-learn
+      focus: "In dev.java 'Getting to Know the Language' > 'Language Basics', read the parts on variables, primitive types, operators and control-flow statements; skip the rest. Afterwards, write if/switch/loop programs without help."
+      minutes: 120
   - slug: qa-java-strings
     title: "Strings and StringBuilder: immutability, common methods, classic string programs"
     unit: Programming foundations (Java)
@@ -29,8 +31,9 @@ topics:
     must: true
     requires: [qa-java-basics-control-flow]
     learn:
-      primary: qa-tutorialspoint-java-for-testers
-      alternates: [dev-java-learn]
+      primary: dev-java-learn
+      focus: "On dev.java, find the material on strings by subject: immutability, common String methods and StringBuilder; skip regex. Afterwards, code reverse, palindrome and char-count programs and explain why String is immutable."
+      minutes: 90
     practice:
       core: ["leetcode:344", "leetcode:125", "leetcode:242", "leetcode:387", "leetcode:14", "leetcode:58"]
   - slug: qa-java-arrays-classic-programs
@@ -42,8 +45,9 @@ topics:
     must: true
     requires: [qa-java-basics-control-flow]
     learn:
-      primary: qa-tutorialspoint-java-for-testers
-      alternates: [dev-java-learn]
+      primary: dev-java-learn
+      focus: "In dev.java 'Language Basics', read the arrays part only. Then write the classic programs yourself: reverse an array, find duplicates, max/min, second largest. Afterwards, solve each in under 10 minutes on paper."
+      minutes: 90
     practice:
       core: ["leetcode:1", "leetcode:217", "leetcode:283", "leetcode:26", "leetcode:88", "leetcode:169", "leetcode:1480"]
   - slug: qa-java-oop-classes-objects
@@ -55,8 +59,9 @@ topics:
     must: true
     requires: [qa-java-basics-control-flow]
     learn:
-      primary: qa-tutorialspoint-java-for-testers
-      alternates: [dev-java-learn]
+      primary: dev-java-learn
+      focus: "In dev.java 'Object Oriented-Programming', read the parts on classes, objects, constructors, this and static members; skip nested classes. Afterwards, model a Page class with constructor and static helpers and explain this vs super."
+      minutes: 120
   - slug: qa-java-oop-pillars
     title: "OOP pillars: inheritance, polymorphism, abstraction, interfaces, encapsulation, and where each appears in a framework"
     unit: Programming foundations (Java)
@@ -66,8 +71,9 @@ topics:
     must: true
     requires: [qa-java-oop-classes-objects]
     learn:
-      primary: qa-tutorialspoint-java-for-testers
-      alternates: [dev-java-learn]
+      primary: dev-java-learn
+      focus: "In dev.java 'Object Oriented-Programming', read inheritance, interfaces and abstract classes; skip records/enums. Afterwards, point to each pillar in a real framework: BasePage inheritance, WebDriver interface, private locators."
+      minutes: 150
   - slug: qa-java-collections
     title: "Collections: List, Set, Map, HashMap internals (basic), iteration"
     unit: Programming foundations (Java)
@@ -77,8 +83,10 @@ topics:
     must: true
     requires: [qa-java-oop-classes-objects]
     learn:
-      primary: qa-tutorialspoint-java-for-testers
-      alternates: [dev-java-learn, baeldung-collections-interview]
+      primary: dev-java-learn
+      alternates: [baeldung-collections-interview]
+      focus: "In dev.java 'Collections and Streams', read the List, Set and Map parts and how to iterate them; skip streams for now. Then use the Baeldung Q&A for HashMap internals. Afterwards, pick the right collection and explain hashing basics."
+      minutes: 150
     practice:
       core: ["leetcode:349", "leetcode:1"]
       stretch: ["leetcode:347"]
@@ -91,8 +99,9 @@ topics:
     must: true
     requires: [qa-java-oop-classes-objects]
     learn:
-      primary: qa-tutorialspoint-java-for-testers
-      alternates: [dev-java-learn]
+      primary: dev-java-learn
+      focus: "In dev.java 'Annotations and Exceptions', read the exceptions part (checked vs unchecked, custom); then 'Managing Out-of-Memory Data' for reading files only. Afterwards, write a custom exception and load a config.properties file."
+      minutes: 120
   - slug: qa-java-streams-lambdas
     title: "Java 8+: lambdas, streams, Optional"
     unit: Programming foundations (Java)
@@ -104,6 +113,8 @@ topics:
     learn:
       primary: dev-java-learn
       alternates: [qa-tutorialspoint-java-for-testers]
+      focus: "In dev.java 'Generics, Lambda, and Pattern Matching' read the lambda part, then the stream part of 'Collections and Streams' and Optional. Skip parallel streams. Afterwards, filter/map/collect a list of WebElements' texts."
+      minutes: 120
   - slug: qa-typescript-essentials
     title: "TypeScript essentials for testers: types, async/await, modules"
     unit: Programming foundations (Java)
@@ -115,6 +126,8 @@ topics:
     learn:
       primary: qa-playwright-docs
       alternates: [qa-testers-talk-playwright-ts-index]
+      focus: "In playwright.dev read 'TypeScript' under Playwright Test and 'Writing tests'; learn types, async/await and import/export by subject only as tests need them. Afterwards, write a typed async Playwright test without missing awaits."
+      minutes: 90
   - slug: qa-stlc-sdlc-agile-bug-lifecycle
     title: "STLC, SDLC, Agile testing, bug life cycle (refresher)"
     unit: Testing fundamentals and test design
@@ -124,6 +137,8 @@ topics:
     must: true
     learn:
       primary: qa-roadmap-sh-qa
+      focus: "On roadmap.sh QA, use the nodes covering SDLC models, Agile/Scrum testing and the defect life cycle; skip tools nodes. It is a refresher: afterwards, explain STLC phases and each bug status transition in two minutes."
+      minutes: 45
   - slug: qa-test-design-techniques
     title: "Test design techniques: BVA, EP, decision table, state transition, pairwise"
     unit: Testing fundamentals and test design
@@ -132,6 +147,10 @@ topics:
     importance: 4
     must: true
     requires: [qa-stlc-sdlc-agile-bug-lifecycle]
+    learn:
+      primary: qa-res-istqb-ctfl-syllabus
+      focus: "Read ISTQB CTFL syllabus section 4.2 'Black-box Test Techniques': 4.2.1 to 4.2.4 (EP, BVA, decision table, state transition); skip chapters 1-3. Pairwise is not in it; look it up separately. Afterwards, derive cases for a login form."
+      minutes: 90
   - slug: qa-test-pyramid-automation-roi
     title: "Test pyramid, what to automate, ROI, flaky-test economics"
     unit: Testing fundamentals and test design
@@ -143,6 +162,8 @@ topics:
     learn:
       primary: qa-selenium-docs
       alternates: [qa-roadmap-sh-qa]
+      focus: "In Selenium docs 'Test Practices', read 'Overview' and 'Testing Types', and skim the 'Discouraged' list. Afterwards, argue which checks go at unit, API and UI level, and estimate automation ROI including flaky-test maintenance cost."
+      minutes: 45
   - slug: qa-automation-ready-test-cases-gherkin
     title: "Writing automation-ready test cases and Gherkin basics"
     unit: Testing fundamentals and test design
@@ -158,6 +179,10 @@ topics:
     hours: 4
     importance: 4
     must: true
+    learn:
+      primary: ops-pro-git
+      focus: "Pro Git: read 2.1-2.5 (repo, commits, history, undoing, remotes) and 3.1, 3.2, 3.5, 3.6 (branching, merging, remote branches, rebasing); skip tagging and aliases. Afterwards, branch, resolve a merge conflict and rebase."
+      minutes: 150
   - slug: qa-maven-npm-build
     title: "Maven lifecycle, pom, dependencies, surefire; npm and package.json"
     unit: Version control and build
@@ -166,6 +191,10 @@ topics:
     importance: 3
     must: true
     requires: [qa-java-setup-ide-maven]
+    learn:
+      primary: qa-res-maven-in-5-minutes
+      focus: "Do Apache 'Maven in 5 Minutes': 'The POM', 'Build the Project' and 'Maven Phases'; skip site generation. Then learn by subject how surefire runs tests and what package.json scripts do. Afterwards, run mvn test and npm test from CLI."
+      minutes: 60
   - slug: qa-selenium-architecture
     title: "Selenium architecture: W3C WebDriver, Selenium Manager, BiDi overview"
     unit: UI automation with Selenium (Java)
@@ -176,6 +205,8 @@ topics:
     requires: [qa-java-oop-classes-objects]
     learn:
       primary: qa-selenium-docs
+      focus: "In Selenium docs read 'Getting Started', 'Selenium Manager' and the 'BiDi' overview; skip Grid and per-browser pages. Afterwards, explain W3C WebDriver client-driver-browser flow and how Selenium Manager resolves drivers."
+      minutes: 60
   - slug: qa-selenium-locators
     title: "Locators: id, CSS, XPath (axes, dynamic XPath), relative locators"
     unit: UI automation with Selenium (Java)
@@ -187,6 +218,8 @@ topics:
     learn:
       primary: qa-selenium-docs
       alternates: [qa-the-internet-herokuapp, qa-rahulshetty-automation-practice]
+      focus: "In Selenium docs 'Elements', read 'Locators' (incl. relative locators) and 'Finders'. Practise XPath axes and dynamic XPath on the practice pages. Afterwards, write stable CSS/XPath for any element and say why you prefer it."
+      minutes: 120
   - slug: qa-selenium-element-actions
     title: "WebElement actions, dropdowns, checkboxes, radios"
     unit: UI automation with Selenium (Java)
@@ -198,6 +231,8 @@ topics:
     learn:
       primary: qa-selenium-docs
       alternates: [qa-the-internet-herokuapp, qa-rahulshetty-automation-practice]
+      focus: "In Selenium docs read Elements 'Interactions' and 'Information', plus 'Select Lists' under Support Features. Practise on the herokuapp dropdown and checkbox pages. Afterwards, automate a form with dropdowns, radios and checkboxes."
+      minutes: 90
   - slug: qa-selenium-waits
     title: "Waits: implicit vs explicit vs fluent; why Thread.sleep is wrong"
     unit: UI automation with Selenium (Java)
@@ -209,6 +244,8 @@ topics:
     learn:
       primary: qa-selenium-docs
       alternates: [qa-the-internet-herokuapp]
+      focus: "Read Selenium docs 'Waits' and 'Expected Conditions' under Support Features; skip other support features. Afterwards, explain implicit vs explicit vs fluent waits, why mixing them is risky and why Thread.sleep makes tests slow and flaky."
+      minutes: 60
   - slug: qa-selenium-alerts-frames-windows-actions
     title: "Alerts, frames, windows and tabs, Actions class, JavaScript executor"
     unit: UI automation with Selenium (Java)
@@ -220,6 +257,8 @@ topics:
     learn:
       primary: qa-selenium-docs
       alternates: [qa-the-internet-herokuapp, qa-rahulshetty-automation-practice]
+      focus: "In Selenium docs 'Interactions', read 'Alerts', 'Frames' and 'Windows'; then 'Actions API' Keyboard and Mouse. JavaScript executor: learn by subject. Afterwards, switch contexts, drag-and-drop and handle any alert type."
+      minutes: 120
   - slug: qa-selenium-tables-dynamic-elements-files
     title: "Web tables, dynamic elements, file upload and download, screenshots"
     unit: UI automation with Selenium (Java)
@@ -231,6 +270,8 @@ topics:
     learn:
       primary: qa-selenium-docs
       alternates: [qa-the-internet-herokuapp, qa-rahulshetty-automation-practice]
+      focus: "In Selenium docs read Elements 'File Upload' and the 'File downloads' entry under Discouraged; web tables and screenshots by subject. Practise tables on herokuapp. Afterwards, read a dynamic table cell and capture failure screenshots."
+      minutes: 120
   - slug: qa-testng
     title: "TestNG: annotations, groups, priority, dataProvider, listeners, parallel XML"
     unit: UI automation with Selenium (Java)
@@ -239,6 +280,10 @@ topics:
     importance: 5
     must: true
     requires: [qa-java-collections]
+    learn:
+      primary: qa-res-testng-docs
+      focus: "In TestNG Documentation read 3.2 Annotations, 3.3 testng.xml, 3.5 (groups), 3.6.2 Parameters with DataProviders, 3.11 Parallelism and 3.17 TestNG Listeners; skip 3.13-3.16. Afterwards, build a parallel suite XML with groups and a listener."
+      minutes: 150
   - slug: qa-selenium-grid-docker
     title: "Selenium Grid 4 and Docker grid basics"
     unit: UI automation with Selenium (Java)
@@ -260,6 +305,8 @@ topics:
     learn:
       primary: qa-playwright-docs
       alternates: [qa-playwright-java-docs]
+      focus: "In playwright.dev read 'Isolation' (browser contexts) and 'Auto-waiting'; skip library mode. Afterwards, explain how Playwright differs from Selenium: one connection per browser, fresh context per test, actionability checks."
+      minutes: 45
   - slug: qa-playwright-locators-assertions
     title: "Playwright locators (getByRole and friends) and web-first assertions"
     unit: UI automation with Playwright
@@ -271,6 +318,8 @@ topics:
     learn:
       primary: qa-playwright-docs
       alternates: [qa-testers-talk-playwright-ts-index, qa-tau-playwright-intro, qa-saucedemo]
+      focus: "In playwright.dev read 'Locators' and 'Assertions' guides, then 'Best Practices'; skip 'Other locators'. Afterwards, pick getByRole/getByLabel over CSS, chain/filter locators and use web-first expect without manual waits."
+      minutes: 90
   - slug: qa-playwright-fixtures-config-parallelism
     title: "Playwright fixtures, config, projects, parallelism, retries"
     unit: UI automation with Playwright
@@ -282,6 +331,8 @@ topics:
     learn:
       primary: qa-playwright-docs
       alternates: [qa-testers-talk-playwright-ts-index, qa-playwright-java-docs]
+      focus: "In playwright.dev Playwright Test read 'Fixtures', 'Configuration', 'Projects', 'Parallelism' and 'Retries'; skip Emulation. Afterwards, write a custom fixture and a config with multiple browser projects, workers and CI retries."
+      minutes: 120
   - slug: qa-playwright-auth-state
     title: "Playwright authentication state reuse and global setup"
     unit: UI automation with Playwright
@@ -293,6 +344,8 @@ topics:
     learn:
       primary: qa-playwright-docs
       alternates: [qa-testers-talk-playwright-ts-index]
+      focus: "Read the playwright.dev 'Authentication' guide and 'Global setup and teardown'. Afterwards, log in once in a setup project, save storage state, reuse it across tests and explain when per-worker accounts are needed."
+      minutes: 60
   - slug: qa-playwright-network-mocking
     title: "Playwright network mocking and route interception"
     unit: UI automation with Playwright
@@ -304,6 +357,8 @@ topics:
     learn:
       primary: qa-playwright-docs
       alternates: [qa-testers-talk-playwright-ts-index]
+      focus: "Read the playwright.dev 'Mock APIs' and 'Network' guides; skip 'Mock browser APIs'. Afterwards, intercept a route, fulfil it with a stubbed JSON response, modify a real response and wait for a specific request."
+      minutes: 60
   - slug: qa-playwright-trace-debugging-codegen
     title: "Playwright trace viewer, UI mode, debugging, codegen"
     unit: UI automation with Playwright
@@ -315,6 +370,8 @@ topics:
     learn:
       primary: qa-playwright-docs
       alternates: [qa-testers-talk-playwright-ts-index, qa-tau-playwright-intro]
+      focus: "In playwright.dev read 'Trace viewer', 'Debugging Tests', 'UI Mode' and 'Generating tests'. Afterwards, record a test with codegen, open a CI trace to find why a step failed, and debug with breakpoints in UI mode."
+      minutes: 60
   - slug: qa-playwright-visual-accessibility
     title: "Visual comparisons and accessibility testing basics"
     unit: UI automation with Playwright
@@ -346,6 +403,8 @@ topics:
     learn:
       primary: qa-tau-exploring-service-apis
       alternates: [qa-restful-booker]
+      focus: "TAU 'Exploring Service APIs': watch Chapter 1 'Intro to API testing' and Chapter 2 'Exploring APIs with Postman'; skip chapter 4. Afterwards, explain methods, status code classes, headers and idempotency, and hit restful-booker by hand."
+      minutes: 60
   - slug: qa-postman-newman
     title: "Postman: collections, environments, variables, pre-request and test scripts, Newman"
     unit: API testing
@@ -357,6 +416,8 @@ topics:
     learn:
       primary: qa-tau-postman
       alternates: [qa-automationexercise-api-list]
+      focus: "TAU Postman course: do Chapters 1.1-1.3 and Chapter 5 'Newman Runner'; skip mocks, monitors, workspaces. Environments, variables and test scripts: practise by subject on the practice API. Afterwards, run a collection with Newman in CLI."
+      minutes: 120
   - slug: qa-api-auth
     title: "API auth: basic, bearer/JWT, OAuth 2.0 flows (conceptual), API keys"
     unit: API testing
@@ -368,6 +429,8 @@ topics:
     learn:
       primary: qa-rest-assured-usage
       alternates: [qa-restful-booker]
+      focus: "Read the REST Assured 'Authentication' page (basic, preemptive, OAuth, form). Learn bearer/JWT and OAuth 2.0 flows conceptually by subject. Afterwards, get a token from restful-booker /auth and send it on a protected request."
+      minutes: 60
   - slug: qa-rest-assured-basics
     title: "Rest Assured: given/when/then, request and response specs, logging"
     unit: API testing
@@ -379,6 +442,8 @@ topics:
     learn:
       primary: qa-rest-assured-usage
       alternates: [qa-petstore-swagger, qa-restful-booker]
+      focus: "In REST Assured docs read 'Writing tests' overview, 'Specification re-use' and 'Logging'. Skip Frameworks and languages. Afterwards, write given/when/then tests against Petstore with shared request/response specs and log only on failure."
+      minutes: 90
   - slug: qa-json-parsing-pojo-schema-validation
     title: "JSON parsing (JsonPath), POJO serialization (Jackson), schema validation"
     unit: API testing
@@ -390,6 +455,8 @@ topics:
     learn:
       primary: qa-rest-assured-usage
       alternates: [qa-expandtesting-practice]
+      focus: "In REST Assured docs read 'Getting response data', 'Object mapping' and 'JSON Schema validation'. Afterwards, extract nested values with JsonPath, deserialize a response into a POJO with Jackson and validate it against a schema."
+      minutes: 120
   - slug: qa-api-request-chaining-crud
     title: "Request chaining, CRUD flows, test data creation via API"
     unit: API testing
@@ -401,6 +468,8 @@ topics:
     learn:
       primary: qa-rest-assured-usage
       alternates: [qa-restful-booker, qa-expandtesting-practice, qa-petstore-swagger]
+      focus: "Use REST Assured 'Getting response data' to extract ids, then build a CRUD flow on restful-booker by subject: create, read, update, delete one booking. Afterwards, chain requests so each test creates its own data via API."
+      minutes: 90
   - slug: qa-playwright-api-testing
     title: "Playwright API testing (request fixture) and hybrid UI + API tests"
     unit: API testing
@@ -412,6 +481,8 @@ topics:
     learn:
       primary: qa-playwright-docs
       alternates: [qa-practice-software-testing]
+      focus: "Read the playwright.dev 'API testing' guide fully. Afterwards, use the request fixture to create data via API, then verify it in the UI (hybrid test) on Practice Software Testing, and share auth between API and browser context."
+      minutes: 75
   - slug: qa-api-mocking-contract-testing
     title: "Mocking and contract testing awareness (WireMock, Pact)"
     unit: API testing
@@ -438,6 +509,8 @@ topics:
     learn:
       primary: qa-sqlbolt
       alternates: [fr-leetcode-top-sql-50]
+      focus: "SQLBolt: do Lessons 1-4, the SELECT review, and Lessons 13-15 (insert, update, delete); skip 16-18. Solve every exercise. Afterwards, write filtered, sorted, limited queries and safe UPDATE/DELETE with WHERE from memory."
+      minutes: 90
     practice:
       core: ["leetcode:595", "leetcode:1757", "leetcode:584"]
   - slug: qa-sql-joins
@@ -451,6 +524,8 @@ topics:
     learn:
       primary: qa-sqlbolt
       alternates: [fr-leetcode-top-sql-50]
+      focus: "SQLBolt Lessons 6 'Multi-table queries with JOINs', 7 'OUTER JOINs' and 8 'A short note on NULLs'; then LeetCode SQL 50 'Basic Joins'. Self join by subject. Afterwards, choose inner vs left join and handle NULLs correctly."
+      minutes: 90
     practice:
       core: ["leetcode:175", "leetcode:181", "leetcode:183"]
       stretch: ["leetcode:197"]
@@ -465,6 +540,8 @@ topics:
     learn:
       primary: qa-sqlbolt
       alternates: [fr-leetcode-top-sql-50]
+      focus: "SQLBolt Lessons 9-12 (expressions, aggregates, order of execution), then LeetCode SQL 50 'Basic Aggregate Functions', 'Sorting and Grouping' and 'Subqueries'. Afterwards, write GROUP BY/HAVING and nth-highest-salary queries."
+      minutes: 120
     practice:
       core: ["leetcode:182"]
       stretch: ["leetcode:196"]
@@ -501,6 +578,8 @@ topics:
     learn:
       primary: qa-selenium-docs
       alternates: [qa-playwright-docs]
+      focus: "In Selenium docs 'Test Practices' read 'Page object models' under Encouraged; then playwright.dev 'Page object models'. PageFactory critique by subject. Afterwards, design page and component objects with no assertions inside them."
+      minutes: 60
   - slug: qa-data-driven-config
     title: "Data-driven tests (Excel with Apache POI, JSON, CSV); config management and environments"
     unit: Framework design and reporting
@@ -509,6 +588,10 @@ topics:
     importance: 4
     must: true
     requires: [qa-page-object-model, qa-java-exceptions-file-io]
+    learn:
+      primary: qa-res-apache-poi-quick-guide
+      focus: "Apache POI quick guide: read 'Files vs InputStreams', 'Iterate over rows and cells' and 'Getting the cell contents'; skip formatting and drawing. JSON/CSV and env configs by subject. Afterwards, feed Excel rows into a DataProvider."
+      minutes: 90
   - slug: qa-framework-design-patterns
     title: "Design patterns in frameworks: Singleton/ThreadLocal driver, Factory, Builder"
     unit: Framework design and reporting
@@ -519,6 +602,8 @@ topics:
     requires: [qa-java-oop-pillars, qa-page-object-model]
     learn:
       primary: refactoring-guru-patterns-java
+      focus: "On Refactoring.Guru read Singleton, Factory Method and Builder (main article and Java example); skip other patterns. ThreadLocal by subject. Afterwards, implement a thread-safe ThreadLocal driver factory and a test-data builder."
+      minutes: 120
   - slug: qa-reporting-logging
     title: "Reporting (Allure for TestNG and Playwright, ExtentReports) and logging (Log4j2)"
     unit: Framework design and reporting
@@ -530,6 +615,8 @@ topics:
     learn:
       primary: qa-allure-testng
       alternates: [qa-allure-playwright, qa-allure-playwright-java, qa-allure-3]
+      focus: "Allure TestNG reference: read 'Test steps', 'Attachments', 'Parametrized tests' and 'Results history'; skip TestOps fields. ExtentReports and Log4j2 by subject. Afterwards, attach screenshots on failure and produce a report with steps."
+      minutes: 90
   - slug: qa-bdd-cucumber
     title: "BDD with Cucumber (features, step definitions, hooks): when it helps and when it hurts"
     unit: Framework design and reporting
@@ -549,6 +636,8 @@ topics:
     learn:
       primary: qa-playwright-docs
       alternates: [qa-selenium-docs]
+      focus: "Read playwright.dev 'Setting up CI' and follow its GitHub Actions example; Jenkins by subject. Afterwards, write a workflow that installs browsers, runs tests on push and uploads the HTML report and traces as artifacts."
+      minutes: 90
   - slug: qa-docker-parallel-sharding
     title: "Docker basics for test execution; parallel runs and sharding"
     unit: CI/CD, debugging and strategy
@@ -560,6 +649,8 @@ topics:
     learn:
       primary: qa-playwright-docs
       alternates: [qa-selenium-docs]
+      focus: "In playwright.dev read 'Sharding' and the Docker page under 'Integrations'; Docker basics by subject. Afterwards, run tests inside the official image, split a suite across shards in CI and merge the shard reports."
+      minutes: 90
   - slug: qa-flaky-test-diagnosis
     title: "Flaky test diagnosis: root-cause taxonomy, retries vs fixes, traces"
     unit: CI/CD, debugging and strategy
@@ -571,6 +662,8 @@ topics:
     learn:
       primary: qa-playwright-docs
       alternates: [qa-expandtesting-practice, qa-the-internet-herokuapp]
+      focus: "In playwright.dev re-read 'Retries' (flaky classification), 'Auto-waiting' and 'Trace viewer'. Afterwards, classify a flaky failure (timing, data, order, environment), use a trace to find the cause and fix it rather than adding retries."
+      minutes: 60
   - slug: qa-test-strategy
     title: "Test strategy document; risk-based prioritisation; test data and environments"
     unit: CI/CD, debugging and strategy
@@ -582,6 +675,8 @@ topics:
     learn:
       primary: qa-tau-exploring-service-apis
       alternates: [qa-roadmap-sh-qa]
+      focus: "TAU 'Exploring Service APIs': watch Chapter 3.0 'POISED API testing strategy' and 3.6 'Data'. Risk-based prioritisation and environments by subject. Afterwards, write a one-page test strategy with scope, risks, test data and environments."
+      minutes: 75
   - slug: qa-performance-testing-basics
     title: "Performance testing basics: load, stress, spike, soak; first k6 or JMeter script"
     unit: CI/CD, debugging and strategy
@@ -603,6 +698,8 @@ topics:
     requires: [qa-java-collections]
     learn:
       primary: neetcode-150
+      focus: "NeetCode 150: do only Arrays & Hashing, Two Pointers, Stack and the easy Linked List problems; skip trees, graphs and DP. Afterwards, solve an easy-medium string/array problem in 25 minutes and explain its complexity."
+      minutes: 900
     practice:
       core: ["leetcode:344", "leetcode:125", "leetcode:242", "leetcode:387", "leetcode:14", "leetcode:13", "leetcode:9", "leetcode:412", "leetcode:1", "leetcode:217", "leetcode:283", "leetcode:26", "leetcode:88", "leetcode:169", "leetcode:121", "leetcode:704", "leetcode:20", "leetcode:1047", "leetcode:206", "leetcode:141", "leetcode:21"]
       stretch: ["leetcode:151", "leetcode:3", "leetcode:49", "leetcode:238", "leetcode:347", "leetcode:56", "leetcode:15"]
@@ -614,3 +711,7 @@ topics:
     importance: 4
     must: true
     requires: [qa-page-object-model]
+    learn:
+      primary: fe-tih-behavioral
+      focus: "Tech Interview Handbook: read '1. Learn the STAR answer format', '2. Organize your key stories' and '3. Prepare answers to the Big Three Questions'. Afterwards, deliver a 2-minute framework pitch, a switch story and a bug-advocacy story."
+      minutes: 60

@@ -1,0 +1,81 @@
+topic: spring-boot-internals
+questions:
+  - id: starters
+    kind: concept
+    difficulty: easy
+    prompt: "What is a Spring Boot starter, and how is it different from an auto-configuration module?"
+    key_points:
+      - "Starter is a dependency descriptor that pulls a curated set of libraries (e.g. spring-boot-starter-web)"
+      - "Auto-configuration contains the @AutoConfiguration classes that create beans conditionally"
+      - "Versions managed by the Boot BOM via spring-boot-dependencies"
+      - "Custom starters follow naming acme-spring-boot-starter, not spring-boot-starter-acme"
+  - id: profiles-precedence
+    kind: concept
+    difficulty: easy
+    prompt: "How do Spring profiles work, and what is the precedence when the same property is set in application.yml, application-prod.yml, an environment variable and a command-line argument?"
+    key_points:
+      - "Activate with spring.profiles.active; profile-specific files override the base file"
+      - "@Profile on beans; profile groups (spring.profiles.group) bundle profiles"
+      - "Precedence (high to low here): command-line args > OS env vars > profile-specific file > application.yml"
+      - "Relaxed binding maps env var SPRING_DATASOURCE_URL to spring.datasource.url"
+      - "Keep secrets out of files; use env, Vault or a secret manager"
+  - id: autoconfig-mechanism
+    kind: concept
+    difficulty: medium
+    prompt: "How does Spring Boot auto-configuration work under the hood in Boot 3? How do you find out why a bean was or was not created?"
+    key_points:
+      - "@SpringBootApplication includes @EnableAutoConfiguration"
+      - "Candidates listed in META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports (spring.factories no longer used for this since 3.0)"
+      - "Classes are @AutoConfiguration with conditions: @ConditionalOnClass, OnMissingBean, OnProperty, OnWebApplication"
+      - "User beans take priority because of @ConditionalOnMissingBean and ordering"
+      - "Run with --debug or /actuator/conditions for the condition evaluation report"
+  - id: custom-starter
+    kind: hands_on
+    difficulty: medium
+    prompt: "Build a starter for an internal audit client so that any service adding the dependency gets an AuditClient bean configured from audit.* properties, overridable by the service."
+    key_points:
+      - "@AutoConfiguration class with @ConditionalOnClass and @EnableConfigurationProperties(AuditProperties)"
+      - "@Bean @ConditionalOnMissingBean AuditClient so services can override"
+      - "Register in META-INF/spring/...AutoConfiguration.imports"
+      - "Add spring-boot-configuration-processor for IDE metadata"
+      - "Test with ApplicationContextRunner covering present, missing and overridden cases"
+  - id: config-properties
+    kind: design
+    difficulty: medium
+    prompt: "Why would you use @ConfigurationProperties instead of @Value for a set of payment gateway settings? How do you validate them at startup?"
+    key_points:
+      - "Type-safe grouped binding with relaxed names, nested objects, lists, Duration and DataSize conversion"
+      - "Immutable binding via constructor or Java record"
+      - "@Validated with jakarta.validation constraints fails startup on bad config"
+      - "Generated metadata gives IDE autocompletion; @Value is fine for one-off values and supports SpEL"
+      - "Avoid scattering @Value strings across many classes"
+  - id: actuator-exposure
+    kind: scenario
+    difficulty: medium
+    prompt: "A security audit finds /actuator/heapdump and /actuator/env reachable from the internet on a production service. What is the risk and how do you lock Actuator down?"
+    key_points:
+      - "heapdump can contain secrets, tokens and PII; env/configprops reveal configuration"
+      - "Expose only what is needed: management.endpoints.web.exposure.include=health,info,prometheus"
+      - "Separate management port not routed by the ingress; secure with Spring Security"
+      - "Boot 3 masks values in env/configprops by default (show-values defaults to never)"
+      - "Health details only when authorised; liveness/readiness groups for Kubernetes"
+  - id: enablewebmvc-breaks
+    kind: debugging
+    difficulty: hard
+    prompt: "After a developer added @EnableWebMvc to a config class, spring.jackson.* settings are ignored, dates serialise as arrays and static resources return 404. Why?"
+    key_points:
+      - "@EnableWebMvc imports DelegatingWebMvcConfiguration, a WebMvcConfigurationSupport bean"
+      - "WebMvcAutoConfiguration is @ConditionalOnMissingBean(WebMvcConfigurationSupport), so Boot backs off entirely"
+      - "Lost: Boot's message converter setup, static resource handling, many MVC defaults"
+      - "Fix: remove @EnableWebMvc, customise via a WebMvcConfigurer bean or Jackson2ObjectMapperBuilderCustomizer"
+      - "Check with the conditions report"
+  - id: slow-startup
+    kind: scenario
+    difficulty: hard
+    prompt: "A Boot service takes 90 seconds to start, so Kubernetes rollouts are slow and pods get killed by probes. How do you investigate and reduce startup time?"
+    key_points:
+      - "Measure: BufferingApplicationStartup with /actuator/startup, or JFR during startup"
+      - "Usual culprits: eager DB/schema validation, classpath scanning, blocking remote calls in @PostConstruct, Hibernate metadata"
+      - "Exclude unused auto-configs, lazy init selectively (trade-off: errors surface on first request)"
+      - "Use CDS/AOT cache (Boot 3.3+ support, JDK 24 AOT cache via JEP 483), or GraalVM native for extreme cases"
+      - "Use a startupProbe so liveness does not kill pods during startup"

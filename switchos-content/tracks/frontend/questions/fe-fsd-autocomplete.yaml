@@ -1,0 +1,82 @@
+topic: fe-fsd-autocomplete
+questions:
+  - id: ac-requirements
+    kind: concept
+    difficulty: easy
+    prompt: "Before designing an autocomplete, what requirements would you clarify?"
+    key_points:
+      - "Data source: static list vs server search; result types (text, rich, grouped)"
+      - "Latency target and minimum characters before searching"
+      - "Keyboard and screen reader support"
+      - "Mobile behaviour and network conditions"
+      - "Selection behaviour: navigate, fill input, or multi-select"
+  - id: debounce-throttle
+    kind: concept
+    difficulty: easy
+    prompt: "Debounce vs throttle: which suits an autocomplete and why?"
+    key_points:
+      - "Debounce waits for a pause in input before firing"
+      - "Throttle fires at most once per interval during continuous input"
+      - "Debounce (about 200 to 300ms) suits search to reduce requests"
+      - "Throttle suits scroll/resize or showing intermediate results"
+      - "Combine with caching and abort for best results"
+  - id: ac-cache
+    kind: design
+    difficulty: medium
+    prompt: "Design a client-side cache for autocomplete results."
+    key_points:
+      - "Map keyed by normalised query (trimmed, lower-cased)"
+      - "Size cap with LRU eviction; optional TTL"
+      - "Reuse results of a cached prefix to filter locally when the server returns complete sets"
+      - "Cache in memory per session; consider sessionStorage for popular queries"
+      - "Respect server Cache-Control for shared caching"
+  - id: ac-race
+    kind: debugging
+    difficulty: medium
+    prompt: "Suggestions flicker and sometimes show results for an older query. Diagnose and fix."
+    key_points:
+      - "Out-of-order responses from concurrent requests"
+      - "Abort the previous request with AbortController"
+      - "Or ignore responses whose query does not match the latest input"
+      - "Keep showing previous results while loading to avoid flicker"
+      - "Debounce to reduce concurrent requests"
+  - id: ac-aria
+    kind: concept
+    difficulty: medium
+    prompt: "What ARIA pattern does an accessible autocomplete use?"
+    key_points:
+      - "Input with role=combobox, aria-expanded, aria-controls pointing at the listbox"
+      - "Popup with role=listbox and role=option items"
+      - "aria-activedescendant on the input tracks the highlighted option while focus stays in input"
+      - "aria-selected on the active option; aria-autocomplete='list'"
+      - "Live region announcing result counts"
+  - id: ac-props-api
+    kind: hands_on
+    difficulty: medium
+    prompt: "Define the props API (TypeScript) for a reusable Autocomplete component used across your product."
+    key_points:
+      - "fetchSuggestions(query, signal) returning Promise<T[]>"
+      - "getOptionLabel/getOptionKey, renderOption for custom rendering"
+      - "onSelect, value/defaultValue/onInputChange for controlled and uncontrolled use"
+      - "debounceMs, minChars, maxResults"
+      - "Slots or props for loading, empty and error states"
+  - id: ac-at-scale
+    kind: design
+    difficulty: hard
+    prompt: "Design the frontend of a search autocomplete for a catalogue of 100 million products serving millions of users."
+    key_points:
+      - "Server returns ranked top-k; client never loads the full dataset"
+      - "Edge/CDN caching of popular prefixes; client cache and request dedupe"
+      - "Show trending/recent searches on focus before typing"
+      - "Typo tolerance on the server; highlight matched parts on the client"
+      - "Instrument latency and selection rate; handle offline and slow networks"
+  - id: ac-low-end-jank
+    kind: scenario
+    difficulty: hard
+    prompt: "On low-end Android phones, typing in the autocomplete feels laggy even though network calls are debounced. How do you fix it?"
+    key_points:
+      - "The input must never wait on list rendering; keep the input update urgent"
+      - "Render results with useDeferredValue or startTransition"
+      - "Limit result count and memoise result items"
+      - "Avoid expensive highlighting (regex per item per keystroke)"
+      - "Profile on a real device with CPU throttling"

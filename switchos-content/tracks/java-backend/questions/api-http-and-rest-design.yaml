@@ -1,0 +1,82 @@
+topic: api-http-and-rest-design
+questions:
+  - id: safe-idempotent
+    kind: concept
+    difficulty: easy
+    prompt: "Which HTTP methods are safe and which are idempotent? Why does it matter for clients, proxies and retries?"
+    key_points:
+      - "Safe (no state change): GET, HEAD, OPTIONS"
+      - "Idempotent (same effect if repeated): safe methods plus PUT and DELETE"
+      - "POST is neither; PATCH is not guaranteed idempotent"
+      - "Clients, gateways and SDKs auto-retry idempotent methods; POST retries need idempotency keys"
+      - "Idempotent refers to server state, not identical responses (second DELETE may return 404)"
+  - id: status-codes
+    kind: concept
+    difficulty: easy
+    prompt: "Pick the right status code: resource created, accepted for async processing, validation failure, duplicate email, stale version, rate-limited, downstream timeout."
+    key_points:
+      - "201 Created with Location header; 202 Accepted for async work"
+      - "400 for malformed input; 422 for semantically invalid input (team convention)"
+      - "409 Conflict for duplicate or state conflict; 412 Precondition Failed for If-Match mismatch"
+      - "429 Too Many Requests with Retry-After"
+      - "504 Gateway Timeout for upstream timeouts at a gateway; 503 for overload/maintenance"
+  - id: pagination
+    kind: design
+    difficulty: medium
+    prompt: "Design pagination for a transactions list with 50 million rows that users scroll through in the mobile app. Offset or cursor?"
+    key_points:
+      - "OFFSET n scans and discards n rows: deep pages get slower; inserts shift pages causing duplicates or gaps"
+      - "Keyset/cursor: WHERE (created_at, id) < (:lastTs, :lastId) ORDER BY created_at DESC, id DESC LIMIT n"
+      - "Return an opaque, encoded next cursor; needs a stable unique sort key and matching index"
+      - "Cursor cannot jump to page 57; fine for feeds, offset acceptable for small admin tables"
+      - "Avoid exact total counts on huge tables or compute them asynchronously"
+  - id: order-resources
+    kind: hands_on
+    difficulty: medium
+    prompt: "Design and write the OpenAPI paths for an orders API: create, get, list with filters, add an item, and cancel an order."
+    key_points:
+      - "Nouns: POST /orders, GET /orders/{id}, GET /orders?status=&from=&cursor="
+      - "Sub-resources: POST /orders/{id}/items"
+      - "Cancel as a state transition: POST /orders/{id}/cancellation or PATCH status with validation of allowed transitions"
+      - "Consistent error schema (ProblemDetail), 201 with Location, 409 for invalid transitions"
+      - "Idempotency-Key header documented on POST /orders"
+  - id: backward-compat
+    kind: design
+    difficulty: medium
+    prompt: "Which API changes are backward compatible and which are breaking? How do you evolve a public API without versioning every change?"
+    key_points:
+      - "Compatible: adding optional fields, new endpoints, new optional params"
+      - "Breaking: removing/renaming fields, changing types, new required input, changing semantics or status codes"
+      - "Clients must be tolerant readers (ignore unknown fields; Jackson FAIL_ON_UNKNOWN_PROPERTIES false)"
+      - "New enum values can break strict clients; document that enums are open"
+      - "Deprecate with Deprecation and Sunset (RFC 8594) headers; version only for true breaks"
+  - id: put-vs-patch
+    kind: concept
+    difficulty: medium
+    prompt: "Explain PUT versus PATCH. How would you implement partial updates where clients can explicitly set a field to null?"
+    key_points:
+      - "PUT replaces the whole representation; missing fields mean cleared"
+      - "PATCH applies a partial change"
+      - "JSON Merge Patch (RFC 7396): null means remove, absent means unchanged; cannot set null explicitly as a value"
+      - "JSON Patch (RFC 6902): list of ops (add, remove, replace, test) with paths"
+      - "In Java, distinguish absent vs null with JsonNullable or reading a JsonNode"
+  - id: lost-update
+    kind: scenario
+    difficulty: hard
+    prompt: "Two support agents open the same customer record, both edit and save. The second save silently overwrites the first. How do you prevent this at the API level?"
+    key_points:
+      - "Optimistic concurrency: return ETag (or version) on GET"
+      - "Client sends If-Match on PUT/PATCH; server compares and returns 412 on mismatch"
+      - "428 Precondition Required if the header is missing for protected resources"
+      - "Back it with a version column (@Version) for atomic check-and-update"
+      - "UI shows a conflict and lets the user merge or reload"
+  - id: long-running
+    kind: design
+    difficulty: hard
+    prompt: "An endpoint generates a large report that takes 3 to 5 minutes. Requests are timing out at the load balancer. Design the API."
+    key_points:
+      - "Return 202 Accepted with a Location to a status resource (/reports/{jobId})"
+      - "Status resource shows state, progress and result link; Retry-After hints polling interval"
+      - "Optional webhook callback or SSE for push notifications"
+      - "POST should be idempotent with an Idempotency-Key to avoid duplicate jobs"
+      - "Store results with expiry; process via queue workers, not request threads"

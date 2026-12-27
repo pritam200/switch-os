@@ -1,0 +1,76 @@
+topic: qa-sql-joins
+questions:
+  - id: inner-vs-left
+    kind: concept
+    difficulty: easy
+    prompt: "Explain INNER JOIN vs LEFT JOIN with customers and orders. Which shows customers with no orders?"
+    key_points:
+      - "INNER returns only matching rows in both tables"
+      - "LEFT returns all left rows, NULLs where no match"
+      - "LEFT JOIN customers to orders shows customers without orders"
+      - "Filter WHERE o.id IS NULL to get only those"
+  - id: self-join
+    kind: concept
+    difficulty: easy
+    prompt: "Write a self join listing each employee with their manager's name from employees(id, name, manager_id)."
+    key_points:
+      - "SELECT e.name, m.name FROM employees e"
+      - "LEFT JOIN employees m ON e.manager_id = m.id"
+      - "LEFT keeps top-level employees with no manager"
+      - "Aliases are required"
+  - id: left-join-where-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "SELECT c.name, o.id FROM customers c LEFT JOIN orders o ON c.id = o.customer_id WHERE o.status = 'PAID'; Customers without orders disappear. Why and fix."
+    key_points:
+      - "WHERE on right table filters out NULL rows, turning it into inner join"
+      - "Move condition into ON clause: ON ... AND o.status = 'PAID'"
+      - "Or allow NULLs explicitly"
+      - "Classic tester trap"
+  - id: orphan-records
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a data-integrity check that finds order_items whose order_id has no matching order. Done when it returns zero rows on a healthy DB."
+    key_points:
+      - "LEFT JOIN orders o ON oi.order_id = o.id WHERE o.id IS NULL"
+      - "Or NOT EXISTS subquery"
+      - "Run after migrations as an automated check"
+      - "Missing FK constraint is often the root cause"
+  - id: duplicate-rows-output
+    kind: output
+    difficulty: medium
+    prompt: "customers has 1 row for id 7; orders has 3 rows for customer 7; payments has 2 rows for customer 7. How many rows does joining all three on customer_id produce for id 7?"
+    key_points:
+      - "6 rows: 1 x 3 x 2 fan-out"
+      - "Aggregates like SUM double count"
+      - "Aggregate in subqueries before joining"
+      - "Check row counts when validating reports"
+  - id: null-handling
+    kind: concept
+    difficulty: medium
+    prompt: "How do NULLs behave in joins, comparisons and aggregates? Name functions to handle them."
+    key_points:
+      - "NULL = NULL is not true, so NULL keys do not join"
+      - "Use IS NULL / IS NOT NULL"
+      - "COALESCE or IFNULL to substitute defaults"
+      - "Aggregates like SUM and AVG ignore NULL; COUNT(*) counts rows"
+  - id: report-validation
+    kind: scenario
+    difficulty: hard
+    prompt: "A dashboard shows total revenue per region. How would you validate it using SQL against source tables?"
+    key_points:
+      - "Write independent query joining orders, customers, regions"
+      - "Watch for fan-out duplicates and cancelled/refunded orders"
+      - "Match filters and timezones used by dashboard"
+      - "Compare per region and overall total"
+      - "Investigate differences with row-level diffs"
+  - id: anti-join-design
+    kind: design
+    difficulty: hard
+    prompt: "Design SQL checks to verify a data migration from old_users to new_users completed correctly."
+    key_points:
+      - "Row counts match"
+      - "Anti-join both ways to find missing or extra rows"
+      - "Compare transformed column values on join by key"
+      - "Check NULL counts and constraints"
+      - "Sample checks plus aggregate checksums"

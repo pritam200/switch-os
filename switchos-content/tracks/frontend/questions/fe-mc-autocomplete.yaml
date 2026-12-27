@@ -1,0 +1,82 @@
+topic: fe-mc-autocomplete
+questions:
+  - id: debounce-impl
+    kind: hands_on
+    difficulty: easy
+    prompt: "Implement debounce(fn, wait) with a cancel method."
+    key_points:
+      - "Clear the existing timer on each call and set a new one"
+      - "Call fn with the latest arguments and correct this"
+      - "cancel() clears the pending timer"
+      - "Optional flush() to run immediately"
+      - "Mention leading vs trailing variants"
+  - id: static-filter
+    kind: hands_on
+    difficulty: easy
+    prompt: "Build an input that filters a static list of 1,000 city names case-insensitively and highlights the matched part."
+    key_points:
+      - "Derive filtered list from input; do not store it in state"
+      - "Case-insensitive match with toLowerCase or Intl.Collator"
+      - "Highlight by splitting the string, not by injecting HTML"
+      - "Limit visible results"
+      - "Empty input shows nothing or recent items"
+  - id: use-debounced-value
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a useDebouncedValue(value, delay) hook and use it to trigger the search."
+    key_points:
+      - "useState for debounced value; useEffect sets a timeout on value change"
+      - "Clear timeout in cleanup"
+      - "Effect fetching depends on the debounced value only"
+      - "Input remains responsive because it uses the raw value"
+      - "Handle delay changes"
+  - id: fetch-cache-abort
+    kind: hands_on
+    difficulty: medium
+    prompt: "Add server fetching to the autocomplete with an in-memory cache and cancellation of stale requests."
+    key_points:
+      - "Cache Map keyed by normalised query; return cached result instantly"
+      - "AbortController per request; abort in effect cleanup"
+      - "Ignore AbortError in the catch"
+      - "Loading and error state per query"
+      - "Do not cache failed responses"
+  - id: keyboard-nav
+    kind: hands_on
+    difficulty: medium
+    prompt: "Add keyboard navigation to the suggestion list."
+    key_points:
+      - "ArrowDown/ArrowUp move activeIndex with wrap; preventDefault to stop cursor move"
+      - "Enter selects the active item; Escape closes the list"
+      - "Reset activeIndex when results change"
+      - "Keep the active option visible with scrollIntoView({ block: 'nearest' })"
+      - "aria-activedescendant and aria-selected reflect the active option"
+  - id: blur-before-click
+    kind: debugging
+    difficulty: medium
+    prompt: "Clicking a suggestion with the mouse does nothing: the list closes but the value is not selected. Why?"
+    key_points:
+      - "The input's blur fires before the option's click, closing the list and unmounting it"
+      - "Use onMouseDown with preventDefault on options to keep focus"
+      - "Or check relatedTarget in a focusout handler before closing"
+      - "Avoid fragile setTimeout delays"
+      - "Test touch input as well"
+  - id: edge-cases
+    kind: scenario
+    difficulty: hard
+    prompt: "The interviewer asks what edge cases your autocomplete handles. Walk through them."
+    key_points:
+      - "Empty or whitespace-only query; minimum character threshold"
+      - "Regex special characters in the highlight (escape them)"
+      - "Loading, error, no results states; slow network"
+      - "IME composition (compositionstart/compositionend) for non-Latin input"
+      - "Rapid typing, out-of-order responses, click outside to close"
+  - id: full-autocomplete
+    kind: hands_on
+    difficulty: hard
+    prompt: "In 60 minutes, build a complete autocomplete against a mock API. List what your finished component must include."
+    key_points:
+      - "Debounced fetch with cache and abort of stale requests"
+      - "Keyboard navigation and selection"
+      - "ARIA combobox and listbox semantics"
+      - "Loading, empty and error states; click outside closes"
+      - "Clean component API and a short explanation of trade-offs"

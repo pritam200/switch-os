@@ -1,0 +1,80 @@
+topic: fr-stack-queue
+questions:
+  - id: lifo-fifo
+    kind: concept
+    difficulty: easy
+    prompt: "Explain stack (LIFO) and queue (FIFO), their core operations and costs, and how each can be implemented with an array or a linked list."
+    key_points:
+      - "Stack: push, pop, peek at the top, all O(1)"
+      - "Queue: enqueue at the rear, dequeue from the front, O(1)"
+      - "Array stack uses the end of a dynamic array; linked stack pushes and pops at the head"
+      - "Queue with array needs a circular buffer to avoid O(n) shifting; linked queue keeps head and tail"
+      - "Library: Java ArrayDeque, C++ stack/queue, Python list (stack) and collections.deque (queue)"
+  - id: stack-ops-output
+    kind: output
+    difficulty: easy
+    prompt: "Starting with an empty stack: push 1, push 2, pop, push 3, push 4, pop, pop, push 5. Give the sequence of popped values and the final stack from bottom to top."
+    key_points:
+      - "Popped values in order: 2, 4, 3"
+      - "Final stack bottom to top: 1, 5"
+      - "Top of the stack is 5"
+  - id: balanced-brackets
+    kind: scenario
+    difficulty: easy
+    prompt: "Check whether a string of (), [] and {} brackets is balanced. Which data structure fits, how does the algorithm work, and which edge cases trip people up?"
+    key_points:
+      - "Use a stack: push opening brackets, on closing check the top matches and pop"
+      - "Closing bracket with an empty stack means unbalanced"
+      - "Non-empty stack at the end means unbalanced"
+      - "Mismatched types like '(]' must fail"
+      - "O(n) time, O(n) space"
+  - id: queue-two-stacks
+    kind: design
+    difficulty: medium
+    prompt: "Implement a queue using two stacks. Explain how enqueue and dequeue work and why dequeue is amortized O(1) even though a single call can be O(n)."
+    key_points:
+      - "Push new elements onto the 'in' stack"
+      - "For dequeue, if 'out' is empty, move everything from 'in' to 'out' (reverses order), then pop from 'out'"
+      - "Each element is moved at most once from in to out"
+      - "So n operations cost O(n) total: amortized O(1) each"
+      - "Single dequeue can be O(n) when a transfer happens"
+  - id: circular-full-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "A circular array queue of capacity cap uses front and rear indices (rear = next free slot, wrapping with % cap) and:\nboolean isFull() { return rear == cap - 1; }\nboolean isEmpty() { return front == rear; }\nWhat goes wrong, and how do you fix it?"
+    key_points:
+      - "isFull ignores wrap-around: after dequeues there are free slots, but it reports full when rear reaches cap - 1"
+      - "With front == rear meaning empty, a truly full queue also has front == rear, so you cannot tell the two apart"
+      - "Fix 1: keep a size counter; full when size == cap, empty when size == 0"
+      - "Fix 2: leave one slot empty; full when (rear + 1) % cap == front"
+      - "All operations remain O(1)"
+  - id: postfix-eval
+    kind: hands_on
+    difficulty: medium
+    prompt: "Evaluate a postfix expression given as space-separated tokens with integers (possibly multi-digit or negative) and + - * / where / truncates toward zero. Example '5 1 2 + 4 * + 3 -' gives 14. Write it."
+    key_points:
+      - "Push numbers; on an operator pop b then a and push a op b"
+      - "Order matters for - and /: compute a - b, not b - a"
+      - "Parse '-3' as a number, not an operator (token length > 1)"
+      - "Python // floors; use int(a / b) for truncation toward zero"
+      - "O(n) time, O(n) space; final stack must hold exactly one value"
+  - id: min-stack
+    kind: concept
+    difficulty: hard
+    prompt: "Design a stack supporting push, pop, top and getMin, all in O(1). Describe two approaches and their space trade-offs, including one that stores only a single extra variable."
+    key_points:
+      - "Approach 1: store (value, min so far) pairs, or keep a second stack of minimums: O(n) extra space"
+      - "Optimization: auxiliary stack pushes only when value <= current min (keep the <= for duplicates)"
+      - "Approach 2: one variable min; when pushing x < min, push 2x - min and set min = x"
+      - "On pop, if top < min it is encoded: restore the previous min as 2*min - top"
+      - "Encoding needs care with overflow (use 64-bit)"
+  - id: undo-redo
+    kind: scenario
+    difficulty: hard
+    prompt: "Design undo and redo for a text editor. Which structures do you use, what happens to redo history when the user types after undoing, and how would you cap undo history to the last K actions?"
+    key_points:
+      - "Two stacks: undo stack of performed actions, redo stack of undone actions"
+      - "Undo: pop from undo, revert it, push onto redo; redo is the reverse"
+      - "Any new action clears the redo stack"
+      - "Cap at K: use a deque for undo history and drop from the oldest end when size exceeds K"
+      - "Store actions as commands with apply/revert (command pattern) rather than full snapshots"

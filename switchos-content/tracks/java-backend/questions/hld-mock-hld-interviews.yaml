@@ -1,0 +1,82 @@
+topic: hld-mock-hld-interviews
+questions:
+  - id: mock-setup
+    kind: hands_on
+    difficulty: easy
+    prompt: "Set up and run a 45-minute recorded mock HLD for 'Design a parking reservation system' with a peer. What artefacts do you produce?"
+    key_points:
+      - "Timer with phases: requirements, estimates, API, data model, architecture, deep dive"
+      - "Diagram on Excalidraw or a whiteboard tool"
+      - "Recording for self-review"
+      - "Peer scorecard on structure, depth, trade-offs, communication"
+      - "List of gaps added to revision plan"
+  - id: self-review
+    kind: concept
+    difficulty: easy
+    prompt: "When you rewatch your mock HLD recording, what do you look for?"
+    key_points:
+      - "Time spent per phase vs plan"
+      - "Whether numbers justified design choices"
+      - "Unexplained jargon or hand-waving"
+      - "Missed failure modes and bottlenecks"
+      - "How you handled interviewer challenges"
+  - id: pushback
+    kind: scenario
+    difficulty: medium
+    prompt: "In a mock, the interviewer challenges your choice of Kafka: 'Why not just a database table as a queue?' How do you respond?"
+    key_points:
+      - "Acknowledge DB queue is valid at low scale (SELECT FOR UPDATE SKIP LOCKED)"
+      - "Compare throughput, retention, replay, multiple consumers"
+      - "Tie to estimates: X events/sec and fan-out to N consumers favours Kafka"
+      - "Mention operational cost of Kafka"
+      - "Be willing to change if requirements say so"
+  - id: timebox
+    kind: scenario
+    difficulty: medium
+    prompt: "You are 30 minutes into a 45-minute mock and still drawing components. How do you recover?"
+    key_points:
+      - "Summarise current design in one minute"
+      - "Explicitly pick one deep dive that matters most"
+      - "Skip low-value details like exact field lists"
+      - "Mention remaining topics briefly (monitoring, security)"
+      - "Ask interviewer which area they want to probe"
+  - id: scorecard
+    kind: concept
+    difficulty: medium
+    prompt: "What dimensions do real interviewers at Indian product companies and GCCs use to score an HLD round?"
+    key_points:
+      - "Requirement gathering and scoping"
+      - "High-level design correctness and completeness"
+      - "Depth in at least one area"
+      - "Trade-off reasoning and handling of scale/failures"
+      - "Communication and collaboration"
+  - id: gap-analysis
+    kind: debugging
+    difficulty: medium
+    prompt: "Across three mocks, feedback repeatedly says 'weak on data modelling'. How do you diagnose and close the gap?"
+    key_points:
+      - "Review recordings for where data model was vague"
+      - "Practise access-pattern-first schema design for common cases"
+      - "Learn indexing, partitioning and sharding keys concretely"
+      - "Do two focused drills per week on schema only"
+      - "Re-run a mock to verify improvement"
+  - id: mock-design-feed
+    kind: design
+    difficulty: hard
+    prompt: "Run a mini mock now: in 15 minutes, outline a design for a stock price alert system that notifies users when a price crosses their threshold."
+    key_points:
+      - "Ingest price ticks via stream (Kafka) at high rate"
+      - "Index alerts by symbol and sorted thresholds for efficient crossing checks"
+      - "Trigger once semantics with state per alert"
+      - "Notification fan-out through queue with dedupe"
+      - "Estimates of symbols, alerts and tick rate drive partitioning"
+  - id: paid-vs-peer
+    kind: scenario
+    difficulty: hard
+    prompt: "You have 4 weeks before onsite loops at two product companies. How do you mix peer mocks, paid mocks and self-study to maximise outcome?"
+    key_points:
+      - "Week 1-2: self-study plus peer mocks for volume"
+      - "Paid mock with an experienced interviewer for calibrated feedback mid-way"
+      - "Target weak areas found in feedback"
+      - "Final week: full-length mocks under realistic conditions"
+      - "Track scores per dimension across mocks"

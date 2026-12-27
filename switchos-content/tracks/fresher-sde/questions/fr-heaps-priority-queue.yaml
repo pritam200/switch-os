@@ -1,0 +1,81 @@
+topic: fr-heaps-priority-queue
+questions:
+  - id: heap-array
+    kind: concept
+    difficulty: easy
+    prompt: "How is a binary min-heap stored in an array? Give the parent and child index formulas and the costs of insert, extract-min and peek."
+    key_points:
+      - "Complete binary tree stored level by level in an array"
+      - "0-indexed: parent (i - 1) / 2, children 2i + 1 and 2i + 2"
+      - "Heap property: every parent <= its children"
+      - "Insert: append and sift up, O(log n); extract-min: move the last element to the root and sift down, O(log n)"
+      - "Peek O(1)"
+  - id: heapq-output
+    kind: output
+    difficulty: easy
+    prompt: "import heapq\nh = []\nfor x in [5, 3, 8, 1]: heapq.heappush(h, x)\nprint(h, h[0])\nprint(heapq.heappop(h), heapq.heappop(h), h)\nWhat are the two printed lines?"
+    key_points:
+      - "Line 1: [1, 3, 8, 5] 1"
+      - "Pushing 1 sifts it up past 5 and then 3"
+      - "Line 2: 1 3 [5, 8]"
+      - "After each pop the last element moves to the root and sifts down"
+      - "The array is a heap, not fully sorted"
+  - id: top-k-stream
+    kind: scenario
+    difficulty: easy
+    prompt: "You receive 10^7 scores in a stream and must report the 100 largest at the end with limited memory. Which structure do you use and why? What is the complexity?"
+    key_points:
+      - "Min-heap of size k = 100"
+      - "Push each score; if the size exceeds k, pop the minimum"
+      - "Heap holds the k largest seen so far; its root is the kth largest"
+      - "O(n log k) time, O(k) space"
+      - "Sorting everything would need O(n) memory and O(n log n) time"
+  - id: build-heap-linear
+    kind: concept
+    difficulty: medium
+    prompt: "Building a heap from n elements by n inserts costs O(n log n), but heapify (sift down from the last internal node to the root) is O(n). Explain why."
+    key_points:
+      - "Heapify only sifts down nodes in the internal levels, starting at index n/2 - 1"
+      - "Most nodes are near the bottom and sift down only a few levels"
+      - "About n/2^(h+1) nodes have height h, each costing O(h); the sum of h * n/2^(h+1) is O(n)"
+      - "Repeated insertion sifts up, and many nodes travel up to log n levels"
+      - "Python heapq.heapify and std::make_heap are O(n)"
+  - id: comparator-overflow
+    kind: debugging
+    difficulty: medium
+    prompt: "PriorityQueue<Integer> pq = new PriorityQueue<>((a, b) -> b - a);\nThis max-heap works in tests but misorders elements in production where values range from -2*10^9 to 2*10^9. Why? Fix it."
+    key_points:
+      - "b - a can overflow int when the values have opposite signs and large magnitude"
+      - "Overflow flips the sign, so the comparison result is wrong and heap order breaks"
+      - "Fix: (a, b) -> Integer.compare(b, a), or Collections.reverseOrder()"
+      - "Same issue applies when sorting with subtraction comparators"
+  - id: merge-k-arrays
+    kind: hands_on
+    difficulty: medium
+    prompt: "Merge k sorted arrays with N elements in total into one sorted array. Write it using a heap and give the complexity, compared with merging the arrays one by one."
+    key_points:
+      - "Push (value, array index, element index) for the first element of each array"
+      - "Pop the smallest, append it to the output, push the next element from the same array"
+      - "O(N log k) time, O(k) heap space"
+      - "Merging one by one costs O(N * k) in the worst case"
+      - "Tuples break ties by array index automatically in Python"
+  - id: stream-median
+    kind: scenario
+    difficulty: hard
+    prompt: "Numbers arrive one at a time and you must report the median after each insertion. Explain the two-heap approach, how you keep it balanced, and the complexity."
+    key_points:
+      - "Max-heap for the lower half, min-heap for the upper half"
+      - "Insert into the max-heap, then move its top to the min-heap so ordering holds"
+      - "Rebalance so the max-heap has the same size as the min-heap or one more"
+      - "Median = top of max-heap (odd count) or average of both tops (even count)"
+      - "Insert O(log n), median O(1); Python needs negated values for a max-heap"
+  - id: kth-largest-tradeoff
+    kind: design
+    difficulty: hard
+    prompt: "To find the kth largest element of an unsorted array of n numbers, compare sorting, a size-k min-heap and quickselect. When is each the best choice?"
+    key_points:
+      - "Sorting: O(n log n), simple, fine for small inputs or many different k queries"
+      - "Size-k min-heap: O(n log k) and O(k) space, works on streams"
+      - "Quickselect: O(n) average, O(n^2) worst; randomized pivot makes the worst case unlikely"
+      - "Quickselect modifies the array and needs it all in memory"
+      - "Median-of-medians gives a guaranteed O(n) but with large constants"

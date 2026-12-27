@@ -1,0 +1,78 @@
+topic: ops-processes-signals-proc
+questions:
+  - id: sigterm-sigkill
+    kind: concept
+    difficulty: easy
+    prompt: "What is the difference between SIGTERM, SIGKILL, SIGINT and SIGHUP? Which can a process catch?"
+    key_points:
+      - "SIGTERM: polite termination request, catchable, default for kill"
+      - "SIGKILL: cannot be caught or ignored, immediate kernel kill"
+      - "SIGINT: Ctrl-C interrupt, catchable"
+      - "SIGHUP: terminal hangup, often used to reload config"
+      - "Graceful shutdown depends on handling SIGTERM"
+  - id: zombie-orphan
+    kind: concept
+    difficulty: easy
+    prompt: "Explain zombie and orphan processes. Can you kill a zombie?"
+    key_points:
+      - "Zombie: exited child whose parent has not called wait"
+      - "Shows as Z state; holds only a process table entry"
+      - "You cannot kill a zombie; fix or kill the parent so init reaps it"
+      - "Orphan: parent died; reparented to PID 1 or a subreaper"
+  - id: graceful-shutdown-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a small script or program that traps SIGTERM, finishes its current unit of work and exits 0. Show the difference in behaviour when sent SIGTERM vs SIGKILL."
+    key_points:
+      - "Use trap in Bash or a signal handler in Python"
+      - "Log a message on receipt and on clean exit"
+      - "Send signals with kill using the PID"
+      - "Done when SIGTERM shows the clean-exit log and SIGKILL shows none, with exit code 137"
+  - id: proc-explore-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "For any running process, use /proc to find its command line, environment, open file descriptors, memory usage and current working directory without using ps or lsof."
+    key_points:
+      - "Read /proc/PID/cmdline and environ (null separated)"
+      - "List /proc/PID/fd to see open files and sockets"
+      - "Check status for VmRSS and threads"
+      - "cwd and exe are symlinks"
+      - "Done when you can report all five facts and match them with ps/lsof"
+  - id: nohup-output
+    kind: output
+    difficulty: medium
+    prompt: "You run 'python job.py &' in an SSH session and then log out. What happens to the job, and how do nohup, disown and setsid change that?"
+    key_points:
+      - "Logout sends SIGHUP to the job which typically kills it"
+      - "nohup ignores SIGHUP and redirects output to nohup.out"
+      - "disown removes the job from the shell job table so the shell does not send SIGHUP"
+      - "setsid starts it in a new session; tmux/screen or a systemd unit are better"
+  - id: deleted-file-space
+    kind: debugging
+    difficulty: medium
+    prompt: "df shows a disk 95% full, but du on all directories adds up to only 40%. What is going on and how do you fix it without a reboot?"
+    key_points:
+      - "A process still holds open a deleted file"
+      - "Find it with lsof +L1 or by checking /proc/*/fd for deleted entries"
+      - "Restart or signal the process to reopen logs"
+      - "Or truncate via /proc/PID/fd/N as a last resort"
+      - "Prevent with proper logrotate copytruncate or postrotate signals"
+  - id: pid1-container
+    kind: debugging
+    difficulty: hard
+    prompt: "A containerised app does not stop on docker stop and gets killed after 10 seconds. Ctrl-C also fails. Why?"
+    key_points:
+      - "The app is PID 1 in the container; PID 1 has no default signal handlers"
+      - "Shell-form CMD wraps the app in sh which does not forward signals"
+      - "Use exec form, exec in entrypoint scripts, or an init like tini"
+      - "Implement a SIGTERM handler in the app"
+  - id: runaway-process
+    kind: scenario
+    difficulty: hard
+    prompt: "A server becomes unresponsive; SSH is slow. You get in and see a process forking children rapidly. Walk through containment and root cause."
+    key_points:
+      - "Identify with top/ps sorted by count or tree view"
+      - "Stop the parent, use kill on the process group or pkill"
+      - "Use cgroups or ulimit nproc to prevent fork bombs"
+      - "Collect evidence before killing if possible: cmdline, parent, logs"
+      - "Root cause: bad retry loop, cron overlap, or compromise"

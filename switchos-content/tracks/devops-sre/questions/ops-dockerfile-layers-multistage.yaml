@@ -1,0 +1,78 @@
+topic: ops-dockerfile-layers-multistage
+questions:
+  - id: layer-caching
+    kind: concept
+    difficulty: easy
+    prompt: "How does Docker layer caching work? Why should you copy dependency manifests before source code?"
+    key_points:
+      - "Each instruction creates a layer cached by its inputs"
+      - "Change invalidates that layer and all later ones"
+      - "Copy package files and install deps first"
+      - "Then copy source so code changes do not reinstall deps"
+  - id: cmd-vs-entrypoint
+    kind: output
+    difficulty: easy
+    prompt: "A Dockerfile has ENTRYPOINT [\"java\",\"-jar\",\"app.jar\"] and CMD [\"--port=8080\"]. What runs with docker run img, and with docker run img --port=9090?"
+    key_points:
+      - "First: java -jar app.jar --port=8080"
+      - "Second: CMD replaced, runs with --port=9090"
+      - "Exec form passes signals properly"
+      - "Shell form wraps in sh"
+  - id: multistage-java-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a multi-stage Dockerfile for a Spring Boot (or any JVM) app: build with Maven or Gradle in one stage, run on a slim JRE in the final stage. Get the image under 250 MB and running as non-root."
+    key_points:
+      - "Builder stage with JDK and build tool"
+      - "Final stage with JRE-only base"
+      - "Copy only the jar"
+      - "USER non-root"
+      - "Done when docker images shows under 250 MB and the app responds on its port"
+  - id: cache-speed-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Take a Node or Python app Dockerfile, measure rebuild time after a one-line code change, then restructure for caching and add a .dockerignore. Show the improvement."
+    key_points:
+      - "Measure baseline rebuild time"
+      - "Reorder to install deps before copying source"
+      - "Add .dockerignore for node_modules, .git, logs"
+      - "Done when rebuild after code change skips dependency install and is measurably faster"
+  - id: secrets-in-image
+    kind: scenario
+    difficulty: medium
+    prompt: "A developer added an ARG for an npm token and deleted the .npmrc in a later RUN step. Is the secret safe? How should it be done?"
+    key_points:
+      - "Earlier layers still contain the file; deleting later does not remove it"
+      - "Build args can show in image history"
+      - "Use BuildKit secret mounts"
+      - "Multi-stage so secrets never reach the final image"
+      - "Rotate the leaked token"
+  - id: apt-cache-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "A Dockerfile has separate RUN apt-get update and RUN apt-get install lines. Months later builds fail with 404 package errors. Why?"
+    key_points:
+      - "The update layer was cached with stale package indexes"
+      - "Install references versions no longer on the mirror"
+      - "Combine update and install in one RUN"
+      - "Clean apt lists in the same layer to save space"
+  - id: distroless-tradeoffs
+    kind: design
+    difficulty: hard
+    prompt: "Compare alpine, slim Debian, distroless and scratch base images for production. What trade-offs around size, debugging and libc should you mention?"
+    key_points:
+      - "Alpine uses musl: smaller but can cause compatibility or DNS differences"
+      - "Slim Debian: glibc, familiar tools"
+      - "Distroless: no shell, smaller attack surface, harder to exec into"
+      - "Scratch: only for static binaries"
+      - "Use ephemeral debug containers for troubleshooting"
+  - id: image-size-debug
+    kind: debugging
+    difficulty: hard
+    prompt: "Your image is 1.8 GB. Walk through how you find what is taking space and reduce it."
+    key_points:
+      - "Inspect layers with docker history or a layer explorer tool"
+      - "Look for build tools, caches and copied artifacts"
+      - "Multi-stage to drop build deps"
+      - "Combine commands and clean caches in the same layer"
+      - "Proper .dockerignore"

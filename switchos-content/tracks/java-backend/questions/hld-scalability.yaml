@@ -1,0 +1,80 @@
+topic: hld-scalability
+questions:
+  - id: stateless
+    kind: concept
+    difficulty: easy
+    prompt: "Why should application servers be stateless for horizontal scaling? Where does state go?"
+    key_points:
+      - "Any instance can serve any request; easy to add/remove instances"
+      - "Sessions move to Redis or tokens"
+      - "Files go to object storage (S3)"
+      - "Caches local only for derived data; shared state in DB/Redis"
+  - id: vertical-horizontal
+    kind: concept
+    difficulty: easy
+    prompt: "Compare vertical and horizontal scaling with trade-offs."
+    key_points:
+      - "Vertical: bigger machine, simple, hard limits and single point of failure"
+      - "Horizontal: more machines, needs load balancing and stateless design"
+      - "Databases often scale vertically first, then read replicas and sharding"
+      - "Autoscaling with Kubernetes HPA on CPU or custom metrics"
+  - id: consistent-hashing
+    kind: concept
+    difficulty: medium
+    prompt: "Explain consistent hashing and why virtual nodes are used."
+    key_points:
+      - "Nodes and keys hashed onto a ring; key goes to next node clockwise"
+      - "Adding/removing a node remaps only ~1/N keys"
+      - "Virtual nodes spread each server across many points to balance load"
+      - "Used in Cassandra, DynamoDB, client-side cache sharding"
+      - "Redis Cluster uses 16,384 hash slots instead"
+  - id: ring-impl
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement a consistent hash ring in Java with virtual nodes using TreeMap."
+    key_points:
+      - "TreeMap<Long, String> of hash -> node"
+      - "Add node: insert N virtual hashes like node#i"
+      - "Lookup: ceilingEntry(hash) or firstEntry if null"
+      - "Use a good hash (MurmurHash3), not String.hashCode"
+      - "Remove node deletes its virtual entries"
+  - id: db-bottleneck
+    kind: scenario
+    difficulty: medium
+    prompt: "Your app tier autoscaled from 10 to 40 pods during a sale and the PostgreSQL primary hit max connections and crashed. What went wrong and how do you fix it?"
+    key_points:
+      - "Each pod's HikariCP pool (e.g. 20) multiplied: 40 * 20 = 800 connections"
+      - "Postgres per-connection processes exhaust memory"
+      - "Right-size pools, add PgBouncer in transaction mode"
+      - "Route reads to replicas, cache hot reads"
+      - "Cap autoscaling or scale DB along with app"
+  - id: hot-key
+    kind: debugging
+    difficulty: medium
+    prompt: "One Redis shard is at 100% CPU while others idle, during a celebrity's live event. Diagnose and fix."
+    key_points:
+      - "Hot key: all traffic for one key hits one shard"
+      - "Detect with redis-cli --hotkeys (LFU policy) or monitoring"
+      - "Local in-process cache with short TTL in front"
+      - "Replicate key with suffixes (key#1..N) and read randomly"
+      - "Read replicas for the shard"
+  - id: sharding
+    kind: design
+    difficulty: hard
+    prompt: "Your orders table has 2 billion rows and writes are saturating a single PostgreSQL primary. Design a sharding strategy."
+    key_points:
+      - "Pick shard key by access pattern: customer_id keeps a user's orders together"
+      - "Hash-based for even distribution vs range for time queries"
+      - "Directory/lookup service or Citus for routing"
+      - "Cross-shard queries go to analytics store (CDC to warehouse)"
+      - "Resharding plan: logical shards mapped to physical, move with dual writes"
+  - id: autoscale-design
+    kind: scenario
+    difficulty: hard
+    prompt: "A flash sale starts at 12:00 with 20x traffic in 30 seconds. Autoscaling takes 3 minutes. How do you prepare?"
+    key_points:
+      - "Pre-scale before the event based on forecast"
+      - "Queue-based admission (virtual waiting room) to shape load"
+      - "Cache product data and pre-warm caches"
+      - "Rate limit and shed non-critical traffic"
+      - "Load test at expected peak and set up runbooks"

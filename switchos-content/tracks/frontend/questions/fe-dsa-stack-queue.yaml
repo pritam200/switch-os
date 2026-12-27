@@ -1,0 +1,82 @@
+topic: fe-dsa-stack-queue
+questions:
+  - id: valid-brackets
+    kind: hands_on
+    difficulty: easy
+    prompt: "Check if a string of brackets ()[]{} is balanced."
+    key_points:
+      - "Push opening brackets; on closing, pop and check it matches"
+      - "Fail if the stack is empty on a closing bracket"
+      - "Valid only if the stack is empty at the end"
+      - "O(n) time and space"
+      - "Early exit when length is odd"
+  - id: stack-queue-js
+    kind: concept
+    difficulty: easy
+    prompt: "Compare stacks and queues. How would you implement an efficient queue in JavaScript, and where do these appear in the browser?"
+    key_points:
+      - "Stack: LIFO; queue: FIFO"
+      - "Array push/pop is an efficient stack; shift is O(n)"
+      - "Queue with a head index, a linked list, or two stacks"
+      - "The call stack is a stack; task and microtask queues are queues"
+      - "Browser history back/forward resembles two stacks"
+  - id: min-stack
+    kind: hands_on
+    difficulty: medium
+    prompt: "Design a stack supporting push, pop, top and getMin in O(1)."
+    key_points:
+      - "Auxiliary stack tracking the minimum at each level"
+      - "Or store pairs [value, minSoFar]"
+      - "Pop both together"
+      - "All operations O(1); O(n) extra space"
+      - "Handle duplicates of the minimum value"
+  - id: daily-temperatures
+    kind: hands_on
+    difficulty: medium
+    prompt: "For each day, how many days until a warmer temperature? Return 0 if none."
+    key_points:
+      - "Monotonic decreasing stack of indexes"
+      - "While current is warmer than top, pop and record distance"
+      - "Push the current index"
+      - "O(n) time"
+      - "Name the next greater element pattern"
+  - id: undo-redo
+    kind: design
+    difficulty: medium
+    prompt: "Design undo and redo for a drawing or text editor."
+    key_points:
+      - "Two stacks: undo and redo"
+      - "New action pushes to undo and clears redo"
+      - "Undo pops from undo, applies inverse, pushes to redo"
+      - "Command pattern or snapshots; coalesce rapid typing into one entry"
+      - "Cap history size for memory"
+  - id: event-loop-output
+    kind: output
+    difficulty: medium
+    prompt: "Predict the output:\nconsole.log(1);\nsetTimeout(() => console.log(2));\nPromise.resolve().then(() => console.log(3));\nqueueMicrotask(() => console.log(4));\nconsole.log(5);"
+    key_points:
+      - "Output: 1 5 3 4 2"
+      - "Synchronous code runs first"
+      - "Microtasks (promise callbacks, queueMicrotask) run in FIFO order after the current task"
+      - "setTimeout callback is a task that runs after microtasks drain"
+      - "Link back to queue semantics"
+  - id: promise-pool
+    kind: hands_on
+    difficulty: hard
+    prompt: "Implement runWithLimit(tasks, limit) where tasks are functions returning promises; run at most limit at a time and return results in input order."
+    key_points:
+      - "Start up to limit workers that each pull the next index"
+      - "Store results by index to preserve order"
+      - "Resolve when all complete; decide fail-fast vs collect errors (allSettled-style)"
+      - "Handle empty input and limit greater than tasks"
+      - "Avoid recursion depth issues with many tasks"
+  - id: html-tag-validator
+    kind: scenario
+    difficulty: hard
+    prompt: "Write a validator that checks whether tags in an HTML-like string are properly nested. What edge cases does an interviewer expect you to handle?"
+    key_points:
+      - "Stack of open tag names; closing tag must match the top"
+      - "Void elements (br, img, input) and self-closing syntax are not pushed"
+      - "Attributes containing '>' inside quotes"
+      - "Case-insensitive tag names; comments"
+      - "Mention that real HTML parsing is forgiving and uses the DOMParser"

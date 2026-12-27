@@ -1,0 +1,78 @@
+topic: fe-js-async-await-promise-combinators
+questions:
+  - id: combinators-compare
+    kind: concept
+    difficulty: easy
+    prompt: "Compare Promise.all, Promise.allSettled, Promise.race and Promise.any. Give a use case for each."
+    key_points:
+      - "all: resolves with all values, rejects fast on first rejection"
+      - "allSettled: waits for all, returns status/value/reason objects"
+      - "race: settles with the first settled promise (e.g. timeout)"
+      - "any: first fulfillment; rejects with AggregateError if all reject (e.g. fastest mirror)"
+  - id: sequential-vs-parallel
+    kind: debugging
+    difficulty: easy
+    prompt: "A page loads profile, orders and offers with three consecutive awaits and takes 3x longer than needed. Explain and fix."
+    key_points:
+      - "Each await waits for the previous request to finish"
+      - "Independent requests should start together"
+      - "Use await Promise.all([a(), b(), c()])"
+      - "Use allSettled if a single failure should not blank the page"
+  - id: promise-all-polyfill
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement Promise.all as a function promiseAll(iterable)."
+    key_points:
+      - "Return a new Promise; track results array and resolved count"
+      - "Wrap each item with Promise.resolve to accept non-promises"
+      - "Store results by index to preserve order"
+      - "Reject immediately on first rejection"
+      - "Resolve with [] for empty input"
+  - id: allsettled-any-polyfill
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement Promise.allSettled and Promise.any. What error does any reject with?"
+    key_points:
+      - "allSettled maps each to {status:'fulfilled', value} or {status:'rejected', reason}"
+      - "allSettled never rejects"
+      - "any resolves on first fulfilment and collects errors by index"
+      - "any rejects with AggregateError(errors) when all reject or input is empty"
+  - id: timeout-race
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write withTimeout(promise, ms) that rejects if the promise does not settle in time. How do you actually cancel the underlying fetch?"
+    key_points:
+      - "Promise.race between the promise and a timer that rejects"
+      - "Clear the timer once the promise settles"
+      - "Race alone does not cancel work; it just ignores the result"
+      - "Use AbortController or AbortSignal.timeout(ms) passed to fetch"
+      - "AbortSignal.any combines user cancel and timeout signals"
+  - id: foreach-await-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "items.forEach(async item => { await save(item); }); console.log('done'); logs done before saves finish and errors are lost. Why, and what are the correct alternatives?"
+    key_points:
+      - "forEach ignores returned promises and does not wait"
+      - "Rejections become unhandled since nobody awaits them"
+      - "Sequential: for...of with await"
+      - "Parallel: await Promise.all(items.map(save))"
+  - id: concurrency-limit
+    kind: hands_on
+    difficulty: hard
+    prompt: "Implement runWithLimit(tasks, limit) where tasks are functions returning promises; at most limit run at once and results keep input order."
+    key_points:
+      - "Maintain a next-index pointer and start limit workers"
+      - "Each worker pulls the next task when its current one finishes"
+      - "Store results by original index"
+      - "Decide failure policy: fail fast or collect like allSettled"
+      - "Resolve when all workers complete"
+  - id: async-error-design
+    kind: design
+    difficulty: hard
+    prompt: "In a payments flow, you call createOrder, then initiatePayment, then poll status. How would you structure async/await error handling, cancellation on unmount and user-visible states?"
+    key_points:
+      - "Use try/catch around awaited steps with typed/categorised errors"
+      - "Distinguish retryable network errors from business failures"
+      - "Use AbortController to cancel fetches and polling on unmount or navigation"
+      - "Model UI as explicit states: idle, pending, success, failed, timed out"
+      - "Make payment calls idempotent with an idempotency key to avoid double charges"

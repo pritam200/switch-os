@@ -1,0 +1,80 @@
+topic: qa-typescript-essentials
+questions:
+  - id: ts-vs-js
+    kind: concept
+    difficulty: easy
+    prompt: "Why do Playwright test suites usually use TypeScript instead of plain JavaScript? What does TypeScript add at runtime?"
+    key_points:
+      - "Static types catch typos and wrong arguments at compile time"
+      - "Better IDE autocomplete for page, locator and expect APIs"
+      - "Nothing at runtime: types are erased when compiled/transpiled"
+      - "Playwright runs .ts test files directly without a separate tsc step"
+  - id: missing-await-output
+    kind: output
+    difficulty: easy
+    prompt: "What happens here?\ntest('t', async ({ page }) => {\n  page.goto('https://example.com');\n  await expect(page).toHaveTitle(/Example/);\n});"
+    key_points:
+      - "goto returns a Promise that is not awaited"
+      - "Assertion may run before navigation; it may pass by retrying or fail unpredictably"
+      - "Floating promise errors can surface as unrelated failures"
+      - "Fix with await page.goto(...); enable the no-floating-promises lint rule"
+  - id: type-interface
+    kind: concept
+    difficulty: medium
+    prompt: "Compare `type` and `interface` in TypeScript. Model a test user with an optional phone and a role limited to 'admin' | 'viewer'."
+    key_points:
+      - "Both describe object shapes; interfaces can be extended and merged"
+      - "type supports unions and intersections directly"
+      - "interface TestUser { email: string; role: 'admin' | 'viewer'; phone?: string }"
+      - "Union literal types restrict values at compile time"
+      - "Optional property with ? may be undefined"
+  - id: async-await
+    kind: concept
+    difficulty: medium
+    prompt: "Explain async/await and Promise.all. When would Promise.all be wrong in a Playwright test?"
+    key_points:
+      - "async functions return a Promise; await pauses until it settles"
+      - "Promise.all runs promises concurrently and rejects on first failure"
+      - "Good for independent API setup calls"
+      - "Wrong for dependent UI steps on the same page, where order matters"
+      - "Correct use: Promise.all([page.waitForResponse(...), button.click()])"
+  - id: modules-handson
+    kind: hands_on
+    difficulty: medium
+    prompt: "Create a TypeScript module `testData.ts` exporting a typed `makeUser(overrides?: Partial<User>)` factory with unique emails, and import it in a Playwright spec. Done when two calls produce different emails and type errors appear for invalid fields."
+    key_points:
+      - "Defines and exports a User type or interface"
+      - "Uses Partial<User> and object spread for overrides"
+      - "Unique email via timestamp, counter or crypto.randomUUID()"
+      - "Named export and import with ES module syntax"
+      - "Invalid property names fail type-checking"
+  - id: any-debug
+    kind: debugging
+    difficulty: medium
+    prompt: "A helper is typed `function getPrice(res: any) { return res.data.price; }`. The API renamed `price` to `amount`, tests broke at runtime with undefined comparisons, and TypeScript never complained. Why, and what should change?"
+    key_points:
+      - "any disables type checking entirely"
+      - "Define a response type or use unknown with validation"
+      - "Runtime schema validation (e.g., zod) catches contract drift"
+      - "Enable strict mode and noImplicitAny in tsconfig"
+      - "Assert the field exists to fail with a clear message"
+  - id: tsconfig-scenario
+    kind: scenario
+    difficulty: hard
+    prompt: "Your Playwright tests run fine, but a CI step running `tsc --noEmit` reports 40 type errors. The team asks why tests pass if types are wrong. Explain and propose a policy."
+    key_points:
+      - "Playwright transpiles TypeScript without full type-checking"
+      - "Type errors do not stop execution; only syntax errors do"
+      - "Add tsc --noEmit as a CI gate or pre-commit check"
+      - "Fix errors incrementally; avoid blanket ts-ignore"
+      - "Keep tsconfig strict for test code too"
+  - id: generics-design
+    kind: design
+    difficulty: hard
+    prompt: "Design a typed API client helper `get<T>(path)` for Playwright's request fixture. What does the generic give you and what does it not guarantee?"
+    key_points:
+      - "Generic T gives callers a typed response object and autocomplete"
+      - "It is only a compile-time claim; the server may return a different shape"
+      - "Combine with runtime validation to actually guarantee the shape"
+      - "Check response.ok() and status before parsing JSON"
+      - "Keep the base URL in config (baseURL), not in each call"

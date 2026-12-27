@@ -1,0 +1,78 @@
+topic: fe-js-event-emitter-custom-promise
+questions:
+  - id: emitter-basic
+    kind: hands_on
+    difficulty: easy
+    prompt: "Implement an EventEmitter with on, off and emit."
+    key_points:
+      - "Store listeners in a Map of event to array or Set"
+      - "emit calls each listener with args"
+      - "off removes a specific listener reference"
+      - "Copy listener list before iterating so removals during emit are safe"
+  - id: emitter-once
+    kind: hands_on
+    difficulty: easy
+    prompt: "Add once(event, fn) to your emitter, and make on return an unsubscribe function."
+    key_points:
+      - "once wraps fn to remove itself before or after first call"
+      - "off must work with the original fn, so keep a mapping to the wrapper"
+      - "Returning an unsubscribe closure simplifies React effect cleanup"
+      - "Handle emitting an event with no listeners gracefully"
+  - id: pubsub-design
+    kind: design
+    difficulty: medium
+    prompt: "Micro-frontends on one page need to communicate (cart count, login state). Would you use a custom pub-sub, window CustomEvents, or shared state store? Discuss trade-offs."
+    key_points:
+      - "Pub-sub decouples publishers and subscribers but hides data flow"
+      - "window CustomEvent works across bundles without shared code"
+      - "Late subscribers miss past events; need replay or current-state getter"
+      - "Define a typed event contract and version it"
+      - "Shared store gives current state but couples apps to one library/version"
+  - id: emitter-leak
+    kind: debugging
+    difficulty: medium
+    prompt: "In a SPA, a chat notification handler fires 2x, then 3x, after navigating between pages. The component subscribes to a global emitter on mount. Diagnose and fix."
+    key_points:
+      - "Subscription added each mount but never removed"
+      - "Return unsubscribe in useEffect cleanup"
+      - "Strict Mode double-mount in dev exposes missing cleanup early"
+      - "Add a max-listener warning to the emitter to catch leaks"
+  - id: custom-promise
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement a minimal MyPromise class with resolve, reject and then supporting chaining."
+    key_points:
+      - "Track state, value and handler queue"
+      - "Settle only once; ignore later resolve/reject calls"
+      - "then returns a new MyPromise, running handlers asynchronously via queueMicrotask"
+      - "Handler return value resolves the next promise; thrown error rejects it"
+      - "Pass through value/error when handler is missing"
+  - id: thenable-adoption
+    kind: concept
+    difficulty: hard
+    prompt: "In your custom Promise, what should happen when resolve is called with another promise or thenable? Why does the spec require this?"
+    key_points:
+      - "Resolution procedure adopts the state of the thenable"
+      - "Calls its then with resolve/reject of the outer promise"
+      - "Guards against resolving a promise with itself (TypeError)"
+      - "Allows interop between promise libraries"
+      - "Only the first call of resolvePromise/rejectPromise counts"
+  - id: withresolvers
+    kind: concept
+    difficulty: medium
+    prompt: "What does Promise.withResolvers() do and where is it handy? Write the equivalent code without it."
+    key_points:
+      - "Returns { promise, resolve, reject } (ES2024)"
+      - "Useful for bridging event or callback APIs to promises"
+      - "Equivalent: declare let resolve, reject; new Promise((res, rej) => {...})"
+      - "Example: awaiting a WebSocket ack or a modal confirmation"
+  - id: typed-emitter
+    kind: hands_on
+    difficulty: hard
+    prompt: "Implement a type-safe EventEmitter in TypeScript where emit('order:placed', payload) only accepts the payload type declared for that event."
+    key_points:
+      - "Generic Events map: Record<string, unknown> or interface of event to payload"
+      - "on<K extends keyof Events>(e: K, fn: (p: Events[K]) => void)"
+      - "emit<K extends keyof Events>(e: K, p: Events[K])"
+      - "Internal storage typed with mapped types or a cast at the boundary"
+      - "Misspelt event names and wrong payloads fail at compile time"

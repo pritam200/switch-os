@@ -1,0 +1,77 @@
+topic: ops-ip-subnets-cidr-routing-nat
+questions:
+  - id: cidr-math
+    kind: output
+    difficulty: easy
+    prompt: "How many IP addresses are in a /24, /26 and /28? How many are usable in an AWS subnet of each size?"
+    key_points:
+      - "/24 = 256, /26 = 64, /28 = 16"
+      - "AWS reserves 5 addresses per subnet"
+      - "Usable in AWS: 251, 59, 11"
+      - "Traditional networks reserve network and broadcast addresses"
+  - id: private-ranges
+    kind: concept
+    difficulty: easy
+    prompt: "What are the RFC 1918 private ranges, and why does it matter when you peer two VPCs or connect to an office network?"
+    key_points:
+      - "10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16"
+      - "Overlapping CIDRs prevent peering and routing"
+      - "Plan IP space ahead across environments and offices"
+      - "Docker default bridge ranges can also collide"
+  - id: subnet-plan-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Plan a 10.20.0.0/16 VPC for 3 AZs with public, private-app and private-db subnets, leaving room for growth. Verify your plan with a CIDR calculator or Python ipaddress."
+    key_points:
+      - "Choose subnet sizes per tier"
+      - "No overlaps; reserve unused space"
+      - "Validate with ipaddress module or ipcalc"
+      - "Done when a table of subnets is produced and a script confirms no overlaps"
+  - id: route-table-lab
+    kind: hands_on
+    difficulty: hard
+    prompt: "On Linux, inspect your routing table, add a static route for a test network via a specific gateway or interface in a network namespace, and verify the chosen route with ip route get."
+    key_points:
+      - "Show routes and the default gateway"
+      - "Create netns and veth pair for a safe lab"
+      - "Add a route and verify with ip route get"
+      - "Done when traffic in the namespace follows the new route as shown by ping/traceroute"
+  - id: longest-prefix
+    kind: output
+    difficulty: medium
+    prompt: "A route table has 0.0.0.0/0 via IGW, 10.0.0.0/16 local, and 10.0.5.0/24 via a VPN gateway. Where does traffic to 10.0.5.10 go? To 10.0.6.10? To 8.8.8.8?"
+    key_points:
+      - "Longest prefix match wins"
+      - "10.0.5.10 goes via VPN (/24)"
+      - "10.0.6.10 stays local (/16)"
+      - "8.8.8.8 uses the default route via IGW"
+  - id: nat-concept
+    kind: concept
+    difficulty: medium
+    prompt: "Explain SNAT, DNAT and PAT. How does a home router or NAT gateway let many private hosts share one public IP?"
+    key_points:
+      - "SNAT rewrites source address on outbound"
+      - "DNAT rewrites destination, e.g. port forwarding"
+      - "PAT maps many connections using port numbers"
+      - "Connection tracking table maps replies back"
+      - "Inbound connections are not possible without DNAT"
+  - id: private-no-internet
+    kind: debugging
+    difficulty: medium
+    prompt: "An instance in a private subnet cannot reach the internet to download packages. List what you check."
+    key_points:
+      - "Route table has default route to a NAT gateway"
+      - "NAT gateway sits in a public subnet with IGW route"
+      - "Security group allows outbound and NACL allows return ephemeral ports"
+      - "DNS resolution works"
+      - "Or use VPC endpoints for AWS services"
+  - id: ip-overlap-merger
+    kind: scenario
+    difficulty: hard
+    prompt: "Your company acquires another whose VPCs use the same 10.0.0.0/16 range as yours. Teams need connectivity next month. What are your options?"
+    key_points:
+      - "Overlap blocks direct peering"
+      - "Options: renumber, NAT between networks, or private service exposure per service"
+      - "Transit gateway with NAT appliances adds complexity"
+      - "Short term: expose only needed services through load balancers and private links"
+      - "Long term: central IP address management"

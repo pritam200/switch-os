@@ -1,0 +1,78 @@
+topic: fe-css-responsive-design
+questions:
+  - id: units
+    kind: concept
+    difficulty: easy
+    prompt: "Compare px, em, rem, %, vw/vh and the newer dvh/svh/lvh units. When do you use each?"
+    key_points:
+      - "rem scales with root font size, good for typography and spacing"
+      - "em is relative to the element's font size, compounds when nested"
+      - "% relative to parent dimension"
+      - "100vh on mobile can be taller than visible area due to browser UI"
+      - "dvh tracks dynamic viewport; svh/lvh are smallest/largest"
+  - id: mobile-first
+    kind: concept
+    difficulty: easy
+    prompt: "What is mobile-first CSS and why is it usually preferred?"
+    key_points:
+      - "Base styles target small screens; min-width media queries add enhancements"
+      - "Keeps baseline CSS small for constrained devices"
+      - "Forces prioritising content"
+      - "Viewport meta tag is required for proper scaling"
+  - id: container-queries
+    kind: concept
+    difficulty: medium
+    prompt: "How are container queries different from media queries? Show how a product card switches layout based on its own width."
+    key_points:
+      - "Media queries respond to viewport; container queries to an ancestor container's size"
+      - "Declare container-type: inline-size on the wrapper"
+      - "@container (min-width: 400px) { ... } inside"
+      - "Same component adapts in sidebar vs main column"
+      - "Container query units cqi/cqw size relative to the container"
+  - id: fluid-type
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement fluid typography for headings that scales smoothly between 20px on mobile and 36px on desktop."
+    key_points:
+      - "Use clamp(min, preferred, max)"
+      - "Preferred value mixes rem and vw so zoom still works"
+      - "Example: clamp(1.25rem, 1rem + 1.5vw, 2.25rem)"
+      - "Pure vw ignores user zoom and fails accessibility"
+  - id: responsive-images
+    kind: hands_on
+    difficulty: medium
+    prompt: "Mark up a product hero image that serves AVIF/WebP with JPEG fallback, appropriate sizes for different viewports and no layout shift."
+    key_points:
+      - "picture with source type=image/avif and image/webp"
+      - "img with srcset width descriptors and sizes attribute"
+      - "width and height attributes or aspect-ratio to reserve space"
+      - "fetchpriority=high for LCP image; loading=lazy for below-fold only"
+  - id: vh-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "On mobile Safari and Chrome, a full-screen checkout sheet with height: 100vh hides its pay button behind the browser toolbar. Fix it."
+    key_points:
+      - "100vh equals largest viewport, ignoring dynamic toolbars"
+      - "Use 100dvh (or svh for guaranteed visibility)"
+      - "Respect env(safe-area-inset-bottom) for notches"
+      - "Fallback to 100vh for older browsers by declaring it first"
+  - id: breakpoint-strategy
+    kind: design
+    difficulty: hard
+    prompt: "Your design system has inconsistent breakpoints across teams. Propose a responsive strategy covering breakpoints, tokens and component-level responsiveness."
+    key_points:
+      - "Define a small set of content-driven breakpoints as tokens"
+      - "Prefer container queries for reusable components"
+      - "Use intrinsic layouts (auto-fill, clamp, flex-wrap) to reduce breakpoints"
+      - "Document and lint for hard-coded media query values"
+      - "Test on real low-end devices and zoom levels"
+  - id: cls-responsive
+    kind: scenario
+    difficulty: hard
+    prompt: "Lighthouse on mobile shows poor CLS on the home page from banner images and a late-loading promo strip. How do you fix it?"
+    key_points:
+      - "Reserve space with width/height or aspect-ratio for images and embeds"
+      - "Reserve fixed-height slots for injected promos/ads"
+      - "Avoid inserting content above existing content after load"
+      - "Use font-display and size-adjust metric overrides to limit font swap shift"
+      - "Verify with field data (CrUX/RUM), not just lab"

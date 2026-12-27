@@ -1,0 +1,76 @@
+topic: ops-bash-for-ops
+questions:
+  - id: strict-mode
+    kind: concept
+    difficulty: easy
+    prompt: "What does set -euo pipefail do? Name one case where set -e does not stop a script as you might expect."
+    key_points:
+      - "-e exits on unhandled command failure"
+      - "-u errors on unset variables"
+      - "pipefail fails pipelines if any stage fails"
+      - "-e is suppressed in conditions, in && or || chains, and in some subshell contexts"
+  - id: trap-cleanup
+    kind: concept
+    difficulty: easy
+    prompt: "How do you use trap to clean up temporary files when a script exits, errors or gets interrupted?"
+    key_points:
+      - "Create temp files with mktemp"
+      - "trap a cleanup function on EXIT"
+      - "Optionally trap INT and TERM"
+      - "Cleanup runs regardless of success or failure"
+  - id: log-report-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write an ops script that parses an application log, counts errors per hour for the last 24 hours, and exits non-zero if any hour exceeds a threshold passed as an argument."
+    key_points:
+      - "Strict mode and argument validation"
+      - "Parse timestamps with awk"
+      - "Threshold comparison and exit code"
+      - "Done when tested against a sample log that triggers and one that does not"
+  - id: backup-cron-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a backup script for a directory: timestamped tar.gz, keep the last 7, lock to prevent overlap, log to a file, and alert (print or webhook) on failure. Schedule it with cron."
+    key_points:
+      - "mktemp and trap for cleanup"
+      - "flock to avoid concurrent runs"
+      - "Rotate old backups by count"
+      - "Done when 3 scheduled runs produce archives, older ones are pruned, and a forced failure produces an alert"
+  - id: set-e-surprise
+    kind: debugging
+    difficulty: medium
+    prompt: "A script with set -e runs 'result=$(grep pattern file)' and exits silently when the pattern is absent. Explain and fix."
+    key_points:
+      - "grep exits 1 when nothing matches"
+      - "Assignment from a failing command substitution triggers -e"
+      - "Handle with || true or explicit checks"
+      - "Distinguish no match (1) from error (2)"
+  - id: script-on-call
+    kind: scenario
+    difficulty: medium
+    prompt: "A colleague's cron script deleted files from the wrong directory overnight. How do you investigate and what guardrails do you add to ops scripts?"
+    key_points:
+      - "Check cron logs, script history in Git, and what variables were empty"
+      - "Strict mode and nounset"
+      - "Validate paths and refuse root or empty paths"
+      - "Dry-run mode and logging of actions"
+      - "Code review and tests for ops scripts"
+  - id: idempotent-script
+    kind: design
+    difficulty: hard
+    prompt: "Design an idempotent Bash provisioning script that installs packages, creates a user, writes a config file and enables a service. How do you make reruns safe?"
+    key_points:
+      - "Check state before acting: user exists, package installed"
+      - "Write configs atomically and only if changed"
+      - "Restart service only on config change"
+      - "Clear logging of changes vs no-ops"
+      - "Note when to move to Ansible or similar"
+  - id: parallel-ops
+    kind: debugging
+    difficulty: hard
+    prompt: "A script that runs a command on 200 hosts in parallel with & and wait reports success even though some hosts failed. Why, and how do you fix it?"
+    key_points:
+      - "Bare wait returns 0 regardless of background job failures"
+      - "Collect PIDs and wait on each, checking status"
+      - "Or use xargs -P or GNU parallel with joblog"
+      - "Limit concurrency and capture per-host output"

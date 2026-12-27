@@ -1,0 +1,77 @@
+topic: qa-java-streams-lambdas
+questions:
+  - id: lambda-basics
+    kind: concept
+    difficulty: easy
+    prompt: "What is a lambda expression and a functional interface? Show how a lambda replaces an anonymous class in a WebDriverWait custom condition."
+    key_points:
+      - "Lambda is a concise implementation of a single abstract method"
+      - "Functional interface has exactly one abstract method (e.g., Function, Predicate, Supplier)"
+      - "wait.until(d -> d.findElement(By.id(\"status\")).getText().equals(\"Done\"))"
+      - "Replaces verbose new ExpectedCondition<...>() { ... } blocks"
+  - id: lazy-stream-output
+    kind: output
+    difficulty: easy
+    prompt: "What is printed?\nList.of(\"a\",\"b\",\"c\").stream()\n  .filter(s -> { System.out.print(s); return true; });\nSystem.out.print(\"end\");"
+    key_points:
+      - "Prints only: end"
+      - "Intermediate operations are lazy"
+      - "Nothing runs without a terminal operation like collect, count or forEach"
+      - "Adding a terminal op such as .count() would print abc before end"
+  - id: map-filter-collect
+    kind: hands_on
+    difficulty: medium
+    prompt: "Given List<WebElement> rows, use streams to collect the names (first cell text) of rows whose status cell says \"Failed\", trimmed and sorted. Done when the output is a sorted List<String>."
+    key_points:
+      - "filter on status cell text equals \"Failed\""
+      - "map to first cell getText().trim()"
+      - "sorted() then toList() (Java 16+) or collect(Collectors.toList())"
+      - "Avoid re-finding elements in multiple steps if DOM may refresh (stale elements)"
+  - id: optional-usage
+    kind: concept
+    difficulty: medium
+    prompt: "What problem does Optional solve? Show correct and incorrect ways to use it when looking up a test user by role."
+    key_points:
+      - "Signals that a value may be absent without returning null"
+      - "Good: findUser(role).orElseThrow(() -> new IllegalStateException(...))"
+      - "Bad: calling get() without checking, or isPresent() then get() everywhere"
+      - "Do not use Optional for fields or method parameters"
+      - "map/filter/ifPresent chain without null checks"
+  - id: grouping-scenario
+    kind: scenario
+    difficulty: medium
+    prompt: "After a run you have List<TestResult> (name, module, status, durationMs). The lead wants failures per module and the slowest test per module. Write the stream approach."
+    key_points:
+      - "groupingBy(module, filtering(status==FAILED, counting())) or filter then groupingBy"
+      - "groupingBy(module, maxBy(comparing(durationMs))) returns Optional per module"
+      - "Use a TreeMap supplier if sorted output is needed"
+      - "Readable code may beat one giant pipeline"
+  - id: stale-in-stream-debug
+    kind: debugging
+    difficulty: medium
+    prompt: "This throws StaleElementReferenceException intermittently:\ndriver.findElements(By.cssSelector(\".item\")).stream()\n .peek(e -> e.click())\n .map(WebElement::getText).toList();\nExplain."
+    key_points:
+      - "Clicking may re-render the list, so later elements become stale"
+      - "peek is meant for debugging, not side effects"
+      - "Collect texts or locators first, then act in a separate loop"
+      - "Re-locate elements by index or a stable attribute after each action"
+  - id: parallel-stream-design
+    kind: design
+    difficulty: hard
+    prompt: "A teammate uses parallelStream() to run 100 API calls and to click through UI elements to speed up a test. Evaluate this."
+    key_points:
+      - "Parallel streams use the shared common ForkJoinPool; blocking I/O starves it"
+      - "WebDriver instances are not thread-safe; parallel UI actions on one driver break"
+      - "For API calls prefer an explicit ExecutorService or virtual threads (Java 21)"
+      - "Test-level parallelism via TestNG/JUnit is usually the right layer"
+      - "Shared mutable state in lambdas causes races"
+  - id: tomap-duplicate-debug
+    kind: debugging
+    difficulty: hard
+    prompt: "`users.stream().collect(Collectors.toMap(User::email, u -> u))` throws IllegalStateException: Duplicate key. The data came from a test-data API. What does this tell you and how do you handle it?"
+    key_points:
+      - "toMap fails on duplicate keys by default"
+      - "The data actually has duplicate emails, which may be a real data or product bug"
+      - "Use the 3-arg toMap with a merge function if duplicates are valid"
+      - "Or groupingBy to keep all values per key"
+      - "Decide intentionally rather than silently keeping the first"

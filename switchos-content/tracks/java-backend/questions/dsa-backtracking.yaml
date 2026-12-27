@@ -1,0 +1,77 @@
+topic: dsa-backtracking
+questions:
+  - id: subsets
+    kind: hands_on
+    difficulty: easy
+    prompt: "Generate all subsets of an array of distinct integers using backtracking. What is the time complexity?"
+    key_points:
+      - "Recursive choose/skip or loop from start index adding to current list"
+      - "Add a copy of the current list to results, not the reference"
+      - "2^n subsets, O(n * 2^n) total with copying"
+      - "Undo choice after recursion (remove last)"
+  - id: template
+    kind: concept
+    difficulty: easy
+    prompt: "Describe the general backtracking template and how it differs from plain recursion or DP."
+    key_points:
+      - "Choose, explore, unchoose on a shared mutable state"
+      - "Explores a decision tree; prunes branches that cannot lead to valid answers"
+      - "DP applies when subproblems overlap and only count/optimum is needed"
+      - "Backtracking needed when all solutions must be enumerated"
+  - id: permutations-dupes
+    kind: concept
+    difficulty: medium
+    prompt: "Generate all unique permutations of an array that may contain duplicates, like [1,1,2]."
+    key_points:
+      - "Sort the array first"
+      - "Use a used[] boolean array"
+      - "Skip nums[i] if equal to nums[i-1] and used[i-1] is false"
+      - "O(n * n!) worst case"
+  - id: combination-sum
+    kind: hands_on
+    difficulty: medium
+    prompt: "Combination sum: find all unique combinations of candidates (reusable) that sum to target. Code it and explain pruning."
+    key_points:
+      - "Sort candidates; loop from start index to avoid permuted duplicates"
+      - "Recurse with same index i to allow reuse"
+      - "Break the loop when candidate > remaining (sorted pruning)"
+      - "Copy list on reaching remaining == 0"
+  - id: word-search
+    kind: debugging
+    difficulty: medium
+    prompt: "A grid word-search solution returns true incorrectly for words that reuse a cell, and is slow on large boards. Fix both."
+    key_points:
+      - "Mark cell visited (e.g. set to '#') before recursing and restore after"
+      - "Missing restore or missing mark causes reuse bugs"
+      - "Prune when first char mismatches or board lacks needed char counts"
+      - "Search from the rarer end of the word to cut branching"
+      - "Complexity O(m*n*4^L) worst case"
+  - id: n-queens
+    kind: concept
+    difficulty: medium
+    prompt: "Solve N-Queens and explain how you check conflicts in O(1)."
+    key_points:
+      - "Place one queen per row"
+      - "Track used columns, diagonals (r - c) and anti-diagonals (r + c) in boolean arrays or sets"
+      - "Offset r - c by n-1 for array indexing"
+      - "Bitmask version is fastest for counting solutions"
+  - id: sudoku
+    kind: concept
+    difficulty: hard
+    prompt: "Write a Sudoku solver approach. How do you make backtracking fast enough for hard puzzles?"
+    key_points:
+      - "Row, column and box bitmasks to check candidates in O(1)"
+      - "Choose the empty cell with fewest candidates (MRV heuristic)"
+      - "Propagate forced singles before branching"
+      - "Undo masks on backtrack"
+      - "Box index = (r / 3) * 3 + c / 3"
+  - id: explosion-scenario
+    kind: scenario
+    difficulty: hard
+    prompt: "A promo engine tries every combination of up to 20 coupons to find the best discount and requests time out at 30 s. How do you fix it without changing business rules?"
+    key_points:
+      - "2^20 is ~10^6 subsets, but each evaluation and the rule checks multiply cost"
+      - "Prune with bounds: stop branches that cannot beat current best (branch and bound)"
+      - "Pre-filter mutually exclusive or dominated coupons"
+      - "If additive with capacity constraints, model as knapsack DP"
+      - "Add a timeout with best-so-far result and cache by cart signature"

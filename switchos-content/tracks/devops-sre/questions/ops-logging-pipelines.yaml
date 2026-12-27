@@ -1,0 +1,74 @@
+topic: ops-logging-pipelines
+questions:
+  - id: structured
+    kind: concept
+    difficulty: easy
+    prompt: "Why use structured logs (JSON) instead of free text, and what fields should every log line have?"
+    key_points:
+      - "Machine-parseable, easier querying"
+      - "timestamp, level, service, message, trace_id"
+      - "Request and tenant context"
+      - "No secrets or PII"
+  - id: loki-vs-elk
+    kind: concept
+    difficulty: medium
+    prompt: "Compare Loki with Elasticsearch-based stacks (ELK/EFK)."
+    key_points:
+      - "Loki indexes labels only, stores compressed chunks in object storage: cheaper"
+      - "Elasticsearch full-text indexes: powerful search, costly"
+      - "Loki needs careful low-cardinality labels"
+      - "Choose by query patterns and budget"
+  - id: k8s-collection
+    kind: concept
+    difficulty: medium
+    prompt: "How are container logs collected in Kubernetes, and why should apps log to stdout?"
+    key_points:
+      - "Runtime writes stdout to node files"
+      - "DaemonSet agent (Fluent Bit, Alloy, Vector) tails and ships"
+      - "Enrich with pod metadata"
+      - "Kubelet rotation; sidecars only for special cases"
+  - id: lab-loki
+    kind: hands_on
+    difficulty: easy
+    prompt: "Lab: run Loki, Grafana and an agent (Alloy or Promtail) in Docker Compose, ship app container logs, and query errors with LogQL."
+    key_points:
+      - "Agent discovers docker containers"
+      - "Labels like container name"
+      - "LogQL query filtering 'level=error'"
+      - "Done when Grafana Explore shows only error lines from your app"
+  - id: lab-fluentbit-k8s
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: deploy Fluent Bit as a DaemonSet on kind and parse JSON app logs into fields with Kubernetes metadata."
+    key_points:
+      - "Install via Helm"
+      - "Kubernetes filter adds pod labels"
+      - "Parser for JSON"
+      - "Done when output (stdout or Loki) shows parsed fields with namespace and pod"
+  - id: logs-missing
+    kind: debugging
+    difficulty: medium
+    prompt: "Logs from one namespace stopped appearing in your logging backend while others still flow. Where do you look?"
+    key_points:
+      - "Agent pods on relevant nodes healthy?"
+      - "Parsing errors dropping lines"
+      - "Backend rate limits or label cardinality limits rejecting streams"
+      - "Check agent metrics for retries/dropped records"
+  - id: cost-explosion
+    kind: scenario
+    difficulty: hard
+    prompt: "Your logging bill jumped 4x after a release enabled debug logs. How do you respond and prevent recurrence?"
+    key_points:
+      - "Revert log level dynamically"
+      - "Sampling and drop rules in the pipeline"
+      - "Per-team quotas and cost visibility"
+      - "Retention tiers; move metrics-like logs to metrics"
+  - id: pii-leak
+    kind: scenario
+    difficulty: hard
+    prompt: "An audit finds customer phone numbers in application logs retained for a year. What do you do?"
+    key_points:
+      - "Treat as data incident; involve security/privacy"
+      - "Stop source: fix logging code"
+      - "Redact in pipeline; purge affected data where possible"
+      - "Add lint/tests and redaction processors"

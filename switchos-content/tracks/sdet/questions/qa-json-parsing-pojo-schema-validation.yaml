@@ -1,0 +1,76 @@
+topic: qa-json-parsing-pojo-schema-validation
+questions:
+  - id: jsonpath-basics
+    kind: concept
+    difficulty: easy
+    prompt: "How do you read nested values from a JSON response in Rest Assured using JsonPath? Give examples for a nested field and a filtered list."
+    key_points:
+      - "response.jsonPath().getString(\"user.address.city\")"
+      - "getList(\"items.id\") returns all ids"
+      - "GPath filter: items.find { it.price > 100 }.name"
+      - "findAll returns all matches"
+  - id: pojo-serialization
+    kind: concept
+    difficulty: easy
+    prompt: "What is POJO serialization and deserialization with Jackson in API tests? Why use it over raw JSON strings?"
+    key_points:
+      - "Serialize Java objects to JSON request body"
+      - "Deserialize response into typed classes with as(User.class)"
+      - "Type safety, IDE support, reuse across tests"
+      - "Avoids brittle string concatenation"
+  - id: unknown-properties
+    kind: debugging
+    difficulty: medium
+    prompt: "Deserialization fails with UnrecognizedPropertyException after backend added a new field. Fix it and discuss whether failing is good."
+    key_points:
+      - "@JsonIgnoreProperties(ignoreUnknown = true) or ObjectMapper FAIL_ON_UNKNOWN_PROPERTIES false"
+      - "Additive fields should not break consumers"
+      - "Strict mode can detect unplanned contract changes"
+      - "Use schema validation for contract checks instead of POJO strictness"
+  - id: schema-validation-hands-on
+    kind: hands_on
+    difficulty: medium
+    prompt: "Add JSON schema validation for GET /users/{id} in Rest Assured. Done when a missing required field fails the test."
+    key_points:
+      - "Add json-schema-validator dependency"
+      - "Place schema in src/test/resources/schemas"
+      - "then().body(matchesJsonSchemaInClasspath(\"schemas/user.json\"))"
+      - "Schema lists required fields and types"
+      - "Verify by temporarily mutating schema or mock response"
+  - id: schema-design
+    kind: design
+    difficulty: medium
+    prompt: "How strict should your JSON schemas be? Discuss required, additionalProperties, formats and nullable."
+    key_points:
+      - "required list protects key fields"
+      - "additionalProperties false catches leaks but breaks on additive changes"
+      - "Use format (email, date-time) and enum for strong checks"
+      - "Model nullable fields with type [\"string\", \"null\"]"
+      - "Generate from OpenAPI to avoid drift"
+  - id: builder-pojo
+    kind: hands_on
+    difficulty: medium
+    prompt: "Create a request POJO for an order with 10 fields, most optional. Show how you build valid and invalid variants concisely in tests."
+    key_points:
+      - "Builder pattern or Lombok @Builder"
+      - "Default valid object from factory method"
+      - "toBuilder() to tweak one field for negative tests"
+      - "@JsonInclude(NON_NULL) to omit nulls"
+  - id: output-jsonpath
+    kind: output
+    difficulty: hard
+    prompt: "Given {\"items\":[{\"p\":5},{\"p\":20},{\"p\":50}]}, what do jsonPath().getList(\"items.findAll { it.p > 10 }.p\") and getInt(\"items.p.sum()\") return?"
+    key_points:
+      - "First returns [20, 50]"
+      - "Second returns 75"
+      - "GPath supports Groovy closures and collection methods"
+      - "getList returns List of Integers here"
+  - id: date-money-precision
+    kind: debugging
+    difficulty: hard
+    prompt: "Assertions on price 19.99 fail intermittently as 19.990000000000002 and date fields shift by timezone. How do you fix your POJO and assertions?"
+    key_points:
+      - "Use BigDecimal for money, configure Jackson USE_BIG_DECIMAL_FOR_FLOATS"
+      - "Compare with compareTo or closeTo, not equals on doubles"
+      - "Use java.time types with JavaTimeModule"
+      - "Normalize to UTC and ISO-8601 in assertions"

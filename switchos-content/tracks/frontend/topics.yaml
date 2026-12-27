@@ -9,6 +9,8 @@ topics:
     learn:
       primary: fe-namaste-js-s1
       alternates: [fe-chai-aur-javascript]
+      focus: "Watch only the early Season 1 videos on how JS code runs, execution context, hoisting, the call stack and let/const/TDZ; stop before closures. Afterwards, predict the output of hoisting/TDZ snippets and draw the memory and code phases on a whiteboard."
+      minutes: 90
   - slug: fe-js-scope-closures
     title: "Scope, lexical environment, closures"
     unit: JavaScript core
@@ -20,6 +22,8 @@ topics:
     learn:
       primary: fe-javascript-info-closure
       alternates: [fe-mdn-closures, fe-namaste-js-s1, fe-chai-aur-javascript]
+      focus: "Read the whole chapter: code blocks, nested functions, Lexical Environment, garbage collection. Skip the engine-optimization aside. Then solve its tasks (counters, makeArmy). Afterwards, explain why a closure keeps variables alive and fix the classic var-in-loop bug."
+      minutes: 75
     practice:
       core: ["leetcode:2620", "leetcode:2665", "leetcode:2666", "leetcode:2623"]
       stretch: ["leetcode:2630"]
@@ -34,6 +38,8 @@ topics:
     learn:
       primary: fe-javascript-info-object-methods
       alternates: [fe-javascript-info-bind, fe-namaste-js-s2, fe-chai-aur-javascript]
+      focus: "Read 'this' in methods, 'this' is not bound and Arrow functions have no 'this'; do the Chaining task. Then open the Function binding alternate for bind and partial functions. Afterwards, predict 'this' in any call site and write a Function.prototype.bind polyfill."
+      minutes: 70
   - slug: fe-js-prototypes-classes
     title: "Prototypes, prototypal inheritance, classes"
     unit: JavaScript core
@@ -45,6 +51,8 @@ topics:
     learn:
       primary: fe-javascript-info-prototypes
       alternates: [fe-mdn-prototype-chain, fe-chai-aur-javascript]
+      focus: "Read Prototypal inheritance, F.prototype and Native prototypes; skim Prototype methods, objects without __proto__. Then read the Classes chapters if time allows. Afterwards, trace a property lookup up the chain and rewrite a class as constructor function plus prototype."
+      minutes: 90
     practice:
       core: ["leetcode:2619"]
   - slug: fe-js-event-loop
@@ -58,6 +66,8 @@ topics:
     learn:
       primary: fe-namaste-js-s1
       alternates: [fe-javascript-info-event-loop, fe-chai-aur-javascript]
+      focus: "From Season 1, watch only the videos on asynchronous JS, the event loop and setTimeout; skip the functional-programming ones. Afterwards, draw call stack, web APIs, callback queue and microtask queue, and order the console output of mixed setTimeout/Promise snippets."
+      minutes: 60
     practice:
       core: ["leetcode:2621"]
   - slug: fe-js-promises
@@ -71,6 +81,8 @@ topics:
     learn:
       primary: fe-namaste-js-s2
       alternates: [fe-javascript-info-async, fe-chai-aur-javascript]
+      focus: "Watch the Season 2 videos on callback hell, inversion of control, Promises, creating a Promise and chaining with error handling. Afterwards, convert a nested-callback snippet to a .then chain and say where an error thrown mid-chain gets caught."
+      minutes: 75
     practice:
       core: ["leetcode:2715", "leetcode:2637"]
   - slug: fe-js-async-await-promise-combinators
@@ -84,6 +96,8 @@ topics:
     learn:
       primary: fe-namaste-js-s2
       alternates: [fe-mdn-promise-all, fe-javascript-info-async, fe-bfe-problems]
+      focus: "Watch the Season 2 videos on async/await and on the Promise APIs (all, allSettled, race, any). Then use the MDN Promise.all page's fail-fast example as reference. Afterwards, explain each combinator's settle rule and write Promise.all and Promise.allSettled polyfills."
+      minutes: 90
     practice:
       core: ["leetcode:2721"]
       stretch: ["leetcode:2622"]
@@ -98,6 +112,8 @@ topics:
     learn:
       primary: fe-javascript-info-decorators
       alternates: [fe-roadside-coder-fe-questions, fe-bfe-problems]
+      focus: "Read Transparent caching, Using func.call for the context, Going multi-argument and func.apply; do the Spy and Delaying decorator tasks. Afterwards, write a generic memoize, an infinite curry(fn) and a compose/pipe helper, and explain how they keep 'this' intact."
+      minutes: 80
     practice:
       core: ["leetcode:2629"]
       stretch: ["leetcode:2632"]
@@ -112,6 +128,8 @@ topics:
     learn:
       primary: fe-gfe-js-questions
       alternates: [fe-bfe-problems, fe-leetcode-30-days-js]
+      focus: "Solve the debounce and throttle questions only; skip the rest of the list for now. Write each from scratch twice, then add leading/trailing options and cancel. Afterwards, implement both in 10 minutes and name a real use case for each (search box vs scroll handler)."
+      minutes: 75
     practice:
       core: ["leetcode:2627"]
       stretch: ["leetcode:2676"]
@@ -126,6 +144,8 @@ topics:
     learn:
       primary: fe-gfe-js-questions
       alternates: [fe-leetcode-30-days-js, fe-bfe-problems, fe-roadside-coder-fe-questions]
+      focus: "Solve only the questions on Array.prototype map, filter, reduce, array flatten, deep clone and deep equal. Handle edge cases: sparse arrays, thisArg, initial value in reduce, nested objects and cycles. Afterwards, write each polyfill without hints in an interview."
+      minutes: 120
     practice:
       core: ["leetcode:2625", "leetcode:2634", "leetcode:2635", "leetcode:2626"]
       stretch: ["leetcode:2628", "leetcode:2705", "leetcode:2677"]
@@ -153,6 +173,8 @@ topics:
     learn:
       primary: fe-gfe-js-questions
       alternates: [fe-roadside-coder-fe-questions, fe-bfe-problems]
+      focus: "Solve the event emitter question first (on, off, once, emit), then any question on implementing a Promise or Promise methods. Afterwards, build a pub-sub class with unsubscribe and a minimal Promise with then chaining and async resolution, explaining the microtask timing."
+      minutes: 120
     practice:
       core: ["leetcode:2694"]
   - slug: fe-ts-basics
@@ -166,6 +188,8 @@ topics:
     learn:
       primary: fe-total-typescript-beginners
       alternates: [fe-ts-handbook]
+      focus: "Work through the early exercises on basic annotations, optional properties, union types, arrays, functions and narrowing; include type vs interface. Skip generics for the next topic. Afterwards, type plain JS functions and narrow unions with typeof, in and discriminants."
+      minutes: 90
   - slug: fe-ts-generics-utility-types
     title: "Generics and utility types (Partial, Pick, Record, ReturnType)"
     unit: TypeScript
@@ -177,6 +201,8 @@ topics:
     learn:
       primary: fe-total-typescript-beginners
       alternates: [fe-ts-handbook, fe-type-challenges]
+      focus: "Do the remaining exercises that cover generics and built-in helper types. Then read the Handbook's Utility Types reference for Partial, Pick, Omit, Record and ReturnType. Afterwards, write a generic function with a constraint and derive types from an existing interface."
+      minutes: 90
   - slug: fe-ts-typing-react
     title: "Typing React: props, events, generic components, hooks"
     unit: TypeScript
@@ -188,6 +214,8 @@ topics:
     learn:
       primary: fe-react-ts-cheatsheet
       alternates: [fe-total-typescript-beginners]
+      focus: "In the Learn section read typing component props, hooks, forms and events, context and refs; skip class components. Afterwards, type a component's props and children, an onChange handler, useState with a union, a useRef DOM ref and a generic List<T> component."
+      minutes: 60
   - slug: fe-ts-advanced-types
     title: "Advanced types: conditional, mapped, infer, template literal types"
     unit: TypeScript
@@ -208,6 +236,8 @@ topics:
     must: true
     learn:
       primary: fe-mdn-learn-html
+      focus: "Do the lessons Headings and paragraphs, Structuring documents, Creating links, HTML table accessibility and Forms and buttons in HTML; skip video, audio and embedding. Afterwards, mark up a page with header/nav/main/footer and an accessible labelled form."
+      minutes: 120
   - slug: fe-css-box-model-specificity
     title: "Box model, specificity, positioning, stacking context"
     unit: HTML, CSS and accessibility
@@ -217,6 +247,8 @@ topics:
     must: true
     learn:
       primary: fe-web-dev-learn-css
+      focus: "Do the Box Model, Selectors, The Cascade, Specificity and Z-index modules; skip the visual-effects modules (filters, blend modes, gradients). Afterwards, compute which rule wins, explain box-sizing, and say why a z-index fails due to a stacking context."
+      minutes: 90
   - slug: fe-css-flexbox-grid
     title: "Flexbox and Grid layouts"
     unit: HTML, CSS and accessibility
@@ -228,6 +260,8 @@ topics:
     learn:
       primary: fe-web-dev-learn-css
       alternates: [fe-flexbox-froggy]
+      focus: "Do the Layout, Flexbox and Grid modules only. Rebuild one layout with each (navbar in flex, dashboard in grid). Afterwards, explain flex-grow/shrink/basis, align vs justify, and grid-template-areas, and pick flex or grid for a given UI in an interview."
+      minutes: 90
   - slug: fe-css-responsive-design
     title: "Responsive design: media and container queries, units"
     unit: HTML, CSS and accessibility
@@ -238,6 +272,8 @@ topics:
     requires: [fe-css-flexbox-grid]
     learn:
       primary: fe-web-dev-learn-design
+      focus: "Do the Media queries, Macro layouts, Micro layouts, Typography and Responsive images modules; skip theming and internationalization. For container queries use the Learn CSS course. Afterwards, make a card grid adapt with media queries and relative units (rem, %, vw, clamp)."
+      minutes: 100
   - slug: fe-accessibility
     title: "Accessibility: ARIA, keyboard navigation, focus management"
     unit: HTML, CSS and accessibility
@@ -249,6 +285,8 @@ topics:
     learn:
       primary: fe-web-dev-learn-accessibility
       alternates: [fe-wai-aria-apg]
+      focus: "Do the ARIA and HTML, Keyboard focus, JavaScript, Forms and Patterns modules; skip video/audio and the testing modules for now. Afterwards, build a keyboard-operable modal with focus trap and return focus, and say when to use native HTML instead of ARIA."
+      minutes: 100
   - slug: fe-dom-events-delegation
     title: "DOM events: bubbling, capturing, delegation"
     unit: HTML, CSS and accessibility
@@ -260,6 +298,8 @@ topics:
     learn:
       primary: fe-javascript-info-bubbling
       alternates: [fe-javascript-info-event-delegation, fe-chai-aur-javascript]
+      focus: "Read the whole chapter: Bubbling, event.target, Stopping bubbling, Capturing. Then read the Event delegation alternate and do its Hide messages task. Afterwards, explain target vs currentTarget, the capture/bubble order, and implement delegation for a dynamic list."
+      minutes: 60
   - slug: fe-css-architecture
     title: "CSS architecture: CSS Modules, Tailwind, CSS-in-JS trade-offs"
     unit: HTML, CSS and accessibility
@@ -269,7 +309,7 @@ topics:
     must: false
     requires: [fe-css-flexbox-grid]
     learn:
-      primary: fe-patterns-dev
+      primary: fe-web-dev-learn-css
   - slug: fe-react-jsx-components-props
     title: "JSX, components, props, thinking in React"
     unit: React
@@ -281,6 +321,8 @@ topics:
     learn:
       primary: fe-react-dev-thinking-in-react
       alternates: [fe-react-dev-learn, fe-chai-aur-react-repo, fe-roadmap-sh-react]
+      focus: "Read all five steps, from breaking the UI into a component hierarchy to adding inverse data flow, and build the searchable product table yourself. Afterwards, split any mockup into components, decide which data is props vs minimal state, and lift state to the common parent."
+      minutes: 60
   - slug: fe-react-usestate-batching
     title: "useState, state as a snapshot, batching"
     unit: React
@@ -292,6 +334,8 @@ topics:
     learn:
       primary: fe-react-dev-state-snapshot
       alternates: [fe-react-dev-queueing-updates, fe-wds-react-hooks, fe-chai-aur-react-repo]
+      focus: "Read the whole page including the traffic light challenge, then the Queueing a Series of State Updates alternate. Afterwards, explain why three setCount(count+1) calls add one, when to use an updater function, and how React batches updates in one event."
+      minutes: 50
   - slug: fe-react-useeffect
     title: "useEffect correctly: you might not need an effect, cleanup"
     unit: React
@@ -303,6 +347,8 @@ topics:
     learn:
       primary: fe-react-dev-no-effect
       alternates: [fe-react-dev-sync-effects, fe-wds-react-hooks]
+      focus: "Read all sections, especially calculating during render, resetting state with a key, sharing logic between event handlers, and fetching data; do the challenges. Then read cleanup in Synchronizing with Effects. Then, delete unnecessary effects and handle fetch race conditions."
+      minutes: 90
   - slug: fe-react-memoization-compiler
     title: "useRef, useMemo, useCallback, React.memo; React Compiler"
     unit: React
@@ -314,6 +360,8 @@ topics:
     learn:
       primary: fe-react-dev-usememo
       alternates: [fe-react-dev-compiler, fe-wds-react-hooks]
+      focus: "Read the Usage section (skipping expensive recalculations, skipping re-rendering, memoizing a function) and the Troubleshooting entries. Then read the React Compiler Introduction. Afterwards, say when useMemo/useCallback/React.memo help, and what the compiler now does for you."
+      minutes: 60
   - slug: fe-react-rendering-reconciliation
     title: "Rendering, reconciliation, keys, Fiber (conceptual)"
     unit: React
@@ -325,6 +373,8 @@ topics:
     learn:
       primary: fe-react-dev-preserving-state
       alternates: [fe-react-dev-rendering-lists, fe-namaste-react]
+      focus: "Read all sections, especially state tied to a position in the render tree and resetting state with a key. Then read Keeping list items in order with key in Rendering Lists. Afterwards, predict when state survives a re-render and explain why index keys break reordered lists."
+      minutes: 60
   - slug: fe-react-custom-hooks
     title: "Custom hooks: useDebounce, useFetch, useLocalStorage"
     unit: React
@@ -336,6 +386,8 @@ topics:
     learn:
       primary: fe-react-dev-custom-hooks
       alternates: [fe-usehooks, fe-wds-react-hooks, fe-bfe-problems]
+      focus: "Read through When to use custom Hooks, including passing reactive values and the useData fetching example; do the challenges. Then compare with useDebounce and useLocalStorage on useHooks. Afterwards, write useDebounce, useFetch and useLocalStorage from scratch."
+      minutes: 90
   - slug: fe-react-context-usereducer
     title: "Context, prop drilling, useReducer"
     unit: React
@@ -347,6 +399,8 @@ topics:
     learn:
       primary: fe-react-dev-context
       alternates: [fe-react-dev-reducer]
+      focus: "Read the context page (the problem with props, the three steps, before you use context), then the reducer page's three migration steps and Writing reducers well. Afterwards, replace prop drilling with context and refactor scattered setState into a pure reducer."
+      minutes: 80
   - slug: fe-react-state-management
     title: "State management: Redux Toolkit, Zustand, server state with TanStack Query"
     unit: React
@@ -358,6 +412,8 @@ topics:
     learn:
       primary: fe-redux-toolkit-docs
       alternates: [fe-tanstack-query-docs]
+      focus: "Read Getting Started, then the Usage Guide sections on configureStore and createSlice; skim the RTK Query overview. Then open TanStack Query's Get Started. Afterwards, wire a slice into a store, and explain client state vs server state and when you need neither."
+      minutes: 120
   - slug: fe-react-forms
     title: "Forms: controlled vs uncontrolled, validation"
     unit: React
@@ -369,6 +425,8 @@ topics:
     learn:
       primary: fe-react-dev-input-state
       alternates: [fe-react-hook-form-docs]
+      focus: "Read the five steps of thinking declaratively and do the profile editor challenge. Then use React Hook Form's Get Started for register and validation. Afterwards, build a form with status states (typing, submitting, error, success), and explain controlled vs uncontrolled inputs."
+      minutes: 75
   - slug: fe-react-error-boundaries-suspense
     title: "Error boundaries, Suspense, lazy loading, portals"
     unit: React
@@ -379,7 +437,8 @@ topics:
     requires: [fe-react-rendering-reconciliation]
     learn:
       primary: fe-react-dev-suspense
-      alternates: [fe-patterns-dev]
+      focus: "Read the Reference, then the Usage items on displaying a fallback, revealing nested content and resetting boundaries on navigation; skip font/image/stylesheet waits. Then wrap a lazy component in Suspense and pair it with an error boundary, and say what triggers Suspense."
+      minutes: 60
   - slug: fe-react-19-features
     title: "React 19: Actions, useActionState, useOptimistic, use, ref as prop; 19.2/19.3 Activity and ViewTransition"
     unit: React
@@ -389,8 +448,10 @@ topics:
     must: true
     requires: [fe-react-error-boundaries-suspense]
     learn:
-      primary: fe-react-19-3-blog
+      primary: fe-react-19-blog
       alternates: [fe-react-19-2-blog, fe-epic-react]
+      focus: "Read What's new in React 19 (Actions, useActionState, form Actions, useFormStatus, useOptimistic, use) and ref as a prop. Skim the 19.2 post for Activity and the 19.3 post's View Transitions section. Then rewrite a submit handler with useActionState and useOptimistic."
+      minutes: 60
   - slug: fe-react-server-components
     title: "Server Components and Server Functions (mental model)"
     unit: React
@@ -402,6 +463,8 @@ topics:
     learn:
       primary: fe-react-dev-server-components
       alternates: [fe-josh-comeau-rsc, fe-vercel-rsc, fe-kcd-rsc-talk, fe-fm-intermediate-react-v6-rsc]
+      focus: "Read all sections, especially Adding interactivity to Server Components and Async components with Server Components; note Server Components have no directive. Then explain the server/client boundary, 'use client' vs 'use server', and passing a promise to use()."
+      minutes: 50
   - slug: fe-nextjs-app-router
     title: "Next.js basics: App Router, layouts, data fetching, caching, rendering modes"
     unit: React
@@ -413,6 +476,8 @@ topics:
     learn:
       primary: fe-nextjs-learn-dashboard
       alternates: [fe-nextjs-16-blog, fe-nextjs-16-5-blog]
+      focus: "Do Getting Started, Creating Layouts and Pages, Navigating Between Pages, Fetching Data, Static and Dynamic Rendering, Streaming and Mutating Data; skip styling, auth, metadata. Then build nested layouts, fetch in a Server Component and stream with loading."
+      minutes: 240
   - slug: fe-react-patterns
     title: "React patterns: compound components, render props, HOCs (legacy awareness)"
     unit: React
@@ -422,7 +487,8 @@ topics:
     must: false
     requires: [fe-react-custom-hooks]
     learn:
-      primary: fe-patterns-dev
+      primary: fe-react-dev-custom-hooks
+      alternates: [fe-react-dev-preserving-state]
   - slug: fe-browser-critical-rendering-path
     title: "Critical rendering path: parse, style, layout, paint, composite"
     unit: Browser fundamentals
@@ -433,6 +499,8 @@ topics:
     requires: [fe-css-box-model-specificity]
     learn:
       primary: fe-web-dev-performance
+      focus: "From the hub open Learn Performance and read the Understand the critical path module (progressive rendering, the critical rendering path) plus Optimize resource loading. Then walk through HTML parse, CSSOM, render tree, layout, paint, composite, and name render-blockers."
+      minutes: 50
   - slug: fe-browser-storage
     title: "Storage: cookies, localStorage, sessionStorage, IndexedDB"
     unit: Browser fundamentals
@@ -442,6 +510,8 @@ topics:
     must: true
     learn:
       primary: fe-mdn-web-storage
+      focus: "Read Concepts and usage and the Examples; note the private browsing caveat. Afterwards, compare cookies, localStorage, sessionStorage and IndexedDB on capacity, lifetime, scope and sent-to-server, and say why tokens in localStorage are an XSS risk."
+      minutes: 40
     practice:
       stretch: ["leetcode:2622"]
   - slug: fe-browser-event-loop-rendering
@@ -455,6 +525,8 @@ topics:
     learn:
       primary: fe-javascript-info-event-loop
       alternates: [fe-mdn-raf]
+      focus: "Read Event Loop, the use cases on splitting CPU-hungry tasks and progress indication, and Macrotasks and Microtasks; do the output task. Then read MDN requestAnimationFrame. Afterwards, explain where rendering fits between tasks and chunk a long task so the UI stays responsive."
+      minutes: 60
   - slug: fe-browser-workers-pwa
     title: "Web workers, service workers, PWA basics"
     unit: Browser fundamentals
@@ -475,6 +547,8 @@ topics:
     requires: [fe-dom-events-delegation]
     learn:
       primary: fe-mdn-intersection-observer
+      focus: "On MDN Intersection Observer API read Concepts and usage (Creating an intersection observer, How intersection is calculated) and A simple example; skip compat. Then skim MDN ResizeObserver and MutationObserver. Be able to lazy-load images and explain rootMargin and threshold."
+      minutes: 60
   - slug: fe-net-http-basics
     title: "HTTP/1.1 vs 2 vs 3, methods, status codes, headers"
     unit: Networking
@@ -485,6 +559,8 @@ topics:
     learn:
       primary: fe-mdn-http
       alternates: [fe-namaste-fsd]
+      focus: "From MDN HTTP's Guides, read Overview of HTTP, Evolution of HTTP and HTTP messages, then skim the Reference pages for request methods and response status codes; skip the rest. Be able to compare HTTP/1.1, 2 and 3 and explain idempotency, 301 vs 302, 401 vs 403."
+      minutes: 90
   - slug: fe-net-url-to-page
     title: "What happens when you type a URL: DNS, TCP/TLS, CDN"
     unit: Networking
@@ -494,7 +570,9 @@ topics:
     must: true
     requires: [fe-net-http-basics]
     learn:
-      primary: fe-interview-handbook
+      primary: fe2-mdn-how-browsers-work
+      focus: "Read MDN How browsers work end to end: Navigation (DNS lookup, TCP handshake, TLS negotiation), Response, Parsing, Render. Skim Interactivity. Be able to walk an interviewer from typing a URL to first paint in 3 minutes, adding where a CDN cache sits."
+      minutes: 60
   - slug: fe-net-http-caching
     title: "HTTP caching: Cache-Control, ETag, CDN caching"
     unit: Networking
@@ -505,6 +583,8 @@ topics:
     requires: [fe-net-http-basics]
     learn:
       primary: fe-web-dev-http-cache
+      focus: "Read How the HTTP Cache works, Response headers, and Which response header values should you use? (versioned vs unversioned URLs); use the Cache-Control flowchart appendix. Be able to set headers for hashed JS bundles vs index.html and explain ETag revalidation and 304."
+      minutes: 50
   - slug: fe-net-rest-graphql-realtime
     title: "REST vs GraphQL; WebSockets, SSE, long polling"
     unit: Networking
@@ -516,6 +596,8 @@ topics:
     learn:
       primary: fe-gfe-fsd-playbook
       alternates: [fe-namaste-fsd]
+      focus: "In the GreatFrontEnd FSD Playbook, read the parts on API design and networking: REST vs GraphQL trade-offs and real-time options. Skip the full case studies. Be able to pick between short polling, long polling, SSE and WebSockets for a given feature and justify it."
+      minutes: 60
   - slug: fe-net-fetch-abort-retries
     title: "fetch, AbortController, retries, request dedup"
     unit: Networking
@@ -526,6 +608,8 @@ topics:
     requires: [fe-js-async-await-promise-combinators]
     learn:
       primary: fe-mdn-abortcontroller
+      focus: "Read MDN AbortController: Constructor, Instance methods and Examples (aborting a fetch); skip compat. Then write a fetchWithRetry with exponential backoff, timeout via AbortSignal, and an in-flight Map to dedupe identical requests. Be able to cancel stale search requests."
+      minutes: 60
   - slug: fe-perf-core-web-vitals
     title: "Core Web Vitals: LCP, INP, CLS (measure and fix)"
     unit: Web performance and Core Web Vitals
@@ -537,6 +621,8 @@ topics:
     learn:
       primary: fe-web-dev-vitals
       alternates: [fe-fm-web-perf-v2]
+      focus: "Read Core Web Vitals, Tools to measure and report Core Web Vitals (field vs lab, Measure in JavaScript) and Recommendations for improving your scores; skip Lifecycle and Changes. Be able to define LCP, INP, CLS thresholds and name one fix for each on a real page."
+      minutes: 60
   - slug: fe-perf-bundle-optimisation
     title: "Bundle optimisation: code splitting, tree shaking, lazy loading"
     unit: Web performance and Core Web Vitals
@@ -546,8 +632,9 @@ topics:
     must: true
     requires: [fe-react-error-boundaries-suspense]
     learn:
-      primary: fe-web-dev-performance
-      alternates: [fe-patterns-dev]
+      primary: fe2-web-dev-learn-performance
+      focus: "In web.dev Learn Performance, do the Code-split JavaScript module (incl. Dynamic import demo) and Lazy load images and <iframe> elements, then learn tree shaking with ES modules. Be able to split a React route with lazy() and read a bundle analyser."
+      minutes: 75
   - slug: fe-perf-images-fonts-resource-hints
     title: "Images, fonts, preload/prefetch, resource hints"
     unit: Web performance and Core Web Vitals
@@ -557,7 +644,9 @@ topics:
     must: true
     requires: [fe-perf-core-web-vitals]
     learn:
-      primary: fe-web-dev-performance
+      primary: fe2-web-dev-learn-performance
+      focus: "In web.dev Learn Performance, do these modules: Assist the browser with resource hints, Image performance, Optimize web fonts, and Prefetching, prerendering, and service worker precaching. Skip video, workers. Be able to pick preload vs prefetch vs preconnect and fix font CLS."
+      minutes: 90
   - slug: fe-perf-react-profiling-virtualisation
     title: "React performance profiling and list virtualisation (windowing)"
     unit: Web performance and Core Web Vitals
@@ -569,6 +658,8 @@ topics:
     learn:
       primary: fe-react-dev-profiler
       alternates: [fe-tanstack-virtual-docs]
+      focus: "Read react.dev Profiler: Reference (onRender callback parameters) and Usage. Then read the TanStack Virtual introduction from its docs. Be able to find a slow re-render, fix it with memo or state colocation, and window a 10k-row list explaining overscan and dynamic heights."
+      minutes: 75
   - slug: fe-perf-rendering-strategies
     title: "Rendering strategies: CSR, SSR, SSG, ISR, streaming"
     unit: Web performance and Core Web Vitals
@@ -578,7 +669,9 @@ topics:
     must: true
     requires: [fe-nextjs-app-router]
     learn:
-      primary: fe-patterns-dev
+      primary: fe2-web-dev-rendering-on-the-web
+      focus: "Read web.dev Rendering on the Web: Terminology, Server-side rendering, Static rendering, Client-side rendering, Rehydration and the streaming section. Skip Trisomorphic rendering. Be able to pick CSR/SSR/SSG/ISR for a dashboard, blog and e-commerce page by TTFB, FCP, INP."
+      minutes: 60
   - slug: fe-sec-xss-csp
     title: "XSS (stored, reflected, DOM), CSP, dangerouslySetInnerHTML"
     unit: Security
@@ -589,6 +682,8 @@ topics:
     requires: [fe-html-semantics-forms-dom]
     learn:
       primary: fe-owasp-xss
+      focus: "Read Framework Security (React dangerouslySetInnerHTML), XSS Defense Philosophy, Output Encoding, HTML Sanitization and Safe Sinks; skim CSP in Other Controls and Anti-patterns. Be able to explain stored vs reflected vs DOM XSS and why sanitising plus CSP beats CSP alone."
+      minutes: 60
   - slug: fe-sec-csrf-cookies
     title: "CSRF, SameSite cookies, token vs cookie auth"
     unit: Security
@@ -600,6 +695,8 @@ topics:
     learn:
       primary: fe-owasp-csrf
       alternates: [fe-web-dev-samesite]
+      focus: "Read OWASP CSRF: Introduction, Token-Based Mitigation (Synchronizer Token, Double-Submit Cookie), Fetch Metadata headers and the SameSite part of Defense In Depth. Then web.dev SameSite cookies explained. Be able to compare cookie vs bearer-token auth for CSRF and XSS risk."
+      minutes: 60
   - slug: fe-sec-cors
     title: "CORS and preflight requests"
     unit: Security
@@ -611,6 +708,8 @@ topics:
     learn:
       primary: fe-mdn-cors
       alternates: [fe-namaste-fsd]
+      focus: "Read MDN CORS: What requests use CORS?, Functional overview, and Examples of access control scenarios (simple, preflighted, with credentials); use header sections as reference. Be able to debug a failing preflight and explain why CORS is not CSRF protection."
+      minutes: 45
   - slug: fe-sec-auth-flows
     title: "Frontend auth flows: JWT storage, OAuth/OIDC, refresh tokens"
     unit: Security
@@ -632,6 +731,8 @@ topics:
     learn:
       primary: fe-testing-library-react
       alternates: [fe-odin-react-testing, fe-fcc-vitest]
+      focus: "Read the React Testing Library Introduction, Example and the Core API queries page; skip Migrate from Enzyme. Then use user-event for interactions. Be able to test a form with Vitest + RTL using role queries, findBy and a mocked fetch, not implementation details."
+      minutes: 90
   - slug: fe-test-e2e-playwright
     title: "End-to-end testing with Playwright; the testing pyramid"
     unit: Testing
@@ -653,6 +754,8 @@ topics:
     learn:
       primary: fe-gfe-fsd-intro
       alternates: [fe-namaste-fsd, fe-fm-frontend-system-design]
+      focus: "Read the GreatFrontEnd FSD Playbook introduction and its interview framework: requirements, architecture, data model, interface (API), optimisations. Skip the case studies for now. Be able to run a 45-minute design round with time per step and a component/data diagram."
+      minutes: 45
   - slug: fe-fsd-autocomplete
     title: "Design: autocomplete / typeahead"
     unit: Frontend system design
@@ -664,6 +767,8 @@ topics:
     learn:
       primary: fe-gfe-fsd-autocomplete
       alternates: [fe-gfe-fsd-playbook]
+      focus: "Work through GreatFrontEnd's autocomplete design: requirements, component architecture, data model and cache, API with debouncing, and the optimisation and accessibility parts. Be able to design result caching, race-condition handling and combobox keyboard support aloud."
+      minutes: 60
   - slug: fe-fsd-news-feed
     title: "Design: news feed / infinite scroll"
     unit: Frontend system design
@@ -675,6 +780,8 @@ topics:
     learn:
       primary: fe-gfe-fsd-news-feed
       alternates: [fe-namaste-fsd]
+      focus: "Work through GreatFrontEnd's news feed design: feed and post components, normalised store, cursor-based pagination API, and the infinite scroll, virtualisation and optimistic update parts. Be able to explain cursor vs offset pagination and adding new posts without scroll jumps."
+      minutes: 60
   - slug: fe-fsd-chat
     title: "Design: chat / real-time app"
     unit: Frontend system design
@@ -686,6 +793,8 @@ topics:
     learn:
       primary: fe-gfe-fsd-playbook
       alternates: [fe-namaste-fsd]
+      focus: "Use the GreatFrontEnd FSD Playbook framework and the parts on real-time networking to design a chat app yourself: WebSocket connection and reconnect, message store, optimistic send with ids, ordering, read receipts, offline queue. Be able to defend WebSocket vs SSE vs polling."
+      minutes: 75
   - slug: fe-fsd-carousel-pdp-video
     title: "Design: image carousel, e-commerce product page, video player"
     unit: Frontend system design
@@ -705,7 +814,7 @@ topics:
     must: false
     requires: [fe-fsd-radio-framework]
     learn:
-      primary: fe-patterns-dev
+      primary: fe-gfe-fsd-playbook
       alternates: [fe-namaste-fsd]
   - slug: fe-mc-star-rating-accordion-tabs
     title: "Machine coding warm-ups: star rating, accordion, tabs"
@@ -716,8 +825,10 @@ topics:
     must: true
     requires: [fe-react-usestate-batching, fe-accessibility]
     learn:
-      primary: fe-namastedev-machine-coding
-      alternates: [fe-wai-aria-apg, fe-gfe-75]
+      primary: fe-wai-aria-apg
+      alternates: [fe-gfe-75]
+      focus: "In the APG Patterns, open Accordion and Tabs: read Keyboard Interaction and WAI-ARIA Roles, States, and Properties; skip the example code. Then build star rating (hover + click + keyboard), accordion and tabs in React in under 30 min each with correct aria attributes."
+      minutes: 120
   - slug: fe-mc-modal-focus-trap
     title: "Machine coding: modal dialog with focus trap and portal"
     unit: Machine coding
@@ -727,8 +838,10 @@ topics:
     must: true
     requires: [fe-react-error-boundaries-suspense, fe-accessibility]
     learn:
-      primary: fe-namastedev-machine-coding
+      primary: fe2-apg-dialog-modal
       alternates: [fe-wai-aria-apg, fe-gfe-75]
+      focus: "Read APG Dialog (Modal): About This Pattern, Keyboard Interaction, WAI-ARIA Roles, States, and Properties. Then build a React modal via createPortal with focus trap, Escape to close, scroll lock and focus return to the trigger. Be able to explain why the native <dialog> helps."
+      minutes: 75
   - slug: fe-mc-autocomplete
     title: "Machine coding: autocomplete with debounce, caching, keyboard navigation"
     unit: Machine coding
@@ -738,8 +851,10 @@ topics:
     must: true
     requires: [fe-react-custom-hooks, fe-js-debounce-throttle, fe-net-fetch-abort-retries]
     learn:
-      primary: fe-namastedev-machine-coding
+      primary: fe2-roadside-autosuggestion
       alternates: [fe-mdn-abortcontroller, fe-roadside-coder-fe-questions, fe-gfe-75]
+      focus: "Clone the Roadside Coder autosuggestion-component folder and read its src. Then rebuild it yourself: debounce input, cache results in a Map, cancel stale requests with AbortController, arrow/Enter/Escape keyboard navigation. Be able to finish a working version in 45 minutes."
+      minutes: 120
   - slug: fe-mc-infinite-scroll
     title: "Machine coding: infinite scroll / paginated list with IntersectionObserver"
     unit: Machine coding
@@ -749,8 +864,10 @@ topics:
     must: true
     requires: [fe-browser-observers, fe-react-custom-hooks]
     learn:
-      primary: fe-namastedev-machine-coding
-      alternates: [fe-mdn-intersection-observer, fe-roadside-coder-fe-questions]
+      primary: fe-mdn-intersection-observer
+      alternates: [fe-roadside-coder-fe-questions]
+      focus: "Reread MDN Intersection Observer API's Creating an intersection observer and A simple example. Then build a paginated list that observes a sentinel element, loads the next page, shows loading/error/end states and avoids duplicate fetches. Target 40 minutes."
+      minutes: 90
   - slug: fe-mc-kanban-drag-drop
     title: "Machine coding: todo/kanban with drag-and-drop and localStorage"
     unit: Machine coding
@@ -760,8 +877,10 @@ topics:
     must: true
     requires: [fe-react-state-management, fe-browser-storage]
     learn:
-      primary: fe-namastedev-machine-coding
+      primary: fe2-mdn-kanban-dnd
       alternates: [fe-mdn-web-storage]
+      focus: "Follow MDN Kanban board with drag and drop: Declaring drop targets, Moving elements, Inserting at a particular location. It hardcodes tasks, so add yourself: add/delete tasks in React state and persist the board to localStorage. Be able to build it in 60 minutes."
+      minutes: 120
   - slug: fe-mc-nested-comments-file-explorer
     title: "Machine coding: nested comments / file explorer (recursive tree)"
     unit: Machine coding
@@ -771,8 +890,10 @@ topics:
     must: true
     requires: [fe-react-rendering-reconciliation]
     learn:
-      primary: fe-namastedev-machine-coding
+      primary: fe2-roadside-nested-comments
       alternates: [fe-roadside-coder-fe-questions, fe-namaste-react]
+      focus: "Clone the Roadside Coder nested-comments folder and read how its src renders replies recursively. Rebuild it, then build a file explorer (add/rename/delete folder) with the same recursive component and immutable tree updates. Be able to explain normalised vs nested state."
+      minutes: 120
   - slug: fe-mc-progress-otp-timer
     title: "Machine coding: progress bar, OTP input, countdown timer, traffic light"
     unit: Machine coding
@@ -782,8 +903,10 @@ topics:
     must: true
     requires: [fe-react-useeffect]
     learn:
-      primary: fe-namastedev-machine-coding
+      primary: fe2-roadside-countdown-timer
       alternates: [fe-mdn-raf, fe-gfe-75]
+      focus: "Clone the Roadside Coder countdown-timer folder and read its src. Rebuild it with start/pause/reset and no interval leaks. Then build an OTP input (auto-focus, paste, backspace), an animated progress bar and a traffic light. Be able to explain setInterval drift and cleanup."
+      minutes: 120
   - slug: fe-mc-data-table
     title: "Machine coding: data table with sort, filter, pagination"
     unit: Machine coding
@@ -795,6 +918,8 @@ topics:
     learn:
       primary: fe-namastedev-machine-coding
       alternates: [fe-gfe-75]
+      focus: "Read only What They Evaluate, How to Crack It and Time Management; the article has no table walkthrough. Then build a React data table: column sort, text filter, page size and pagination, derived rows via useMemo. Be able to do it in 45 minutes with clean state shape."
+      minutes: 90
   - slug: fe-mc-carousel-toast
     title: "Machine coding: image carousel, toast notification system"
     unit: Machine coding
@@ -826,6 +951,8 @@ topics:
     learn:
       primary: neetcode-150
       alternates: [fr-striver-a2z-sheet, fe-namaste-dsa]
+      focus: "Do the 9 Arrays & Hashing problems in NeetCode 150 in JavaScript; watch the solution video only after a 20-minute attempt. Skip other categories. Be able to state time/space complexity and spot when a Map or Set turns O(n^2) into O(n)."
+      minutes: 360
     practice:
       core: ["leetcode:1", "leetcode:242", "leetcode:217", "leetcode:49", "leetcode:347"]
       stretch: ["leetcode:238"]
@@ -840,6 +967,8 @@ topics:
     learn:
       primary: neetcode-150
       alternates: [fr-striver-a2z-sheet]
+      focus: "Do the 5 Two Pointers problems in NeetCode 150 in JavaScript, attempting each for 20 minutes before the solution. Be able to recognise sorted-array and palindrome patterns and write two-pointer loops without off-by-one errors."
+      minutes: 180
     practice:
       core: ["leetcode:125", "leetcode:15", "leetcode:11", "leetcode:344"]
       stretch: ["leetcode:42"]
@@ -853,6 +982,8 @@ topics:
     requires: [fe-dsa-strings-two-pointers]
     learn:
       primary: neetcode-150
+      focus: "Do the 6 Sliding Window problems in NeetCode 150 in JavaScript. Be able to tell fixed vs variable windows apart and write the expand-then-shrink template with a Map of counts from memory."
+      minutes: 240
     practice:
       core: ["leetcode:121", "leetcode:3", "leetcode:424"]
       stretch: ["leetcode:76"]
@@ -866,6 +997,8 @@ topics:
     requires: [fe-dsa-arrays-hashing]
     learn:
       primary: neetcode-150
+      focus: "Do the 6 Stack problems in NeetCode 150 in JavaScript, including the monotonic stack ones. Be able to implement a queue with two stacks and explain how a stack mirrors the call stack and undo/redo in UIs."
+      minutes: 210
     practice:
       core: ["leetcode:20", "leetcode:155", "leetcode:739", "leetcode:150"]
       stretch: ["leetcode:84"]
@@ -879,6 +1012,8 @@ topics:
     requires: [fe-dsa-arrays-hashing]
     learn:
       primary: neetcode-150
+      focus: "Do the Linked List category in NeetCode 150 in JavaScript, prioritising reverse, merge, cycle detection and LRU Cache; skip the hardest ones on a first pass. Be able to code an LRU cache with a Map (or Map + doubly linked list) in 20 minutes."
+      minutes: 360
     practice:
       core: ["leetcode:206", "leetcode:21", "leetcode:141", "leetcode:146"]
       stretch: ["leetcode:23"]
@@ -893,6 +1028,8 @@ topics:
     learn:
       primary: neetcode-150
       alternates: [fr-striver-a2z-sheet, fe-namaste-dsa]
+      focus: "Do the Trees category in NeetCode 150 in JavaScript, starting with the easy traversal and depth problems. Be able to write DFS (recursive and iterative) and BFS, and map them to DOM tasks like getElementsByClassName or flattening nested comments."
+      minutes: 420
     practice:
       core: ["leetcode:104", "leetcode:226", "leetcode:102", "leetcode:98", "leetcode:236", "leetcode:208"]
       stretch: ["leetcode:297"]
@@ -906,6 +1043,8 @@ topics:
     requires: [fe-dsa-arrays-hashing]
     learn:
       primary: neetcode-150
+      focus: "Do the 7 Binary Search problems in NeetCode 150 in JavaScript. Be able to write a bug-free lo/hi template, search on the answer space, and handle rotated arrays."
+      minutes: 240
     practice:
       core: ["leetcode:704", "leetcode:35", "leetcode:33"]
       stretch: ["leetcode:875"]
@@ -957,3 +1096,5 @@ topics:
     must: true
     learn:
       primary: fe-tih-behavioral
+      focus: "Read How to prepare: Learn the STAR answer format, Organize your key stories, Prepare answers to the Big Three Questions, and the culture-fit step; skip the course links. Write 6 STAR stories (conflict, ownership, failure, impact) and a 60-second why-switch answer."
+      minutes: 120

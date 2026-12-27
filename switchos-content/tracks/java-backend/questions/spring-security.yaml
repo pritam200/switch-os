@@ -1,0 +1,81 @@
+topic: spring-security
+questions:
+  - id: filter-chain
+    kind: concept
+    difficulty: easy
+    prompt: "How does Spring Security plug into a Spring Boot web application? Explain DelegatingFilterProxy, FilterChainProxy and SecurityFilterChain."
+    key_points:
+      - "DelegatingFilterProxy is a servlet filter delegating to the Spring bean springSecurityFilterChain"
+      - "FilterChainProxy picks the first SecurityFilterChain whose matcher fits the request"
+      - "Multiple chains for e.g. /api/** (stateless JWT) and /admin/** (form login)"
+      - "Ordered filters: CORS, CSRF, authentication, exception translation, authorisation"
+      - "Authenticated principal stored in SecurityContextHolder (ThreadLocal by default)"
+  - id: 401-vs-403
+    kind: concept
+    difficulty: easy
+    prompt: "Explain authentication versus authorisation in Spring Security, and when to return 401 versus 403."
+    key_points:
+      - "Authentication: who are you (AuthenticationManager, ProviderManager, AuthenticationProvider)"
+      - "Authorisation: may you do this (AuthorizationManager, requestMatchers, @PreAuthorize)"
+      - "401: missing or invalid credentials, handled by AuthenticationEntryPoint"
+      - "403: authenticated but not permitted, handled by AccessDeniedHandler"
+  - id: jwt-resource-server
+    kind: hands_on
+    difficulty: medium
+    prompt: "Configure a Spring Boot API as an OAuth2 resource server that validates JWTs from Keycloak and allows DELETE /orders/** only for an admin role."
+    key_points:
+      - "spring-boot-starter-oauth2-resource-server; spring.security.oauth2.resourceserver.jwt.issuer-uri"
+      - "SecurityFilterChain: authorizeHttpRequests, oauth2ResourceServer(o -> o.jwt(...)), stateless sessions"
+      - "Map Keycloak roles (realm_access.roles) to authorities with a custom JwtAuthenticationConverter"
+      - "requestMatchers(DELETE, \"/orders/**\").hasRole(\"ADMIN\") or @PreAuthorize with @EnableMethodSecurity"
+      - "Test with spring-security-test jwt() post-processor"
+  - id: jwt-validation
+    kind: concept
+    difficulty: medium
+    prompt: "What must a resource server validate in an incoming JWT, and what classic JWT attacks should it be immune to?"
+    key_points:
+      - "Signature against the issuer's JWKS, selecting key by kid; cache keys and refresh on rotation"
+      - "exp and nbf with small clock skew; iss matches expected issuer; aud contains this API"
+      - "Reject alg=none and pin expected algorithms to avoid RS256/HS256 confusion"
+      - "Do not trust unverified claims; avoid sensitive data in payload (only base64url-encoded)"
+      - "Spring's NimbusJwtDecoder validates signature, exp, iss; add an audience validator"
+  - id: oidc-login
+    kind: concept
+    difficulty: medium
+    prompt: "Explain the OIDC authorization code flow with PKCE when a user clicks 'Login with Google' on a Spring Boot web app."
+    key_points:
+      - "Redirect to the authorize endpoint with client_id, redirect_uri, scope openid, state, nonce, code_challenge"
+      - "User authenticates; IdP redirects back with code and state; app validates state"
+      - "Backend exchanges code plus code_verifier (and client secret) at the token endpoint"
+      - "Receives ID token (identity, validated incl. nonce) and access token (for APIs)"
+      - "Spring oauth2Login handles this and creates a session with OidcUser"
+  - id: post-403-csrf
+    kind: debugging
+    difficulty: medium
+    prompt: "In a Boot API using session cookies, GET requests work but every POST from Postman returns 403 with no useful message. What is the most likely cause?"
+    key_points:
+      - "CSRF protection is enabled by default for state-changing methods"
+      - "Request lacks the CSRF token, so CsrfFilter rejects it (403)"
+      - "For pure bearer-token stateless APIs, disabling CSRF is acceptable"
+      - "For cookie-based sessions keep CSRF and send the token (CookieCsrfTokenRepository for SPAs)"
+      - "Enable logging.level.org.springframework.security=DEBUG to see which filter rejected"
+  - id: jwt-revocation
+    kind: design
+    difficulty: hard
+    prompt: "Your API uses stateless JWT access tokens. Product wants instant logout and the ability to block a compromised user immediately. Design it."
+    key_points:
+      - "JWTs are valid until exp; true revocation needs some server state"
+      - "Short access token TTL (5-15 min) plus rotating refresh tokens with reuse detection"
+      - "Denylist by jti or user in Redis with TTL equal to remaining token life, checked in a filter"
+      - "Alternative: token version per user embedded in claims and compared to DB/cache"
+      - "Or opaque tokens with introspection: instant revocation at cost of a lookup per request"
+  - id: hasrole-always-403
+    kind: debugging
+    difficulty: hard
+    prompt: "JWTs contain \"roles\": [\"ADMIN\"], yet endpoints with hasRole('ADMIN') always return 403. Debug logs show authorities SCOPE_read SCOPE_write. Explain and fix."
+    key_points:
+      - "Default JwtGrantedAuthoritiesConverter maps the scope/scp claim to SCOPE_ authorities and ignores roles"
+      - "hasRole('ADMIN') checks for authority ROLE_ADMIN"
+      - "Configure converter with setAuthoritiesClaimName(\"roles\") and setAuthorityPrefix(\"ROLE_\")"
+      - "Or use hasAuthority with the exact mapped string"
+      - "Add a test asserting authorities for a sample token"

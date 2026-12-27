@@ -1,0 +1,81 @@
+topic: hld-cases-b
+questions:
+  - id: feed-fanout
+    kind: design
+    difficulty: easy
+    prompt: "Explain fan-out on write vs fan-out on read for a Twitter-like home timeline."
+    key_points:
+      - "Write: push post ids to followers' timelines in cache; fast reads, heavy writes"
+      - "Read: pull and merge from followees at read time; cheap writes, slow reads"
+      - "Celebrities with millions of followers make push expensive"
+      - "Hybrid: push for normal users, pull for celebrities at read time"
+  - id: notification-basics
+    kind: concept
+    difficulty: easy
+    prompt: "What are the core components of a notification system supporting push, SMS and email?"
+    key_points:
+      - "Notification API and template service"
+      - "User preferences and opt-out store"
+      - "Queue per channel and channel workers"
+      - "Third-party providers: FCM/APNs, SMS gateway, SES/SendGrid"
+      - "Delivery tracking and retries"
+  - id: chat-delivery
+    kind: design
+    difficulty: medium
+    prompt: "Design message delivery for a WhatsApp-like 1:1 chat with online and offline users."
+    key_points:
+      - "Persistent WebSocket connections via gateway servers"
+      - "Session registry maps user -> gateway (Redis)"
+      - "Message persisted, then routed to recipient's gateway or stored for offline"
+      - "Push notification for offline users"
+      - "Acks for sent, delivered, read; per-conversation sequence numbers for ordering"
+  - id: presence
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement online/last-seen presence in Spring Boot with Redis for a chat app: heartbeat endpoint, isOnline(userId) and lastSeen(userId). How does it scale to 100 million users?"
+    key_points:
+      - "Heartbeat sets key presence:{user} with EX 30-60 s; isOnline = key exists"
+      - "Store last_seen timestamp separately without TTL"
+      - "Clients heartbeat over WebSocket every N seconds, not per HTTP call at scale"
+      - "Publish presence changes only to contacts with an open chat, throttled"
+      - "Shard Redis by user id; respect privacy settings"
+  - id: notif-dedupe
+    kind: scenario
+    difficulty: medium
+    prompt: "Users complain about receiving the same 'order shipped' notification three times. How do you investigate and prevent it?"
+    key_points:
+      - "At-least-once queues and retries cause duplicates"
+      - "Idempotency key per (event id, user, channel)"
+      - "Dedupe store with TTL in Redis (SET NX)"
+      - "Check provider retries and timeout handling"
+      - "Trace logs by event id"
+  - id: feed-ranking
+    kind: concept
+    difficulty: medium
+    prompt: "How would you move a feed from chronological to ranked without hurting latency?"
+    key_points:
+      - "Candidate generation from timeline cache"
+      - "Lightweight ranking model scores top N candidates"
+      - "Precompute features; cache scores"
+      - "Budget latency per stage"
+      - "A/B test with engagement metrics"
+  - id: group-chat
+    kind: design
+    difficulty: hard
+    prompt: "Design group chat with groups up to 1,024 members, keeping message order and read receipts efficient."
+    key_points:
+      - "Per-group sequence number assigned by a single writer (group partition)"
+      - "Store message once; deliver references to members"
+      - "Fan-out to online members via gateways"
+      - "Read receipts aggregated (per-user last-read seq) not per message per user"
+      - "Partition Kafka by group id"
+  - id: ws-scale-debug
+    kind: debugging
+    difficulty: hard
+    prompt: "After deploying a new version of the chat gateway, millions of clients reconnect at once and the system falls over. What happened and how do you prevent it?"
+    key_points:
+      - "Thundering herd of reconnects after connections dropped on deploy"
+      - "Clients should use exponential backoff with jitter"
+      - "Drain connections gradually during rolling deploys"
+      - "Rate limit connection establishment and auth"
+      - "Capacity plan for reconnect storms"

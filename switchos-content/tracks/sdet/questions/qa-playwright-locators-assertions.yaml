@@ -1,0 +1,78 @@
+topic: qa-playwright-locators-assertions
+questions:
+  - id: getbyrole
+    kind: concept
+    difficulty: easy
+    prompt: "Why does Playwright recommend getByRole over CSS selectors? Give an example for a 'Sign in' button."
+    key_points:
+      - "Matches how users and assistive tech perceive the page"
+      - "page.getByRole('button', { name: 'Sign in' })"
+      - "More resilient to markup and styling changes"
+      - "Encourages accessible markup"
+      - "Other user-facing locators: getByLabel, getByPlaceholder, getByText, getByTestId"
+  - id: web-first-output
+    kind: output
+    difficulty: easy
+    prompt: "What is the difference in behaviour between these two lines?\nexpect(await page.getByText('Saved').isVisible()).toBe(true);\nawait expect(page.getByText('Saved')).toBeVisible();"
+    key_points:
+      - "First checks once immediately and fails if not yet visible"
+      - "Second is a web-first assertion that retries until timeout"
+      - "Second is the recommended pattern"
+      - "isVisible() does not wait"
+  - id: strict-mode-debug
+    kind: debugging
+    difficulty: medium
+    prompt: "A test fails with: strict mode violation: getByRole('button', { name: 'Delete' }) resolved to 5 elements. What does this mean and how do you fix it?"
+    key_points:
+      - "Playwright locators are strict: actions require exactly one match"
+      - "Narrow the scope: filter by row with hasText or chain from a container"
+      - "Example: page.getByRole('row', { name: 'ORD-1042' }).getByRole('button', { name: 'Delete' })"
+      - "Avoid .first() unless the order is truly meaningful"
+  - id: filter-chain-handson
+    kind: hands_on
+    difficulty: medium
+    prompt: "On a product grid, write a Playwright test that adds the item 'Noise Cancelling Headphones' to the cart and asserts the cart badge shows 1. Done when it uses no CSS/XPath selectors."
+    key_points:
+      - "Locate the card via getByRole/getByTestId with filter({ hasText })"
+      - "Click the card's 'Add to cart' button by role and name"
+      - "await expect(badge).toHaveText('1')"
+      - "No manual waits or sleeps"
+      - "Locator chaining scopes the search"
+  - id: soft-assertions
+    kind: concept
+    difficulty: medium
+    prompt: "What are soft assertions in Playwright and when are they appropriate?"
+    key_points:
+      - "expect.soft records failure but continues the test"
+      - "Test is still marked failed at the end"
+      - "Useful for checking many independent fields on one page"
+      - "Not for steps where later actions depend on the assertion"
+  - id: negative-assert-scenario
+    kind: scenario
+    difficulty: medium
+    prompt: "You need to assert that an error banner does NOT appear after saving. A teammate wrote `expect(await banner.count()).toBe(0)` right after clicking Save. What is the problem?"
+    key_points:
+      - "Check runs immediately, before the banner could appear, so it passes falsely"
+      - "Wait for a positive signal first (success toast or response), then assert absence"
+      - "await expect(banner).toBeHidden() or toHaveCount(0) retries but still passes instantly if absent"
+      - "Anchor negative assertions to a completed action"
+  - id: api-assert-design
+    kind: design
+    difficulty: hard
+    prompt: "For a 'create order' flow, would you assert only in the UI, or also via API or network? Design the assertion strategy in Playwright."
+    key_points:
+      - "UI assertions verify what the user sees"
+      - "page.waitForResponse to check status and payload of the create call"
+      - "Verify persisted data via request fixture against the API"
+      - "Avoid over-asserting implementation details that change often"
+      - "Balance confidence vs brittleness and speed"
+  - id: to-have-screenshot-debug
+    kind: debugging
+    difficulty: hard
+    prompt: "Visual tests with toHaveScreenshot() pass locally on Mac but fail on Linux CI with small pixel diffs. Diagnose and fix."
+    key_points:
+      - "Font rendering and antialiasing differ across OS"
+      - "Baselines are per platform; generate them in the same environment as CI (Docker image)"
+      - "Mask dynamic regions (dates, ads) and disable animations"
+      - "Use maxDiffPixelRatio or threshold sparingly"
+      - "Update baselines with --update-snapshots after verifying changes"

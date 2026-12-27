@@ -1,0 +1,74 @@
+topic: ops-k8s-storage-statefulsets
+questions:
+  - id: pv-pvc-sc
+    kind: concept
+    difficulty: easy
+    prompt: "Explain PV, PVC and StorageClass and how dynamic provisioning works."
+    key_points:
+      - "PVC requests storage; PV is the actual volume"
+      - "StorageClass names a CSI provisioner and parameters"
+      - "Dynamic provisioning creates PV when PVC is made"
+      - "volumeBindingMode WaitForFirstConsumer delays until pod is scheduled"
+  - id: access-modes
+    kind: concept
+    difficulty: medium
+    prompt: "What do ReadWriteOnce, ReadWriteOncePod, ReadOnlyMany and ReadWriteMany mean? Why can't you scale a Deployment using an EBS-backed RWO volume to 3 replicas across nodes?"
+    key_points:
+      - "RWO: mounted read-write by one node; RWOP: one pod"
+      - "Block storage like EBS attaches to one node at a time"
+      - "Replicas on other nodes stay ContainerCreating with multi-attach error"
+      - "Use RWX file storage (EFS/NFS) or StatefulSet with per-pod PVCs"
+  - id: statefulset-guarantees
+    kind: concept
+    difficulty: medium
+    prompt: "What does a StatefulSet guarantee that a Deployment does not?"
+    key_points:
+      - "Stable pod names and ordinals"
+      - "Stable network identity via headless Service DNS"
+      - "Per-pod PVCs from volumeClaimTemplates kept across rescheduling"
+      - "Ordered startup/termination by default; partitioned rolling updates"
+  - id: pvc-pending
+    kind: debugging
+    difficulty: medium
+    prompt: "A PVC stays Pending and the pod is Pending. Events say 'waiting for first consumer' on one cluster and 'no persistent volumes available' on another. Explain both."
+    key_points:
+      - "WaitForFirstConsumer: normal until a pod using it is scheduled"
+      - "No default StorageClass or name typo means no dynamic provisioning"
+      - "Static PV with mismatched size, access mode or class"
+      - "Check kubectl get sc and describe pvc"
+  - id: lab-statefulset
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: on kind, deploy a 3-replica StatefulSet with a headless Service and volumeClaimTemplates. Write a file in pod-1, delete pod-1, verify persistence and DNS."
+    key_points:
+      - "kind ships a default local-path StorageClass"
+      - "kubectl exec writes a file in web-1 volume"
+      - "Delete web-1; it returns with same name and same PVC"
+      - "Done when the file still exists and web-1.<svc> resolves from another pod"
+  - id: lab-reclaim
+    kind: hands_on
+    difficulty: easy
+    prompt: "Lab: create a PVC, write data, delete the PVC and observe the PV under Delete vs Retain reclaim policy."
+    key_points:
+      - "Check PV reclaimPolicy from StorageClass"
+      - "Delete PVC with Delete policy; PV removed"
+      - "Patch a PV to Retain, delete PVC; PV goes Released and data remains"
+      - "Done when you can explain how to rebind a Released PV"
+  - id: az-mismatch
+    kind: scenario
+    difficulty: hard
+    prompt: "After a node pool rebuild, a StatefulSet pod is stuck Pending with 'volume node affinity conflict'. What happened?"
+    key_points:
+      - "Zonal block volume pinned to one AZ"
+      - "No schedulable node left in that zone"
+      - "Fix by adding capacity in that zone; topology-aware StorageClass"
+      - "Prevent with per-zone node groups and spread constraints"
+  - id: db-on-k8s
+    kind: design
+    difficulty: hard
+    prompt: "Should a 5-person team run Postgres on Kubernetes or use a managed database? Defend your choice and outline what you need if you do run it in-cluster."
+    key_points:
+      - "Managed DB reduces ops burden: backups, failover, patching"
+      - "In-cluster needs an operator (CloudNativePG etc.), PITR backups, monitoring"
+      - "Storage performance and anti-affinity across zones"
+      - "Restore drills; decide based on skills, cost and compliance"

@@ -1,0 +1,82 @@
+topic: hld-storage-choice-and-data-modelling
+questions:
+  - id: sql-vs-nosql
+    kind: concept
+    difficulty: easy
+    prompt: "How do you decide between a relational database and a NoSQL store for a new service?"
+    key_points:
+      - "Relational: transactions, joins, constraints, evolving query patterns"
+      - "Key-value/wide-column: massive scale with known access patterns"
+      - "Document: flexible schema, aggregate-oriented reads"
+      - "PostgreSQL covers most needs, including JSONB"
+      - "Decide by access patterns, consistency needs and scale"
+  - id: storage-types
+    kind: concept
+    difficulty: easy
+    prompt: "Name the right storage for: user uploads, full-text search, time-series metrics, session data, analytics."
+    key_points:
+      - "Uploads: object storage like S3"
+      - "Search: Elasticsearch/OpenSearch"
+      - "Metrics: Prometheus/TimescaleDB/InfluxDB"
+      - "Sessions: Redis with TTL"
+      - "Analytics: columnar warehouse (BigQuery, Redshift, ClickHouse)"
+  - id: cassandra-model
+    kind: design
+    difficulty: medium
+    prompt: "Model a 'messages in a chat conversation' table in Cassandra to fetch the latest 50 messages fast."
+    key_points:
+      - "Partition key conversation_id (maybe plus time bucket to bound partition size)"
+      - "Clustering key message_time DESC or timeuuid"
+      - "Query-first modelling: one table per access pattern"
+      - "Avoid unbounded partitions; bucket by month or day"
+      - "Denormalise rather than join"
+  - id: index-design
+    kind: hands_on
+    difficulty: medium
+    prompt: "Given queries 'orders by customer sorted by created_at desc' and 'orders by status in last 24h', design PostgreSQL indexes and verify with EXPLAIN."
+    key_points:
+      - "Composite index (customer_id, created_at DESC)"
+      - "Partial index on created_at WHERE status = 'PENDING' or (status, created_at)"
+      - "Run EXPLAIN (ANALYZE, BUFFERS) to confirm index scan"
+      - "Avoid over-indexing write-heavy tables"
+      - "Covering index with INCLUDE for index-only scans"
+  - id: polyglot
+    kind: scenario
+    difficulty: medium
+    prompt: "Product search is slow in PostgreSQL LIKE queries over 50 million products. What do you do and how do you keep data in sync?"
+    key_points:
+      - "LIKE '%x%' cannot use btree; consider pg_trgm GIN as a first step"
+      - "For relevance, facets and typo tolerance use Elasticsearch/OpenSearch"
+      - "Sync via CDC (Debezium -> Kafka -> indexer), not dual writes"
+      - "Accept eventual consistency of search index"
+      - "Reindex strategy with aliases"
+  - id: partitioning
+    kind: concept
+    difficulty: medium
+    prompt: "Explain PostgreSQL table partitioning and when it helps."
+    key_points:
+      - "Declarative partitioning by RANGE, LIST or HASH"
+      - "Partition pruning speeds queries filtered by partition key"
+      - "Dropping old partitions is cheap for retention"
+      - "Each partition has its own indexes"
+      - "Not a substitute for sharding across machines"
+  - id: json-debug
+    kind: debugging
+    difficulty: hard
+    prompt: "A team stored everything in a JSONB column 'attributes'. Queries filtering on attributes->>'city' are slow and they cannot enforce validation. What do you recommend?"
+    key_points:
+      - "Expression index on (attributes->>'city') or GIN with jsonb_path_ops"
+      - "Promote frequently queried fields to typed columns"
+      - "Add CHECK constraints or validate at application layer"
+      - "JSONB fine for sparse optional attributes"
+      - "Measure with EXPLAIN ANALYZE"
+  - id: multi-tenant
+    kind: design
+    difficulty: hard
+    prompt: "Design data storage for a B2B SaaS with 5,000 tenants of very different sizes. Compare shared schema, schema-per-tenant and database-per-tenant."
+    key_points:
+      - "Shared tables with tenant_id: cheapest, needs strict filtering (row-level security)"
+      - "Schema-per-tenant: isolation but migration and catalog bloat at thousands"
+      - "DB-per-tenant: strongest isolation, highest cost; good for large enterprises"
+      - "Hybrid: big tenants isolated, small ones shared"
+      - "Noisy neighbour, backups, and data residency considerations"

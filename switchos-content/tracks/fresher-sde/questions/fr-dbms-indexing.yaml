@@ -1,0 +1,80 @@
+topic: fr-dbms-indexing
+questions:
+  - id: what-is-index
+    kind: concept
+    difficulty: easy
+    prompt: "What is a database index, and what does it cost?"
+    key_points:
+      - "Auxiliary structure mapping key values to row locations"
+      - "Turns full scans into O(log n) lookups"
+      - "Costs disk space"
+      - "Slows inserts, updates and deletes that must maintain it"
+      - "Unused indexes are pure overhead"
+  - id: clustered-vs-nonclustered
+    kind: concept
+    difficulty: easy
+    prompt: "Clustered vs non-clustered index: how many of each can a table have, and how do lookups differ?"
+    key_points:
+      - "Clustered: rows physically ordered by the key; one per table"
+      - "Non-clustered: separate structure pointing to rows; many allowed"
+      - "Non-clustered lookup may need an extra fetch of the row"
+      - "Covering index avoids that fetch"
+      - "InnoDB clusters on the primary key"
+  - id: explain-plan
+    kind: hands_on
+    difficulty: easy
+    prompt: "SELECT * FROM orders WHERE customer_id = 42 is slow on 5M rows. Add an index and verify. Done when EXPLAIN shows an index lookup instead of a full scan."
+    key_points:
+      - "Run EXPLAIN first: full table scan, rows near 5M"
+      - "CREATE INDEX idx_orders_customer ON orders(customer_id)"
+      - "Re-run EXPLAIN: index ref/seek, few rows examined"
+      - "Measure query time before and after"
+  - id: b-vs-bplus
+    kind: concept
+    difficulty: medium
+    prompt: "Why do databases prefer B+ trees over B trees?"
+    key_points:
+      - "B+ trees keep all data pointers in leaves"
+      - "Internal nodes hold only keys, so higher fanout and shorter tree"
+      - "Leaves are linked, so range scans are sequential"
+      - "Every lookup has the same depth"
+      - "B trees may finish early but complicate range queries"
+  - id: leftmost-prefix
+    kind: output
+    difficulty: medium
+    prompt: "Index on (city, age, name). Which can use the index: (a) WHERE city='Pune' (b) WHERE age=25 (c) WHERE city='Pune' AND age>20 AND name='Ravi' (d) WHERE city='Pune' AND name='Ravi'?"
+    key_points:
+      - "(a) yes: leftmost column"
+      - "(b) no: skips city"
+      - "(c) yes for city and the age range; name not used for seeking after a range"
+      - "(d) uses city only; name filtered afterwards"
+      - "Order columns: equality first, then range"
+  - id: function-on-column
+    kind: debugging
+    difficulty: medium
+    prompt: "Index exists on created_at, but WHERE YEAR(created_at) = 2024 does a full scan. Why, and how do you fix it?"
+    key_points:
+      - "Applying a function to the column hides it from the index"
+      - "Rewrite as created_at >= '2024-01-01' AND created_at < '2025-01-01'"
+      - "Or create a functional/expression index"
+      - "Same issue with LOWER(email) and implicit type casts"
+  - id: bplus-order
+    kind: output
+    difficulty: hard
+    prompt: "Block 4096 bytes, key 8 bytes, child pointer 8 bytes. Max children per internal B+ tree node? How many levels to index 1 million keys at full fanout?"
+    key_points:
+      - "p pointers and p-1 keys: 8p + 8(p-1) <= 4096"
+      - "16p <= 4104, so p = 256"
+      - "256^2 = 65,536 < 1M <= 256^3 = 16.7M"
+      - "About 3 levels"
+      - "Top levels are usually cached, so 1-2 disk reads"
+  - id: when-not-index
+    kind: design
+    difficulty: hard
+    prompt: "A logging table gets 20k inserts per second, and someone wants indexes on 6 columns including is_deleted (true/false). Advise."
+    key_points:
+      - "Every index adds write cost to each insert"
+      - "Low-cardinality column alone rarely helps: optimizer prefers a scan"
+      - "Index only columns used by real, frequent queries"
+      - "Consider partial index or composite with a selective column"
+      - "Time partitioning and archiving can beat more indexes"

@@ -1,0 +1,81 @@
+topic: java-jvm
+questions:
+  - id: memory-areas
+    kind: concept
+    difficulty: easy
+    prompt: "Describe the JVM runtime memory areas. Which ones are shared between threads, and where do objects, local variables and class metadata live?"
+    key_points:
+      - "Heap (shared): objects and arrays, split into young (eden, survivors) and old generations for generational GCs"
+      - "Metaspace (native memory, since Java 8): class metadata, replaced PermGen"
+      - "Per-thread stack: frames with locals and operand stacks; PC register"
+      - "Code cache for JIT-compiled code; direct/off-heap buffers outside the heap"
+      - "Escape analysis can scalar-replace objects that never escape a method"
+  - id: class-loading
+    kind: concept
+    difficulty: easy
+    prompt: "How does class loading work in the JVM? Explain the loader hierarchy and parent delegation."
+    key_points:
+      - "Phases: loading, linking (verify, prepare, resolve), initialisation (static init runs once, thread-safe)"
+      - "Loaders: bootstrap, platform, application (system); custom loaders in app servers and plugins"
+      - "Parent-first delegation stops apps from replacing core classes"
+      - "Same class bytes loaded by two loaders are different types (ClassCastException puzzles)"
+  - id: g1-vs-zgc
+    kind: design
+    difficulty: medium
+    prompt: "Your latency-sensitive API on a 16 GB heap has 300 ms GC pauses with G1. Would you switch to ZGC? What are the trade-offs?"
+    key_points:
+      - "G1 is the default: region-based, pause target MaxGCPauseMillis=200 ms, good throughput"
+      - "ZGC: concurrent compaction, pauses typically under a millisecond, independent of heap size"
+      - "Generational ZGC (JDK 21) became default ZGC mode in 23; non-generational removed in 24"
+      - "Cost: more CPU and memory headroom, slightly lower throughput"
+      - "First check allocation rate, heap sizing and humongous objects; tuning G1 may suffice"
+  - id: oom-analysis
+    kind: scenario
+    difficulty: medium
+    prompt: "An order service throws java.lang.OutOfMemoryError: Java heap space every few days. Walk me through how you would find the cause."
+    key_points:
+      - "Enable -XX:+HeapDumpOnOutOfMemoryError and -XX:HeapDumpPath; or jcmd <pid> GC.heap_dump"
+      - "Analyse in Eclipse MAT: dominator tree, leak suspects, path to GC roots"
+      - "Check heap after full GC over time to separate leak from undersized heap"
+      - "Usual causes: unbounded caches/maps, static collections, ThreadLocal leaks, huge result sets"
+      - "Fix the retention, add bounds/eviction, then confirm with GC logs"
+  - id: hot-thread
+    kind: hands_on
+    difficulty: medium
+    prompt: "A Java process sits at 400% CPU in production. Show the exact commands to find which Java code is burning CPU."
+    key_points:
+      - "top -H -p <pid> to find hot native thread ids"
+      - "Convert tid to hex and match nid=0x... in jstack <pid> or jcmd <pid> Thread.print"
+      - "Take several dumps a few seconds apart to see consistent frames"
+      - "Or record JFR: jcmd <pid> JFR.start duration=60s filename=x.jfr, inspect in JDK Mission Control"
+      - "async-profiler gives flame graphs with low overhead"
+  - id: humongous-spikes
+    kind: debugging
+    difficulty: medium
+    prompt: "p99 latency spikes every few minutes. GC log shows 'Pause Young (Concurrent Start) (G1 Humongous Allocation)'. What does this mean and what can you do?"
+    key_points:
+      - "Objects larger than half a G1 region are humongous and allocated directly in old gen"
+      - "Frequent humongous allocations trigger concurrent cycles and fragment the heap"
+      - "Typical culprits: big byte arrays/JSON buffers, large collections"
+      - "Fix: stream instead of buffering, cap batch sizes, or raise -XX:G1HeapRegionSize"
+      - "Enable -Xlog:gc*:file=gc.log for detail"
+  - id: metaspace-oom
+    kind: debugging
+    difficulty: hard
+    prompt: "A service throws OutOfMemoryError: Metaspace after running for days; heap is fine. It generates dynamic proxies and loads Groovy scripts at runtime. Diagnose."
+    key_points:
+      - "Classes are unloaded only when their class loader becomes unreachable"
+      - "Something holds the loader: static caches, ThreadLocals, registered drivers, thread context loader"
+      - "Check with jcmd VM.classloader_stats / VM.metaspace and class counts over time"
+      - "Heap dump: find duplicate loaders and their GC root paths"
+      - "Fix: cache generated classes, close/release loaders; MaxMetaspaceSize turns silent native growth into an early error"
+  - id: container-oomkilled
+    kind: scenario
+    difficulty: hard
+    prompt: "A pod has a 2 GiB memory limit and the JVM runs with -Xmx2g. Kubernetes keeps OOMKilling it without any Java OutOfMemoryError. Why, and how do you size it?"
+    key_points:
+      - "The kernel kills the process when total RSS exceeds the limit; Java never sees an OOM"
+      - "Non-heap memory: metaspace, thread stacks, code cache, GC structures, direct buffers, native libs"
+      - "Use -XX:MaxRAMPercentage around 70-75 instead of fixed Xmx equal to the limit"
+      - "Measure with Native Memory Tracking (-XX:NativeMemoryTracking=summary, jcmd VM.native_memory)"
+      - "Cap direct memory and thread counts; watch container_memory_working_set_bytes"

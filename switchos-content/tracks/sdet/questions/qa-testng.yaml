@@ -1,0 +1,78 @@
+topic: qa-testng
+questions:
+  - id: annotation-order
+    kind: concept
+    difficulty: easy
+    prompt: "List TestNG configuration annotations in the order they execute for a suite with one test tag, one class and two test methods."
+    key_points:
+      - "@BeforeSuite, @BeforeTest, @BeforeClass"
+      - "@BeforeMethod, @Test, @AfterMethod (repeated per method)"
+      - "@AfterClass, @AfterTest, @AfterSuite"
+      - "@BeforeGroups/@AfterGroups wrap grouped tests"
+  - id: priority-depends
+    kind: output
+    difficulty: easy
+    prompt: "Three tests: a() priority 2, b() priority 1, c() no priority. b() fails, and a() has dependsOnMethods = \"b\". What runs and what is reported?"
+    key_points:
+      - "Default priority is 0, so c runs first, then b, then a"
+      - "b fails"
+      - "a is skipped because its dependency failed"
+      - "alwaysRun = true on a would run it anyway"
+  - id: data-provider-handson
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a TestNG DataProvider that reads login rows from a CSV and feeds them to a test with (user, password, expectedResult). Done when each row shows as a separate test in the report."
+    key_points:
+      - "@DataProvider returning Object[][] or Iterator<Object[]>"
+      - "Test references it with dataProvider = \"name\""
+      - "Reads CSV from test resources, skipping the header"
+      - "Expected result drives the assertion (success vs error message)"
+      - "Mention parallel = true option on DataProvider"
+  - id: listeners
+    kind: concept
+    difficulty: medium
+    prompt: "What are TestNG listeners? Which ones would you use for screenshots on failure and for retrying failed tests?"
+    key_points:
+      - "ITestListener: onTestFailure, onTestSuccess, etc."
+      - "IRetryAnalyzer for retries, applied via annotation or IAnnotationTransformer"
+      - "Register via @Listeners, testng.xml or ServiceLoader"
+      - "ISuiteListener and IReporter for suite-level reporting"
+  - id: parallel-xml
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a testng.xml that runs classes in parallel with 4 threads and passes a browser parameter. Done when two <test> blocks run on chrome and firefox respectively."
+    key_points:
+      - "<suite parallel=\"classes\" thread-count=\"4\">"
+      - "<parameter name=\"browser\" value=\"chrome\"/> inside each <test>"
+      - "@Parameters(\"browser\") on a setup method"
+      - "Driver must be thread-safe (ThreadLocal)"
+      - "Know the options: methods, classes, tests, instances"
+  - id: retry-masking
+    kind: scenario
+    difficulty: medium
+    prompt: "The team added a retry analyzer with 3 retries to every test, and the dashboard is green. Should you be happy?"
+    key_points:
+      - "Retries hide flaky tests and real intermittent product bugs"
+      - "Report retried-then-passed tests separately"
+      - "Limit retries (e.g., 1) and only for known infra issues"
+      - "Track flaky tests and fix root causes"
+      - "Retries add CI time"
+  - id: beforeclass-parallel-debug
+    kind: debugging
+    difficulty: hard
+    prompt: "With parallel=\"methods\", tests in one class randomly fail with NullPointerException on the driver, which is created in @BeforeClass and stored in an instance field. Explain."
+    key_points:
+      - "@BeforeClass runs once per class instance, but methods run on multiple threads"
+      - "All threads share the same instance field; one thread's teardown or reassignment affects others"
+      - "Create the driver per method in @BeforeMethod with ThreadLocal"
+      - "Or use parallel=\"classes\" if class-level sharing is intended"
+  - id: suite-organization-design
+    kind: design
+    difficulty: hard
+    prompt: "Design how you would organise TestNG groups and suites for smoke, regression and module-level runs across 800 tests."
+    key_points:
+      - "Groups like smoke, regression and module names; tests can belong to several"
+      - "Separate suite XMLs or a single suite with groups selected from Maven"
+      - "Smoke on every PR, regression nightly, module runs on related changes"
+      - "Avoid dependsOnMethods chains; keep tests independent"
+      - "Report per group to see stability"

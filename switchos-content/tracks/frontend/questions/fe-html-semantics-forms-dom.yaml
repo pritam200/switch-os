@@ -1,0 +1,81 @@
+topic: fe-html-semantics-forms-dom
+questions:
+  - id: semantic-elements
+    kind: concept
+    difficulty: easy
+    prompt: "Why does semantic HTML matter? Which elements would you use for a product listing page layout?"
+    key_points:
+      - "Semantics give meaning to assistive tech, search engines and other devs"
+      - "header, nav, main, aside, footer, section, article landmarks"
+      - "Use button for actions and a for navigation"
+      - "Native elements provide keyboard and focus behaviour for free"
+      - "Heading levels should form a logical outline"
+  - id: script-loading
+    kind: concept
+    difficulty: easy
+    prompt: "Explain script, script async, script defer and type=module. Which should a typical app bundle use?"
+    key_points:
+      - "Plain script blocks HTML parsing while downloading and executing"
+      - "async downloads in parallel and runs as soon as ready, order not guaranteed"
+      - "defer runs after parsing in document order, before DOMContentLoaded"
+      - "Module scripts are deferred by default"
+      - "App bundles: defer or module; independent analytics: async"
+  - id: form-validation
+    kind: hands_on
+    difficulty: medium
+    prompt: "Build a signup form using native constraint validation (required, type=email, pattern, minlength) with custom error messages and no library."
+    key_points:
+      - "Use required, type, pattern, minlength attributes"
+      - "Check validity via el.validity and checkValidity()"
+      - "setCustomValidity for custom messages and cross-field checks"
+      - "Associate errors with aria-describedby and mark aria-invalid"
+      - "noValidate on form if rendering custom UI messages"
+  - id: div-button-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "QA reports the 'Add to cart' control does nothing for keyboard users. Markup: <div class='btn' onclick='add()'>Add</div>. What is wrong and fix it."
+    key_points:
+      - "div is not focusable or keyboard-activatable and has no role"
+      - "Replace with <button type='button'>"
+      - "Buttons fire click on Enter and Space natively"
+      - "Retrofitting a div needs role, tabindex and key handlers, which is fragile"
+  - id: dom-manipulation-perf
+    kind: scenario
+    difficulty: medium
+    prompt: "A vanilla JS page appends 10,000 rows to a table in a loop and the browser freezes. How would you speed it up?"
+    key_points:
+      - "Each append can trigger style/layout work; batching reduces it"
+      - "Build in a DocumentFragment or use one innerHTML/append call"
+      - "Avoid reading layout properties inside the loop (layout thrashing)"
+      - "Render in chunks or virtualise the visible window"
+      - "Use textContent over innerHTML for untrusted data"
+  - id: form-submit-behaviour
+    kind: concept
+    difficulty: medium
+    prompt: "What happens when you press Enter in a text input inside a form? What does a button without a type attribute do inside a form?"
+    key_points:
+      - "Enter triggers implicit submission when a submit button exists or single input"
+      - "Button default type is submit"
+      - "Unintended submits reload the page unless prevented"
+      - "Use type='button' for non-submit actions"
+      - "Listen to submit on the form, not click on the button"
+  - id: dialog-element
+    kind: design
+    difficulty: hard
+    prompt: "Would you build a modal with the native <dialog> element, a popover attribute, or a custom div? Discuss focus, top layer, and backdrop."
+    key_points:
+      - "showModal() puts dialog in the top layer, makes the rest inert, handles Escape"
+      - "Native ::backdrop pseudo-element for overlay"
+      - "popover attribute suits non-modal light-dismiss UI like menus/tooltips"
+      - "Custom divs need manual focus trap, inert background and z-index management"
+      - "Restore focus to the trigger on close"
+  - id: dom-apis-hands-on
+    kind: hands_on
+    difficulty: hard
+    prompt: "Without a framework, implement a function that renders a nested comments JSON tree into the DOM with collapsible replies and a single listener."
+    key_points:
+      - "Recursive function creates ul/li elements per level"
+      - "Use textContent for author and body to avoid XSS"
+      - "Use button with aria-expanded for collapse toggles"
+      - "One delegated click listener on the root using closest()"
+      - "Use data attributes for ids"

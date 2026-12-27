@@ -1,0 +1,76 @@
+topic: dsa-greedy-and-intervals
+questions:
+  - id: merge-intervals
+    kind: hands_on
+    difficulty: easy
+    prompt: "Merge overlapping intervals. Code it and state complexity."
+    key_points:
+      - "Sort by start"
+      - "Extend last merged end if current start <= last end"
+      - "Else append new interval"
+      - "O(n log n) time"
+  - id: jump-game
+    kind: concept
+    difficulty: easy
+    prompt: "Jump game: can you reach the last index? Explain the greedy and why it is correct."
+    key_points:
+      - "Track farthest reachable index"
+      - "If i > farthest at any point, return false"
+      - "Greedy is correct: reachability is a prefix property"
+      - "O(n), O(1)"
+  - id: meeting-rooms
+    kind: concept
+    difficulty: medium
+    prompt: "Minimum meeting rooms needed for a list of meetings. Give two approaches."
+    key_points:
+      - "Sort by start, min-heap of end times; reuse room if top end <= start"
+      - "Or sort starts and ends separately and sweep with two pointers"
+      - "O(n log n)"
+      - "Clarify whether end == start conflicts"
+  - id: non-overlap
+    kind: concept
+    difficulty: medium
+    prompt: "Minimum intervals to remove to make the rest non-overlapping. Why sort by end time rather than start?"
+    key_points:
+      - "Sort by end and greedily keep earliest-ending interval"
+      - "Earliest end leaves maximum room for the rest (exchange argument)"
+      - "Answer = n - kept"
+      - "Sorting by start needs extra logic and is easy to get wrong"
+  - id: gas-station
+    kind: concept
+    difficulty: medium
+    prompt: "Gas station circuit: find a starting index or -1. Explain the one-pass greedy."
+    key_points:
+      - "If total gas < total cost, return -1"
+      - "Track tank; if it drops below 0, start = i + 1 and reset tank"
+      - "Proof: no station between failed start and i can be a start"
+      - "O(n)"
+  - id: calendar-scenario
+    kind: scenario
+    difficulty: medium
+    prompt: "A conference-room booking API must reject overlapping bookings for the same room under concurrent requests. How do you implement the check correctly?"
+    key_points:
+      - "In-memory TreeMap floor/ceiling check per room for O(log n) overlap test"
+      - "In-memory alone is racy across instances"
+      - "PostgreSQL exclusion constraint with tstzrange and gist (btree_gist for room_id) prevents overlaps atomically"
+      - "Alternatively SELECT ... FOR UPDATE on the room row then check"
+      - "Handle half-open intervals [start, end)"
+  - id: greedy-fail
+    kind: debugging
+    difficulty: hard
+    prompt: "A colleague solves 'minimum arrows to burst balloons' by sorting by start and counting overlaps, and it fails on some inputs. Explain the flaw and the correct greedy."
+    key_points:
+      - "Sorting by start and tracking only the first end overshoots when a later balloon ends earlier"
+      - "Sort by end; shoot at current end, skip all balloons starting <= that end"
+      - "Or sort by start and shrink current end = min(end, next end)"
+      - "Use Integer.compare in comparator; subtraction overflows with extreme coordinates"
+  - id: employee-free-time
+    kind: design
+    difficulty: hard
+    prompt: "Given each employee's sorted busy intervals, return common free time slots for scheduling a meeting across 500 employees. Design the algorithm and its complexity."
+    key_points:
+      - "Flatten and sort all intervals then merge; gaps between merged intervals are free time"
+      - "O(N log N) for N intervals"
+      - "K-way merge with a min-heap uses existing sorted order: O(N log K)"
+      - "Restrict to working hours and time zones"
+      - "Return only gaps longer than desired meeting duration"

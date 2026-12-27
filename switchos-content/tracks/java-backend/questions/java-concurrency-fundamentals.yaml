@@ -1,0 +1,81 @@
+topic: java-concurrency-fundamentals
+questions:
+  - id: thread-states
+    kind: concept
+    difficulty: easy
+    prompt: "What are the Java thread states, and what moves a thread between BLOCKED, WAITING and TIMED_WAITING?"
+    key_points:
+      - "NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, TERMINATED (Thread.State)"
+      - "BLOCKED: waiting to acquire a monitor for synchronized"
+      - "WAITING: Object.wait(), join(), LockSupport.park() without timeout"
+      - "TIMED_WAITING: sleep, wait(ms), join(ms), parkNanos"
+      - "RUNNABLE includes threads doing blocking socket I/O from the JVM's perspective"
+  - id: run-vs-start
+    kind: output
+    difficulty: easy
+    prompt: "What does this print, and why?\nThread t = new Thread(() ->\n  System.out.print(Thread.currentThread().getName()));\nt.run();"
+    key_points:
+      - "Prints main"
+      - "run() is a plain method call on the current thread; no new thread is created"
+      - "start() creates the OS/virtual thread and invokes run() on it, printing something like Thread-0"
+      - "Calling start() twice throws IllegalThreadStateException"
+  - id: volatile-semantics
+    kind: concept
+    difficulty: medium
+    prompt: "What does volatile guarantee and what does it not? Is a volatile int counter with count++ thread-safe?"
+    key_points:
+      - "Visibility: a write is visible to subsequent reads by other threads"
+      - "Ordering: volatile write/read creates a happens-before edge, preventing harmful reordering around it"
+      - "No atomicity for compound actions: count++ is read-modify-write and loses updates"
+      - "Use AtomicInteger/LongAdder or synchronization for counters"
+      - "Good fit: status flags, safe publication of an immutable object reference"
+  - id: happens-before
+    kind: concept
+    difficulty: medium
+    prompt: "Explain the happens-before relationship in the Java Memory Model. List the main rules that create it."
+    key_points:
+      - "If A happens-before B, A's effects are visible to B and appear ordered before it"
+      - "Program order within a thread; monitor unlock before subsequent lock of the same monitor"
+      - "Volatile write before subsequent read of the same variable"
+      - "Thread.start() before actions in the started thread; all thread actions before another thread's join() returns"
+      - "Final fields correctly set in constructor are visible after construction if 'this' does not escape"
+      - "Transitive; without it the JIT and CPU may reorder and cache values"
+  - id: transfer-deadlock
+    kind: scenario
+    difficulty: medium
+    prompt: "Money transfers lock source then destination account with synchronized. Under load, some requests hang forever. How do you confirm it is a deadlock and fix it?"
+    key_points:
+      - "Concurrent transfer(A,B) and transfer(B,A) acquire locks in opposite order"
+      - "Thread dump (jstack/jcmd Thread.print) reports 'Found one Java-level deadlock' with the lock cycle"
+      - "Fix: global lock ordering, e.g. always lock lower account id first"
+      - "Alternative: ReentrantLock.tryLock with timeout and retry, or move the update into a single DB transaction"
+      - "Keep critical sections short; never call external services while holding locks"
+  - id: stop-flag-loop
+    kind: debugging
+    difficulty: medium
+    prompt: "A worker loops while (!stopped) { doWork(); } and another thread sets stopped = true, but the worker never stops in production (works in debug mode). Explain."
+    key_points:
+      - "Without volatile or synchronization there is no happens-before; the write may never be seen"
+      - "JIT can hoist the read out of the loop, turning it into while(true)"
+      - "Debug mode or a println (which synchronizes) masks the bug"
+      - "Fix: volatile boolean, AtomicBoolean, or interrupt with isInterrupted checks"
+  - id: double-checked-locking
+    kind: debugging
+    difficulty: hard
+    prompt: "This lazy singleton occasionally returns an object with default (zero/null) fields under load:\nif (inst == null) { synchronized (X.class) { if (inst == null) inst = new X(); } }\nreturn inst;\nWhy, and how do you fix it?"
+    key_points:
+      - "Construction and assignment can be reordered: the reference can be published before fields are written"
+      - "The unsynchronized first read has no happens-before with the writer, so it may see a partially built object"
+      - "Fix: declare inst volatile (works since Java 5 JMM)"
+      - "Better: initialization-on-demand holder class or an enum singleton, relying on class init guarantees"
+      - "In Spring, singleton beans make most hand-rolled singletons unnecessary"
+  - id: bounded-buffer
+    kind: hands_on
+    difficulty: hard
+    prompt: "Implement a bounded blocking buffer with put() and take() using only synchronized, wait() and notifyAll(). Then explain why your waits are in a while loop."
+    key_points:
+      - "Both methods synchronized on the same monitor; put waits while full, take waits while empty"
+      - "while, not if: spurious wakeups and another thread may consume the condition first"
+      - "notifyAll avoids lost wakeups when producers and consumers share one wait set; notify can wake the wrong kind"
+      - "Handle InterruptedException by propagating or restoring the interrupt flag"
+      - "In real code use ArrayBlockingQueue or ReentrantLock with separate notFull/notEmpty Conditions"

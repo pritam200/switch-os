@@ -1,0 +1,80 @@
+topic: dsa-timed-practice-and-contests
+questions:
+  - id: round-structure
+    kind: concept
+    difficulty: easy
+    prompt: "In a 45-minute DSA round at an Indian product company, how do you split your time between clarifying, approach, coding and testing?"
+    key_points:
+      - "About 5 min clarifying input size, constraints, edge cases"
+      - "About 5-10 min proposing brute force then optimised approach with complexity"
+      - "About 20 min coding cleanly with meaningful names"
+      - "About 5-10 min dry run and edge case tests"
+      - "Keep talking; get interviewer buy-in before coding"
+  - id: constraint-reading
+    kind: concept
+    difficulty: easy
+    prompt: "How do input constraints tell you the expected time complexity? Give the rough mapping."
+    key_points:
+      - "About 10^8 simple ops per second as a rule of thumb"
+      - "n <= 20: exponential/bitmask; n <= 500: O(n^3); n <= 5000: O(n^2)"
+      - "n <= 10^5 to 10^6: O(n log n) or O(n)"
+      - "Values up to 10^18 imply long and possibly log-time math"
+  - id: stuck-scenario
+    kind: scenario
+    difficulty: medium
+    prompt: "Twenty minutes into the round you have only a brute force and no optimisation idea. What do you do?"
+    key_points:
+      - "Code the brute force cleanly to have working output"
+      - "Look for the bottleneck: repeated work suggests hashing, prefix sums or DP"
+      - "Try small examples, sort the input, think of monotonicity for binary search"
+      - "Ask for a hint explicitly rather than freezing"
+      - "Explain trade-offs; partial credit is real"
+  - id: mock-plan
+    kind: hands_on
+    difficulty: medium
+    prompt: "Plan and run a timed mock: pick 2 problems (one medium, one hard) from a pattern you studied this week and solve them in 60 minutes on a plain editor. What do you log afterwards?"
+    key_points:
+      - "Use a timer and no autocomplete/IDE run until done"
+      - "Log time to first idea, time to code, bugs found in dry run"
+      - "Record pattern, mistake type (off-by-one, edge case, wrong approach)"
+      - "Add misses to spaced revision with a re-attempt date"
+  - id: java-speed
+    kind: debugging
+    difficulty: medium
+    prompt: "Your Java solution is algorithmically O(n log n) but times out on a platform with n = 10^6. What Java-specific issues might be the cause?"
+    key_points:
+      - "Scanner is slow; use BufferedReader with StringTokenizer or DataInputStream"
+      - "Printing per line with System.out.println; use StringBuilder or PrintWriter"
+      - "Boxing in List<Integer>/HashMap<Integer,...>; use primitive arrays"
+      - "Arrays.sort on int[] uses dual-pivot quicksort; adversarial inputs rarely matter but sort objects if needed"
+      - "Recursion depth causing StackOverflowError"
+  - id: edge-case-checklist
+    kind: concept
+    difficulty: medium
+    prompt: "What edge-case checklist do you run before saying 'done' in a DSA round?"
+    key_points:
+      - "Empty and single-element inputs"
+      - "Duplicates, negatives, zeros"
+      - "Integer overflow on sums and products"
+      - "Sorted, reverse sorted, all-equal inputs"
+      - "Off-by-one at boundaries of loops and ranges"
+  - id: two-problems
+    kind: scenario
+    difficulty: hard
+    prompt: "In a 60-minute round you get two problems. The first takes 40 minutes. How do you handle the second and how do you communicate?"
+    key_points:
+      - "State time remaining openly and propose an approach for Q2 quickly"
+      - "Explain optimal approach and complexity even if code is incomplete"
+      - "Write core logic first, skip boilerplate like input parsing"
+      - "Prioritise correctness over micro-optimisation"
+      - "Interviewers grade approach and communication, not only finished code"
+  - id: contest-strategy
+    kind: design
+    difficulty: hard
+    prompt: "You have 8 weeks before interviews and a full-time job. Design a weekly DSA practice system that measurably improves performance in timed rounds."
+    key_points:
+      - "Pattern-wise blocks: learn, then 5-8 problems per pattern"
+      - "Weekly timed mock (contest or 2-problem set) to measure speed"
+      - "Track solve rate within time and error categories"
+      - "Spaced revision of failed problems at 1, 3, 7, 21 days"
+      - "Ramp difficulty mix toward medium-hard by week 6"

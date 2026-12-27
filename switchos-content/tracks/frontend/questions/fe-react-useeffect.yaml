@@ -1,0 +1,78 @@
+topic: fe-react-useeffect
+questions:
+  - id: effect-purpose
+    kind: concept
+    difficulty: easy
+    prompt: "What is useEffect for? List cases where you do not need an effect."
+    key_points:
+      - "Synchronising with external systems: subscriptions, DOM APIs, network"
+      - "Not needed for deriving data from props/state; compute during render"
+      - "Not needed for responding to user events; use handlers"
+      - "Not needed for resetting state on prop change; use key"
+      - "Data fetching better handled by framework or query library"
+  - id: cleanup-strict-output
+    kind: output
+    difficulty: easy
+    prompt: "In development with StrictMode, what is logged when this component mounts? What about production?\nuseEffect(() => {\n  console.log('connect');\n  return () => console.log('disconnect');\n}, []);"
+    key_points:
+      - "Development: connect, disconnect, connect"
+      - "StrictMode mounts, simulates unmount, and mounts again to surface missing cleanup"
+      - "Production: connect only"
+      - "Cleanup also runs before the effect re-runs when deps change and on unmount"
+  - id: fetch-race
+    kind: debugging
+    difficulty: medium
+    prompt: "A profile page fetches /users/:id in an effect. Switching quickly between users sometimes shows the wrong profile. Fix it."
+    key_points:
+      - "Responses can resolve out of order"
+      - "Use an ignore flag set in cleanup, or AbortController"
+      - "Only set state if the effect is still current"
+      - "Better: TanStack Query or framework loaders keyed by id"
+  - id: deps-infinite-loop
+    kind: debugging
+    difficulty: medium
+    prompt: "useEffect(() => { setFilters({ ...defaults }); }, [filters]) causes an infinite render loop. Explain and fix."
+    key_points:
+      - "Effect updates a dependency, retriggering itself"
+      - "New object reference each time means deps always change"
+      - "Initialise state directly instead of using an effect"
+      - "Use functional updates or move logic into event handlers"
+  - id: object-deps
+    kind: scenario
+    difficulty: medium
+    prompt: "A chat component reconnects to the socket on every keystroke in an unrelated input. Effect: useEffect(() => connect(options), [options]) where options = { roomId, serverUrl } is created in render. Fix it."
+    key_points:
+      - "options is a new object every render, so the effect re-runs"
+      - "Depend on primitive values roomId and serverUrl"
+      - "Create the options object inside the effect"
+      - "Return disconnect in cleanup"
+  - id: use-effect-event
+    kind: concept
+    difficulty: medium
+    prompt: "What is useEffectEvent and what problem does it solve? Give an example with a theme value used in a connection effect."
+    key_points:
+      - "Stable in React 19.2"
+      - "Extracts non-reactive logic that reads latest props/state"
+      - "Effect does not need to re-run when only those values change"
+      - "Example: show notification with current theme on connect without reconnecting on theme change"
+      - "Only call effect events from inside effects"
+  - id: layout-effect
+    kind: concept
+    difficulty: hard
+    prompt: "When would you use useLayoutEffect instead of useEffect? What is the cost, and what happens on the server?"
+    key_points:
+      - "useLayoutEffect runs synchronously after DOM mutations before paint"
+      - "Use for measuring layout and positioning tooltips to avoid flicker"
+      - "Blocks painting, so heavy work hurts responsiveness"
+      - "Does not run during server rendering"
+      - "useInsertionEffect is for CSS-in-JS libraries only"
+  - id: effect-chain-refactor
+    kind: design
+    difficulty: hard
+    prompt: "A checkout component has five chained effects: when card changes, set gold; when gold changes, set round; and so on, causing cascading renders. How would you refactor?"
+    key_points:
+      - "Chains cause multiple render passes and are hard to follow"
+      - "Compute derived values during render"
+      - "Move state transitions into the event handler that caused them"
+      - "Use useReducer for multi-field transitions"
+      - "Keep effects for true external synchronisation only"

@@ -1,0 +1,80 @@
+topic: qa-selenium-alerts-frames-windows-actions
+questions:
+  - id: alert-handling
+    kind: concept
+    difficulty: easy
+    prompt: "How do you handle JavaScript alert, confirm and prompt dialogs in Selenium?"
+    key_points:
+      - "driver.switchTo().alert() returns an Alert"
+      - "accept(), dismiss(), getText(), sendKeys() for prompts"
+      - "Wait with ExpectedConditions.alertIsPresent()"
+      - "Unhandled alerts block further commands (UnhandledAlertException)"
+  - id: frame-switch
+    kind: concept
+    difficulty: easy
+    prompt: "An element inside an iframe is not found. How do you switch into the frame and back?"
+    key_points:
+      - "switchTo().frame by index, name/id, or WebElement"
+      - "Prefer frameToBeAvailableAndSwitchToIt with an explicit wait"
+      - "switchTo().defaultContent() returns to the top document"
+      - "parentFrame() goes up one level for nested frames"
+  - id: new-tab-handson
+    kind: hands_on
+    difficulty: medium
+    prompt: "A 'View invoice' link opens a new tab. Automate: click it, switch to the new tab, assert the invoice number, close it and return to the original tab. Done when the test continues on the original page."
+    key_points:
+      - "Store the original window handle first"
+      - "Wait for number of windows to be 2"
+      - "Switch to the handle that is not the original"
+      - "close() the tab, then switchTo().window(original)"
+      - "Selenium 4 also offers switchTo().newWindow(WindowType.TAB) for opening tabs"
+  - id: actions-class
+    kind: concept
+    difficulty: medium
+    prompt: "When do you need the Actions class? Give examples for hover menus, drag and drop, and keyboard shortcuts."
+    key_points:
+      - "Composite or low-level interactions not covered by click/sendKeys"
+      - "moveToElement for hover menus"
+      - "dragAndDrop(source, target) or clickAndHold/moveToElement/release"
+      - "keyDown(Keys.CONTROL).sendKeys(\"a\").keyUp(...) for shortcuts"
+      - "Always end the chain with perform()"
+  - id: js-executor
+    kind: design
+    difficulty: medium
+    prompt: "When is JavascriptExecutor justified and when is it a smell?"
+    key_points:
+      - "Justified: scrolling, reading computed values, triggering hard-to-reach events"
+      - "Smell: JS clicks to bypass overlays that a user would also hit"
+      - "JS actions can hide real usability bugs"
+      - "Use executeScript(\"arguments[0].scrollIntoView()\", el) style with arguments"
+      - "Document why each JS workaround exists"
+  - id: drag-drop-debug
+    kind: debugging
+    difficulty: medium
+    prompt: "dragAndDrop() runs without error, but the card does not move in your HTML5 Kanban board. What is going on?"
+    key_points:
+      - "Apps using the HTML5 drag-and-drop API may not respond to synthetic mouse moves"
+      - "Try clickAndHold, small moveByOffset steps, moveToElement, release"
+      - "Some apps need a JS-dispatched drag event sequence"
+      - "Check whether the library uses pointer events instead of mouse events"
+      - "Verify the result in the DOM or via the API, not just no-exception"
+  - id: nested-frame-scenario
+    kind: scenario
+    difficulty: hard
+    prompt: "A payment page has a card form inside an iframe inside another iframe, and after submit the page redirects to an OTP page. Tests fail intermittently with NoSuchElement on the OTP field. Explain the likely cause."
+    key_points:
+      - "Driver context is still inside the iframe after redirect"
+      - "Switch back to defaultContent before locating top-level elements"
+      - "Use explicit waits for each frame to be available before switching"
+      - "Nested frames need switching level by level"
+      - "Use the payment provider's test mode and test cards"
+  - id: window-leak-debug
+    kind: debugging
+    difficulty: hard
+    prompt: "Your long regression run gradually slows and later tests fail with NoSuchWindowException. Logs show many popups were opened. Diagnose."
+    key_points:
+      - "Popups/tabs are opened but never closed"
+      - "Driver may still point to a closed window handle"
+      - "Always switch back to a known handle after close()"
+      - "Close extra windows in teardown or use a fresh session per test"
+      - "Use try/finally around window switching"

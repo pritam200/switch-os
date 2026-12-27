@@ -52,7 +52,19 @@ flowchart TD
     Q --> SR[Skill report, shareable link]
     T --> J[Journey: all topics and progress]
     T --> SP[Company sprint: 3, 7 or 14 days]
+    B --> MP[My plan: every week and day to the end date]
+    T --> TP[Topic: what to do, resources, question bank]
+    TP --> QM[Mark each question: solved, revise, tried, mastered]
+    QM --> RV[Spaced revision at 3, 7, 21, 45 days]
+    QM --> TR[Tracker: totals, heatmap, per-topic progress]
 ```
+
+How the plan is ordered:
+
+- Topics follow the track's curriculum order (prerequisites first), not a priority score. DSA runs alongside as a second lane.
+- A brand-new learner's first day is capped at 60 minutes and starts with a Learn task.
+- Each topic alternates Learn and Practise chunks, then ends with its checkpoint.
+- The schedule covers the whole plan (up to a year ahead) and is rebuilt nightly when tasks are missed.
 
 ## Payment flow
 
@@ -80,8 +92,10 @@ Access: a 3-day trial with no card, then active until the period end plus 3 days
 
 ```mermaid
 flowchart LR
-    E[Edit YAML in switchos-content] --> V[Validator: schema, weights, links, quizzes]
+    E[Edit YAML in switchos-content] --> V[Validator: schema, weights, links, quizzes, question banks]
     V -->|0 errors| L[Load as a new content release]
     L --> DB[(Database)]
     DB --> P[New plans use the latest release]
 ```
+
+Each track has `questions/<topic>.yaml` (8 interview questions per must-cover topic, with key points, never full answers) and a `focus` and `minutes` on each topic's `learn` block telling the learner exactly which part of the resource to use.

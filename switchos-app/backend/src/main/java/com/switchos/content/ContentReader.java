@@ -46,7 +46,8 @@ public final class ContentReader {
                             issues.add(ContentIssue.error(rel(root, dir), "folder name must equal track slug '" + track.slug() + "'"));
                         }
                         tracks.add(new Track(track, topics.topics() == null ? List.of() : topics.topics(),
-                                readAll(dir.resolve("checkpoints"), ContentModel.CheckpointDef.class, root, issues)));
+                                readAll(dir.resolve("checkpoints"), ContentModel.CheckpointDef.class, root, issues),
+                                readAll(dir.resolve("questions"), ContentModel.QuestionBankDef.class, root, issues)));
                     }
                 }
             } catch (IOException e) {

@@ -1,0 +1,81 @@
+topic: msg-messaging-fundamentals
+questions:
+  - id: queue-vs-log
+    kind: concept
+    difficulty: easy
+    prompt: "Compare a traditional message queue (RabbitMQ, SQS) with a log-based system (Kafka)."
+    key_points:
+      - "Queue: messages removed once acked; competing consumers; per-message routing and acks"
+      - "Log: append-only, retained by time/size; consumers track offsets; replay possible"
+      - "Kafka ordering per partition; parallelism bounded by partition count"
+      - "Multiple independent consumer groups read the same log"
+      - "Queues suit task distribution; logs suit event streams and many subscribers"
+  - id: delivery-semantics
+    kind: concept
+    difficulty: easy
+    prompt: "Explain at-most-once, at-least-once and exactly-once delivery, and how commit timing determines which one you get."
+    key_points:
+      - "At-most-once: commit/ack before processing; crash loses messages"
+      - "At-least-once: process then commit; crash causes redelivery and duplicates"
+      - "Exactly-once requires dedup or transactional coupling of processing and offset commit"
+      - "At-least-once plus idempotent consumers is the common production choice"
+  - id: exactly-once
+    kind: concept
+    difficulty: medium
+    prompt: "A vendor claims exactly-once delivery. What does exactly-once really mean in practice, and where does Kafka's guarantee stop?"
+    key_points:
+      - "Network failures make exactly-once delivery impossible in general; aim for exactly-once effect"
+      - "Achieved by at-least-once delivery plus idempotent or deduplicated processing"
+      - "Kafka EOS covers read-process-write within Kafka (idempotent producer plus transactions)"
+      - "Side effects outside Kafka (DB writes, emails, HTTP calls) are not covered"
+      - "Use idempotency keys or transactional outbox/inbox for external effects"
+  - id: choose-broker
+    kind: design
+    difficulty: medium
+    prompt: "Pick a broker for: (a) sending transactional emails, (b) an order event stream consumed by five services and analytics, (c) retries after 30 minutes. Justify."
+    key_points:
+      - "Emails: queue (RabbitMQ/SQS) with acks, retries and DLQ"
+      - "Event stream: Kafka for retention, replay, multiple consumer groups, ordering by key"
+      - "Delayed retries: SQS delay/visibility timeout, RabbitMQ delayed exchange or TTL+DLX; Kafka lacks native per-message delay"
+      - "Consider managed services and operational skill"
+      - "Throughput, ordering and retention needs drive the choice"
+  - id: poison-message
+    kind: scenario
+    difficulty: medium
+    prompt: "One malformed message causes the consumer to throw on every attempt; the partition is stuck and lag grows. How do you handle poison messages?"
+    key_points:
+      - "Bounded retries, then route to a dead-letter queue/topic with error metadata"
+      - "Separate non-retryable errors (validation, deserialisation) to skip retries"
+      - "In Kafka one bad record blocks its partition (head-of-line blocking)"
+      - "Alert on DLQ depth; build tooling to inspect, fix and replay"
+      - "Validate schemas at the producer (schema registry) to prevent bad data"
+  - id: idempotent-consumer
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement an idempotent consumer for PaymentCompleted events that updates an order to PAID, so duplicates and redeliveries have no extra effect."
+    key_points:
+      - "Use a stable event id from the producer, not the broker offset"
+      - "processed_events table with event_id primary key, inserted in the same DB transaction as the update"
+      - "Duplicate insert fails or ON CONFLICT DO NOTHING; skip processing"
+      - "Alternatively make the update naturally idempotent (WHERE status = 'PENDING')"
+      - "Commit offset after the DB transaction commits; expire old dedupe rows"
+  - id: ordering
+    kind: design
+    difficulty: hard
+    prompt: "Order status events (CREATED, PAID, SHIPPED) must be applied in order per order, but you need high throughput. How do you design for this?"
+    key_points:
+      - "Partition/message-group key = orderId so one order's events land on one partition in order"
+      - "Parallelism across keys, not within a key; partition count caps consumer parallelism"
+      - "Retries via retry topics or async processing break ordering for that key"
+      - "Include a version/sequence number and ignore or park out-of-order events"
+      - "Within a consumer, parallel processing must still be keyed (Confluent Parallel Consumer key ordering)"
+  - id: backpressure-lag
+    kind: scenario
+    difficulty: hard
+    prompt: "Consumer lag on a critical topic has grown from zero to 3 million messages during a sale. What do you do now and what do you change afterwards?"
+    key_points:
+      - "Check consumer health: errors, rebalances, slow downstream (DB, HTTP)"
+      - "Scale consumers up to partition count; beyond that more instances sit idle"
+      - "Increase throughput: batching, larger fetch sizes, faster processing, fewer synchronous calls"
+      - "Throttle or shed non-critical producers; prioritise critical events with separate topics"
+      - "Afterwards: lag alerts, autoscaling on lag (KEDA), more partitions planned ahead"

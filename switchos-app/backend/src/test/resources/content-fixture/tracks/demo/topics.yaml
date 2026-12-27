@@ -8,6 +8,8 @@ topics:
     must: true
     learn:
       primary: neetcode-150
+      focus: "Do the Arrays and Hashing section only."
+      minutes: 90
     practice:
       core: ["leetcode:1"]
   - slug: two-pointers

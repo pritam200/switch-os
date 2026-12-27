@@ -1,0 +1,75 @@
+topic: fe-react-usestate-batching
+questions:
+  - id: state-snapshot
+    kind: output
+    difficulty: easy
+    prompt: "What is count after one click?\nconst [count, setCount] = useState(0);\nfunction onClick() {\n  setCount(count + 1);\n  setCount(count + 1);\n  setCount(count + 1);\n}"
+    key_points:
+      - "count becomes 1"
+      - "count is a snapshot of 0 for the whole handler"
+      - "Each call schedules setCount(1)"
+      - "Use updater form setCount(c => c + 1) to get 3"
+  - id: why-not-variable
+    kind: concept
+    difficulty: easy
+    prompt: "Why can't you use a regular let variable instead of useState to hold a counter in a component?"
+    key_points:
+      - "Local variables reset on every render"
+      - "Changing a variable does not trigger a re-render"
+      - "useState persists values across renders and schedules updates"
+      - "useRef persists without re-rendering when no UI depends on it"
+  - id: batching
+    kind: concept
+    difficulty: medium
+    prompt: "What is automatic batching in React 18+? Does it apply inside setTimeout and promises? How do you opt out?"
+    key_points:
+      - "Multiple state updates in the same tick are merged into one render"
+      - "Since React 18 applies in timeouts, promises, native handlers too"
+      - "flushSync forces a synchronous update when needed"
+      - "Rarely needed; mostly for measuring DOM right after update"
+  - id: object-state-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "const [form, setForm] = useState({ name: '', email: '' }); onChange does form.name = e.target.value; setForm(form); and the input does not update. Why?"
+    key_points:
+      - "State was mutated in place; same object reference"
+      - "React bails out when Object.is(old, new) is true"
+      - "Create a new object: setForm(f => ({ ...f, name: v }))"
+      - "Treat state as immutable, including nested arrays"
+  - id: lazy-init
+    kind: concept
+    difficulty: medium
+    prompt: "What is lazy initial state in useState and when is it worth using?"
+    key_points:
+      - "Pass a function: useState(() => computeExpensive())"
+      - "Function runs only on the initial render"
+      - "useState(computeExpensive()) runs every render even though result is ignored"
+      - "Typical: parsing localStorage or building large structures"
+  - id: updater-output
+    kind: output
+    difficulty: medium
+    prompt: "What is n after one click?\nconst [n, setN] = useState(0);\nfunction onClick() {\n  setN(n + 5);\n  setN(c => c + 1);\n  setN(42);\n  setN(c => c * 2);\n}"
+    key_points:
+      - "n becomes 84"
+      - "Queue processed in order: 0+5=5, 5+1=6, replaced by 42, 42*2=84"
+      - "Value updates replace, updater functions receive the pending value"
+  - id: state-structure
+    kind: design
+    difficulty: hard
+    prompt: "A booking form keeps selectedSlot as a full object copied from slots array, plus isValid and totalPrice in state. Edits to slots get out of sync. How would you restructure state?"
+    key_points:
+      - "Store selectedSlotId instead of a duplicated object"
+      - "Derive isValid and totalPrice during render"
+      - "Avoid redundant and contradictory state"
+      - "Group related state; flatten deeply nested state"
+      - "Use useReducer if transitions get complex"
+  - id: rapid-toggle
+    kind: scenario
+    difficulty: hard
+    prompt: "A 'like' button calls setLiked(!liked) and fires an API call. Rapid double-taps on mobile cause the UI and server to disagree. What is going on and how do you fix it?"
+    key_points:
+      - "Stale snapshot: both taps may read the same liked value"
+      - "Use updater form and derive request payload from the updated value"
+      - "Serialize or debounce requests; ignore out-of-order responses"
+      - "Optimistic UI with rollback on failure (useOptimistic)"
+      - "Make the server API idempotent (set state rather than toggle)"

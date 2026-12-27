@@ -1,0 +1,76 @@
+topic: fr-sql-joins-subqueries
+questions:
+  - id: join-types
+    kind: concept
+    difficulty: easy
+    prompt: "Explain INNER, LEFT, RIGHT, FULL OUTER and CROSS joins in one line each."
+    key_points:
+      - "INNER: only matching rows"
+      - "LEFT: all left rows, NULLs where no match"
+      - "RIGHT: all right rows"
+      - "FULL: all rows from both sides"
+      - "CROSS: every combination (m*n rows)"
+  - id: row-counts
+    kind: output
+    difficulty: easy
+    prompt: "Table A ids: 1, 2, 3. Table B ids: 2, 3, 4. How many rows from INNER, LEFT, RIGHT and FULL OUTER join on id?"
+    key_points:
+      - "INNER: 2 (ids 2, 3)"
+      - "LEFT: 3"
+      - "RIGHT: 3"
+      - "FULL OUTER: 4"
+  - id: self-join-manager
+    kind: hands_on
+    difficulty: easy
+    prompt: "Employees(id, name, manager_id). Write a query listing each employee with their manager's name, including those without a manager. Done when the CEO appears with NULL."
+    key_points:
+      - "Self join: Employees e LEFT JOIN Employees m"
+      - "ON e.manager_id = m.id"
+      - "SELECT e.name, m.name AS manager"
+      - "LEFT keeps rows with NULL manager_id"
+  - id: duplicate-keys
+    kind: output
+    difficulty: medium
+    prompt: "A has ids 1, 1, 2. B has ids 1, 1, 3. How many rows does A INNER JOIN B ON id return? Why does this matter for SUM queries?"
+    key_points:
+      - "Each of 2 left 1s matches each of 2 right 1s: 4 rows"
+      - "id 2 and 3 have no match"
+      - "Answer: 4"
+      - "Joining before aggregating can inflate sums; aggregate first or use EXISTS"
+  - id: not-in-null
+    kind: debugging
+    difficulty: medium
+    prompt: "SELECT * FROM customers WHERE id NOT IN (SELECT customer_id FROM orders) returns zero rows though some customers never ordered. Why?"
+    key_points:
+      - "orders.customer_id contains a NULL"
+      - "x NOT IN (..., NULL) is never TRUE"
+      - "Use NOT EXISTS with a correlated subquery"
+      - "Or LEFT JOIN ... WHERE o.customer_id IS NULL"
+      - "Or filter NULLs inside the subquery"
+  - id: above-dept-avg
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a query for employees who earn more than the average of their own department. Done when each employee is compared only with their department."
+    key_points:
+      - "Correlated subquery: WHERE salary > (SELECT AVG(salary) FROM E e2 WHERE e2.dept = e.dept)"
+      - "Or join with a derived table of dept averages"
+      - "Or AVG(salary) OVER (PARTITION BY dept)"
+      - "Correlated version runs per row; derived table often faster"
+  - id: left-join-where
+    kind: debugging
+    difficulty: hard
+    prompt: "SELECT c.name, o.id FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.status = 'PAID'; customers with no orders disappear. Why, and fix it."
+    key_points:
+      - "WHERE runs after the join; NULL status fails the filter"
+      - "It turns the LEFT JOIN into an INNER JOIN"
+      - "Move the condition into ON: ... AND o.status = 'PAID'"
+      - "Or WHERE o.status = 'PAID' OR o.id IS NULL, depending on intent"
+  - id: top-n-per-group
+    kind: hands_on
+    difficulty: hard
+    prompt: "Return the top 2 earners in each department, keeping ties. Done when a department with salaries 90, 90, 80 returns all three."
+    key_points:
+      - "DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC)"
+      - "Wrap in a subquery/CTE and filter rnk <= 2"
+      - "ROW_NUMBER would drop ties; RANK skips numbers"
+      - "Without window functions: correlated count of distinct higher salaries < 2"

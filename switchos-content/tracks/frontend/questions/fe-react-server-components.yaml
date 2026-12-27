@@ -1,0 +1,81 @@
+topic: fe-react-server-components
+questions:
+  - id: rsc-mental-model
+    kind: concept
+    difficulty: easy
+    prompt: "What are React Server Components and how are they different from traditional server-side rendering?"
+    key_points:
+      - "Server Components run only on the server and send no component JS to the browser"
+      - "SSR renders HTML for the whole tree, but client components still hydrate"
+      - "RSC output is a serialised tree (RSC payload) that can be streamed and merged on navigation"
+      - "Server Components can read databases or files directly and be async"
+      - "They cannot use state, effects or browser APIs"
+  - id: use-client
+    kind: concept
+    difficulty: easy
+    prompt: "What does the 'use client' directive mean? Does it make a component render only in the browser?"
+    key_points:
+      - "It marks a module as an entry point to the client bundle (a boundary)"
+      - "Client Components still pre-render to HTML on the server, then hydrate"
+      - "Everything imported by a client module also becomes client code"
+      - "Needed for state, effects, event handlers and browser APIs"
+      - "Place it as low in the tree as possible"
+  - id: server-functions
+    kind: concept
+    difficulty: medium
+    prompt: "What are Server Functions ('use server')? What security mistakes do teams make with them?"
+    key_points:
+      - "Async functions that run on the server but can be called from client code or form actions"
+      - "Each one is effectively a public HTTP endpoint, reachable without your UI"
+      - "Must validate input (e.g. schema) and check authentication and authorisation inside"
+      - "Closed-over values are serialised; avoid capturing secrets"
+      - "Arguments and return values must be serialisable"
+  - id: boundary-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "A Server Component renders <Button onClick={() => track('buy')} /> where Button is a client component, and the build fails. Why, and how do you fix it?"
+    key_points:
+      - "Props crossing server to client must be serialisable"
+      - "Plain functions cannot be serialised; only Server Functions can be passed"
+      - "Move the handler into the client component, passing serialisable data like a product id"
+      - "Or pass a Server Function if the work must run on the server"
+  - id: composition-pattern
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement a client-side Tabs component whose panels contain server-fetched content without turning that content into client code."
+    key_points:
+      - "A Client Component cannot import a Server Component"
+      - "Render Tabs from a Server Component and pass server-rendered panels as props or children"
+      - "Tabs only manages which panel is visible (state stays on client)"
+      - "Server content stays out of the client bundle"
+      - "Keep the 'use client' boundary minimal"
+  - id: data-leak
+    kind: scenario
+    difficulty: medium
+    prompt: "A security review finds password hashes and internal flags in the page's RSC payload. The Server Component passed the full user DB row to a client component. How do you fix and prevent this?"
+    key_points:
+      - "All props passed to client components are serialised into the payload visible to users"
+      - "Map to a minimal DTO with only fields the UI needs"
+      - "Keep data access in a server-only module (import 'server-only')"
+      - "React's taint APIs can block specific objects or values from crossing (experimental)"
+      - "Add review checklists or lint rules for boundary props"
+  - id: rsc-architecture
+    kind: design
+    difficulty: hard
+    prompt: "For an e-commerce product detail page, how do you decide which parts are Server Components and which are Client Components? Consider personalisation and caching."
+    key_points:
+      - "Server: product info, specs, reviews list, SEO metadata"
+      - "Client: variant picker, add-to-cart, image carousel, pincode delivery check"
+      - "Push client boundaries to leaves to minimise JS"
+      - "Stream slow or personalised parts (recommendations, price for user) behind Suspense"
+      - "Cache shared data separately from per-user data"
+  - id: rsc-payload
+    kind: concept
+    difficulty: hard
+    prompt: "Conceptually, what does the RSC payload contain, and how does client-side navigation use it without losing client state?"
+    key_points:
+      - "Rendered output of Server Components plus references to client component modules and their props"
+      - "Placeholders for Suspense boundaries filled as chunks stream in"
+      - "On navigation the client fetches the payload for the new route"
+      - "React reconciles it into the existing tree, preserving state of client components that remain"
+      - "Shared layouts are not re-fetched or re-mounted"

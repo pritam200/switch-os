@@ -1,0 +1,78 @@
+topic: fe-react-context-usereducer
+questions:
+  - id: prop-drilling
+    kind: concept
+    difficulty: easy
+    prompt: "What is prop drilling and what are the alternatives before reaching for context?"
+    key_points:
+      - "Passing props through intermediate components that do not use them"
+      - "First try component composition: pass children/elements"
+      - "Context for truly global data like theme, auth, locale"
+      - "External stores for frequently changing shared state"
+  - id: usereducer-when
+    kind: concept
+    difficulty: easy
+    prompt: "When would you choose useReducer over useState?"
+    key_points:
+      - "Complex state with multiple sub-values"
+      - "Next state depends on previous in many ways"
+      - "Centralises update logic, easy to test as pure function"
+      - "Dispatch is stable, good to pass down"
+  - id: context-rerender
+    kind: debugging
+    difficulty: medium
+    prompt: "All consumers of AppContext re-render whenever anything changes, including unrelated components. Provider value is { user, theme, cart, setCart }. How do you fix it?"
+    key_points:
+      - "Context consumers re-render when value reference changes"
+      - "Object literal value changes every provider render"
+      - "Split into multiple contexts by update frequency"
+      - "Memoise value; separate state and dispatch contexts"
+      - "Move fast-changing state to a store with selectors"
+  - id: cart-reducer
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement a cart reducer with add, remove, updateQuantity and clear actions, plus a provider and hook."
+    key_points:
+      - "Switch on action.type with immutable updates"
+      - "Increment quantity when adding existing item"
+      - "Remove when quantity hits zero"
+      - "Typed actions as a discriminated union"
+      - "Separate contexts for state and dispatch"
+  - id: reducer-side-effect-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "A reducer calls fetch('/api/track') inside the ADD_ITEM case and analytics fire twice in development. Why, and where should it go?"
+    key_points:
+      - "Reducers must be pure; React may call them twice in Strict Mode"
+      - "Side effects belong in event handlers or effects"
+      - "Fire tracking where the action is dispatched"
+      - "Pure reducers are easier to test"
+  - id: context-vs-store
+    kind: design
+    difficulty: medium
+    prompt: "Compare context plus useReducer with Redux Toolkit or Zustand for a mid-size app."
+    key_points:
+      - "Context has no built-in selectors; consumers re-render on any change"
+      - "Stores support selective subscriptions"
+      - "RTK adds devtools, middleware, conventions"
+      - "Context is fine for low-frequency global values"
+      - "Server data belongs in a query cache, not either"
+  - id: context-use-hook
+    kind: concept
+    difficulty: hard
+    prompt: "In React 19, how can you read context with use(Context)? How does it differ from useContext?"
+    key_points:
+      - "use(Context) reads context like useContext"
+      - "Can be called conditionally or in loops"
+      - "Still must be called in a component or hook"
+      - "<Context> can be used directly as provider in React 19"
+  - id: multi-step-form
+    kind: scenario
+    difficulty: hard
+    prompt: "Design state management for a 4-step KYC onboarding form with back/forward navigation, per-step validation and draft saving."
+    key_points:
+      - "useReducer for steps and data transitions"
+      - "Context to share across step components"
+      - "Validate per step with schema"
+      - "Persist draft to localStorage or server debounce"
+      - "Sync current step to URL for refresh/back button"

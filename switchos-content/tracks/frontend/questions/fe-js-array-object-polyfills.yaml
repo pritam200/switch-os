@@ -1,0 +1,79 @@
+topic: fe-js-array-object-polyfills
+questions:
+  - id: map-filter-polyfill
+    kind: hands_on
+    difficulty: easy
+    prompt: "Write polyfills for Array.prototype.map and Array.prototype.filter. What details do naive versions miss?"
+    key_points:
+      - "Callback receives (element, index, array) and optional thisArg"
+      - "Skip holes in sparse arrays (check i in arr)"
+      - "map returns new array of same length; filter pushes only truthy results"
+      - "Throw TypeError if callback is not a function"
+      - "Do not mutate the original array"
+  - id: reduce-polyfill
+    kind: hands_on
+    difficulty: easy
+    prompt: "Implement Array.prototype.myReduce including the case with no initial value."
+    key_points:
+      - "If no initial value, use first present element and start from next index"
+      - "Throw TypeError on empty array with no initial value"
+      - "Callback gets (acc, current, index, array)"
+      - "Return the final accumulator"
+  - id: flat-polyfill
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement flat(arr, depth = 1) recursively and iteratively. How does flat(Infinity) behave?"
+    key_points:
+      - "Recursive: for each item, if array and depth > 0, recurse with depth - 1"
+      - "Iterative: use a stack of [item, depth] pairs to avoid recursion limits"
+      - "flat removes holes in sparse arrays"
+      - "Infinity flattens fully"
+  - id: deep-clone
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement deepClone(value) that handles objects, arrays, Date, Map, Set and circular references. When would you just use structuredClone?"
+    key_points:
+      - "Return primitives and functions as-is"
+      - "Use a WeakMap of seen objects to handle cycles"
+      - "Special-case Date, RegExp, Map, Set; copy array vs plain object"
+      - "structuredClone handles cycles and built-ins natively but throws on functions/DOM nodes and drops prototypes"
+      - "JSON round-trip loses undefined, Dates, Maps and fails on cycles"
+  - id: deep-equal
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement deepEqual(a, b) for plain objects, arrays and primitives. What edge cases matter?"
+    key_points:
+      - "Object.is for primitives handles NaN and -0"
+      - "Compare types and array-ness before recursing"
+      - "Compare key counts then recurse on each key"
+      - "Guard cycles with a visited pair map"
+      - "Decide behaviour for Dates, Maps and prototypes explicitly"
+  - id: shallow-copy-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "A Redux-style reducer does const next = { ...state }; next.cart.items.push(item); return next; and the cart component does not re-render. Why?"
+    key_points:
+      - "Spread only copies the top level; cart object is shared"
+      - "push mutates existing items array so reference stays the same"
+      - "Memoised selectors and React.memo compare references and see no change"
+      - "Copy each level on the path or use Immer (built into Redux Toolkit)"
+  - id: sort-mutation-bug
+    kind: debugging
+    difficulty: hard
+    prompt: "A Leaderboard child computes const top = props.scores.sort((a, b) => b - a).slice(0, 3); and the parent's full table, rendered from the same array, suddenly appears sorted too. Explain and fix, mentioning newer array methods."
+    key_points:
+      - "sort mutates the array in place and returns the same reference"
+      - "Mutating props breaks the parent's data and render purity"
+      - "Use toSorted (ES2023) or [...arr].sort() to sort a copy"
+      - "toReversed, toSpliced and with are non-mutating counterparts too"
+      - "Object.groupBy (ES2024) is another newer helper that returns fresh objects"
+  - id: get-by-path
+    kind: hands_on
+    difficulty: hard
+    prompt: "Implement get(obj, path, defaultValue) where path can be 'a.b[0].c' or ['a','b','0','c']. Then implement set(obj, path, value) immutably."
+    key_points:
+      - "Normalise string path by converting brackets to dots and splitting"
+      - "Walk keys, returning default when a segment is null/undefined"
+      - "Return default only when final value is undefined"
+      - "Immutable set copies each object/array along the path"
+      - "Create array vs object for missing segments based on numeric key"

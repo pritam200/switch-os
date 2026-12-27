@@ -1,0 +1,81 @@
+topic: db-transactions
+questions:
+  - id: acid
+    kind: concept
+    difficulty: easy
+    prompt: "Explain ACID with a concrete example from a money-transfer feature."
+    key_points:
+      - "Atomicity: debit and credit both happen or neither"
+      - "Consistency: constraints (balance >= 0, FKs) hold after commit"
+      - "Isolation: concurrent transfers do not see or corrupt each other's partial state"
+      - "Durability: committed data survives crashes via write-ahead log fsync"
+  - id: anomalies
+    kind: concept
+    difficulty: easy
+    prompt: "Describe dirty reads, non-repeatable reads, phantom reads, lost updates and write skew."
+    key_points:
+      - "Dirty read: seeing uncommitted data"
+      - "Non-repeatable read: same row read twice returns different values"
+      - "Phantom: re-running a range query returns new rows"
+      - "Lost update: two read-modify-write cycles overwrite each other"
+      - "Write skew: two transactions read overlapping data and write different rows, violating an invariant (on-call doctors)"
+  - id: isolation-postgres
+    kind: concept
+    difficulty: medium
+    prompt: "How do isolation levels behave in PostgreSQL compared with the SQL standard, and what must the application do at SERIALIZABLE?"
+    key_points:
+      - "Default is READ COMMITTED; READ UNCOMMITTED behaves like READ COMMITTED"
+      - "REPEATABLE READ is snapshot isolation; it also prevents phantoms in PostgreSQL"
+      - "SERIALIZABLE uses SSI, detecting dangerous patterns and aborting with SQLSTATE 40001"
+      - "Application must retry failed transactions at REPEATABLE READ/SERIALIZABLE"
+      - "MySQL InnoDB defaults to REPEATABLE READ with next-key/gap locks"
+  - id: mvcc
+    kind: concept
+    difficulty: medium
+    prompt: "Explain MVCC in PostgreSQL. Why can a long-running transaction hurt the whole database?"
+    key_points:
+      - "Updates create new row versions; xmin/xmax mark creating and deleting transactions"
+      - "Each transaction reads a snapshot, so readers do not block writers"
+      - "Old versions become dead tuples cleaned by VACUUM/autovacuum"
+      - "Long or idle-in-transaction sessions hold back the xmin horizon, causing bloat"
+      - "Monitor transaction id age to avoid wraparound; set idle_in_transaction_session_timeout"
+  - id: optimistic-vs-pessimistic
+    kind: design
+    difficulty: medium
+    prompt: "When do you use optimistic locking with @Version versus pessimistic SELECT ... FOR UPDATE? Give one example where each is the right choice."
+    key_points:
+      - "Optimistic: version check on update; conflicts raise OptimisticLockException and the caller retries"
+      - "Good for low contention and long user think-time (editing a profile)"
+      - "Pessimistic: row lock held until commit; good for high contention short updates (wallet balance)"
+      - "FOR UPDATE NOWAIT fails immediately; SKIP LOCKED skips locked rows"
+      - "Pessimistic locks risk deadlocks and reduced throughput"
+  - id: skip-locked-queue
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement a jobs table in PostgreSQL that five worker instances poll concurrently without processing the same job twice."
+    key_points:
+      - "SELECT id FROM jobs WHERE status = 'PENDING' ORDER BY id LIMIT 10 FOR UPDATE SKIP LOCKED"
+      - "Update to IN_PROGRESS with worker id and locked_until in the same transaction"
+      - "Reclaim stuck jobs whose locked_until expired; cap attempts and move to FAILED"
+      - "Index on (status, id), possibly partial on pending rows"
+      - "Processing must be idempotent: a crash after work but before commit means a re-run"
+  - id: flash-sale-oversell
+    kind: scenario
+    difficulty: hard
+    prompt: "During a flash sale with 100 units, the system sold 130. The code reads stock, checks stock > 0, then updates stock - 1. Explain and fix it for high concurrency."
+    key_points:
+      - "Read-check-write race at READ COMMITTED: many transactions read the same stock value"
+      - "Atomic conditional update: UPDATE stock SET qty = qty - 1 WHERE sku = ? AND qty > 0; check affected rows"
+      - "Or SELECT ... FOR UPDATE, which serialises on the hot row"
+      - "At very high scale gate with Redis DECR or a queue, reconciling with the DB"
+      - "Add CHECK (qty >= 0) as a last line of defence"
+  - id: pg-deadlock
+    kind: debugging
+    difficulty: hard
+    prompt: "PostgreSQL logs show 'deadlock detected' between two transactions updating the same pair of accounts. Explain how deadlock detection works and how you would eliminate it."
+    key_points:
+      - "T1 locks row A then waits on B; T2 locks B then waits on A"
+      - "After deadlock_timeout (1s default) PostgreSQL checks for cycles and aborts one transaction"
+      - "Fix: lock rows in a consistent order (ORDER BY id ... FOR UPDATE)"
+      - "Keep transactions short, avoid user interaction or remote calls inside"
+      - "Application retries the aborted transaction (SQLSTATE 40P01)"

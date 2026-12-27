@@ -1,0 +1,80 @@
+topic: qa-selenium-locators
+questions:
+  - id: locator-priority
+    kind: concept
+    difficulty: easy
+    prompt: "List Selenium locator strategies and the order you would prefer them in, with reasons."
+    key_points:
+      - "id, name, CSS selector, XPath, linkText/partialLinkText, className, tagName"
+      - "Prefer stable unique attributes: id or dedicated test attributes (data-testid)"
+      - "CSS is fast and readable for most cases"
+      - "XPath when you need text matching or traversal to ancestors"
+      - "Avoid absolute XPath and auto-generated class names"
+  - id: css-vs-xpath
+    kind: concept
+    difficulty: easy
+    prompt: "Write a CSS selector and an XPath for a button with class 'btn primary' inside a form with id 'login'. What can XPath do that CSS cannot?"
+    key_points:
+      - "CSS: form#login button.btn.primary"
+      - "XPath: //form[@id='login']//button[contains(@class,'primary')]"
+      - "XPath can match by visible text and walk up to parent/ancestor"
+      - "CSS :has() exists in browsers but XPath is more common in Selenium for parent traversal"
+  - id: xpath-axes
+    kind: hands_on
+    difficulty: medium
+    prompt: "In an orders table, write an XPath that finds the 'Cancel' button in the row whose Order ID cell is 'ORD-1042'. Done when it uniquely matches one element and does not depend on row position."
+    key_points:
+      - "Anchor on the cell text: //td[normalize-space()='ORD-1042']"
+      - "Move to the row with ancestor::tr or parent::tr"
+      - "Then descend: //button[normalize-space()='Cancel']"
+      - "Avoid tr[3]-style indices"
+      - "Verify uniqueness in DevTools ($x) before using"
+  - id: dynamic-id
+    kind: scenario
+    difficulty: medium
+    prompt: "Element ids look like `input-8f3a2c` and change on every page load. How do you locate the element reliably?"
+    key_points:
+      - "Use a stable partial match: starts-with or CSS [id^='input-'] if unique"
+      - "Anchor on a nearby label text and navigate to the input"
+      - "Ask developers to add data-testid attributes"
+      - "Prefer attributes tied to meaning (name, aria-label) over generated ones"
+  - id: relative-locators
+    kind: concept
+    difficulty: medium
+    prompt: "What are Selenium 4 relative locators? Give an example and one limitation."
+    key_points:
+      - "RelativeLocator.with(By.tagName(\"input\")).below(By.id(\"email\"))"
+      - "Methods: above, below, toLeftOf, toRightOf, near"
+      - "Based on rendered element positions (bounding boxes)"
+      - "Limitation: break with responsive layouts or overlapping elements"
+      - "Use when no good attribute exists, not as default"
+  - id: multiple-match-debug
+    kind: debugging
+    difficulty: medium
+    prompt: "Your click on `By.xpath(\"//button[text()='Save']\")` sometimes clicks a hidden Save button in a closed modal and the test fails. Fix it."
+    key_points:
+      - "findElement returns the first match in DOM order, visible or not"
+      - "Scope the search to the active container (modal or form)"
+      - "Or filter findElements by isDisplayed()"
+      - "Use normalize-space() to handle whitespace in text"
+      - "Check matches count in DevTools"
+  - id: locator-strategy-design
+    kind: design
+    difficulty: hard
+    prompt: "You lead automation for a React app with no test attributes and frequent UI changes. Propose a locator strategy for the team."
+    key_points:
+      - "Agree a data-testid (or similar) convention with developers"
+      - "Fallback order: accessible name/role, label, stable attributes, then structural"
+      - "Keep locators in page/component objects only"
+      - "Lint or review rules against brittle absolute XPaths"
+      - "Track locator-caused failures to justify the investment"
+  - id: shadow-dom-debug
+    kind: debugging
+    difficulty: hard
+    prompt: "A locator that works in DevTools' Elements search returns NoSuchElementException in Selenium. The element is inside a web component. Explain and fix."
+    key_points:
+      - "Element is inside a shadow root; normal locators do not pierce it"
+      - "Use element.getShadowRoot() then findElement with CSS on the shadow root"
+      - "XPath is not supported inside a shadow root in Selenium"
+      - "Closed shadow roots cannot be accessed this way"
+      - "Also rule out iframes, which need switchTo().frame()"

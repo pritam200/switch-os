@@ -1,0 +1,76 @@
+topic: java-streams-lambdas-functional-interfaces-optional
+questions:
+  - id: lazy-evaluation
+    kind: concept
+    difficulty: easy
+    prompt: "What is the difference between intermediate and terminal stream operations, and what does it mean that streams are lazy?"
+    key_points:
+      - "Intermediate ops (map, filter, sorted) return a new stream and only build a pipeline"
+      - "Nothing executes until a terminal op (collect, forEach, reduce, findFirst)"
+      - "Elements flow one at a time through the whole chain (vertical processing), enabling short-circuit"
+      - "Stateful ops like sorted and distinct must buffer; a stream can be consumed only once"
+  - id: functional-interfaces
+    kind: concept
+    difficulty: easy
+    prompt: "What makes an interface functional? Name the core java.util.function types and explain the effectively final rule for lambdas."
+    key_points:
+      - "Exactly one abstract method (default/static methods allowed); @FunctionalInterface makes the compiler enforce it"
+      - "Function<T,R>, Supplier<T>, Consumer<T>, Predicate<T>, BiFunction, UnaryOperator, plus primitive variants like IntFunction to avoid boxing"
+      - "Lambdas capture local variables only if effectively final; they capture values, not variables"
+      - "Lambdas compile to invokedynamic, not anonymous inner classes; 'this' refers to the enclosing instance"
+  - id: stream-print-order
+    kind: output
+    difficulty: medium
+    prompt: "What is printed?\nStream.of(1, 2, 3, 4)\n  .filter(x -> { System.out.print(x); return x % 2 == 0; })\n  .map(x -> x * 10)\n  .findFirst()\n  .ifPresent(System.out::print);"
+    key_points:
+      - "Prints 1220"
+      - "Element 1 fails filter (prints 1), element 2 passes (prints 2), map gives 20, findFirst short-circuits"
+      - "Elements 3 and 4 are never evaluated"
+      - "Shows per-element vertical evaluation and short-circuiting terminals"
+  - id: group-orders
+    kind: hands_on
+    difficulty: medium
+    prompt: "Given List<Order>(customerId, amount as BigDecimal, status), return the top 3 customers by total amount of DELIVERED orders, highest first, as a LinkedHashMap."
+    key_points:
+      - "filter on status then groupingBy(customerId, reducing(BigDecimal.ZERO, Order::amount, BigDecimal::add))"
+      - "Stream the entrySet, sort by Map.Entry.comparingByValue(Comparator.reverseOrder()), limit(3)"
+      - "Collect with toMap(k, v, (a,b) -> a, LinkedHashMap::new) to keep order"
+      - "Do not use summingDouble for money; discuss ties and a deterministic secondary sort"
+  - id: tomap-duplicates
+    kind: debugging
+    difficulty: medium
+    prompt: "users.stream().collect(Collectors.toMap(User::email, User::name)) works in tests but fails in production with an exception. What are the likely causes and fixes?"
+    key_points:
+      - "IllegalStateException on duplicate keys: toMap has no default merge"
+      - "NullPointerException if any value is null: HashMap.merge rejects null values"
+      - "Fix: supply a merge function, normalise keys (lowercase emails), or groupingBy if duplicates are valid"
+      - "Handle nulls explicitly; specify a map supplier if order matters"
+  - id: optional-usage
+    kind: design
+    difficulty: medium
+    prompt: "A teammate uses Optional for entity fields, method parameters and calls get() everywhere. What guidelines would you put in your team's code review checklist?"
+    key_points:
+      - "Optional is meant for return types to signal possible absence, not fields, parameters, or collections"
+      - "Never call get() without check; prefer orElseThrow, map, flatMap, ifPresentOrElse"
+      - "orElse(x) evaluates x eagerly; use orElseGet(supplier) for expensive defaults"
+      - "Return empty collections instead of Optional<List>; Optional is not Serializable"
+      - "Spring Data repository findById returns Optional; map to a 404 domain exception"
+  - id: parallel-stream-in-api
+    kind: scenario
+    difficulty: hard
+    prompt: "A developer adds .parallelStream() inside a REST endpoint that calls a downstream HTTP API for each item. Latency improves in local tests but production throughput collapses. Explain."
+    key_points:
+      - "Parallel streams use the shared ForkJoinPool.commonPool (parallelism = cores - 1) for the whole JVM"
+      - "Blocking I/O in it starves every other parallel stream and CompletableFuture default users"
+      - "Under load many requests contend for a handful of threads, so throughput drops"
+      - "Parallel helps only for CPU-bound work on large, easily splittable sources (arrays, ArrayList), not LinkedList or I/O"
+      - "For I/O fan-out use a bounded executor or virtual threads with explicit concurrency limits"
+  - id: side-effect-collect
+    kind: debugging
+    difficulty: hard
+    prompt: "List<Integer> out = new ArrayList<>();\nIntStream.range(0, 10_000).parallel().forEach(out::add);\nSometimes out.size() is less than 10000, sometimes it throws ArrayIndexOutOfBoundsException. Why, and what is the idiomatic fix?"
+    key_points:
+      - "ArrayList is not thread-safe; concurrent add races on size and the internal array during growth"
+      - "forEach with side effects on shared mutable state breaks the stream contract"
+      - "Fix: use collect(Collectors.toList()) or toList(), which combines per-thread containers safely"
+      - "Synchronized list would work but serialises and loses parallelism; forEachOrdered also kills parallelism"

@@ -1,0 +1,77 @@
+topic: qa-api-request-chaining-crud
+questions:
+  - id: crud-flow
+    kind: concept
+    difficulty: easy
+    prompt: "Describe a CRUD API test flow and what you assert at each step."
+    key_points:
+      - "Create: 201, Location or id, body matches input"
+      - "Read: 200, fields equal created values"
+      - "Update: 200/204, re-read confirms change"
+      - "Delete: 204, then GET returns 404"
+  - id: chaining-concept
+    kind: concept
+    difficulty: easy
+    prompt: "What is request chaining and what are the risks of long chained tests?"
+    key_points:
+      - "Pass values from one response into the next request"
+      - "Models real workflows"
+      - "Failure early hides later checks"
+      - "Debugging harder; keep chains short and focused"
+  - id: api-data-setup
+    kind: scenario
+    difficulty: medium
+    prompt: "UI tests take 5 minutes creating data through forms. How do you use APIs for test data creation instead?"
+    key_points:
+      - "Create preconditions via API in setup or fixtures"
+      - "UI test exercises only the behaviour under test"
+      - "Unique data per test (timestamps, UUIDs)"
+      - "Cleanup via API in teardown"
+      - "Often cuts runtime and flakiness substantially"
+  - id: crud-hands-on
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a test that creates a product, updates its price, verifies, deletes it, and confirms 404. Done when the test leaves no data behind even on failure."
+    key_points:
+      - "Extract id from create response"
+      - "PATCH or PUT then GET and assert price"
+      - "DELETE then GET expects 404"
+      - "Cleanup in finally/afterEach so failures do not leak data"
+  - id: data-cleanup
+    kind: design
+    difficulty: medium
+    prompt: "Test environments are full of junk data from automation. Design a cleanup strategy."
+    key_points:
+      - "Delete what each test creates in teardown"
+      - "Tag test data with prefix or run id"
+      - "Scheduled sweeper job deletes tagged stale data"
+      - "Ephemeral environments or DB reset where possible"
+  - id: async-create
+    kind: debugging
+    difficulty: medium
+    prompt: "POST /reports returns 202 Accepted with a job id. Your GET right after fails. How should the test handle this?"
+    key_points:
+      - "202 means processing is asynchronous"
+      - "Poll job status endpoint with timeout and interval"
+      - "Use Awaitility or expect.poll / toPass"
+      - "Assert terminal state and failure states too"
+  - id: e2e-order-chain
+    kind: design
+    difficulty: hard
+    prompt: "Design an API test for a full order lifecycle: create customer, add to cart, checkout, pay (mocked gateway), ship, refund. How do you keep it maintainable?"
+    key_points:
+      - "Step helpers or API client classes per domain"
+      - "Each step asserts its own contract"
+      - "Shared context object passing ids"
+      - "Independent smaller tests for each transition plus one end-to-end"
+      - "Mock or sandbox payment provider"
+  - id: concurrency-test
+    kind: scenario
+    difficulty: hard
+    prompt: "Two users update the same record simultaneously. How would you test for lost updates via API?"
+    key_points:
+      - "Fire concurrent PUTs with the same version or ETag"
+      - "Expect one success and one 409 or 412 if optimistic locking exists"
+      - "Use If-Match headers"
+      - "Verify final state is consistent"
+      - "Repeat many times to expose races"

@@ -1,0 +1,82 @@
+topic: fe-dsa-sliding-window
+questions:
+  - id: window-when
+    kind: concept
+    difficulty: easy
+    prompt: "When is sliding window the right technique? Explain fixed vs variable windows."
+    key_points:
+      - "Contiguous subarrays or substrings"
+      - "Fixed size k: slide by adding the new element and removing the old one"
+      - "Variable: expand right, shrink left while the condition is violated"
+      - "Requires a condition that changes monotonically as the window grows"
+      - "Brings O(n^2) or O(n*k) down to O(n)"
+  - id: max-sum-k
+    kind: hands_on
+    difficulty: easy
+    prompt: "Find the maximum sum of any contiguous subarray of size k."
+    key_points:
+      - "Sum the first k elements"
+      - "Slide: add arr[i], subtract arr[i - k]"
+      - "Track the maximum"
+      - "O(n) time, O(1) space"
+      - "Handle k greater than the array length"
+  - id: longest-unique-substring
+    kind: hands_on
+    difficulty: medium
+    prompt: "Find the length of the longest substring without repeating characters."
+    key_points:
+      - "Map of char to last index"
+      - "On repeat, move left to max(left, lastIndex + 1)"
+      - "Update the best length as right - left + 1"
+      - "O(n) time"
+      - "Test 'abba' and 'pwwkew'"
+  - id: char-replacement
+    kind: hands_on
+    difficulty: medium
+    prompt: "Longest substring of the same letter you can get after replacing at most k characters."
+    key_points:
+      - "Window with char counts and a running max frequency"
+      - "Invalid if window length - maxFreq > k: shrink from the left"
+      - "maxFreq need not decrease when shrinking; result still correct"
+      - "O(n) time for a fixed alphabet"
+      - "Explain why the stale maxFreq does not break correctness"
+  - id: client-rate-limiter
+    kind: scenario
+    difficulty: medium
+    prompt: "Implement a client-side guard that allows at most 5 'resend OTP' clicks in any rolling 60 seconds."
+    key_points:
+      - "Sliding window log: queue of timestamps"
+      - "On each click, drop timestamps older than now - 60s"
+      - "Allow if queue length < 5, then push now"
+      - "Show time until next allowed attempt"
+      - "Client-side only improves UX; the server must enforce limits"
+  - id: left-pointer-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "This longest-unique-substring solution fails on 'abba':\nif (seen.has(c)) left = seen.get(c) + 1;\nFind and fix the bug."
+    key_points:
+      - "At the last 'a', seen.get('a') + 1 = 1, moving left backwards from 2"
+      - "The window then includes the repeated 'b'"
+      - "Fix: left = Math.max(left, seen.get(c) + 1)"
+      - "Or delete characters from the map as left advances"
+      - "Walk through the trace to prove the fix"
+  - id: min-window-substring
+    kind: hands_on
+    difficulty: hard
+    prompt: "Find the minimum window in s that contains all characters of t, including duplicates."
+    key_points:
+      - "Need map of counts from t and a count of characters still required"
+      - "Expand right, decrementing needs; when all satisfied, shrink left to minimise"
+      - "Record the best window while valid"
+      - "O(|s| + |t|) time"
+      - "Return empty string when no window exists"
+  - id: sliding-window-max
+    kind: hands_on
+    difficulty: hard
+    prompt: "Return the maximum of every window of size k in an array."
+    key_points:
+      - "Monotonic deque storing indexes with decreasing values"
+      - "Pop from back while the current value is larger or equal"
+      - "Pop from front when its index falls out of the window"
+      - "Front is the window maximum; O(n) total"
+      - "Shift on a JS array is O(n): use a head pointer"

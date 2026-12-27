@@ -1,0 +1,79 @@
+topic: fe-react-custom-hooks
+questions:
+  - id: custom-hook-rules
+    kind: concept
+    difficulty: easy
+    prompt: "What are custom hooks and what rules must they follow?"
+    key_points:
+      - "Functions starting with use that call other hooks"
+      - "Share stateful logic, not state itself; each call is independent"
+      - "Call hooks only at top level, not in loops/conditions"
+      - "Only call from components or other hooks"
+  - id: use-debounce
+    kind: hands_on
+    difficulty: easy
+    prompt: "Implement useDebounce(value, delay) and use it for a search input."
+    key_points:
+      - "useState for debounced value"
+      - "useEffect sets timer to update after delay"
+      - "Cleanup clears timer when value changes"
+      - "Search effect/query depends on debounced value"
+  - id: use-fetch
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement useFetch(url) returning { data, error, loading } with abort on url change and unmount."
+    key_points:
+      - "State for data, error, loading"
+      - "AbortController created per effect run"
+      - "Abort in cleanup; ignore AbortError"
+      - "Reset state when url changes"
+      - "Check res.ok and handle non-2xx"
+  - id: use-local-storage
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement useLocalStorage(key, initial) that syncs across tabs and is SSR-safe."
+    key_points:
+      - "Lazy initialise state from localStorage with try/catch for parse errors"
+      - "Write to storage on set"
+      - "Listen to storage event to sync other tabs"
+      - "Guard typeof window for SSR; consider useSyncExternalStore"
+      - "Handle quota errors"
+  - id: use-sync-external-store
+    kind: concept
+    difficulty: medium
+    prompt: "What is useSyncExternalStore and when should a custom hook use it instead of useState plus useEffect?"
+    key_points:
+      - "Subscribes to external mutable stores safely under concurrent rendering"
+      - "Avoids tearing where parts of UI see different values"
+      - "Takes subscribe, getSnapshot and getServerSnapshot"
+      - "Use for browser APIs (online status, media queries) and custom stores"
+      - "getSnapshot must return cached/immutable values"
+  - id: hook-shared-state-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "Two components both call useCart() expecting a shared cart, but adding in one does not reflect in the other. Why?"
+    key_points:
+      - "Each hook call has independent state"
+      - "Hooks share logic, not state"
+      - "Lift state to context or an external store"
+      - "useSyncExternalStore or Zustand for shared state"
+  - id: hook-api-design
+    kind: design
+    difficulty: hard
+    prompt: "Design a usePagination hook for a table used across many pages. What does it accept and return, and how does it play with URL state?"
+    key_points:
+      - "Inputs: total count or hasMore, page size, initial page"
+      - "Outputs: page, setPage, next/prev, canNext/canPrev, range"
+      - "Sync with URL search params for shareable links"
+      - "Keep it headless; no UI"
+      - "Write unit tests with renderHook"
+  - id: test-hooks
+    kind: scenario
+    difficulty: hard
+    prompt: "How would you unit test useDebounce and useFetch?"
+    key_points:
+      - "Use renderHook from React Testing Library"
+      - "Fake timers and advance in act() for debounce"
+      - "Mock network with MSW rather than mocking fetch internals"
+      - "Assert loading, success, error states and abort on unmount"
+      - "Use rerender to change inputs"

@@ -1,0 +1,74 @@
+topic: ops-toil-capacity-planning
+questions:
+  - id: toil-def
+    kind: concept
+    difficulty: easy
+    prompt: "What is toil according to SRE practice, and how is it different from overhead?"
+    key_points:
+      - "Manual, repetitive, automatable, tactical, no lasting value, scales with service"
+      - "Overhead: meetings, planning"
+      - "Cap toil (e.g. 50% guideline)"
+      - "Measure before automating"
+  - id: prioritise-automation
+    kind: scenario
+    difficulty: medium
+    prompt: "Your team spends hours each week manually rotating certificates, resizing disks and restarting a flaky service. How do you decide what to automate first?"
+    key_points:
+      - "Measure frequency and time per task"
+      - "Consider risk of human error"
+      - "Fix root cause (flaky service) rather than automate restarts"
+      - "Use cert-manager / autoscaling where available"
+  - id: capacity-basics
+    kind: concept
+    difficulty: medium
+    prompt: "Explain capacity planning: what data you need and how you forecast."
+    key_points:
+      - "Demand: traffic trends, seasonality, launches"
+      - "Supply: per-instance throughput from load tests"
+      - "Headroom for failure (N+1 or zone loss)"
+      - "Lead time to provision"
+  - id: lab-loadtest
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: load test a sample app on kind with k6 and find the requests per second at which p95 latency exceeds 300ms for one replica."
+    key_points:
+      - "Deploy app with fixed resources"
+      - "k6 ramping arrival rate scenario"
+      - "Watch latency in k6 output or Grafana"
+      - "Done when you report the knee point and estimate replicas for a target RPS"
+  - id: lab-hpa
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: configure an HPA on CPU for a deployment on kind with metrics-server, generate load and watch scaling."
+    key_points:
+      - "Install metrics-server (with kubelet insecure TLS flag for kind)"
+      - "Set CPU requests so HPA can compute utilisation"
+      - "Run a load generator pod"
+      - "Done when replicas scale up and back down after load stops"
+  - id: festival-sale
+    kind: scenario
+    difficulty: hard
+    prompt: "An Indian e-commerce company expects 10x traffic during a festive sale in 3 weeks. Prepare the platform."
+    key_points:
+      - "Forecast per-service load; load test at target"
+      - "Pre-scale and raise cloud quotas early"
+      - "Protect DB: caching, read replicas, queueing"
+      - "Feature freeze, runbooks, war room, kill switches for non-critical features"
+  - id: autoscale-fail
+    kind: debugging
+    difficulty: hard
+    prompt: "HPA shows '<unknown>/70%' for CPU and never scales. What is wrong?"
+    key_points:
+      - "metrics-server missing or failing"
+      - "Pods lack CPU requests"
+      - "Check kubectl describe hpa conditions"
+      - "API service v1beta1.metrics.k8s.io unavailable"
+  - id: cost-capacity
+    kind: design
+    difficulty: easy
+    prompt: "How do you balance cost and capacity headroom in the cloud?"
+    key_points:
+      - "Autoscaling for variable load; baseline on reserved or savings plans"
+      - "Spot for fault-tolerant workloads"
+      - "Right-size based on usage"
+      - "Track unit cost per request or customer"

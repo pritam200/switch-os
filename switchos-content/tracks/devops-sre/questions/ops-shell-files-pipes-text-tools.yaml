@@ -1,0 +1,76 @@
+topic: ops-shell-files-pipes-text-tools
+questions:
+  - id: redirect-order
+    kind: output
+    difficulty: easy
+    prompt: "What is the difference between 'cmd > out.log 2>&1' and 'cmd 2>&1 > out.log'? Where does stderr end up in each?"
+    key_points:
+      - "Redirections are processed left to right"
+      - "First: stdout to file, then stderr duplicated to where stdout points, so both go to file"
+      - "Second: stderr duplicated to the terminal first, then stdout to file"
+      - "So stderr still goes to the terminal in the second form"
+  - id: pipe-exit-status
+    kind: concept
+    difficulty: easy
+    prompt: "In 'grep ERROR app.log | wc -l', which command's exit status does the shell report by default, and why does this matter in scripts?"
+    key_points:
+      - "Default pipeline status is the last command's status"
+      - "A failing grep or missing file can be hidden"
+      - "pipefail makes the pipeline fail if any command fails"
+      - "PIPESTATUS array in Bash exposes each command's status"
+  - id: top-ips-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Download or generate a sample Nginx access log with at least 1000 lines. Using only shell tools, print the top 10 client IPs by request count and the top 5 URLs returning 5xx."
+    key_points:
+      - "Use awk to extract fields, sort, uniq -c, sort -rn, head"
+      - "Filter 5xx with awk on the status field"
+      - "Handle log format variations, e.g. quoted request field"
+      - "Done when both reports are produced by a single reusable script and match a manual spot check"
+  - id: sed-awk-config-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Given a config file with key=value lines, comments and blank lines, use sed and awk to: print only active keys, change one value in place with a backup, and emit the result as JSON-like key:value pairs."
+    key_points:
+      - "Strip comments and blanks with grep -v or awk patterns"
+      - "In-place edit with a backup file kept"
+      - "awk with -F= to split keys and values"
+      - "Done when the original is backed up, one key is changed and the output is verified with diff"
+  - id: find-xargs-spaces
+    kind: debugging
+    difficulty: medium
+    prompt: "A cleanup script 'find /data -name *.tmp | xargs rm' deletes the wrong things and errors on some files. Identify the bugs."
+    key_points:
+      - "Unquoted glob may expand in the current directory before find runs"
+      - "Filenames with spaces or newlines split incorrectly in xargs"
+      - "Use -print0 with xargs -0 or find -delete / -exec"
+      - "Restrict with -type f and test with a dry run first"
+  - id: grep-output
+    kind: output
+    difficulty: medium
+    prompt: "Predict the output: printf 'a1\\nb2\\na3\\n' | grep -c a ; and printf 'x\\ny\\n' | grep -v x | wc -l. Then explain what grep -o and grep -E add."
+    key_points:
+      - "First prints 2: -c counts matching lines"
+      - "Second prints 1: -v inverts, leaving y"
+      - "-o prints only the matched part, one per line"
+      - "-E enables extended regex like alternation and + without escaping"
+  - id: big-log-scenario
+    kind: scenario
+    difficulty: hard
+    prompt: "During an incident you must find which request IDs saw a timeout in a 30 GB compressed log on a production host with little free disk and CPU. How do you search it safely?"
+    key_points:
+      - "Use zgrep or zcat piped to grep without decompressing to disk"
+      - "Run with nice/ionice to protect the production workload"
+      - "Narrow by time window first, use fixed-string grep -F when possible"
+      - "Write results to a small file or another host, not the full disk"
+      - "Consider centralised logging for next time"
+  - id: text-pipeline-design
+    kind: design
+    difficulty: hard
+    prompt: "Design a one-liner-style pipeline that turns a directory of daily CSV exports into a single report of totals per customer, robust to headers and Windows line endings. Explain each stage."
+    key_points:
+      - "Strip carriage returns with tr -d or sed"
+      - "Skip header lines per file, e.g. awk FNR>1"
+      - "Aggregate with awk associative arrays"
+      - "Sort output and handle quoted commas or note when to switch to a real CSV tool"
+      - "Mention testing on a small sample first"

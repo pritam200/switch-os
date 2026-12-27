@@ -1,0 +1,80 @@
+topic: fr-dbms-er-model-keys
+questions:
+  - id: key-types
+    kind: concept
+    difficulty: easy
+    prompt: "Define super key, candidate key, primary key, alternate key and foreign key using a Students table with roll_no, email and phone."
+    key_points:
+      - "Super key: any set of columns that uniquely identifies a row"
+      - "Candidate key: minimal super key (roll_no, email)"
+      - "Primary key: the chosen candidate key, not null"
+      - "Alternate key: candidate keys not chosen"
+      - "Foreign key: column referencing another table's key"
+  - id: dbms-vs-files
+    kind: concept
+    difficulty: easy
+    prompt: "Why use a DBMS instead of storing data in CSV files for a placement portal?"
+    key_points:
+      - "Reduces redundancy and inconsistency"
+      - "Concurrent access with transactions"
+      - "Integrity constraints and access control"
+      - "Query language and indexing for fast lookups"
+      - "Backup and recovery"
+  - id: weak-entity
+    kind: concept
+    difficulty: easy
+    prompt: "What is a weak entity? Give an example and explain how it is turned into a table."
+    key_points:
+      - "Cannot be identified by its own attributes alone"
+      - "Depends on an owner entity via an identifying relationship"
+      - "Example: Dependent of an Employee, or Room of a Building"
+      - "Table PK = owner's PK + partial key (discriminator)"
+      - "Usually ON DELETE CASCADE from owner"
+  - id: mn-mapping
+    kind: scenario
+    difficulty: medium
+    prompt: "Students enroll in many courses and each course has many students; enrollment has a grade. How do you map this to tables?"
+    key_points:
+      - "M:N needs a junction table Enrollment"
+      - "Enrollment(student_id FK, course_id FK, grade)"
+      - "Composite PK (student_id, course_id)"
+      - "Relationship attributes like grade live in the junction table"
+  - id: keys-from-fds
+    kind: output
+    difficulty: medium
+    prompt: "R(A,B,C,D) with A->B, B->C, C->A. Find all candidate keys."
+    key_points:
+      - "D appears on no right side, so every key contains D"
+      - "A, B, C determine each other in a cycle"
+      - "AD+ = ABCD, BD+ = ABCD, CD+ = ABCD"
+      - "Candidate keys: AD, BD, CD"
+  - id: placement-schema
+    kind: hands_on
+    difficulty: medium
+    prompt: "Design tables for a campus placement portal: students, companies, job drives, applications with status. Done when every table has a PK, FKs are defined and one student cannot apply twice to the same drive."
+    key_points:
+      - "Student, Company, Drive(company_id FK), Application"
+      - "Application(student_id FK, drive_id FK, status, applied_at)"
+      - "UNIQUE(student_id, drive_id) prevents duplicate applications"
+      - "Status as constrained enum or lookup table"
+      - "Index FKs used in joins"
+  - id: surrogate-vs-natural
+    kind: design
+    difficulty: hard
+    prompt: "Should the Users table use email as the primary key or an auto-increment / UUID id? Discuss trade-offs."
+    key_points:
+      - "Natural keys can change (email update) and cascade through FKs"
+      - "Surrogate keys are stable and compact for joins"
+      - "Keep a UNIQUE constraint on the natural key anyway"
+      - "UUID helps distributed inserts but is larger and fragments B-tree indexes"
+      - "Auto-increment exposes counts and can be guessed"
+  - id: keys-hard
+    kind: output
+    difficulty: hard
+    prompt: "R(A,B,C,D,E) with A->BC, CD->E, B->D, E->A. Find all candidate keys."
+    key_points:
+      - "A+ = ABCDE, so A is a key"
+      - "E->A, so E is a key"
+      - "CD->E, so CD is a key"
+      - "B->D with C gives CD, so BC is a key"
+      - "Candidate keys: A, E, BC, CD"

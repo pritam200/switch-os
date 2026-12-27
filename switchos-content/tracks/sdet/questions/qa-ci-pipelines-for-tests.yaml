@@ -1,0 +1,79 @@
+topic: qa-ci-pipelines-for-tests
+questions:
+  - id: pipeline-stages
+    kind: concept
+    difficulty: easy
+    prompt: "Describe the stages of a CI pipeline that runs automated tests on a pull request."
+    key_points:
+      - "Checkout, install dependencies with cache"
+      - "Lint and unit tests first"
+      - "API and UI tests against ephemeral or staging env"
+      - "Publish reports and artifacts"
+      - "Status check blocks merge on failure"
+  - id: github-actions-hands-on
+    kind: hands_on
+    difficulty: easy
+    prompt: "Write a GitHub Actions workflow that runs Playwright tests on push and uploads the HTML report even when tests fail."
+    key_points:
+      - "on: push / pull_request"
+      - "actions/setup-node, npm ci, npx playwright install --with-deps"
+      - "npx playwright test"
+      - "actions/upload-artifact with if: ${{ !cancelled() }} or always()"
+  - id: jenkins-pipeline
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a declarative Jenkinsfile stage that runs Maven TestNG tests with a parameterised environment and publishes JUnit and Allure results."
+    key_points:
+      - "parameters { choice(name: 'ENV', ...) }"
+      - "sh 'mvn test -Denv=${params.ENV}'"
+      - "post { always { junit '**/surefire-reports/*.xml'; allure ... } }"
+      - "Credentials via withCredentials"
+  - id: secrets-ci
+    kind: concept
+    difficulty: medium
+    prompt: "How do you handle secrets in CI for tests?"
+    key_points:
+      - "Store in CI secret store"
+      - "Inject as env vars at runtime"
+      - "Masked in logs; never echo"
+      - "Restrict secrets for forked PRs"
+      - "Prefer OIDC short-lived cloud credentials"
+  - id: slow-pipeline
+    kind: scenario
+    difficulty: medium
+    prompt: "Your PR pipeline takes 70 minutes. Developers bypass it. How do you bring it under 15 minutes?"
+    key_points:
+      - "Measure where time goes"
+      - "Run smoke set on PR, full regression nightly"
+      - "Shard and parallelize"
+      - "Cache dependencies and browsers"
+      - "Replace UI tests with API tests where possible"
+  - id: works-locally
+    kind: debugging
+    difficulty: medium
+    prompt: "Tests pass locally but fail on CI with element not found in headless mode. Investigate."
+    key_points:
+      - "Viewport size differences change layout"
+      - "Fonts, locale, timezone differences"
+      - "Slower CI machine exposes timing issues"
+      - "Missing env vars or test data"
+      - "Use traces and screenshots from CI artifacts"
+  - id: quality-gates
+    kind: design
+    difficulty: hard
+    prompt: "Design quality gates for a release pipeline combining tests, coverage and flakiness."
+    key_points:
+      - "Block merge on failed smoke and critical tests"
+      - "Track flaky tests separately with quarantine and owners"
+      - "Coverage thresholds on new code rather than total"
+      - "Performance and security scans as gates where relevant"
+      - "Clear override process with sign-off"
+  - id: matrix-strategy
+    kind: output
+    difficulty: hard
+    prompt: "A GitHub Actions job has strategy.matrix with browser: [chromium, firefox] and shard: [1, 2, 3]. How many jobs run and what does fail-fast default do?"
+    key_points:
+      - "6 jobs from 2 x 3 combinations"
+      - "fail-fast defaults true: other running matrix jobs are cancelled on first failure"
+      - "Set fail-fast: false to get complete results"
+      - "max-parallel limits concurrency"

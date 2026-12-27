@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import { useLoad } from "@/lib/use-session";
 import { api } from "@/lib/api/client";
-import type { TaskView, Today } from "@/lib/types";
+import type { TaskView, Today, TodayPractice } from "@/lib/types";
+import { QuestionRow } from "@/components/practice";
 import { Bar, Button, Card, Loading, Notice, ProgressRing } from "@/components/ui";
 
 const SLOT_STYLE: Record<string, { label: string; color: string; icon: string }> = {
@@ -21,6 +22,7 @@ export default function TodayPage() {
   const [blocked, setBlocked] = useState(false);
   const [busy, setBusy] = useState<number | null>(null);
   const [celebrate, setCelebrate] = useState<string | null>(null);
+  const [practice, setPractice] = useState<TodayPractice | null>(null);
 
   const load = useCallback(async () => {
     const plan = await api.GET("/api/v1/plan");
@@ -28,8 +30,9 @@ export default function TodayPage() {
       router.replace("/onboarding");
       return;
     }
-    const { data } = await api.GET("/api/v1/today");
+    const [{ data }, extra] = await Promise.all([api.GET("/api/v1/today"), api.GET("/api/v1/today/practice")]);
     if (data) setToday(data);
+    if (extra.data) setPractice(extra.data);
   }, [router]);
 
   useLoad(load);
@@ -72,7 +75,7 @@ export default function TodayPage() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
-      <section className="flex flex-col gap-4">
+      <section className="flex min-w-0 flex-col gap-4">
         <div className="flex items-end justify-between">
           <div>
             <p className="text-sm text-white/50">
@@ -91,7 +94,19 @@ export default function TodayPage() {
         {tasks.length === 0 && (
           <Card>
             <p className="text-lg font-semibold">Nothing scheduled today.</p>
-            <p className="mt-1 text-white/60">A rest day or a switch day you marked. Your next topics are on the Journey.</p>
+            <p className="mt-1 text-white/60">A rest day or a switch day you marked. See what&apos;s coming on <Link href="/plan" className="underline">My plan</Link>.</p>
+          </Card>
+        )}
+        {(practice?.due ?? []).length > 0 && (
+          <Card className="flex flex-col gap-2 ring-gold/30">
+            <div className="flex items-baseline justify-between">
+              <h2 className="font-semibold"><span className="text-gold">↺</span> Due for revision · {practice?.due?.length}</h2>
+              <Link href="/tracker" className="text-xs text-white/50 hover:text-white">Tracker →</Link>
+            </div>
+            <p className="text-xs text-white/50">Questions you solved earlier. Answer from memory; mark Solved if you still have it.</p>
+            {(practice?.due ?? []).slice(0, 5).map((d) => (
+              <QuestionRow key={d.item?.key} item={d.item!} progress={d.progress} compact onBlocked={() => setBlocked(true)} />
+            ))}
           </Card>
         )}
         {tasks.map((t) => {
@@ -99,7 +114,8 @@ export default function TodayPage() {
           const isDone = t.status === "done";
           const skipped = t.status === "skipped";
           return (
-            <Card key={t.id} className={`flex items-center gap-4 transition ${isDone ? "opacity-60" : ""}`}>
+            <Card key={t.id} className={`flex flex-col gap-3 transition ${isDone ? "opacity-60" : ""}`}>
+              <div className="flex min-w-0 items-center gap-4">
               <button
                 onClick={() => act(t, isDone ? "undo" : "complete")}
                 disabled={busy === t.id}
@@ -125,11 +141,20 @@ export default function TodayPage() {
                 <button onClick={() => act(t, "skip")} className="text-xs text-white/40 hover:text-white">Skip</button>
               )}
               {skipped && <span className="text-xs text-white/40">Skipped</span>}
+              </div>
+              {!isDone && (practice?.tasks?.[String(t.id)] ?? []).length > 0 && (
+                <div className="flex flex-col gap-2 sm:pl-[60px]">
+                  <p className="text-xs text-white/40">Work through these, mark each one, then tick the task:</p>
+                  {(practice?.tasks?.[String(t.id)] ?? []).map((r) => (
+                    <QuestionRow key={r.item?.key} item={r.item!} progress={r.progress} compact onBlocked={() => setBlocked(true)} />
+                  ))}
+                </div>
+              )}
             </Card>
           );
         })}
       </section>
-      <aside className="flex flex-col gap-4">
+      <aside className="flex min-w-0 flex-col gap-4">
         <Card className="flex flex-col items-center gap-3">
           <ProgressRing value={pct} size={120} label="today" />
           <p className="text-sm text-white/60">{pct >= 100 ? "Done for today. Nice work." : "Finish today to keep your streak."}</p>

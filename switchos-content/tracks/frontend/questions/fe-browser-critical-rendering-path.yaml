@@ -1,0 +1,82 @@
+topic: fe-browser-critical-rendering-path
+questions:
+  - id: crp-steps
+    kind: concept
+    difficulty: easy
+    prompt: "Walk through the critical rendering path from receiving HTML bytes to pixels on screen."
+    key_points:
+      - "HTML is parsed into the DOM; CSS into the CSSOM"
+      - "Style calculation matches rules to elements (render tree, excludes display:none)"
+      - "Layout computes size and position of boxes"
+      - "Paint records draw operations into layers"
+      - "Composite assembles layers, often on the GPU"
+  - id: render-blocking
+    kind: concept
+    difficulty: easy
+    prompt: "Which resources block rendering and which block parsing? How do you reduce their impact?"
+    key_points:
+      - "Stylesheets in head are render-blocking"
+      - "Classic synchronous scripts are parser-blocking and wait for earlier CSS"
+      - "Use defer or type=module for scripts; async for independent ones"
+      - "Inline critical CSS; load non-critical CSS with media or later"
+      - "Fonts can block text rendering; use font-display"
+  - id: reflow-repaint
+    kind: concept
+    difficulty: medium
+    prompt: "Explain layout (reflow), paint and composite-only changes. Which CSS properties are cheapest to animate and why?"
+    key_points:
+      - "Geometry changes (width, top, margin) trigger layout then paint"
+      - "Visual-only changes (color, background) trigger paint"
+      - "transform and opacity can be handled by the compositor without layout or paint"
+      - "Compositor animations stay smooth even when main thread is busy"
+      - "Check with DevTools Performance and rendering paint flashing"
+  - id: layout-thrash
+    kind: debugging
+    difficulty: medium
+    prompt: "This code janks on a page with 500 cards:\ncards.forEach(c => { c.style.height = c.offsetHeight + 10 + 'px'; });\nExplain the cause and fix it."
+    key_points:
+      - "Reading offsetHeight after a style write forces synchronous layout each iteration"
+      - "Interleaved reads and writes cause layout thrashing"
+      - "Batch all reads first, then all writes"
+      - "Schedule writes in requestAnimationFrame"
+      - "DevTools flags this as forced reflow"
+  - id: lcp-optimise
+    kind: scenario
+    difficulty: medium
+    prompt: "Field data shows LCP of 4.5s on mobile for a product page whose LCP element is the hero image. How do you get it under 2.5s?"
+    key_points:
+      - "Break LCP into TTFB, resource load delay, load time and render delay"
+      - "Reduce TTFB with CDN/edge caching and streaming"
+      - "Make the image discoverable in HTML (no JS lazy load), add fetchpriority=high or preload"
+      - "Serve responsive AVIF/WebP at correct size"
+      - "Remove render-blocking CSS/JS and avoid client-only rendering for the hero"
+  - id: resource-hints
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write the head tags for a page that uses a web font from a separate CDN, has a hero image and a likely next navigation to /cart."
+    key_points:
+      - "preconnect to the font/CDN origin (with crossorigin for fonts)"
+      - "preload the critical font with as=font, type and crossorigin"
+      - "fetchpriority=high on the hero img (or preload with imagesrcset)"
+      - "Speculation Rules (prefetch/prerender) or link rel=prefetch for /cart"
+      - "Do not over-preload; it competes for bandwidth"
+  - id: will-change
+    kind: design
+    difficulty: hard
+    prompt: "A teammate added will-change: transform to every card to make hover animations smooth. Is this a good idea? When should will-change be used?"
+    key_points:
+      - "will-change hints the browser to prepare, often promoting to its own layer"
+      - "Too many layers raise GPU memory use and can slow compositing on low-end phones"
+      - "It creates a stacking context and containing block side effects"
+      - "Apply just before the animation and remove after, or only on a few elements"
+      - "Measure in the Layers panel before and after"
+  - id: inp-crp
+    kind: scenario
+    difficulty: hard
+    prompt: "INP is 450ms on a filter page with a 6,000-node DOM. How do rendering pipeline costs contribute, and what would you change?"
+    key_points:
+      - "INP = input delay + event processing + presentation delay"
+      - "Large DOM makes style recalculation and layout expensive after each update"
+      - "Reduce DOM size: virtualise lists, paginate"
+      - "content-visibility: auto skips rendering work for offscreen sections"
+      - "Yield before heavy work so the next frame paints feedback first"

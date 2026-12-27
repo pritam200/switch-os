@@ -1,0 +1,79 @@
+topic: fr-monotonic-stack-queue
+questions:
+  - id: monotonic-idea
+    kind: concept
+    difficulty: easy
+    prompt: "What is a monotonic stack? Explain how it finds the next greater element for every index in O(n) total even though there is a while loop inside the for loop."
+    key_points:
+      - "The stack keeps indices whose values are in decreasing order (for next greater)"
+      - "For each new element, pop all smaller values: the new element is their next greater"
+      - "Then push the current index"
+      - "Each index is pushed and popped at most once, so O(n) total"
+      - "Indices left in the stack have no next greater element (-1)"
+  - id: nge-output
+    kind: output
+    difficulty: easy
+    prompt: "Find the next greater element (first strictly larger value to the right, or -1) for each position of [4, 5, 2, 10, 8]."
+    key_points:
+      - "Output: [5, 10, 10, -1, -1]"
+      - "5 pops 4; 10 pops 2 and then 5"
+      - "10 and 8 are never popped, so they get -1"
+  - id: spot-monotonic
+    kind: scenario
+    difficulty: easy
+    prompt: "For each day's temperature, find how many days you must wait for a warmer day. Which technique fits, what does the stack store, and what is the complexity?"
+    key_points:
+      - "Monotonic decreasing stack of indices"
+      - "When a warmer temperature arrives, pop colder days and set answer = current index - popped index"
+      - "Days still in the stack at the end get 0"
+      - "O(n) time, O(n) space"
+      - "Same pattern: stock span, previous smaller element, next greater in a circular array"
+  - id: stock-span
+    kind: hands_on
+    difficulty: medium
+    prompt: "For each day's price, compute the span: the number of consecutive days ending today (including today) with price <= today's price. Example [100, 80, 60, 70, 60, 75, 85] gives [1, 1, 1, 2, 1, 4, 6]. Write it in O(n)."
+    key_points:
+      - "Keep a stack of indices with strictly decreasing prices"
+      - "Pop while price at top <= today's price"
+      - "Span = i + 1 if the stack is empty, else i - top index"
+      - "Push today's index"
+      - "O(n) time amortized, O(n) space"
+  - id: duplicates-comparison
+    kind: debugging
+    difficulty: medium
+    prompt: "res = [-1] * n; st = []\nfor i in range(n):\n    while st and a[st[-1]] <= a[i]:\n        res[st.pop()] = a[i]\n    st.append(i)\nThis is meant to find the next strictly greater element. What is wrong? Give a failing input."
+    key_points:
+      - "With <=, an equal value pops the earlier index and is recorded as its 'greater' element"
+      - "Failing input [2, 2, 3] gives [2, 3, -1]; correct is [3, 3, -1]"
+      - "Fix: use < so equal values stay on the stack"
+      - "Strict vs non-strict comparison is the most common monotonic stack bug"
+  - id: window-max-deque
+    kind: concept
+    difficulty: medium
+    prompt: "Explain how a deque gives the maximum of every window of size k in O(n). What does the deque store, and when do you pop from the front vs the back?"
+    key_points:
+      - "Deque stores indices with values in decreasing order"
+      - "Pop from the back while the new value >= the value at the back (those can never be the maximum again)"
+      - "Pop from the front when its index falls out of the window (index <= i - k)"
+      - "The front is the current window maximum"
+      - "Each index is added and removed once: O(n) time, O(k) space"
+  - id: histogram-rectangle
+    kind: scenario
+    difficulty: hard
+    prompt: "Find the largest rectangle area in a histogram of bar heights (n up to 10^5). Explain how a monotonic stack finds it in O(n). For example, [3, 1, 3, 2, 2] gives 6."
+    key_points:
+      - "For each bar, the best rectangle using it as the shortest bar spans from the previous smaller bar to the next smaller bar"
+      - "Use an increasing stack; when a shorter bar arrives, pop and compute area = height * (i - newTop - 1)"
+      - "Push a sentinel 0-height bar at the end to flush the stack"
+      - "Example: height 2 over the last three bars gives 6"
+      - "O(n) time, O(n) space; use 64-bit for areas"
+  - id: sum-subarray-mins
+    kind: hands_on
+    difficulty: hard
+    prompt: "Compute the sum of the minimum of every contiguous subarray modulo 10^9 + 7, for n up to 3*10^5. Values may repeat. Write it in O(n) and explain how you avoid double counting equal values."
+    key_points:
+      - "Each a[i] is the minimum of left[i] * right[i] subarrays"
+      - "left[i]: distance to previous element strictly less than a[i]; right[i]: distance to next element less than or equal to a[i]"
+      - "Strict on one side and non-strict on the other assigns each subarray to exactly one minimum"
+      - "Compute both with monotonic stacks"
+      - "Sum a[i] * left[i] * right[i] mod 10^9 + 7 using 64-bit; O(n) time and space"

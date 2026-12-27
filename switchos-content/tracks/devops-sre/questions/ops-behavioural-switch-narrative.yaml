@@ -1,0 +1,74 @@
+topic: ops-behavioural-switch-narrative
+questions:
+  - id: why-switch
+    kind: scenario
+    difficulty: easy
+    prompt: "Tell me why you want to move from your current support/ops role into DevOps or SRE."
+    key_points:
+      - "Situation: current role and what you handle"
+      - "Task: problem you saw repeatedly"
+      - "Action: automation or projects you drove"
+      - "Result: impact and why DevOps is the natural next step"
+  - id: automation-win
+    kind: scenario
+    difficulty: medium
+    prompt: "Describe a time you automated a manual process. What was the impact?"
+    key_points:
+      - "Situation: frequency and pain of manual task"
+      - "Task: your responsibility"
+      - "Action: tools used, how you got buy-in"
+      - "Result: time saved, errors reduced, measured"
+  - id: incident-story
+    kind: scenario
+    difficulty: medium
+    prompt: "Tell me about a production incident you handled. What did you learn?"
+    key_points:
+      - "Situation: impact and urgency"
+      - "Action: your specific role, mitigation steps"
+      - "Result: resolution time, user impact"
+      - "Learning: follow-up actions you drove"
+  - id: conflict-dev
+    kind: scenario
+    difficulty: medium
+    prompt: "Describe a disagreement with a developer team about a release or reliability issue."
+    key_points:
+      - "Situation: what was at stake"
+      - "Action: used data, listened, proposed compromise"
+      - "Result: outcome and relationship"
+      - "Shows collaboration not blame"
+  - id: failure
+    kind: scenario
+    difficulty: medium
+    prompt: "Tell me about a mistake you made in production."
+    key_points:
+      - "Own the mistake honestly"
+      - "How you detected and fixed it"
+      - "Systemic fix you introduced"
+      - "What you do differently now"
+  - id: reframe-ops
+    kind: scenario
+    difficulty: easy
+    prompt: "How would you rewrite 'monitored servers and restarted services' from your resume as a DevOps achievement?"
+    key_points:
+      - "Quantify: number of servers, uptime, MTTR"
+      - "Highlight automation and tooling"
+      - "Show outcome, e.g. reduced incidents by X%"
+      - "Use action verbs and STAR structure"
+  - id: gap-question
+    kind: scenario
+    difficulty: hard
+    prompt: "The interviewer says 'You have no production Kubernetes experience.' How do you respond?"
+    key_points:
+      - "Acknowledge honestly"
+      - "Show hands-on labs and projects with specifics"
+      - "Relate transferable ops experience"
+      - "Express learning plan and quick ramp-up evidence"
+  - id: salary-notice
+    kind: scenario
+    difficulty: hard
+    prompt: "You have a 90-day notice period and the company wants someone in 30 days. How do you handle it?"
+    key_points:
+      - "Be transparent about notice policy"
+      - "Explore buyout or early release options"
+      - "Show commitment: start prep, available for onboarding"
+      - "Do not lie or overpromise"

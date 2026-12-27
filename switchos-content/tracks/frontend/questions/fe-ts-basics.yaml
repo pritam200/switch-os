@@ -1,0 +1,77 @@
+topic: fe-ts-basics
+questions:
+  - id: interface-vs-type
+    kind: concept
+    difficulty: easy
+    prompt: "Interface vs type alias: what can each do that the other cannot, and what does your team default to?"
+    key_points:
+      - "Interfaces support declaration merging and extends"
+      - "Types can express unions, intersections, mapped and conditional types, tuples"
+      - "Both describe object shapes and are mostly interchangeable"
+      - "Pick one convention; interfaces give clearer errors for object hierarchies"
+  - id: any-unknown-never
+    kind: concept
+    difficulty: easy
+    prompt: "Explain any, unknown and never with an example of where each is appropriate."
+    key_points:
+      - "any disables type checking and spreads silently"
+      - "unknown is the safe top type; must narrow before use (e.g. JSON.parse results)"
+      - "never is the bottom type for impossible values or functions that throw"
+      - "never is used for exhaustiveness checks in switch statements"
+  - id: narrowing
+    kind: concept
+    difficulty: medium
+    prompt: "What narrowing techniques does TypeScript support? Show a user-defined type guard."
+    key_points:
+      - "typeof, instanceof, in operator, equality and truthiness checks"
+      - "Discriminated unions via a literal kind field"
+      - "Type predicate: function isUser(x): x is User"
+      - "Assertion functions: asserts x is T"
+      - "TS 5.5 infers type predicates from simple filter callbacks"
+  - id: discriminated-union
+    kind: hands_on
+    difficulty: medium
+    prompt: "Model an API request state type (idle, loading, success with data, error with message) as a discriminated union and write a render function with an exhaustiveness check."
+    key_points:
+      - "Union of object types sharing a status literal field"
+      - "data only exists on success, error only on error"
+      - "switch on status narrows each branch"
+      - "default branch assigns to a never variable to catch new states"
+  - id: api-type-lie
+    kind: debugging
+    difficulty: medium
+    prompt: "A typed fetch returns res.json() as Order, yet production crashes with 'cannot read properties of undefined' on order.items. Types compiled fine. Why, and how do you guard?"
+    key_points:
+      - "Types are erased at runtime; casting json() is an unchecked assertion"
+      - "Backend changed shape or returned an error body"
+      - "Validate at the boundary with a schema library (Zod, Valibot)"
+      - "Infer types from the schema to keep one source of truth"
+      - "Handle non-2xx responses before parsing"
+  - id: strict-flags
+    kind: scenario
+    difficulty: medium
+    prompt: "You are migrating a 200-file JS React app to TypeScript. How do you sequence it and which compiler flags matter most?"
+    key_points:
+      - "Enable allowJs/checkJs and migrate file by file, leaves first"
+      - "Turn on strict, especially strictNullChecks and noImplicitAny, as early as feasible"
+      - "noUncheckedIndexedAccess catches undefined from index access"
+      - "Type API boundaries and shared utilities first for most leverage"
+      - "Track any count and ban new any via lint"
+  - id: satisfies-const
+    kind: concept
+    difficulty: hard
+    prompt: "What does the satisfies operator do and how does it differ from a type annotation? Combine it with as const for a route config."
+    key_points:
+      - "satisfies checks a value against a type without widening its inferred type"
+      - "Annotation widens to the declared type, losing literal keys/values"
+      - "as const makes literals readonly and narrow"
+      - "Combined, you get validation plus precise literal types for keys and paths"
+  - id: structural-typing
+    kind: output
+    difficulty: hard
+    prompt: "Does this compile? Explain.\ninterface Point { x: number }\nconst p3 = { x: 1, y: 2 };\nconst a: Point = p3;\nconst b: Point = { x: 1, y: 2 };"
+    key_points:
+      - "const a compiles: structural typing allows extra properties via a variable"
+      - "const b errors: excess property check applies to fresh object literals"
+      - "Excess property checks are a lint-like special case, not a type rule"
+      - "Use exact shapes deliberately or a branded type if needed"

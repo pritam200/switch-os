@@ -7,6 +7,8 @@ import { useSession } from "@/lib/use-session";
 
 const NAV = [
   { href: "/today", label: "Today" },
+  { href: "/plan", label: "My plan" },
+  { href: "/tracker", label: "Tracker" },
   { href: "/journey", label: "Journey" },
   { href: "/report", label: "Skill report" },
   { href: "/sprint", label: "Sprint" },

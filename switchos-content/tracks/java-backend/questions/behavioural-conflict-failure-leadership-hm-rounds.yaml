@@ -1,0 +1,80 @@
+topic: behavioural-conflict-failure-leadership-hm-rounds
+questions:
+  - id: failure
+    kind: scenario
+    difficulty: easy
+    prompt: "Tell me about a time you failed."
+    key_points:
+      - "Real failure with consequence, not a disguised strength"
+      - "Own your part without blaming others"
+      - "Actions taken to recover"
+      - "Concrete learning and what you changed afterwards"
+      - "Evidence that the learning stuck"
+  - id: why-leave
+    kind: concept
+    difficulty: easy
+    prompt: "Why are you looking to leave your current company? How do you answer without sounding negative?"
+    key_points:
+      - "Focus on growth: scope, scale, tech, ownership"
+      - "Avoid criticising manager or company"
+      - "Connect what you seek to this role"
+      - "Be truthful; consistent with resume timeline"
+  - id: conflict-peer
+    kind: scenario
+    difficulty: medium
+    prompt: "Describe a technical disagreement with a peer. How was it resolved?"
+    key_points:
+      - "S/T: disagreement and stakes"
+      - "A: understood their view, used data/prototypes to compare"
+      - "A: agreed decision criteria; escalated only if needed"
+      - "R: outcome and relationship preserved"
+      - "Disagree and commit if decision went the other way"
+  - id: disagree-manager
+    kind: scenario
+    difficulty: medium
+    prompt: "Tell me about a time you disagreed with your manager's decision."
+    key_points:
+      - "Respectful, private, data-backed pushback"
+      - "Proposed alternative with risks of current plan"
+      - "Outcome: changed decision or committed fully"
+      - "Shows courage and judgement (Amazon LP: Have Backbone; Disagree and Commit)"
+  - id: leadership-no-title
+    kind: scenario
+    difficulty: medium
+    prompt: "Tell me about a time you led an initiative without formal authority."
+    key_points:
+      - "Identified problem others ignored"
+      - "Built coalition, wrote proposal, got buy-in"
+      - "Drove execution and unblocked others"
+      - "Quantified result"
+      - "Ownership and Earn Trust LP alignment"
+  - id: customer-obsession
+    kind: scenario
+    difficulty: medium
+    prompt: "Give an example where you went beyond your task to solve a customer or user problem."
+    key_points:
+      - "S/T: customer pain discovered"
+      - "A: dug into root cause beyond ticket scope"
+      - "A: balanced effort against priorities with manager"
+      - "R: customer metric improved (complaints, CSAT, churn)"
+      - "Customer Obsession / Dive Deep"
+  - id: hm-round-prep
+    kind: hands_on
+    difficulty: hard
+    prompt: "Prepare for a hiring manager round: write answers to 'What are your strengths and weaknesses?', 'Where do you see yourself in 3 years?', and 3 questions you will ask the HM."
+    key_points:
+      - "Strength backed by evidence story"
+      - "Real weakness with active mitigation"
+      - "3-year goal aligned with role's growth path"
+      - "Questions on team challenges, success metrics for 6 months, on-call and tech debt"
+      - "Rehearse aloud; keep answers under 2 minutes"
+  - id: underperformer
+    kind: scenario
+    difficulty: hard
+    prompt: "As a tech lead, a team member is repeatedly missing commitments and it is affecting the release. What did you do (or would you do)?"
+    key_points:
+      - "Private conversation to understand causes (personal, unclear expectations, skill gap)"
+      - "Set clear expectations and support: pairing, smaller tasks"
+      - "Adjust release plan and communicate risk transparently"
+      - "Follow up regularly; involve manager if no improvement"
+      - "Outcome and empathy balanced with accountability"

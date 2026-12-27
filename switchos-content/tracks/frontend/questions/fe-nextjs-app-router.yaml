@@ -1,0 +1,82 @@
+topic: fe-nextjs-app-router
+questions:
+  - id: layouts
+    kind: concept
+    difficulty: easy
+    prompt: "In the Next.js App Router, what are layout, page, loading, error and not-found files responsible for?"
+    key_points:
+      - "layout wraps a segment and persists (does not re-mount) across child navigation"
+      - "page makes a route segment publicly reachable"
+      - "loading is an automatic Suspense fallback for the segment"
+      - "error is a client-component error boundary with a reset function"
+      - "not-found renders for notFound() calls and unmatched routes"
+  - id: rendering-modes
+    kind: concept
+    difficulty: easy
+    prompt: "What rendering modes does Next.js support today, and how does a route end up static or dynamic?"
+    key_points:
+      - "Static rendering at build time, dynamic rendering per request"
+      - "Incremental regeneration by time or on-demand revalidation"
+      - "Streaming with Suspense sends the shell first"
+      - "Reading cookies(), headers() or searchParams makes a route dynamic"
+      - "Cache Components (Partial Prerendering) combine a static shell with dynamic holes"
+  - id: caching-next16
+    kind: concept
+    difficulty: medium
+    prompt: "How has caching changed across Next.js 14, 15 and 16? What is the 'use cache' directive?"
+    key_points:
+      - "Next 14 cached fetch by default; Next 15 made fetch and GET handlers uncached by default"
+      - "Next 16 Cache Components make caching explicit with 'use cache' on functions, components or files"
+      - "cacheLife sets lifetime profiles; cacheTag labels entries"
+      - "Invalidate with revalidateTag, updateTag (read-your-writes in Server Actions) or revalidatePath"
+      - "Uncached dynamic data must sit inside Suspense"
+  - id: async-params
+    kind: debugging
+    difficulty: medium
+    prompt: "After upgrading to Next.js 15+, accessing params.slug in a page shows type errors and runtime warnings. What changed and how do you fix it?"
+    key_points:
+      - "params and searchParams are now Promises"
+      - "In Server Components: const { slug } = await params"
+      - "In Client Components: use(params) or useParams()"
+      - "cookies() and headers() are async too"
+      - "The official codemod handles most call sites"
+  - id: data-fetching
+    kind: hands_on
+    difficulty: medium
+    prompt: "Build a product page Server Component that fetches product and reviews in parallel, renders product immediately, and streams reviews."
+    key_points:
+      - "Start both fetches before awaiting to avoid a waterfall"
+      - "Await product for the main content; pass reviews promise down"
+      - "Wrap reviews in Suspense with a skeleton; read with use() or an async child"
+      - "generateMetadata for title and Open Graph tags, deduped via cache"
+      - "Call notFound() for missing products"
+  - id: stale-data
+    kind: scenario
+    difficulty: medium
+    prompt: "After an admin updates a product price, the public product page keeps showing the old price for hours. How do you debug and fix this?"
+    key_points:
+      - "Determine which layer caches: Next data cache, full route cache, CDN, or client router cache"
+      - "Tag cached product data and call revalidateTag/updateTag from the update Server Function"
+      - "Or revalidatePath for the affected route"
+      - "Check CDN Cache-Control and purge strategy"
+      - "Use short cacheLife for price-sensitive data"
+  - id: proxy-middleware
+    kind: design
+    difficulty: hard
+    prompt: "Where should authentication and authorisation checks live in a Next.js 16 app: proxy (formerly middleware), layouts, pages, or the data access layer? Justify."
+    key_points:
+      - "Next 16 renames middleware.ts to proxy.ts"
+      - "Proxy is fine for optimistic redirects (no session cookie) but must not be the only check"
+      - "Layouts do not re-render on every navigation, so auth checks there can be bypassed"
+      - "Verify session in a data access layer used by pages, Route Handlers and Server Functions"
+      - "Defence in depth: check close to the data"
+  - id: next-perf
+    kind: scenario
+    difficulty: hard
+    prompt: "A Next.js storefront home page has LCP above 4s on mobile and ships 600 KB of JS. How do you investigate and fix it?"
+    key_points:
+      - "Use the bundle analyzer and find heavy client components and libraries"
+      - "Convert non-interactive sections to Server Components; shrink 'use client' boundaries"
+      - "next/image with priority (preload) and correct sizes for the hero"
+      - "next/font to self-host fonts and avoid layout shift"
+      - "Lazy load below-fold widgets with next/dynamic; defer third-party scripts with next/script"

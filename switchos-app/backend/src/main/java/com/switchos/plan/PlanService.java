@@ -35,7 +35,7 @@ import tools.jackson.databind.json.JsonMapper;
 @Service
 public class PlanService {
 
-    public static final int HORIZON_DAYS = 14;
+    public static final int HORIZON_DAYS = 371;
 
     private final JdbcClient jdbc;
     private final ContentRepository content;
@@ -207,16 +207,19 @@ public class PlanService {
                         select distinct task_date from scheduled_task where user_id = ? and sprint_id is not null and task_date >= ?
                         """).params(userId, Date.valueOf(today)).query((rs, n) -> rs.getDate(1).toLocalDate()).list());
         List<Task> tasks = Scheduler.schedule(work, catchUp, learnFinished, availability(input.schedule()), today, HORIZON_DAYS);
-        for (Task t : tasks) {
-            if (sprintDays.contains(t.date()) || (t.slot() == Slot.REVISE && t.date().isBefore(today))) {
-                continue;
+        List<Task> keep = tasks.stream()
+                .filter(t -> !sprintDays.contains(t.date()) && !(t.slot() == Slot.REVISE && t.date().isBefore(today)))
+                .toList();
+        for (int from = 0; from < keep.size(); from += 200) {
+            List<Task> chunk = keep.subList(from, Math.min(keep.size(), from + 200));
+            List<Object> args = new ArrayList<>();
+            for (Task t : chunk) {
+                args.addAll(List.of(versionId, userId, Date.valueOf(t.date()), t.windowLabel(), t.slot().name().toLowerCase(), t.topicSlug(),
+                        t.topicTitle(), t.minutes(), t.xp()));
             }
-            jdbc.sql("""
-                            insert into scheduled_task (plan_version_id, user_id, task_date, window_label, slot, topic_slug, topic_title, minutes, xp)
-                            values (?, ?, ?, ?, ?, ?, ?, ?, ?)
-                            """)
-                    .params(versionId, userId, Date.valueOf(t.date()), t.windowLabel(), t.slot().name().toLowerCase(), t.topicSlug(),
-                            t.topicTitle(), t.minutes(), t.xp())
+            jdbc.sql("insert into scheduled_task (plan_version_id, user_id, task_date, window_label, slot, topic_slug, topic_title, minutes, xp) values "
+                            + String.join(", ", java.util.Collections.nCopies(chunk.size(), "(?, ?, ?, ?, ?, ?, ?, ?, ?)")))
+                    .params(args)
                     .update();
         }
     }

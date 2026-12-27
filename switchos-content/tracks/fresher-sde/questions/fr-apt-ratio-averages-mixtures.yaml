@@ -1,0 +1,72 @@
+topic: fr-apt-ratio-averages-mixtures
+questions:
+  - id: chain-ratio
+    kind: output
+    difficulty: easy
+    prompt: "A:B = 2:3 and B:C = 4:5. Find A:B:C."
+    key_points:
+      - "Make B equal: 2:3 = 8:12, 4:5 = 12:15"
+      - "A:B:C = 8:12:15"
+      - "LCM of the B terms is 12"
+  - id: removed-number
+    kind: output
+    difficulty: easy
+    prompt: "The average of 5 numbers is 20. One number is removed and the average of the rest is 18. Find the removed number."
+    key_points:
+      - "Total = 5 x 20 = 100"
+      - "Remaining total = 4 x 18 = 72"
+      - "Removed = 28"
+  - id: ages
+    kind: output
+    difficulty: easy
+    prompt: "A father is 3 times his son's age. After 15 years he will be twice his son's age. Find their present ages."
+    key_points:
+      - "F = 3S"
+      - "3S + 15 = 2(S + 15)"
+      - "S = 15"
+      - "Son 15, father 45"
+  - id: alligation-rice
+    kind: output
+    difficulty: medium
+    prompt: "Rice at Rs 40/kg and Rs 55/kg is mixed to get a mixture worth Rs 50/kg. In what ratio?"
+    key_points:
+      - "Alligation: (55 - 50) : (50 - 40)"
+      - "5 : 10 = 1 : 2"
+      - "Cheaper : dearer = 1 : 2"
+      - "Check: (40 + 110) / 3 = 50"
+  - id: partnership
+    kind: output
+    difficulty: medium
+    prompt: "A invests Rs 20000 for 12 months. B joins after 4 months with Rs 30000. Annual profit Rs 18000. Shares?"
+    key_points:
+      - "A: 20000 x 12 = 240000"
+      - "B: 30000 x 8 = 240000"
+      - "Ratio 1 : 1"
+      - "Each gets Rs 9000"
+  - id: batsman-average
+    kind: output
+    difficulty: medium
+    prompt: "A batsman averages 40 after 20 innings. He scores 82 in the 21st. New average?"
+    key_points:
+      - "Old total = 800"
+      - "New total = 882"
+      - "882 / 21 = 42"
+      - "Shortcut: increase = (82 - 40) / 21 = 2"
+  - id: replacement
+    kind: output
+    difficulty: hard
+    prompt: "A 40 L can holds pure milk. 4 L is removed and replaced with water; this is done 3 times in total. How much milk remains?"
+    key_points:
+      - "Each step keeps (1 - 4/40) = 0.9 of the milk"
+      - "Milk = 40 x 0.9^3"
+      - "= 40 x 0.729"
+      - "Answer: 29.16 L"
+  - id: two-vessels
+    kind: output
+    difficulty: hard
+    prompt: "Vessel 1 has milk:water 3:1, vessel 2 has 5:3. In what ratio should they be mixed so the result is 2:1?"
+    key_points:
+      - "Milk fractions: 3/4, 5/8, target 2/3"
+      - "Alligation: (3/4 - 2/3) : (2/3 - 5/8) = 1/12 : 1/24 = 2 : 1 for vessel 2 : vessel 1"
+      - "Vessel 1 : vessel 2 = 1 : 2"
+      - "Check: (3/4 + 2 x 5/8) / 3 = 2/3"

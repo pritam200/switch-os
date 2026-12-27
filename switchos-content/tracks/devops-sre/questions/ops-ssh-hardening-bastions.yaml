@@ -1,0 +1,79 @@
+topic: ops-ssh-hardening-bastions
+questions:
+  - id: ssh-hardening-basics
+    kind: concept
+    difficulty: easy
+    prompt: "List the most important sshd hardening settings for an internet-facing server and why each matters."
+    key_points:
+      - "Disable password authentication; keys only"
+      - "Disable direct root login"
+      - "Restrict users or groups allowed"
+      - "Keep OpenSSH patched; consider fail2ban or rate limits"
+      - "Restrict source IPs with firewall or security groups"
+  - id: scp-vs-rsync
+    kind: concept
+    difficulty: easy
+    prompt: "When would you use rsync instead of scp? What does rsync's trailing slash on the source directory change?"
+    key_points:
+      - "rsync transfers only differences and can resume"
+      - "Preserves permissions and timestamps with archive mode"
+      - "Supports delete for mirroring and dry runs"
+      - "Trailing slash copies contents rather than the directory itself"
+  - id: bastion-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Set up two containers or VMs: a bastion and a private host reachable only from the bastion. Configure ~/.ssh/config so 'ssh private' jumps through the bastion in one command."
+    key_points:
+      - "Private host has no port exposed to your laptop"
+      - "Use ProxyJump in ssh config"
+      - "Do not copy private keys to the bastion"
+      - "Done when ssh private works directly and scp/rsync through the jump also works"
+  - id: harden-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "On a test VM, harden sshd: keys only, no root, allowed group, and a non-default idle timeout. Prove a password login and root login now fail."
+    key_points:
+      - "Edit sshd config or a drop-in file"
+      - "Validate config with sshd -t before restarting"
+      - "Keep an existing session open while testing"
+      - "Done when password and root attempts are rejected and logged in auth logs"
+  - id: host-key-changed
+    kind: debugging
+    difficulty: medium
+    prompt: "ssh prints 'REMOTE HOST IDENTIFICATION HAS CHANGED' when connecting to a server. What could cause it and how do you handle it safely?"
+    key_points:
+      - "Server rebuilt or IP reused by another instance"
+      - "Possible man-in-the-middle attack"
+      - "Verify the new fingerprint out of band before trusting"
+      - "Remove the old entry with ssh-keygen -R"
+      - "Use SSH certificates or known host distribution at scale"
+  - id: brute-force
+    kind: scenario
+    difficulty: medium
+    prompt: "Auth logs show thousands of failed SSH login attempts per hour from many IPs. What do you do now and long term?"
+    key_points:
+      - "Confirm password auth is disabled so attempts cannot succeed"
+      - "Restrict port 22 to known IPs or VPN"
+      - "fail2ban or similar rate limiting"
+      - "Move to session managers with no inbound SSH"
+      - "Check for any successful logins from unknown sources"
+  - id: leaked-key
+    kind: scenario
+    difficulty: hard
+    prompt: "An engineer's laptop with an unencrypted SSH private key used for 60 servers is stolen. Walk through incident response."
+    key_points:
+      - "Revoke immediately: remove the public key from all authorized_keys"
+      - "Use config management to push removal fast"
+      - "Audit auth logs for use of that key since theft"
+      - "Rotate other secrets that host may hold"
+      - "Long term: passphrases, hardware keys, short-lived certificates"
+  - id: ssh-access-design
+    kind: design
+    difficulty: hard
+    prompt: "Design SSH access for a 100-server fleet that supports quick onboarding/offboarding, audit and no long-lived keys."
+    key_points:
+      - "SSH certificate authority issuing short-lived user certs"
+      - "Integrate with SSO for identity"
+      - "Bastion or cloud session manager with session logging"
+      - "Host certificates to avoid TOFU prompts"
+      - "Break-glass procedure with alerts"

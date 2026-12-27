@@ -1,0 +1,76 @@
+topic: qa-sql-group-by-subqueries
+questions:
+  - id: group-by-having
+    kind: concept
+    difficulty: easy
+    prompt: "What is the difference between WHERE and HAVING? Write a query for customers with more than 5 orders."
+    key_points:
+      - "WHERE filters rows before grouping, HAVING filters groups"
+      - "SELECT customer_id, COUNT(*) FROM orders GROUP BY customer_id"
+      - "HAVING COUNT(*) > 5"
+      - "Non-aggregated selected columns must be in GROUP BY"
+  - id: second-highest
+    kind: hands_on
+    difficulty: easy
+    prompt: "Write a query to find the second highest salary in employees, handling ties."
+    key_points:
+      - "SELECT MAX(salary) FROM employees WHERE salary < (SELECT MAX(salary) FROM employees)"
+      - "Or DENSE_RANK() window function = 2"
+      - "Returns NULL if only one distinct salary"
+      - "DISTINCT with LIMIT 1 OFFSET 1 alternative"
+  - id: duplicates
+    kind: hands_on
+    difficulty: medium
+    prompt: "Find duplicate emails in users and show how many times each appears. Done when the query lists each duplicate once."
+    key_points:
+      - "GROUP BY email HAVING COUNT(*) > 1"
+      - "Consider case: GROUP BY LOWER(email)"
+      - "Join back to get the duplicate ids"
+      - "Points to a missing unique constraint bug"
+  - id: subquery-vs-join
+    kind: concept
+    difficulty: medium
+    prompt: "Compare IN subquery, EXISTS and JOIN. When does NOT IN produce surprising results?"
+    key_points:
+      - "EXISTS stops at first match, good for correlated checks"
+      - "JOIN can duplicate rows"
+      - "NOT IN returns no rows if subquery has a NULL"
+      - "Prefer NOT EXISTS for anti-joins"
+  - id: count-output
+    kind: output
+    difficulty: medium
+    prompt: "Table t(x) has values 1, 1, NULL, 2. What do COUNT(*), COUNT(x), COUNT(DISTINCT x), and AVG(x) return?"
+    key_points:
+      - "COUNT(*) = 4"
+      - "COUNT(x) = 3"
+      - "COUNT(DISTINCT x) = 2"
+      - "AVG(x) = 4/3 about 1.33 (NULL ignored); integer DBs may truncate"
+  - id: latest-per-group
+    kind: scenario
+    difficulty: medium
+    prompt: "Get each customer's latest order. Explain two approaches."
+    key_points:
+      - "Correlated subquery matching MAX(created_at) per customer"
+      - "ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY created_at DESC) = 1"
+      - "Ties can return multiple rows with MAX approach"
+      - "Window functions cleaner and often faster"
+  - id: slow-query
+    kind: debugging
+    difficulty: hard
+    prompt: "Your DB verification query takes 40 seconds and slows the suite. How do you investigate and fix?"
+    key_points:
+      - "Run EXPLAIN / EXPLAIN ANALYZE"
+      - "Look for full scans, missing indexes, functions on indexed columns"
+      - "Narrow by keys the test knows (ids, timestamps)"
+      - "Avoid SELECT * and huge result sets"
+      - "Ask DBA for index if pattern is valid"
+  - id: reconciliation
+    kind: design
+    difficulty: hard
+    prompt: "Design an automated reconciliation check that daily totals in the payments table match the ledger_summary table."
+    key_points:
+      - "Aggregate payments by date with SUM and COUNT"
+      - "FULL OUTER JOIN with summary on date"
+      - "Flag rows where totals differ or one side missing"
+      - "Handle timezone and status filters consistently"
+      - "Run in CI or scheduled job with alerts"

@@ -1,0 +1,76 @@
+topic: ops-git-fundamentals
+questions:
+  - id: merge-vs-rebase
+    kind: concept
+    difficulty: easy
+    prompt: "Explain merge vs rebase. When is rebasing dangerous?"
+    key_points:
+      - "Merge keeps history and adds a merge commit"
+      - "Rebase rewrites commits onto a new base for linear history"
+      - "Do not rebase shared branches others have pulled"
+      - "Force push with lease when updating your own branch"
+  - id: reset-modes
+    kind: output
+    difficulty: easy
+    prompt: "What do git reset soft, mixed and hard do to HEAD, the index and the working tree?"
+    key_points:
+      - "Soft: moves HEAD only, changes stay staged"
+      - "Mixed (default): moves HEAD and resets index, changes in working tree"
+      - "Hard: resets all three; uncommitted changes are lost"
+      - "Reflog can recover moved commits"
+  - id: conflict-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "In a local repo, create two branches that edit the same line, merge one, then resolve the conflict when merging the other. Repeat using rebase."
+    key_points:
+      - "Create diverging commits on the same line"
+      - "Resolve markers and complete merge"
+      - "Repeat with rebase and continue"
+      - "Done when git log graph shows both histories and the final file is correct"
+  - id: recovery-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Deliberately lose work: commit, hard reset back two commits, delete a branch. Recover all of it using reflog."
+    key_points:
+      - "Use reflog to find lost commit hashes"
+      - "Recreate branch at the lost commit"
+      - "Cherry-pick or reset to restore"
+      - "Done when the deleted branch and reset commits are restored"
+  - id: secret-committed
+    kind: scenario
+    difficulty: medium
+    prompt: "Someone committed an AWS key to a public repo and pushed it. What do you do, in order?"
+    key_points:
+      - "Revoke and rotate the key immediately; assume compromise"
+      - "Check CloudTrail for misuse"
+      - "Remove from history with a history-rewrite tool and force push"
+      - "Inform collaborators to re-clone"
+      - "Add secret scanning and pre-commit hooks"
+  - id: detached-head
+    kind: debugging
+    difficulty: medium
+    prompt: "A developer says their commits disappeared after checking out a tag and committing. What happened and how do they get them back?"
+    key_points:
+      - "Checking out a tag leaves HEAD detached"
+      - "New commits are not on any branch"
+      - "Find them via reflog"
+      - "Create a branch pointing to the commit"
+  - id: bisect
+    kind: debugging
+    difficulty: hard
+    prompt: "A regression appeared somewhere in the last 300 commits. How do you find the culprit commit efficiently, including automating it?"
+    key_points:
+      - "git bisect binary search between good and bad"
+      - "Mark commits good or bad"
+      - "Automate with bisect run and a test script"
+      - "About log2(300), roughly 9 steps"
+  - id: git-internals
+    kind: concept
+    difficulty: hard
+    prompt: "Explain Git's object model: blobs, trees, commits, refs. What actually happens when you create a branch?"
+    key_points:
+      - "Content-addressed objects identified by hash"
+      - "Blobs store content, trees store directory structure"
+      - "Commits point to a tree and parents"
+      - "Branch is a ref file pointing to a commit; creating one is cheap"
+      - "HEAD points to the current branch"

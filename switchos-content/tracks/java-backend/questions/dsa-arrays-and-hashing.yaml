@@ -1,0 +1,76 @@
+topic: dsa-arrays-and-hashing
+questions:
+  - id: two-sum
+    kind: hands_on
+    difficulty: easy
+    prompt: "Given an int array and a target, return indices of two numbers that add up to the target. Do it in one pass."
+    key_points:
+      - "HashMap value -> index"
+      - "For each element check if target - x exists before inserting x"
+      - "O(n) time, O(n) space vs O(n^2) brute force"
+      - "Sorted-input variant: two pointers in O(1) space"
+  - id: prefix-sum
+    kind: concept
+    difficulty: easy
+    prompt: "What is a prefix sum array, and how does it answer range sum queries? What are its limits?"
+    key_points:
+      - "prefix[i] = sum of first i elements, size n + 1 with prefix[0] = 0"
+      - "sum(l..r) = prefix[r + 1] - prefix[l] in O(1) after O(n) build"
+      - "Updates cost O(n); use a Fenwick or segment tree for point updates"
+      - "2D prefix sums extend it to sub-matrix sums; watch int overflow (use long)"
+  - id: subarray-sum-k
+    kind: hands_on
+    difficulty: medium
+    prompt: "Count the number of contiguous subarrays whose sum equals k. The array can contain negative numbers."
+    key_points:
+      - "Running prefix sum plus HashMap of prefix sum -> count"
+      - "Initialise map with {0: 1} for subarrays starting at index 0"
+      - "For each prefix p add count of p - k, then record p"
+      - "O(n) time; sliding window fails because of negatives"
+  - id: group-anagrams
+    kind: hands_on
+    difficulty: medium
+    prompt: "Group a list of strings into anagram groups."
+    key_points:
+      - "Key by sorted characters: O(n k log k)"
+      - "Or a 26-int count signature for lowercase letters: O(n k)"
+      - "HashMap<String, List<String>>, computeIfAbsent"
+      - "Discuss Unicode or uppercase input and key choice"
+  - id: longest-consecutive
+    kind: hands_on
+    difficulty: medium
+    prompt: "Find the length of the longest run of consecutive integers in an unsorted array in O(n)."
+    key_points:
+      - "Put all numbers in a HashSet"
+      - "Start counting only from numbers where n - 1 is absent"
+      - "Each number visited at most twice, giving O(n)"
+      - "Sorting gives O(n log n) as a baseline"
+  - id: two-sum-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "This two-sum returns [0, 0] for nums = [3, 2, 4], target = 6. Find the bug.\nfor (int i = 0; i < n; i++) map.put(nums[i], i);\nfor (int i = 0; i < n; i++) {\n  Integer j = map.get(target - nums[i]);\n  if (j != null) return new int[]{i, j};\n}"
+    key_points:
+      - "For i = 0, target - 3 = 3 finds index 0 itself"
+      - "Missing check j != i"
+      - "One-pass version (check before insert) avoids it naturally"
+      - "Duplicates like [3, 3] work because the map keeps the last index"
+  - id: first-missing-positive
+    kind: hands_on
+    difficulty: hard
+    prompt: "Find the smallest missing positive integer in an unsorted array in O(n) time and O(1) extra space."
+    key_points:
+      - "Answer lies in 1..n+1"
+      - "Cyclic placement: swap nums[i] into index nums[i] - 1 while in range and not already placed"
+      - "Then scan for the first index i where nums[i] != i + 1"
+      - "Guard against duplicates causing infinite swaps"
+      - "Alternative: mark presence by negating values after clearing out-of-range numbers"
+  - id: top-k-stream
+    kind: design
+    difficulty: hard
+    prompt: "Find the top 10 most frequent search queries from a 1-billion-line log file that does not fit in memory on one machine."
+    key_points:
+      - "Hash-partition queries into files/buckets so each fits in memory"
+      - "Count per bucket with HashMap, keep top 10 per bucket with a size-10 min-heap"
+      - "Merge bucket results with another heap"
+      - "Distributed: MapReduce/Spark word count then top-k"
+      - "Approximate streaming: Count-Min Sketch plus heap or Space-Saving algorithm"

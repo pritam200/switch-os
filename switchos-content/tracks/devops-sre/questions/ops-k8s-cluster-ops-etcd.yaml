@@ -1,0 +1,76 @@
+topic: ops-k8s-cluster-ops-etcd
+questions:
+  - id: kubeadm-flow
+    kind: concept
+    difficulty: easy
+    prompt: "What does kubeadm init do at a high level, and what does kubeadm join need?"
+    key_points:
+      - "Preflight checks, generates certs and kubeconfigs"
+      - "Writes static pod manifests for control plane and etcd"
+      - "Installs CoreDNS and kube-proxy addons; CNI installed separately"
+      - "Join needs apiserver endpoint, token and CA cert hash"
+  - id: upgrade-order
+    kind: concept
+    difficulty: medium
+    prompt: "Describe the safe order to upgrade a kubeadm cluster by one minor version."
+    key_points:
+      - "One minor version at a time; read changelog for removed APIs"
+      - "Upgrade kubeadm, plan, apply on first control plane, then others"
+      - "Upgrade kubelet/kubectl on control planes"
+      - "Drain, upgrade and uncordon workers one by one"
+      - "Kubelet may lag apiserver within supported skew, never lead"
+  - id: lab-etcd-backup
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: on a kubeadm-based or kind control plane, take an etcd snapshot, delete a namespace, restore the snapshot and recover the namespace."
+    key_points:
+      - "etcdctl snapshot save with certs from /etc/kubernetes/pki/etcd"
+      - "Verify snapshot status"
+      - "Delete a test namespace; restore snapshot to a new data dir and point etcd manifest to it"
+      - "Done when the deleted namespace and its objects reappear"
+  - id: lab-drain
+    kind: hands_on
+    difficulty: easy
+    prompt: "Lab: on a kind cluster with a PodDisruptionBudget, drain a worker node and watch pods move. Then uncordon."
+    key_points:
+      - "Create deployment with 3 replicas and PDB minAvailable 2"
+      - "kubectl drain with ignore-daemonsets"
+      - "Drain respects PDB and evicts gradually"
+      - "Done when node shows SchedulingDisabled, pods rescheduled, then uncordon restores scheduling"
+  - id: cert-expiry
+    kind: scenario
+    difficulty: medium
+    prompt: "One morning kubectl returns 'x509: certificate has expired'. The cluster was built with kubeadm a year ago. What happened and how do you fix it?"
+    key_points:
+      - "kubeadm control plane certs default to one year"
+      - "kubeadm certs check-expiration then renew all"
+      - "Restart control plane static pods; update admin kubeconfig"
+      - "Prevent: regular upgrades renew certs, monitor expiry"
+  - id: deprecated-api
+    kind: debugging
+    difficulty: medium
+    prompt: "After upgrading the cluster, a CI pipeline fails applying manifests with 'no matches for kind in version'. Explain and fix."
+    key_points:
+      - "API version was removed in the new release"
+      - "Find usages with tools like pluto or kubent before upgrade"
+      - "Update manifests and Helm charts to supported versions"
+      - "Objects already stored were converted; manifests are the problem"
+  - id: quorum-loss
+    kind: scenario
+    difficulty: hard
+    prompt: "Two of your three etcd members are lost after a storage failure. The apiserver is unavailable. Walk through recovery."
+    key_points:
+      - "Quorum lost; remaining member cannot accept writes"
+      - "Restore from latest snapshot to a new single-member cluster"
+      - "Re-add members one at a time"
+      - "Accept data loss since snapshot; reconcile workloads after"
+      - "Postmortem: backups off-cluster, frequency, restore drills"
+  - id: managed-vs-self
+    kind: design
+    difficulty: hard
+    prompt: "Compare running clusters with kubeadm on VMs versus EKS/GKE/AKS for a mid-size company. Include upgrades and cost."
+    key_points:
+      - "Managed control plane removes etcd and upgrade burden"
+      - "Control plane fee versus engineer time"
+      - "Managed still needs node upgrades, addons, version support windows"
+      - "Self-managed for on-prem, air-gapped or special needs"

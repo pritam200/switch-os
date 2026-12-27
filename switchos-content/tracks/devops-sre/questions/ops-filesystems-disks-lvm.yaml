@@ -1,0 +1,77 @@
+topic: ops-filesystems-disks-lvm
+questions:
+  - id: inode-concept
+    kind: concept
+    difficulty: easy
+    prompt: "What is an inode? How can a filesystem be out of space while df -h still shows free space?"
+    key_points:
+      - "Inode stores metadata and block pointers, not the file name"
+      - "Directory entries map names to inodes"
+      - "Running out of inodes blocks new files even with free blocks"
+      - "Check with df -i; usually caused by millions of tiny files"
+  - id: hard-soft-links
+    kind: output
+    difficulty: easy
+    prompt: "You create a hard link and a symlink to file.txt, then delete file.txt. What happens when you cat each link?"
+    key_points:
+      - "Hard link still works: same inode, link count drops by one"
+      - "Symlink becomes dangling and cat fails"
+      - "Hard links cannot span filesystems or point to directories"
+      - "Symlinks store a path and can cross filesystems"
+  - id: loop-lvm-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Without real disks, create two loopback files, build an LVM volume group from them, create a logical volume, format and mount it, then extend it online and grow the filesystem."
+    key_points:
+      - "Create files and attach as loop devices"
+      - "pvcreate, vgcreate, lvcreate, mkfs, mount"
+      - "lvextend and grow the filesystem (resize2fs or xfs_growfs)"
+      - "Done when df shows the larger size with the mount still in use"
+  - id: fstab-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Add a persistent mount for a new volume using UUID in /etc/fstab, test it without rebooting, and make sure a missing disk will not block boot."
+    key_points:
+      - "Get UUID with blkid"
+      - "Add fstab entry with nofail option"
+      - "Run mount -a to validate before rebooting"
+      - "Done when reboot succeeds with the disk attached and with it detached"
+  - id: disk-full-debug
+    kind: debugging
+    difficulty: medium
+    prompt: "An alert says / is 100% full on a production box. Give your step-by-step debugging and safe cleanup approach."
+    key_points:
+      - "Confirm with df -h and df -i"
+      - "Find large dirs with du limited to one filesystem, sorted"
+      - "Common: logs, old journal, docker images, core dumps, package cache"
+      - "Check deleted-but-open files with lsof"
+      - "Clean safely, then fix root cause with rotation or alerts"
+  - id: ext4-vs-xfs
+    kind: concept
+    difficulty: medium
+    prompt: "Compare ext4 and XFS for a server workload. What operational difference matters when you want to shrink a filesystem?"
+    key_points:
+      - "Both are journaling filesystems widely used"
+      - "XFS scales well for large files and parallel IO"
+      - "XFS cannot be shrunk; ext4 can be shrunk offline"
+      - "Choose based on workload and distro defaults"
+  - id: ro-remount
+    kind: scenario
+    difficulty: hard
+    prompt: "An application suddenly fails writes and dmesg shows the root filesystem was remounted read-only. What happened and what do you do?"
+    key_points:
+      - "Kernel remounts read-only on filesystem errors to prevent corruption"
+      - "Check dmesg for IO errors; could be failing disk or EBS issue"
+      - "Do not force remount rw blindly; take a snapshot first"
+      - "Run fsck offline or from a rescue instance"
+      - "Fail traffic over while recovering"
+  - id: storage-layout-design
+    kind: design
+    difficulty: hard
+    prompt: "Design disk layout for a database server on cloud VMs: OS, data, WAL/logs and backups. Explain choices for volume types, LVM and growth."
+    key_points:
+      - "Separate volumes for OS, data and logs to isolate IO and filling"
+      - "Choose volume types by IOPS/throughput needs"
+      - "LVM or cloud volume resize for growth without downtime"
+      - "Snapshots plus logical backups stored off-host"
+      - "Monitor disk usage and IO latency with alerts"

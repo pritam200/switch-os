@@ -1,0 +1,76 @@
+topic: dsa-advanced-graphs
+questions:
+  - id: dijkstra
+    kind: concept
+    difficulty: easy
+    prompt: "Explain Dijkstra's algorithm, its complexity with a binary heap, and why it fails with negative edges."
+    key_points:
+      - "Greedy: repeatedly settle the unvisited node with smallest tentative distance"
+      - "Binary heap with lazy deletion: O((V + E) log V)"
+      - "Skip stale heap entries where d > dist[u]"
+      - "Negative edges can reduce an already settled distance; use Bellman-Ford"
+  - id: union-find
+    kind: hands_on
+    difficulty: easy
+    prompt: "Implement Union-Find with path compression and union by rank. What is the amortised complexity?"
+    key_points:
+      - "parent[] and rank[] arrays"
+      - "find compresses path to root"
+      - "union attaches lower rank root under higher"
+      - "Amortised O(alpha(n)), effectively constant"
+  - id: network-delay
+    kind: hands_on
+    difficulty: medium
+    prompt: "Network delay time: given directed weighted edges and a source, find time for a signal to reach all nodes. Code it with PriorityQueue."
+    key_points:
+      - "Adjacency list of (neighbour, weight)"
+      - "PriorityQueue<int[]> by distance, dist array initialised to infinity"
+      - "Answer is max dist; -1 if any unreachable"
+      - "O(E log V)"
+  - id: mst
+    kind: concept
+    difficulty: medium
+    prompt: "Compare Kruskal's and Prim's algorithms for minimum spanning tree. When would you pick each?"
+    key_points:
+      - "Kruskal: sort edges, add if union-find joins components: O(E log E)"
+      - "Prim: grow from a node with a heap: O(E log V)"
+      - "Kruskal suits sparse edge lists; Prim suits dense adjacency"
+      - "MST has V-1 edges; disconnected graph gives a forest"
+  - id: redundant-connection
+    kind: debugging
+    difficulty: medium
+    prompt: "Given a tree with one extra edge added, return the edge that can be removed. A DFS-per-edge solution is O(n^2) and times out. What is better?"
+    key_points:
+      - "Process edges in order with union-find"
+      - "First edge whose endpoints already share a root is redundant"
+      - "O(n alpha(n))"
+      - "Directed variant needs handling of a node with two parents"
+  - id: cheapest-k-stops
+    kind: concept
+    difficulty: medium
+    prompt: "Cheapest flight within K stops. Why does plain Dijkstra give wrong answers, and what do you use?"
+    key_points:
+      - "Dijkstra settles by cost only; a cheaper path with too many stops may block a valid one"
+      - "Bellman-Ford limited to K+1 iterations using a copy of the previous distances"
+      - "Or BFS/Dijkstra on state (node, stops)"
+      - "O(K * E)"
+  - id: delivery-routing
+    kind: scenario
+    difficulty: hard
+    prompt: "A food-delivery platform computes rider-to-restaurant ETAs with Dijkstra on a city road graph of 2 million nodes and it takes seconds per query. How do you get to tens of milliseconds?"
+    key_points:
+      - "A* with a geographic heuristic (admissible straight-line time) prunes search"
+      - "Bidirectional Dijkstra roughly halves explored nodes"
+      - "Precomputation: contraction hierarchies give millisecond queries"
+      - "Cache frequent origin-destination cells; use traffic-weighted edges updated periodically"
+      - "Often buy: OSRM/GraphHopper or a maps API"
+  - id: accounts-merge
+    kind: design
+    difficulty: hard
+    prompt: "Merge user accounts that share any email across 1 million records during a CRM migration. Which algorithm and how do you run it at scale?"
+    key_points:
+      - "Union-find over emails or account ids; union all emails within an account"
+      - "Group by root to produce merged accounts"
+      - "O(N alpha(N)) with hashing email -> id"
+      - "At scale: connected components in Spark GraphFrames or iterative SQL"
+      - "Normalise emails first (case, plus-addressing policy)"

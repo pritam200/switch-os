@@ -1,0 +1,80 @@
+topic: lld-creational-patterns
+questions:
+  - id: singleton-ways
+    kind: concept
+    difficulty: easy
+    prompt: "List ways to implement a thread-safe singleton in Java and which you recommend."
+    key_points:
+      - "Eager static final field: simple and thread-safe via class init"
+      - "Lazy holder idiom: static nested class initialised on first access"
+      - "Enum singleton: serialization and reflection safe"
+      - "Double-checked locking requires volatile"
+      - "In Spring, beans are singletons per container; prefer that over static singletons"
+  - id: builder
+    kind: hands_on
+    difficulty: easy
+    prompt: "Write a Builder for an immutable HttpRequestConfig with 8 optional fields and 2 required ones. Why not telescoping constructors?"
+    key_points:
+      - "Static nested Builder with required params in its constructor"
+      - "Fluent setters return this; build() validates and creates immutable object"
+      - "Telescoping constructors are unreadable and error-prone with same-typed params"
+      - "Lombok @Builder or records with withers as alternatives"
+      - "Validate invariants in build()"
+  - id: dcl-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "This lazy singleton sometimes returns a partially constructed object under load:\nif(inst==null){synchronized(X.class){if(inst==null) inst=new X();}}\nWhy, and how do you fix it?"
+    key_points:
+      - "Without volatile, writes can be reordered: reference published before constructor completes"
+      - "Another thread sees non-null inst with default field values"
+      - "Declare inst volatile to establish happens-before"
+      - "Or use holder idiom or enum"
+  - id: factory-method
+    kind: concept
+    difficulty: medium
+    prompt: "Explain factory method vs abstract factory with an example of supporting multiple cloud storage providers."
+    key_points:
+      - "Factory method: one method decides which concrete product (S3Storage vs GcsStorage)"
+      - "Abstract factory: creates families of related objects (storage, queue, secret client per cloud)"
+      - "Clients depend on interfaces only"
+      - "In Spring, @ConditionalOnProperty or a Map<String, Bean> lookup replaces hand-written factories"
+  - id: payment-factory
+    kind: design
+    difficulty: medium
+    prompt: "Design how a checkout service picks a payment processor (UPI, card, netbanking, wallet) at runtime. Avoid a growing if-else."
+    key_points:
+      - "PaymentProcessor interface with type() and process()"
+      - "Spring injects List<PaymentProcessor>; build Map<PaymentType, PaymentProcessor> at startup"
+      - "Unknown type fails fast with clear error"
+      - "Adding a method = new bean only"
+      - "Fallback/routing rules (success rate) can be layered as a strategy"
+  - id: singleton-break
+    kind: concept
+    difficulty: medium
+    prompt: "How can a singleton be broken via reflection, serialization or cloning, and how do you protect against each?"
+    key_points:
+      - "Reflection can call private constructor; throw if instance exists"
+      - "Deserialization creates a new instance; implement readResolve"
+      - "Cloning: do not implement Cloneable or throw in clone()"
+      - "Enum singleton is immune to all three"
+      - "Multiple classloaders can still create separate instances"
+  - id: prototype-scenario
+    kind: scenario
+    difficulty: hard
+    prompt: "Creating a report template object is expensive (parses 2 MB config). Thousands of reports per minute need slightly customised copies. Which creational approach do you use and what pitfalls exist?"
+    key_points:
+      - "Prototype: parse once, deep-copy per request"
+      - "Shallow copies share mutable nested state and cause cross-request leaks"
+      - "Prefer immutable template plus per-request overrides object"
+      - "Copy constructors over Cloneable"
+      - "Measure: copying cost vs re-parsing; cache parsed result"
+  - id: spring-scopes
+    kind: design
+    difficulty: hard
+    prompt: "A Spring singleton bean holds a reference to a prototype-scoped bean, and developers expect a new instance each call. Explain the bug and the options."
+    key_points:
+      - "Prototype is injected once at singleton creation; same instance reused"
+      - "Use ObjectProvider<T>.getObject() or Provider<T> for a new instance per call"
+      - "@Lookup method injection is another option"
+      - "Scoped proxies for request/session scopes"
+      - "Stateful prototypes in singleton beans can also cause thread-safety issues"

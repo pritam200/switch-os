@@ -1,0 +1,82 @@
+topic: fe-net-http-caching
+questions:
+  - id: cache-control-directives
+    kind: concept
+    difficulty: easy
+    prompt: "Explain max-age, no-cache, no-store, private, public, s-maxage and immutable in Cache-Control."
+    key_points:
+      - "max-age: seconds the response is fresh; s-maxage applies only to shared caches (CDN)"
+      - "no-cache: may store but must revalidate before use; no-store: do not store at all"
+      - "private: only the browser may cache; public: shared caches may too"
+      - "immutable: do not revalidate during freshness, even on reload"
+      - "Common mistake: thinking no-cache means do not cache"
+  - id: etag-revalidation
+    kind: concept
+    difficulty: easy
+    prompt: "How do ETag and Last-Modified revalidation work? Walk through the request/response flow."
+    key_points:
+      - "Server sends ETag and/or Last-Modified with the response"
+      - "When stale, browser sends If-None-Match / If-Modified-Since"
+      - "Unchanged: 304 Not Modified with no body; changed: 200 with new body"
+      - "Saves bandwidth but still costs a round trip"
+      - "ETags must be consistent across servers behind a load balancer"
+  - id: spa-cache-strategy
+    kind: design
+    difficulty: medium
+    prompt: "Design the caching headers for a React SPA: index.html, hashed JS/CSS bundles, images, and user-specific API responses."
+    key_points:
+      - "Hashed assets: public, max-age=31536000, immutable"
+      - "index.html: no-cache (always revalidate) or short CDN s-maxage with purge on deploy"
+      - "User-specific APIs: private, no-store or short max-age; never cached publicly"
+      - "Images: long max-age when URLs are versioned, otherwise moderate with revalidation"
+      - "Deploy assets before HTML so new HTML never references missing files"
+  - id: chunk-load-error
+    kind: debugging
+    difficulty: medium
+    prompt: "After each deploy, some users get a blank page and ChunkLoadError in the console. Explain the cause and the fixes."
+    key_points:
+      - "Users have old HTML or an old JS runtime referencing chunk filenames that were deleted"
+      - "Keep previous deploys' assets available for a while"
+      - "Serve HTML with no-cache so new deploys are picked up"
+      - "Catch dynamic import failures and reload once (guard against reload loops)"
+      - "Check for a service worker serving a stale app shell and handle its update flow"
+  - id: stale-while-revalidate
+    kind: concept
+    difficulty: medium
+    prompt: "What do stale-while-revalidate and stale-if-error do, and how do browser and CDN behaviour differ?"
+    key_points:
+      - "SWR: serve stale content instantly within the window while refreshing in the background"
+      - "stale-if-error: serve stale content when origin fails within the window"
+      - "Next user (or next load) gets the refreshed version"
+      - "Supported by modern browsers and most CDNs, but CDN configuration may override headers"
+      - "Same idea as SWR data-fetching libraries on the client"
+  - id: vary-wrong-content
+    kind: scenario
+    difficulty: medium
+    prompt: "Your CDN sometimes serves Hindi pages to English users and once served one user's dashboard to another. What went wrong?"
+    key_points:
+      - "Response varies by Accept-Language or cookie but cache key did not include it"
+      - "Use Vary correctly (Accept-Encoding, Accept-Language) or put locale in the URL"
+      - "Personalised responses must be private/no-store, never cached publicly"
+      - "Do not cache responses with Set-Cookie at shared caches"
+      - "Avoid Vary: Cookie or User-Agent on CDNs: it destroys hit ratio; normalise cache keys instead"
+  - id: heuristic-freshness
+    kind: output
+    difficulty: hard
+    prompt: "A response has Last-Modified 10 days ago and no Cache-Control or Expires. The user revisits after 1 hour. Does the browser hit the network? Explain."
+    key_points:
+      - "No explicit freshness means the browser applies heuristic freshness"
+      - "Common heuristic is 10% of (Date minus Last-Modified), here roughly 1 day"
+      - "So the response is still fresh and is served from cache with no request"
+      - "This causes surprising stale content after deploys"
+      - "Always set explicit Cache-Control on every response"
+  - id: cdn-price-pages
+    kind: design
+    difficulty: hard
+    prompt: "Product pages are cached at the CDN for speed, but price changes must appear within seconds. Design the caching approach."
+    key_points:
+      - "Short s-maxage with stale-while-revalidate at the CDN, browser max-age=0 or no-cache"
+      - "Purge by surrogate keys / cache tags when a price changes"
+      - "Optionally fetch price separately on the client or via edge include, keeping the page shell cacheable"
+      - "Use CDN-specific headers (e.g. CDN-Cache-Control) to separate CDN and browser policy"
+      - "Enable request collapsing to avoid origin stampede after purge"

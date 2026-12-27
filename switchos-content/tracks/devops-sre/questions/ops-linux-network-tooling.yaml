@@ -1,0 +1,78 @@
+topic: ops-linux-network-tooling
+questions:
+  - id: ss-netstat
+    kind: concept
+    difficulty: easy
+    prompt: "Which command shows listening TCP ports with the owning process on a modern Linux box? How do you tell if a service listens only on localhost?"
+    key_points:
+      - "Use ss with listen, tcp, numeric and process options"
+      - "Local address 127.0.0.1 or ::1 means local only"
+      - "0.0.0.0 or [::] means all interfaces"
+      - "netstat is legacy but similar"
+  - id: ip-commands
+    kind: concept
+    difficulty: easy
+    prompt: "Show how you would find an interface's IP, its routes, the default gateway and ARP neighbours with the ip tool."
+    key_points:
+      - "ip addr for addresses"
+      - "ip route for routing table and default"
+      - "ip neigh for ARP/neighbour cache"
+      - "ip link for interface state and MTU"
+  - id: tcpdump-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Capture HTTP traffic between two containers with tcpdump, save to a pcap, and read the request and response headers back from the file."
+    key_points:
+      - "Run tcpdump in the container network namespace or with a sidecar"
+      - "Filter by host and port"
+      - "Write to file and read with -r or open in Wireshark"
+      - "Done when you can show the HTTP GET line and status line from the pcap"
+  - id: firewall-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "In a VM, use nftables or iptables to allow SSH and HTTP, drop everything else inbound, and log dropped packets. Verify from another host or container."
+    key_points:
+      - "Default drop on input with established/related allowed"
+      - "Allow loopback and the two ports"
+      - "Logging rule before drop"
+      - "Make rules persistent"
+      - "Done when allowed ports connect, others time out and drops appear in the log"
+  - id: curl-timing
+    kind: debugging
+    difficulty: medium
+    prompt: "An API call takes 5 seconds from one server but 100 ms from your laptop. How would you use curl to break down where the time goes?"
+    key_points:
+      - "Use curl write-out timing variables: DNS, connect, TLS, first byte, total"
+      - "Slow DNS lookup suggests resolver issues"
+      - "Slow connect suggests network path or SYN drops"
+      - "Slow first byte suggests the server"
+      - "Compare with resolving directly via a fixed IP"
+  - id: iptables-order
+    kind: output
+    difficulty: medium
+    prompt: "An iptables INPUT chain has: rule 1 DROP all from 10.0.0.0/8, rule 2 ACCEPT tcp port 22 from 10.1.2.3. Can 10.1.2.3 SSH in? Why?"
+    key_points:
+      - "No: rules are evaluated in order, first match wins"
+      - "Rule 1 matches and drops before rule 2"
+      - "Insert the ACCEPT above the DROP"
+      - "Check with a listing including line numbers and counters"
+  - id: packet-loss-scenario
+    kind: scenario
+    difficulty: hard
+    prompt: "Users report intermittent slowness to one service. You suspect packet loss somewhere between two data centres. How do you prove it and locate it?"
+    key_points:
+      - "mtr to see loss per hop over time"
+      - "Check interface errors and drops with ip -s link"
+      - "tcpdump to find retransmissions"
+      - "ss shows retransmit counters per socket"
+      - "Loss at intermediate hops alone may be ICMP rate limiting; look at final hop"
+  - id: conntrack-full
+    kind: debugging
+    difficulty: hard
+    prompt: "A busy NAT host starts dropping new connections and dmesg says 'nf_conntrack: table full, dropping packet'. Explain and fix."
+    key_points:
+      - "Conntrack table tracks every connection for NAT and stateful firewalls"
+      - "Table hit its max entries"
+      - "Raise max and hash size, tune timeouts"
+      - "Reduce connection churn with keep-alive"
+      - "Monitor conntrack count vs max"

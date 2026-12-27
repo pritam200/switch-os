@@ -1,0 +1,78 @@
+topic: dsa-graphs
+questions:
+  - id: num-islands
+    kind: hands_on
+    difficulty: easy
+    prompt: "Count islands in a 2D grid of '1' and '0'. Code BFS or DFS and state the complexity."
+    key_points:
+      - "Scan each cell; on unvisited '1' increment count and flood fill"
+      - "Four-directional neighbours with bounds checks"
+      - "Mark visited in place or with a boolean grid"
+      - "O(m*n) time; BFS queue avoids recursion depth issues"
+  - id: bfs-vs-dfs
+    kind: concept
+    difficulty: easy
+    prompt: "When do you choose BFS over DFS on a graph? Give examples."
+    key_points:
+      - "BFS gives shortest path in unweighted graphs"
+      - "DFS suits cycle detection, topological sort, connected components, path existence"
+      - "BFS memory O(width), DFS O(depth)"
+      - "Graph representation: adjacency list O(V+E)"
+  - id: course-schedule
+    kind: concept
+    difficulty: medium
+    prompt: "Given course prerequisites, decide if all courses can be finished and return an order. Explain Kahn's algorithm."
+    key_points:
+      - "Build adjacency list and in-degree array"
+      - "Queue all nodes with in-degree 0; pop, append, decrement neighbours"
+      - "If output size < V there is a cycle"
+      - "O(V + E)"
+      - "DFS alternative with three colours detects back edges"
+  - id: rotting-oranges
+    kind: hands_on
+    difficulty: medium
+    prompt: "Rotting oranges: each minute rotten oranges rot 4-neighbours. Return minutes until none fresh or -1. Code a multi-source BFS."
+    key_points:
+      - "Enqueue all rotten cells initially, count fresh"
+      - "Process level by level; each level is one minute"
+      - "Decrement fresh when rotting a neighbour"
+      - "Return -1 if fresh > 0 at end; handle zero fresh -> 0"
+  - id: dependency-scenario
+    kind: scenario
+    difficulty: medium
+    prompt: "Your microservices startup order is defined in config as service dependencies and a deploy failed due to a circular dependency nobody noticed. How do you detect and report it automatically?"
+    key_points:
+      - "Model as directed graph, run topological sort in CI"
+      - "On failure, DFS with recursion stack to extract the actual cycle path"
+      - "Report the cycle members for humans to fix"
+      - "Parallelise startup by topological levels"
+      - "Same idea as Maven reactor or Spring bean circular reference detection"
+  - id: clone-graph-debug
+    kind: debugging
+    difficulty: medium
+    prompt: "A clone-graph implementation hangs forever on graphs with cycles and duplicates nodes in others. What is missing?"
+    key_points:
+      - "Need a Map<original, clone> to track visited nodes"
+      - "Insert clone into map before recursing into neighbours"
+      - "Return existing clone if present"
+      - "Prevents infinite recursion and duplicates"
+  - id: word-ladder
+    kind: concept
+    difficulty: hard
+    prompt: "Word ladder: shortest transformation from beginWord to endWord changing one letter at a time using a dictionary of 5000 words. How do you make it fast?"
+    key_points:
+      - "BFS from beginWord where neighbours differ by one letter"
+      - "Generate neighbours by replacing each char with a-z and checking a HashSet: O(L * 26)"
+      - "Or precompute wildcard patterns like h*t -> words"
+      - "Bidirectional BFS shrinks explored frontier dramatically"
+      - "Remove words from set when visited"
+  - id: alien-dictionary
+    kind: design
+    difficulty: hard
+    prompt: "Derive the letter order of an alien language from a sorted word list. What edge cases make the input invalid?"
+    key_points:
+      - "Compare adjacent words; first differing char gives edge a -> b"
+      - "Topological sort over all letters present"
+      - "Prefix case: longer word before its own prefix is invalid"
+      - "Cycle means no valid order"
+      - "Multiple valid orders possible; clarify expected output"

@@ -1,0 +1,77 @@
+topic: fe-css-box-model-specificity
+questions:
+  - id: box-model
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the CSS box model and the difference between box-sizing content-box and border-box."
+    key_points:
+      - "Content, padding, border, margin layers"
+      - "content-box: width applies to content only"
+      - "border-box: width includes padding and border"
+      - "Most resets set border-box globally for predictable sizing"
+  - id: specificity-calc
+    kind: output
+    difficulty: easy
+    prompt: "Which colour wins for <p id='p' class='a b'>?\n#p { color: red }\n.a.b { color: blue }\np.a { color: green }\n.a { color: black !important }"
+    key_points:
+      - "Black wins because !important beats normal declarations"
+      - "Without it, red wins: id (1,0,0) beats classes"
+      - ".a.b is (0,2,0); p.a is (0,1,1)"
+      - "Inline styles beat ids; !important inline beats all author normal rules"
+  - id: margin-collapse
+    kind: debugging
+    difficulty: medium
+    prompt: "A child's margin-top pushes its parent card down instead of creating space inside it. Explain and give fixes."
+    key_points:
+      - "Vertical margins of parent and first child collapse when nothing separates them"
+      - "Add padding or border to parent"
+      - "Make the parent a BFC (display: flow-root) or a flex/grid container"
+      - "Margins never collapse in flex or grid layouts"
+  - id: position-values
+    kind: concept
+    difficulty: medium
+    prompt: "Compare static, relative, absolute, fixed and sticky positioning. What is the containing block for absolute?"
+    key_points:
+      - "relative offsets from normal position and keeps its space"
+      - "absolute is removed from flow, positioned against nearest positioned ancestor"
+      - "fixed is relative to viewport unless an ancestor has transform/filter"
+      - "sticky toggles between relative and fixed within its scroll container"
+      - "sticky fails if ancestor has overflow hidden or no threshold set"
+  - id: z-index-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "A dropdown with z-index: 9999 renders under a sibling header with z-index: 10. Explain why and fix it."
+    key_points:
+      - "z-index only compares within the same stacking context"
+      - "Dropdown's ancestor likely creates a stacking context with lower z-index"
+      - "Triggers: positioned with z-index, opacity < 1, transform, filter, isolation"
+      - "Fix by adjusting ancestor stacking, portalling to body, or using the top layer (popover)"
+  - id: cascade-layers
+    kind: design
+    difficulty: hard
+    prompt: "Your design system CSS keeps losing to product team overrides and vice versa, leading to !important wars. How do cascade layers and :where() help?"
+    key_points:
+      - "@layer sets explicit precedence order independent of specificity"
+      - "Order layers like reset, base, components, utilities, overrides"
+      - "Unlayered styles beat layered ones"
+      - ":where() has zero specificity making library selectors easy to override"
+      - "Reserve !important for utilities; note it reverses layer order"
+  - id: center-element
+    kind: hands_on
+    difficulty: medium
+    prompt: "Show three ways to centre a fixed-size modal both horizontally and vertically, and say which you prefer."
+    key_points:
+      - "Flex parent: display:flex; align-items/justify-content center"
+      - "Grid parent: display:grid; place-items:center"
+      - "Absolute: inset:0 with margin:auto, or top/left 50% with translate(-50%,-50%)"
+      - "Native dialog centres by default in the top layer"
+  - id: stacking-context-scenario
+    kind: scenario
+    difficulty: hard
+    prompt: "After adding a fade-in animation (opacity and transform) to page sections, tooltips inside sections get clipped below adjacent sections. Why, and what is a lasting fix?"
+    key_points:
+      - "opacity < 1 and transform create new stacking contexts"
+      - "Tooltip z-index is trapped within its section's context"
+      - "will-change also creates contexts"
+      - "Render tooltips in a portal or top layer via popover"
+      - "CSS anchor positioning can place top-layer popovers relative to triggers"

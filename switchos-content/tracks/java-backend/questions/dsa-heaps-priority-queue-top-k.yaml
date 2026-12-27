@@ -1,0 +1,80 @@
+topic: dsa-heaps-priority-queue-top-k
+questions:
+  - id: pq-basics
+    kind: concept
+    difficulty: easy
+    prompt: "How is java.util.PriorityQueue implemented and what are the complexities of offer, poll, peek and remove(Object)?"
+    key_points:
+      - "Binary min-heap in an array; parent at (i-1)/2"
+      - "offer and poll O(log n), peek O(1)"
+      - "remove(Object) and contains are O(n)"
+      - "Not thread-safe; PriorityBlockingQueue for concurrency"
+      - "Iterator order is not sorted"
+  - id: max-heap-output
+    kind: output
+    difficulty: easy
+    prompt: "What does this print?\nPriorityQueue<Integer> pq = new PriorityQueue<>((a,b)->b-a);\npq.addAll(List.of(3,1,4,1,5));\nwhile(!pq.isEmpty()) System.out.print(pq.poll()+\" \");"
+    key_points:
+      - "Prints 5 4 3 1 1"
+      - "Comparator b - a makes it a max-heap"
+      - "Duplicates are retained"
+      - "b - a can overflow for extreme ints; prefer Comparator.reverseOrder() or Integer.compare"
+  - id: top-k-frequent
+    kind: hands_on
+    difficulty: medium
+    prompt: "Return the k most frequent words from a list. Code it with a heap and state the complexity. Ties broken alphabetically."
+    key_points:
+      - "Count with HashMap<String, Integer>"
+      - "Min-heap of size k ordered by freq asc then word desc; poll when size > k"
+      - "O(n log k) time, O(n) space"
+      - "Reverse at the end for descending output"
+      - "Bucket sort alternative O(n) when only frequency matters"
+  - id: median-stream
+    kind: concept
+    difficulty: medium
+    prompt: "Design a data structure to return the running median of a stream of integers."
+    key_points:
+      - "Max-heap for lower half, min-heap for upper half"
+      - "Rebalance so sizes differ by at most 1"
+      - "Median is top of larger heap or average of both tops"
+      - "addNum O(log n), findMedian O(1)"
+      - "Use double/long to avoid overflow when averaging"
+  - id: kth-largest-scenario
+    kind: scenario
+    difficulty: medium
+    prompt: "A metrics endpoint must show the top 100 slowest API calls in the last hour out of 50 million calls. Memory is limited. How do you compute it?"
+    key_points:
+      - "Min-heap of size 100 keyed by latency; replace top if new value larger"
+      - "O(N log 100) time, O(100) memory"
+      - "Sliding hour: bucket per minute with per-bucket top-100, merge 60 buckets on read"
+      - "Across instances, each emits local top-100, merge centrally"
+      - "For percentiles rather than top-N use HdrHistogram or t-digest"
+  - id: task-scheduler
+    kind: concept
+    difficulty: medium
+    prompt: "Given CPU tasks with a cooldown n between same tasks, find the minimum time to finish. Explain a heap-based and a math-based solution."
+    key_points:
+      - "Heap of counts; each cycle of n+1 slots take up to n+1 distinct tasks, re-add decremented"
+      - "Math: (maxCount - 1) * (n + 1) + numberOfTasksWithMaxCount"
+      - "Answer is max(formula, total tasks)"
+      - "Heap version O(T log 26)"
+  - id: comparator-bug
+    kind: debugging
+    difficulty: hard
+    prompt: "A heap of jobs ordered by priority (comparator a.priority - b.priority) occasionally returns jobs out of order in production. Priorities can be large negative numbers. Also, jobs' priority field is updated after insertion. Find both bugs."
+    key_points:
+      - "Subtraction overflows for large magnitude ints, breaking comparator contract"
+      - "Use Integer.compare or Comparator.comparingInt"
+      - "Mutating a key in a heap does not re-heapify; element sits in the wrong position"
+      - "Fix: remove and re-insert, or insert new entry and lazily skip stale ones"
+      - "Make heap elements immutable where possible"
+  - id: k-closest-design
+    kind: design
+    difficulty: hard
+    prompt: "Find the k closest drivers to a rider from 1 million in-memory points per city. Compare heap, quickselect and spatial index approaches for a ride-hailing service."
+    key_points:
+      - "Max-heap of size k: O(n log k), stable, streaming friendly"
+      - "Quickselect: average O(n), worst O(n^2), mutates array"
+      - "Both scan all points per query; too slow at high QPS"
+      - "Spatial index (geohash, S2 cells, H3, k-d tree, Redis GEOSEARCH) narrows candidates first"
+      - "Then heap over candidates; mention driver location updates frequency"

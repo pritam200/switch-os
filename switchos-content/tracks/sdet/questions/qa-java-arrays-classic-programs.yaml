@@ -1,0 +1,75 @@
+topic: qa-java-arrays-classic-programs
+questions:
+  - id: array-vs-arraylist
+    kind: concept
+    difficulty: easy
+    prompt: "Compare a Java array with an ArrayList. When would you still use a plain array in test code?"
+    key_points:
+      - "Arrays have fixed size; ArrayList grows dynamically"
+      - "Arrays can hold primitives; ArrayList needs wrappers"
+      - "length field vs size() method"
+      - "Arrays fit fixed test data such as Object[][] returned by a TestNG DataProvider"
+  - id: default-values-output
+    kind: output
+    difficulty: easy
+    prompt: "What does this print?\nint[] a = new int[3];\nString[] s = new String[2];\nboolean[] f = new boolean[1];\nSystem.out.println(a[1] + \" \" + s[0] + \" \" + f[0]);"
+    key_points:
+      - "Prints: 0 null false"
+      - "Arrays are initialised with type defaults"
+      - "Object arrays default to null, so s[0].length() would throw NPE"
+      - "No exception here because string concatenation renders null as \"null\""
+  - id: duplicates-handson
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a method returning the duplicate elements in an int array, e.g. {4,2,7,2,4,4} -> [2,4] in first-seen order. Done when it runs in O(n) and handles an empty array."
+    key_points:
+      - "Uses a HashSet for seen and LinkedHashSet for duplicates"
+      - "Single pass, O(n) time, O(n) space"
+      - "Mentions the O(n^2) nested-loop alternative and why it is worse"
+      - "Empty input returns an empty collection, not null"
+  - id: second-largest-handson
+    kind: hands_on
+    difficulty: medium
+    prompt: "Find the second largest distinct number in an int array without sorting. Done when {5,5,3} returns 3 and {7} reports that none exists."
+    key_points:
+      - "Track largest and second in one pass"
+      - "Skip values equal to the current largest to enforce distinctness"
+      - "Initialise with Integer.MIN_VALUE or use a flag/OptionalInt"
+      - "Explain why sorting is O(n log n) vs O(n) here"
+  - id: reverse-in-place
+    kind: concept
+    difficulty: medium
+    prompt: "Explain how to reverse an array in place and what changes if you need to reverse only the words of a sentence instead of characters."
+    key_points:
+      - "Two pointers from both ends swapping until they meet"
+      - "O(n) time, O(1) extra space"
+      - "Word reversal: split on whitespace, reverse the word array, join"
+      - "Handle multiple spaces with split(\"\\\\s+\") after trimming"
+  - id: arrays-equals-debug
+    kind: debugging
+    difficulty: medium
+    prompt: "This assertion fails even though both arrays contain 1,2,3:\nint[] exp = {1,2,3};\nint[] act = getIds();\nassert exp.equals(act);\nWhy, and how do you fix it?"
+    key_points:
+      - "Arrays do not override equals; it compares references"
+      - "Use Arrays.equals(exp, act) or assertEquals for arrays in TestNG/JUnit"
+      - "For nested arrays use Arrays.deepEquals"
+      - "If order does not matter, sort both or compare as sets/multisets"
+  - id: data-provider-design
+    kind: design
+    difficulty: hard
+    prompt: "Your TestNG DataProvider returns a large hard-coded Object[][] of 200 login combinations. Reviewers find it unreadable. How would you restructure the test data?"
+    key_points:
+      - "Move data to external CSV/JSON/Excel and load it into Object[][] or Iterator<Object[]>"
+      - "Use a typed record/POJO per row instead of raw Object columns"
+      - "Iterator<Object[]> streams rows lazily for big sets"
+      - "Reduce 200 rows using equivalence partitioning or pairwise selection"
+      - "Give each row a readable name so reports show which case failed"
+  - id: missing-number-scenario
+    kind: scenario
+    difficulty: hard
+    prompt: "An interviewer asks: an array holds n-1 distinct numbers from 1..n with one missing. Give two approaches and say which one fails for very large n."
+    key_points:
+      - "Sum formula n(n+1)/2 minus actual sum gives the missing number"
+      - "Sum can overflow int for large n; use long"
+      - "XOR of 1..n with all elements avoids overflow"
+      - "Both O(n) time and O(1) space; sorting is unnecessary"

@@ -25,7 +25,11 @@ public final class ContentModel {
         }
     }
 
-    public record LearnDef(String primary, List<String> alternates) {
+    public record LearnDef(String primary, List<String> alternates, String focus, Integer minutes) {
+
+        public LearnDef(String primary, List<String> alternates) {
+            this(primary, alternates, null, null);
+        }
 
         public List<String> alternatesOrEmpty() {
             return alternates == null ? List.of() : alternates;
@@ -77,10 +81,20 @@ public final class ContentModel {
     public record QuestionDef(String stem, List<String> options, Integer answer, String explanation) {
     }
 
-    public record Track(TrackFile track, List<TopicDef> topics, List<CheckpointDef> checkpoints) {
+    public record QuestionBankDef(String topic, List<BankQuestionDef> questions) {
+    }
+
+    public record BankQuestionDef(String id, String kind, String difficulty, String prompt, List<String> keyPoints) {
+    }
+
+    public record Track(TrackFile track, List<TopicDef> topics, List<CheckpointDef> checkpoints, List<QuestionBankDef> questionBanks) {
 
         public Track(TrackFile track, List<TopicDef> topics) {
-            this(track, topics, List.of());
+            this(track, topics, List.of(), List.of());
+        }
+
+        public Track(TrackFile track, List<TopicDef> topics, List<CheckpointDef> checkpoints) {
+            this(track, topics, checkpoints, List.of());
         }
     }
 

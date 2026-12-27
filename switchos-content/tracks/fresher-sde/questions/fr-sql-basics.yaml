@@ -1,0 +1,75 @@
+topic: fr-sql-basics
+questions:
+  - id: where-vs-having
+    kind: concept
+    difficulty: easy
+    prompt: "Difference between WHERE and HAVING? Can HAVING be used without GROUP BY?"
+    key_points:
+      - "WHERE filters rows before grouping"
+      - "HAVING filters groups after aggregation"
+      - "Aggregates like COUNT cannot appear in WHERE"
+      - "HAVING without GROUP BY treats the whole table as one group"
+  - id: execution-order
+    kind: concept
+    difficulty: easy
+    prompt: "In what logical order are FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY and LIMIT evaluated? Why can ORDER BY use a SELECT alias but WHERE cannot?"
+    key_points:
+      - "FROM/JOIN, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT"
+      - "Aliases are defined in SELECT"
+      - "WHERE runs before SELECT, so the alias does not exist yet"
+      - "ORDER BY runs after SELECT"
+  - id: dept-avg
+    kind: hands_on
+    difficulty: easy
+    prompt: "Employees(id, name, dept, salary). Write a query listing departments whose average salary exceeds 50000, highest average first. Done when departments below 50000 are excluded."
+    key_points:
+      - "SELECT dept, AVG(salary) AS avg_sal FROM Employees"
+      - "GROUP BY dept"
+      - "HAVING AVG(salary) > 50000"
+      - "ORDER BY avg_sal DESC"
+  - id: count-nulls
+    kind: output
+    difficulty: medium
+    prompt: "Column salary has values 100, NULL, 200, NULL. What do COUNT(*), COUNT(salary), SUM(salary) and AVG(salary) return?"
+    key_points:
+      - "COUNT(*) = 4"
+      - "COUNT(salary) = 2"
+      - "SUM = 300"
+      - "AVG = 150, since NULLs are ignored, not treated as 0"
+  - id: non-aggregated-column
+    kind: debugging
+    difficulty: medium
+    prompt: "SELECT dept, name, MAX(salary) FROM Employees GROUP BY dept; errors in PostgreSQL and gives odd names in old MySQL. Why, and how do you get the top earner's name per dept?"
+    key_points:
+      - "name is neither grouped nor aggregated"
+      - "MySQL without ONLY_FULL_GROUP_BY picks an arbitrary name"
+      - "Use a window function: RANK() OVER (PARTITION BY dept ORDER BY salary DESC)"
+      - "Or join back on (dept, max salary)"
+  - id: equals-null
+    kind: debugging
+    difficulty: medium
+    prompt: "SELECT * FROM Employees WHERE manager_id = NULL returns no rows even though some managers are missing. Explain and fix."
+    key_points:
+      - "Comparison with NULL yields UNKNOWN, not TRUE"
+      - "Use IS NULL / IS NOT NULL"
+      - "Three-valued logic: TRUE, FALSE, UNKNOWN"
+      - "Same trap with != and NOT IN"
+  - id: second-highest
+    kind: hands_on
+    difficulty: hard
+    prompt: "Write a query returning the second highest distinct salary, or NULL if it does not exist. Done when salaries (100, 100, 90) give 90 and (100) gives NULL."
+    key_points:
+      - "Use DISTINCT so ties at the top count once"
+      - "SELECT MAX(salary) FROM E WHERE salary < (SELECT MAX(salary) FROM E)"
+      - "MAX over empty set returns NULL"
+      - "Alternative: DENSE_RANK() = 2"
+  - id: delete-duplicates
+    kind: hands_on
+    difficulty: hard
+    prompt: "Users(id, email) has duplicate emails. Delete duplicates keeping the row with the lowest id per email. Done when every email appears once and the lowest ids remain."
+    key_points:
+      - "Find dups: GROUP BY email HAVING COUNT(*) > 1"
+      - "DELETE u1 FROM Users u1 JOIN Users u2 ON u1.email = u2.email AND u1.id > u2.id (MySQL)"
+      - "Or delete rows whose ROW_NUMBER() over email > 1"
+      - "Run inside a transaction and verify counts first"
+      - "Add UNIQUE(email) afterwards"

@@ -1,0 +1,80 @@
+topic: lld-structural-patterns
+questions:
+  - id: adapter
+    kind: concept
+    difficulty: easy
+    prompt: "What is the adapter pattern? Give an example of integrating a legacy SOAP SMS vendor into a modern notification service."
+    key_points:
+      - "Converts one interface into another clients expect"
+      - "SmsSender interface; LegacySoapSmsAdapter wraps the SOAP client"
+      - "Translates request/response models and exceptions"
+      - "Isolates vendor change behind the adapter"
+  - id: decorator
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the decorator pattern and point to examples in the JDK."
+    key_points:
+      - "Wraps an object with same interface to add behaviour"
+      - "java.io: BufferedInputStream wrapping FileInputStream"
+      - "Collections.unmodifiableList, synchronizedList"
+      - "Composable at runtime unlike subclassing every combination"
+  - id: decorator-hands-on
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement a PricingService decorator chain that adds GST, then applies a coupon, then rounds, without modifying the base pricing class."
+    key_points:
+      - "PriceCalculator interface; BasePriceCalculator implements it"
+      - "Abstract decorator holds delegate PriceCalculator"
+      - "GstDecorator, CouponDecorator, RoundingDecorator each wrap the previous"
+      - "Order of wrapping matters (tax before or after discount)"
+      - "Use BigDecimal"
+  - id: proxy-spring
+    kind: concept
+    difficulty: medium
+    prompt: "How does Spring use the proxy pattern for @Transactional and @Cacheable? What is the self-invocation problem?"
+    key_points:
+      - "Spring wraps beans in JDK dynamic proxies (interfaces) or CGLIB subclasses"
+      - "Proxy opens/commits transaction or checks cache around the call"
+      - "Calling this.method() inside the bean bypasses the proxy so annotations are ignored"
+      - "Fix: move method to another bean, inject self via proxy, or use AspectJ weaving"
+      - "Private and final methods cannot be proxied by CGLIB"
+  - id: facade
+    kind: design
+    difficulty: medium
+    prompt: "The checkout flow calls inventory, pricing, payment, and shipping services. Where would a facade help and where might it hurt?"
+    key_points:
+      - "Facade offers one simple placeOrder API hiding orchestration"
+      - "Reduces client coupling to many subsystems"
+      - "Risk: god object accumulating logic"
+      - "In microservices, a BFF or orchestrator service plays this role"
+      - "Keep business rules in domain services, facade only coordinates"
+  - id: composite
+    kind: concept
+    difficulty: medium
+    prompt: "Explain the composite pattern using an org structure or a menu with nested sub-menus. How would you compute totals?"
+    key_points:
+      - "Component interface implemented by Leaf and Composite"
+      - "Composite holds a list of children and delegates operations recursively"
+      - "Clients treat single and group uniformly"
+      - "Example: total salary cost of a department tree"
+      - "Watch deep recursion and cycles"
+  - id: proxy-debug
+    kind: debugging
+    difficulty: hard
+    prompt: "After adding @Transactional to a method in a service class, rollback does not happen on a checked exception and another call inside the same class runs without a transaction. Explain both."
+    key_points:
+      - "Spring rolls back by default only on RuntimeException and Error"
+      - "Use rollbackFor = Exception.class or throw unchecked"
+      - "Internal call bypasses the proxy (self-invocation)"
+      - "Verify with TransactionSynchronizationManager.isActualTransactionActive() or logs"
+      - "Method must be public (or non-private in Spring 6+) and bean must be Spring-managed"
+  - id: rate-limit-proxy
+    kind: scenario
+    difficulty: hard
+    prompt: "A third-party geocoding API allows 50 requests per second and charges per call. Many services call it. Which structural patterns would you use to control cost and load?"
+    key_points:
+      - "Shared client behind a proxy that rate limits (token bucket) and caches responses"
+      - "Cache by normalised address with TTL in Redis to cut paid calls"
+      - "Adapter to isolate vendor model; easy vendor swap"
+      - "Centralise as an internal service or gateway policy for cross-service limits"
+      - "Circuit breaker and fallback (Resilience4j) on vendor errors"

@@ -1,0 +1,77 @@
+topic: fr-dbms-normalization
+questions:
+  - id: anomalies
+    kind: scenario
+    difficulty: easy
+    prompt: "A single table stores (student_id, student_name, course_id, course_name, instructor). Give one example each of insert, update and delete anomalies."
+    key_points:
+      - "Insert: cannot add a new course until a student enrolls"
+      - "Update: renaming a course needs changes in many rows"
+      - "Delete: removing the last student loses course info"
+      - "Cause: mixing facts about different entities in one table"
+  - id: first-nf
+    kind: concept
+    difficulty: easy
+    prompt: "A Contacts table stores phone numbers as '98xxx,99xxx' in one column. Which normal form is violated and how do you fix it?"
+    key_points:
+      - "1NF requires atomic values and no repeating groups"
+      - "Comma-separated lists violate 1NF"
+      - "Fix: separate Phone(contact_id, phone) table"
+      - "Makes searching and constraints possible"
+  - id: partial-dependency
+    kind: concept
+    difficulty: easy
+    prompt: "What is a partial dependency and why does it violate 2NF? Give an example."
+    key_points:
+      - "Non-key attribute depends on part of a composite key"
+      - "Enrollment(student_id, course_id, course_name): course_name depends only on course_id"
+      - "2NF = 1NF + no partial dependencies"
+      - "Fix: move course_name to Course table"
+  - id: highest-nf
+    kind: output
+    difficulty: medium
+    prompt: "R(A,B,C) with key A and FDs A->B, B->C. What is the highest normal form? Justify."
+    key_points:
+      - "Single-attribute key, so no partial dependency: 2NF holds"
+      - "A->B->C is a transitive dependency of non-key C"
+      - "Violates 3NF"
+      - "Answer: 2NF; decompose into (A,B) and (B,C)"
+  - id: decompose-3nf
+    kind: hands_on
+    difficulty: medium
+    prompt: "Orders(order_id, customer_id, customer_city, product_id, product_name, qty), key (order_id, product_id), customer per order. Decompose to 3NF. Done when every FD's left side is a key in its table."
+    key_points:
+      - "FDs: order_id -> customer_id, customer_id -> customer_city, product_id -> product_name"
+      - "Customer(customer_id, customer_city)"
+      - "Order(order_id, customer_id)"
+      - "Product(product_id, product_name)"
+      - "OrderItem(order_id, product_id, qty)"
+  - id: denormalize
+    kind: design
+    difficulty: medium
+    prompt: "Your dashboard query joins 6 normalized tables and is slow. When is denormalization reasonable and what do you pay for it?"
+    key_points:
+      - "Read-heavy workloads with stable data benefit"
+      - "Options: duplicated columns, summary tables, materialized views"
+      - "Cost: redundant data and risk of inconsistency"
+      - "Need triggers, jobs or app logic to keep copies in sync"
+      - "Measure first: indexes may fix it without denormalizing"
+  - id: bcnf-vs-3nf
+    kind: scenario
+    difficulty: hard
+    prompt: "R(student, course, instructor). Each instructor teaches one course; (student, course) -> instructor. Is R in 3NF? BCNF? What happens if you decompose to BCNF?"
+    key_points:
+      - "Keys: (student, course) and (student, instructor)"
+      - "instructor -> course: course is prime, so 3NF holds"
+      - "instructor is not a superkey, so not BCNF"
+      - "BCNF split (instructor, course), (student, instructor) is lossless"
+      - "But (student, course) -> instructor is no longer preserved"
+  - id: lossless-check
+    kind: output
+    difficulty: hard
+    prompt: "R(A,B,C) with A->B. Is decomposition into (A,B) and (A,C) lossless? What about (A,B) and (B,C)?"
+    key_points:
+      - "Lossless if common attributes form a key of one part"
+      - "(A,B),(A,C): common A, A->B so A is key of (A,B): lossless"
+      - "(A,B),(B,C): common B, B is not a key of either: lossy"
+      - "Lossy joins create spurious tuples"

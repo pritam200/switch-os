@@ -1,0 +1,82 @@
+topic: lld-oop-principles-and-solid
+questions:
+  - id: four-pillars
+    kind: concept
+    difficulty: easy
+    prompt: "Explain encapsulation, abstraction, inheritance and polymorphism with an example from a payments domain."
+    key_points:
+      - "Encapsulation: Account hides balance, exposes debit/credit with invariants"
+      - "Abstraction: PaymentGateway interface hides Razorpay/Stripe details"
+      - "Inheritance: shared behaviour reuse, but prefer composition for flexibility"
+      - "Polymorphism: runtime dispatch on gateway.charge() via dynamic binding"
+      - "Mention records/sealed interfaces in Java 21 for closed hierarchies"
+  - id: composition-over-inheritance
+    kind: concept
+    difficulty: easy
+    prompt: "Why is composition generally preferred over inheritance? Give a Java example where inheritance hurts."
+    key_points:
+      - "Inheritance couples subclass to parent internals (fragile base class)"
+      - "Classic case: extending HashSet and overriding add/addAll double counts"
+      - "Composition delegates to a held instance and exposes only what is needed"
+      - "Enables swapping behaviour at runtime (strategy)"
+      - "Inheritance fine for true is-a with stable base, e.g. sealed hierarchies"
+  - id: srp-refactor
+    kind: hands_on
+    difficulty: medium
+    prompt: "A 1200-line OrderService validates input, computes tax, saves to DB, sends email and publishes Kafka events. Refactor it applying SRP. Sketch the classes."
+    key_points:
+      - "Separate OrderValidator, TaxCalculator, OrderRepository, NotificationService, OrderEventPublisher"
+      - "OrderService orchestrates the use case only"
+      - "Each class has one reason to change and is unit testable with mocks"
+      - "Publish events after commit (TransactionalEventListener or outbox)"
+      - "Avoid over-splitting into anaemic one-method classes"
+  - id: ocp-strategy
+    kind: design
+    difficulty: medium
+    prompt: "Discount rules change every festive sale. How would you apply the open/closed principle so new rules do not require editing existing code?"
+    key_points:
+      - "DiscountRule interface with apply/supports methods"
+      - "Each rule a Spring bean; inject List<DiscountRule>"
+      - "New rule = new class, no changes to engine"
+      - "Ordering via @Order and conflict policy (best, stackable)"
+      - "Config-driven rules engine when business edits without deploys"
+  - id: lsp-violation
+    kind: debugging
+    difficulty: medium
+    prompt: "A ReadOnlyList extends ArrayList and throws UnsupportedOperationException from add(). Callers break at runtime. Which principle is violated and how do you fix the design?"
+    key_points:
+      - "Liskov substitution: subtype cannot honour parent's contract"
+      - "Clients relying on List mutation fail unexpectedly"
+      - "Prefer separate read-only interface or List.copyOf / Collections.unmodifiableList"
+      - "Classic Square extends Rectangle example has the same issue"
+      - "Design by contract: preconditions not stronger, postconditions not weaker"
+  - id: isp-dip
+    kind: concept
+    difficulty: medium
+    prompt: "Explain interface segregation and dependency inversion and how Spring helps you follow them."
+    key_points:
+      - "ISP: small role interfaces so clients do not depend on unused methods"
+      - "DIP: high-level modules depend on abstractions, not concrete classes"
+      - "Spring DI injects implementations via constructor injection"
+      - "Ports and adapters: domain defines repository interface, infra implements it"
+      - "Enables testing with fakes"
+  - id: solid-overuse
+    kind: scenario
+    difficulty: hard
+    prompt: "In a code review a junior added five interfaces, three factories and an abstract base for a feature with one implementation. How do you give feedback?"
+    key_points:
+      - "SOLID is a means; YAGNI and KISS also matter"
+      - "Interfaces with a single implementation and no test seam add indirection"
+      - "Suggest starting concrete and extracting when a second variant appears"
+      - "Keep public API small; refactoring is cheap with tests"
+      - "Frame feedback around maintainability, not rules"
+  - id: immutability-design
+    kind: design
+    difficulty: hard
+    prompt: "Design a Money value object in Java 21 for a multi-currency wallet. What OOP and correctness considerations matter?"
+    key_points:
+      - "Immutable record Money(BigDecimal amount, Currency currency)"
+      - "Validate in compact constructor: non-null, scale per currency"
+      - "Operations return new instances; reject mismatched currencies"
+      - "Use BigDecimal with explicit RoundingMode (HALF_EVEN for banking), never double"
+      - "equals with compareTo semantics: 1.0 vs 1.00 issue in BigDecimal.equals"

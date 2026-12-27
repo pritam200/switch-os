@@ -100,7 +100,7 @@ public final class RoadmapEngine {
             effectiveHours.put(t.slug(), roundHalf(Math.max(0.5, t.hours() * (0.35 + 0.65 * g.gap()))));
         }
 
-        List<Topic> ordered = topoOrder(graph.topics(), testedOut, score);
+        List<Topic> ordered = curriculumOrder(graph.topics(), testedOut, effectiveHours);
         Map<String, Integer> dependents = dependentCounts(graph.topics());
 
         LocalDate start = profile.startDate();
@@ -179,12 +179,23 @@ public final class RoadmapEngine {
         return normalized;
     }
 
-    private static List<Topic> topoOrder(List<Topic> all, Set<String> testedOut, Map<String, Double> score) {
+    static boolean sideLane(Topic t) {
+        return t.unit() != null && t.unit().toLowerCase(Locale.ROOT).contains("dsa");
+    }
+
+    private static List<Topic> curriculumOrder(List<Topic> all, Set<String> testedOut, Map<String, Double> hours) {
         Map<String, Topic> bySlug = new LinkedHashMap<>();
         all.forEach(t -> bySlug.put(t.slug(), t));
+        List<Topic> active = all.stream().filter(t -> !testedOut.contains(t.slug())).toList();
+        double[] laneTotal = new double[2];
+        for (Topic t : active) {
+            laneTotal[sideLane(t) ? 1 : 0] += hours.getOrDefault(t.slug(), t.hours());
+        }
+        double total = laneTotal[0] + laneTotal[1];
+        boolean split = laneTotal[1] > 0 && laneTotal[0] > 0 && laneTotal[1] <= total / 2;
         Map<String, Integer> pending = new HashMap<>();
         Map<String, List<String>> next = new HashMap<>();
-        for (Topic t : all) {
+        for (Topic t : active) {
             int count = 0;
             for (String r : t.requires()) {
                 if (bySlug.containsKey(r) && !testedOut.contains(r)) {
@@ -194,20 +205,33 @@ public final class RoadmapEngine {
             }
             pending.put(t.slug(), count);
         }
-        PriorityQueue<Topic> ready = new PriorityQueue<>(
-                Comparator.comparingDouble((Topic t) -> -score.get(t.slug())).thenComparingInt(Topic::position));
-        all.stream().filter(t -> !testedOut.contains(t.slug()) && pending.get(t.slug()) == 0).forEach(ready::add);
+        List<PriorityQueue<Topic>> ready = List.of(
+                new PriorityQueue<>(Comparator.comparingInt(Topic::position)),
+                new PriorityQueue<>(Comparator.comparingInt(Topic::position)));
+        java.util.function.ToIntFunction<Topic> lane = t -> split && sideLane(t) ? 1 : 0;
+        active.stream().filter(t -> pending.get(t.slug()) == 0).forEach(t -> ready.get(lane.applyAsInt(t)).add(t));
+        double[] done = new double[2];
         List<Topic> out = new ArrayList<>();
-        while (!ready.isEmpty()) {
-            Topic t = ready.poll();
+        while (!ready.get(0).isEmpty() || !ready.get(1).isEmpty()) {
+            int pick;
+            if (ready.get(1).isEmpty()) {
+                pick = 0;
+            } else if (ready.get(0).isEmpty()) {
+                pick = 1;
+            } else {
+                pick = done[1] / laneTotal[1] < done[0] / laneTotal[0] ? 1 : 0;
+            }
+            Topic t = ready.get(pick).poll();
             out.add(t);
+            done[pick] += hours.getOrDefault(t.slug(), t.hours());
             for (String n : next.getOrDefault(t.slug(), List.of())) {
-                if (pending.merge(n, -1, Integer::sum) == 0 && !testedOut.contains(n)) {
-                    ready.add(bySlug.get(n));
+                if (pending.merge(n, -1, Integer::sum) == 0) {
+                    Topic nt = bySlug.get(n);
+                    ready.get(lane.applyAsInt(nt)).add(nt);
                 }
             }
         }
-        if (out.size() != all.size() - testedOut.stream().filter(bySlug::containsKey).count()) {
+        if (out.size() != active.size()) {
             throw new IllegalArgumentException("Topic graph has a prerequisite cycle");
         }
         return out;

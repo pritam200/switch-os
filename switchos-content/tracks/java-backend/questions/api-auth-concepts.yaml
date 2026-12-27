@@ -1,0 +1,82 @@
+topic: api-auth-concepts
+questions:
+  - id: sessions-vs-jwt
+    kind: concept
+    difficulty: easy
+    prompt: "Compare server-side sessions with stateless JWTs for a web app. When would you pick each?"
+    key_points:
+      - "Session: opaque id in an httpOnly cookie, state on server/Redis; easy revocation"
+      - "JWT: self-contained signed claims; no lookup but hard to revoke before expiry"
+      - "JWT size travels on every request; claims can go stale"
+      - "Browser apps often do best with sessions or a BFF holding tokens server-side"
+      - "JWTs fit service-to-service and third-party API access"
+  - id: cors
+    kind: concept
+    difficulty: easy
+    prompt: "What is CORS, who enforces it, and when does the browser send a preflight request?"
+    key_points:
+      - "Browser-enforced relaxation of the same-origin policy; servers declare allowed origins"
+      - "Preflight OPTIONS for non-simple requests: custom headers like Authorization, JSON content type, PUT/DELETE"
+      - "Response headers: Access-Control-Allow-Origin, -Methods, -Headers, -Max-Age"
+      - "With credentials you cannot use '*' for origin"
+      - "Not a server-side security control; curl ignores it"
+  - id: oauth2-flows
+    kind: concept
+    difficulty: medium
+    prompt: "Which OAuth 2 flow fits each: a React SPA, a mobile app, a backend batch job calling another API, and a smart TV app? Which flows are deprecated?"
+    key_points:
+      - "SPA and mobile: authorization code with PKCE (public clients, no secret)"
+      - "Service-to-service: client credentials"
+      - "Input-constrained devices: device authorization grant"
+      - "Implicit and resource owner password grants are deprecated (OAuth 2.0 Security BCP, dropped in OAuth 2.1)"
+      - "OIDC layers identity (ID token) on top of OAuth 2"
+  - id: csrf
+    kind: concept
+    difficulty: medium
+    prompt: "Explain CSRF. Why are APIs using bearer tokens in headers generally not vulnerable while cookie-authenticated apps are?"
+    key_points:
+      - "Browser automatically attaches cookies to cross-site requests, so a malicious page can trigger actions"
+      - "Bearer tokens in Authorization headers are not sent automatically"
+      - "Defences: synchronizer or double-submit CSRF tokens, SameSite cookies (Lax is browser default), checking Origin"
+      - "SameSite alone does not cover same-site subdomain attacks or GET-based state changes"
+      - "Never change state on GET"
+  - id: pkce-by-hand
+    kind: hands_on
+    difficulty: medium
+    prompt: "Using a local Keycloak and curl (or a small script), perform the authorization code flow with PKCE end to end and decode the resulting tokens."
+    key_points:
+      - "Generate random code_verifier (43-128 chars) and code_challenge = BASE64URL(SHA256(verifier)), method S256"
+      - "Open authorize URL with response_type=code, client_id, redirect_uri, scope=openid, state, code_challenge"
+      - "Exchange code with code_verifier at the token endpoint (POST form-encoded)"
+      - "Decode ID and access tokens; check iss, aud, exp, nonce"
+      - "Explain what PKCE prevents: authorization code interception"
+  - id: cors-preflight-401
+    kind: debugging
+    difficulty: medium
+    prompt: "The React app gets a CORS error only on POST requests carrying an Authorization header; GETs without auth work. Spring CORS config looks correct. What is wrong?"
+    key_points:
+      - "The preflight OPTIONS has no Authorization header, and the auth filter rejects it with 401"
+      - "Browser reports this as a CORS failure because the preflight response lacks CORS headers"
+      - "Enable CORS in Spring Security (http.cors()) so CorsFilter handles preflight before authentication"
+      - "Ensure allowedHeaders includes Authorization and Content-Type and methods include POST"
+      - "Check the gateway/ingress is not stripping OPTIONS or CORS headers"
+  - id: service-to-service
+    kind: design
+    difficulty: hard
+    prompt: "Design authentication between 30 internal microservices so that a compromised service cannot call everything, and user identity reaches downstream services."
+    key_points:
+      - "Workload identity: mTLS via service mesh (SPIFFE IDs) or client credentials tokens per service"
+      - "Audience-restricted tokens so a token for service A is rejected by service B"
+      - "Propagate user context via token exchange (RFC 8693) or a signed internal token, not raw headers"
+      - "Authorisation policies per caller (mesh policies, OPA)"
+      - "Zero trust: do not rely on network location; rotate credentials automatically"
+  - id: leaked-tokens
+    kind: scenario
+    difficulty: hard
+    prompt: "You discover access tokens and refresh tokens have been written to application logs that are shipped to a third-party log platform for months. What do you do?"
+    key_points:
+      - "Treat as an incident: revoke refresh tokens and sessions; rotate signing keys if exposure warrants"
+      - "Short-lived access tokens limit the window; rotated keys must be published via JWKS kid"
+      - "Purge logs at the vendor and restrict access; assess who could read them"
+      - "Fix logging: mask Authorization and token fields in filters and log layouts"
+      - "Add detection: secret-scanning on logs, tests that fail when tokens appear"

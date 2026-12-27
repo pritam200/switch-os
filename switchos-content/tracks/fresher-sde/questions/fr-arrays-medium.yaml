@@ -1,0 +1,80 @@
+topic: fr-arrays-medium
+questions:
+  - id: kadane-idea
+    kind: concept
+    difficulty: easy
+    prompt: "Explain Kadane's algorithm for maximum subarray sum. Why is it safe to drop the running sum when extending it is worse than starting fresh, and how do you handle an array of all negative numbers?"
+    key_points:
+      - "cur = max(x, cur + x), best = max(best, cur) for each x"
+      - "A negative running prefix can only reduce any subarray that extends it, so starting fresh is never worse"
+      - "Initialize best with a[0] (not 0) so all-negative arrays return the largest element"
+      - "Time O(n), space O(1)"
+      - "Track start index when restarting to recover the subarray"
+  - id: kadane-trace
+    kind: output
+    difficulty: easy
+    prompt: "Run Kadane (cur = max(x, cur + x); best = max(best, cur), starting with cur = best = a[0]) on [2, -3, 4, -1, 2, -5, 3]. Give the cur values after each element and the final answer."
+    key_points:
+      - "cur values: 2, -1, 4, 3, 5, 0, 3"
+      - "Final best = 5"
+      - "The subarray is [4, -1, 2]"
+      - "At 4, starting fresh (4) beats extending (-1 + 4 = 3)"
+  - id: boyer-moore-vote
+    kind: concept
+    difficulty: easy
+    prompt: "How does Boyer-Moore voting find an element occurring more than n/2 times in O(1) space? Why does it work, and what must you add if a majority is not guaranteed?"
+    key_points:
+      - "Keep a candidate and a count; same value increments, different decrements, at zero pick a new candidate"
+      - "Each decrement pairs a majority element with a different one; the majority cannot be fully cancelled"
+      - "Time O(n), space O(1)"
+      - "If not guaranteed, do a second pass to count the candidate and verify it exceeds n/2"
+  - id: dutch-flag-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "lo = mid = 0; hi = n - 1\nwhile mid <= hi:\n  if a[mid] == 0: a[lo], a[mid] = a[mid], a[lo]; lo += 1; mid += 1\n  elif a[mid] == 1: mid += 1\n  else: a[mid], a[hi] = a[hi], a[mid]; hi -= 1; mid += 1\nFind the bug and give a failing input."
+    key_points:
+      - "In the 2 branch, mid must not advance: the element swapped in from hi has not been examined"
+      - "Failing input [1, 2, 0] gives [1, 0, 2]"
+      - "Fix: remove mid += 1 from the else branch"
+      - "Invariant: [0, lo) zeros, [lo, mid) ones, [mid, hi] unknown, (hi, n) twos"
+      - "One pass, O(n) time, O(1) space"
+  - id: next-perm-trace
+    kind: output
+    difficulty: medium
+    prompt: "Apply the standard next-permutation algorithm to [1, 3, 5, 4, 2]. Show the pivot index, the element swapped with it, and the final array."
+    key_points:
+      - "Scan from the right for the first a[i] < a[i+1]: i = 1 (value 3)"
+      - "Rightmost element greater than 3 in the suffix is 4 (index 3); swap to get [1, 4, 5, 3, 2]"
+      - "Reverse the suffix after index 1: [1, 4, 2, 3, 5]"
+      - "If no pivot exists (fully descending), reverse the whole array"
+      - "O(n) time, O(1) space"
+  - id: subarray-sum-k
+    kind: scenario
+    difficulty: medium
+    prompt: "Count subarrays whose sum is exactly k, where the array can contain negative numbers, n up to 10^5. Why does a sliding window fail here, and what approach works?"
+    key_points:
+      - "Sliding window needs sums to grow when expanding; negatives break that monotonicity"
+      - "Use prefix sums: subarray (j, i] has sum k iff prefix[i] - prefix[j] = k"
+      - "Hash map counting prefix sums seen so far, initialized {0: 1}"
+      - "For each prefix s, add count[s - k] then increment count[s]"
+      - "O(n) average time, O(n) space; use 64-bit for sums"
+  - id: circular-max-sum
+    kind: scenario
+    difficulty: hard
+    prompt: "Find the maximum subarray sum when the array is circular (a subarray may wrap from the end to the start), using each element at most once. Describe an O(n) approach and its edge case."
+    key_points:
+      - "Case 1: the best subarray does not wrap: normal Kadane max"
+      - "Case 2: it wraps: total sum minus the minimum subarray sum (Kadane for min)"
+      - "Answer = max(case1, case2)"
+      - "Edge case: if all numbers are negative, case 2 gives 0 (empty); return case 1 instead"
+      - "O(n) time, O(1) space"
+  - id: more-than-third
+    kind: hands_on
+    difficulty: hard
+    prompt: "Return all values that appear more than floor(n/3) times in an array of n integers, in O(n) time and O(1) extra space."
+    key_points:
+      - "At most two such values can exist"
+      - "Extended voting with two candidates and two counts"
+      - "If x matches a candidate increment it; else if a count is zero adopt x; else decrement both"
+      - "Second pass: count both candidates and keep those exceeding n/3 (avoid adding the same value twice)"
+      - "Time O(n), space O(1)"

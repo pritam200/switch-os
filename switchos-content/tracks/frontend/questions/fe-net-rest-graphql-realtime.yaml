@@ -1,0 +1,82 @@
+topic: fe-net-rest-graphql-realtime
+questions:
+  - id: rest-vs-graphql
+    kind: concept
+    difficulty: easy
+    prompt: "Compare REST and GraphQL for a frontend team. When would you pick each?"
+    key_points:
+      - "REST: resource URLs, HTTP semantics, easy HTTP/CDN caching"
+      - "GraphQL: single endpoint, client picks fields, avoids over/under-fetching"
+      - "GraphQL needs schema, tooling, query cost controls; caching moves to the client"
+      - "REST can cause waterfalls and chatty calls across many screens"
+      - "Choice depends on client diversity, team ownership and caching needs"
+  - id: realtime-options
+    kind: concept
+    difficulty: easy
+    prompt: "Compare short polling, long polling, Server-Sent Events and WebSockets."
+    key_points:
+      - "Short polling: simple, wasteful, latency up to the interval"
+      - "Long polling: server holds request until data; reconnect per message"
+      - "SSE: one-way server to client over HTTP, text only, auto-reconnect with Last-Event-ID"
+      - "WebSocket: full-duplex, binary allowed, needs own reconnect and heartbeat logic"
+      - "Pick by direction of data, frequency and infrastructure support"
+  - id: live-score-sse
+    kind: scenario
+    difficulty: medium
+    prompt: "You need live cricket score updates pushed to millions of viewers, with no client-to-server messages. Which transport and why?"
+    key_points:
+      - "SSE fits one-way push; simpler than WebSockets"
+      - "Built-in reconnection and resume via Last-Event-ID"
+      - "Over HTTP/2 the per-origin connection limit is not a problem"
+      - "Proxies/CDNs must not buffer the stream; send periodic comments as keep-alive"
+      - "Fall back to polling where streaming is blocked"
+  - id: graphql-n-plus-1
+    kind: debugging
+    difficulty: medium
+    prompt: "A GraphQL query for 50 posts with authors takes 3s and server logs show 51 database queries. Diagnose and fix."
+    key_points:
+      - "Classic N+1: author resolver runs once per post"
+      - "Use DataLoader to batch and cache per request"
+      - "Add query depth/complexity limits to prevent abusive queries"
+      - "Paginate nested lists instead of unbounded arrays"
+      - "Check the client is not over-requesting nested fields"
+  - id: graphql-caching
+    kind: concept
+    difficulty: medium
+    prompt: "Why is HTTP caching harder with GraphQL, and how do client libraries cache instead?"
+    key_points:
+      - "Usually POST to one URL, so URL-based HTTP caches do not help"
+      - "Normalised client caches key objects by __typename and id"
+      - "Mutations must return updated fields or invalidate cache entries"
+      - "Persisted queries allow GET requests that CDNs can cache"
+      - "Fetch policies (cache-first, network-only) control staleness"
+  - id: ws-reconnect
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a small WebSocket client wrapper with automatic reconnect using exponential backoff, plus a heartbeat."
+    key_points:
+      - "On close (not manual) schedule reconnect with exponential backoff, jitter and a cap"
+      - "Reset backoff after a successful open"
+      - "Heartbeat ping with timeout to detect half-open connections"
+      - "Queue outgoing messages while disconnected; flush on open"
+      - "Resubscribe to channels after reconnect; manual close() must stop retries"
+  - id: realtime-at-scale
+    kind: design
+    difficulty: hard
+    prompt: "Design the frontend side of real-time notifications for a million concurrent users, including recovery after a backend outage."
+    key_points:
+      - "One connection per browser, shared across tabs via SharedWorker or BroadcastChannel leader election"
+      - "Reconnect with jittered backoff to avoid a thundering herd after outage"
+      - "Track last seen sequence id and backfill gaps via REST after reconnect"
+      - "Throttle or pause when tab is hidden; refresh auth tokens on long-lived connections"
+      - "Deduplicate notifications by id across reconnects"
+  - id: waterfall-bff
+    kind: scenario
+    difficulty: hard
+    prompt: "The dashboard makes 9 REST calls, some depending on others, and takes 4s on mobile. Web and mobile need different data shapes. What options do you weigh?"
+    key_points:
+      - "Each dependent call adds a full round trip; latency dominates on mobile"
+      - "Backend-for-frontend aggregates calls server-side near the services"
+      - "GraphQL with colocated fragments fetches one tailored query"
+      - "Server-side data fetching (React Server Components, loaders) avoids client waterfalls"
+      - "Trade-offs: ownership, caching, versioning and extra service to run"

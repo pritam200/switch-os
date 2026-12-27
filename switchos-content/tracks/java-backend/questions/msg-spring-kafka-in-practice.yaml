@@ -1,0 +1,81 @@
+topic: msg-spring-kafka-in-practice
+questions:
+  - id: listener-basics
+    kind: concept
+    difficulty: easy
+    prompt: "How does @KafkaListener work in Spring Kafka? Explain container concurrency and acknowledgement modes."
+    key_points:
+      - "ConcurrentKafkaListenerContainerFactory creates containers; concurrency = number of consumer threads"
+      - "Concurrency above partition count leaves threads idle"
+      - "Default AckMode BATCH commits after records from a poll are processed"
+      - "RECORD, MANUAL, MANUAL_IMMEDIATE for finer control with Acknowledgment"
+      - "Spring disables Kafka auto-commit and manages commits itself"
+  - id: default-error-handler
+    kind: concept
+    difficulty: easy
+    prompt: "What happens by default when a @KafkaListener method throws an exception in Spring Kafka 3.x?"
+    key_points:
+      - "DefaultErrorHandler seeks back so the failed record is redelivered"
+      - "Default back-off FixedBackOff(0, 9): 10 delivery attempts total"
+      - "After retries the record is logged and skipped unless a recoverer is configured"
+      - "Retries are blocking: the partition makes no progress meanwhile"
+  - id: dlt-setup
+    kind: hands_on
+    difficulty: medium
+    prompt: "Configure retries with exponential back-off and a dead-letter topic for a Spring Kafka listener, with validation errors going straight to the DLT."
+    key_points:
+      - "DefaultErrorHandler(new DeadLetterPublishingRecoverer(template), new ExponentialBackOffWithMaxRetries(n))"
+      - "addNotRetryableExceptions(ValidationException.class) to skip retries"
+      - "DLT defaults to <topic>-dlt with same partition; ensure the DLT has enough partitions"
+      - "Exception and original offset added as kafka_dlt-* headers"
+      - "Monitor DLT and build a replay path"
+  - id: non-blocking-retries
+    kind: design
+    difficulty: medium
+    prompt: "Compare blocking retries in the listener with @RetryableTopic non-blocking retries. When would you choose each?"
+    key_points:
+      - "Blocking: simple, preserves ordering, but stalls the partition and risks max.poll.interval.ms"
+      - "@RetryableTopic routes failures to retry topics with delays, then DLT; main topic keeps flowing"
+      - "Non-blocking loses per-key ordering"
+      - "Creates extra topics; delays implemented by pausing partitions"
+      - "Choose non-blocking for slow-recovering downstreams where order does not matter"
+  - id: deser-poison
+    kind: debugging
+    difficulty: medium
+    prompt: "A listener logs the same deserialisation exception endlessly and never makes progress on one partition. Why, and how do you fix it?"
+    key_points:
+      - "Deserialisation fails before the listener, so the record is retried forever at poll"
+      - "Wrap with ErrorHandlingDeserializer delegating to the real deserialiser"
+      - "Failure becomes a DeserializationException handled by the error handler, not retried"
+      - "Route to DLT with raw bytes for inspection"
+      - "Use schema registry and compatibility rules to prevent bad payloads"
+  - id: duplicates-after-deploy
+    kind: scenario
+    difficulty: medium
+    prompt: "After every deployment, a few hundred events are processed twice, causing duplicate notifications. Why, and how do you fix it?"
+    key_points:
+      - "Offsets committed after processing; on shutdown or rebalance uncommitted processed records are redelivered"
+      - "Pods killed before graceful shutdown completes extend the window"
+      - "Make consumers idempotent with event ids and a dedupe store"
+      - "Graceful shutdown: terminationGracePeriodSeconds, container stop with commit"
+      - "Use AckMode RECORD for side-effect-heavy listeners"
+  - id: rebalance-storm
+    kind: scenario
+    difficulty: hard
+    prompt: "A consumer group keeps rebalancing every few minutes, lag grows and duplicates appear. Processing each record calls a slow external API. Diagnose and fix."
+    key_points:
+      - "Processing a poll batch exceeds max.poll.interval.ms (5 min default), so the consumer is kicked out"
+      - "Reduce max.poll.records (default 500) or speed up processing; raise the interval carefully"
+      - "Cooperative-sticky assignor or the KIP-848 consumer protocol (group.protocol=consumer, GA in Kafka 4.0) avoids stop-the-world rebalances"
+      - "Static membership (group.instance.id) avoids rebalances on pod restarts"
+      - "Monitor rebalance rate and commit failures"
+  - id: consume-db-produce
+    kind: design
+    difficulty: hard
+    prompt: "A listener consumes OrderPlaced, writes to PostgreSQL, then publishes InventoryReserved. How do you make the DB write, outgoing event and offset commit consistent?"
+    key_points:
+      - "Kafka transactions and DB transactions cannot commit atomically together; ChainedKafkaTransactionManager is deprecated"
+      - "Transactional outbox: write the business change and outgoing event in one DB transaction, relay publishes"
+      - "Idempotent DB write keyed by event id so redelivery is harmless"
+      - "Commit offset after DB commit (at-least-once) or store offsets in the DB"
+      - "Pure Kafka-to-Kafka steps can use Kafka transactions"

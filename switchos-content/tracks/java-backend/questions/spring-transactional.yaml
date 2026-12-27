@@ -1,0 +1,80 @@
+topic: spring-transactional
+questions:
+  - id: propagation
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the main @Transactional propagation types: REQUIRED, REQUIRES_NEW, NESTED, SUPPORTS, MANDATORY."
+    key_points:
+      - "REQUIRED (default): join existing transaction or start one"
+      - "REQUIRES_NEW: suspend current, start an independent transaction on another connection"
+      - "NESTED: savepoint inside the current transaction; JDBC DataSourceTransactionManager only, not JPA by default"
+      - "SUPPORTS runs with or without; MANDATORY throws if none; NEVER and NOT_SUPPORTED avoid transactions"
+  - id: rollback-rules
+    kind: concept
+    difficulty: easy
+    prompt: "Which exceptions cause @Transactional to roll back by default, and how do you change that?"
+    key_points:
+      - "Rolls back on RuntimeException and Error"
+      - "Checked exceptions commit by default"
+      - "rollbackFor / noRollbackFor to override"
+      - "Catching an exception inside the method prevents rollback unless you rethrow or setRollbackOnly"
+  - id: self-invocation
+    kind: debugging
+    difficulty: medium
+    prompt: "placeOrder() (no annotation) calls this.saveOrder(), which is @Transactional(propagation = REQUIRES_NEW). Logs show no new transaction. Why?"
+    key_points:
+      - "Transactions are applied by a proxy; this.saveOrder() bypasses it"
+      - "Same applies to @Async, @Cacheable, @Retryable"
+      - "Fix: move the method to another bean, or inject self via ObjectProvider/@Lazy"
+      - "Also note private methods are not proxied (Spring 6 allows protected/package with class proxies)"
+      - "Verify with TransactionSynchronizationManager.isActualTransactionActive() or logging"
+  - id: audit-requires-new
+    kind: scenario
+    difficulty: medium
+    prompt: "Audit records must be saved even when the business transaction rolls back. How do you implement this, and what risks does REQUIRES_NEW bring?"
+    key_points:
+      - "Put audit write in a separate bean method with REQUIRES_NEW"
+      - "Outer transaction is suspended and holds its connection while the inner gets another"
+      - "Under load each request needs two connections: pool starvation or deadlock if pool is small"
+      - "Inner may block on rows locked by the outer transaction"
+      - "Alternative: async audit via events or outbox"
+  - id: after-commit-email
+    kind: hands_on
+    difficulty: medium
+    prompt: "Send a confirmation email only after an order transaction commits successfully. Implement it and write a test that proves no email goes out on rollback."
+    key_points:
+      - "Publish an OrderPlaced event inside the transactional method"
+      - "@TransactionalEventListener(phase = AFTER_COMMIT) sends the email"
+      - "Listener runs after commit; work needing a new transaction must use REQUIRES_NEW"
+      - "Consider @Async for the listener so the request is not blocked; email failures cannot roll back the order"
+      - "Test: force exception, assert mock mail sender never called; TestTransaction or real commit in test"
+  - id: read-only
+    kind: concept
+    difficulty: medium
+    prompt: "What does @Transactional(readOnly = true) actually do with Spring and Hibernate? Does it prevent writes?"
+    key_points:
+      - "Hibernate sets flush mode to MANUAL and can skip dirty-checking snapshots, saving memory and CPU"
+      - "Calls Connection.setReadOnly as a driver/DB hint (PostgreSQL runs a read-only transaction)"
+      - "Enables routing to replicas via AbstractRoutingDataSource with LazyConnectionDataSourceProxy"
+      - "Not a strict security guarantee across all drivers; native writes may fail or slip through depending on DB"
+      - "Common pattern: readOnly at class level, override on write methods"
+  - id: unexpected-rollback
+    kind: debugging
+    difficulty: hard
+    prompt: "Outer @Transactional method calls inner @Transactional (REQUIRED) method in another bean, catches its RuntimeException and continues. At the end, UnexpectedRollbackException is thrown. Explain."
+    key_points:
+      - "Inner joins the same physical transaction; its exception passes through its proxy, which marks it rollback-only"
+      - "Outer catching it does not clear the flag; commit then fails"
+      - "Fix: inner REQUIRES_NEW if it should be independent, or NESTED savepoint"
+      - "Or validate before calling instead of using exceptions for flow"
+      - "Or noRollbackFor on inner if the exception is truly non-fatal"
+  - id: remote-call-in-tx
+    kind: scenario
+    difficulty: hard
+    prompt: "A @Transactional method saves an order and calls a payment gateway over HTTP that sometimes takes 20 seconds. You see pool exhaustion and charges for orders that were rolled back. Redesign."
+    key_points:
+      - "DB connection held during the HTTP call, starving the pool"
+      - "HTTP side effects cannot roll back with the DB"
+      - "Split: short tx to create order PENDING, call payment outside, short tx to update status"
+      - "Use idempotency keys with the gateway and reconciliation for unknown outcomes"
+      - "Or outbox: record intent in the tx, process payment asynchronously after commit"

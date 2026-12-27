@@ -1,0 +1,77 @@
+topic: fr-os-process-thread
+questions:
+  - id: process-vs-thread
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the difference between a process and a thread. What does each thread have of its own and what is shared?"
+    key_points:
+      - "Process: independent program in execution with its own address space"
+      - "Threads share code, heap, globals and open files of the process"
+      - "Each thread has its own stack, registers and program counter"
+      - "Thread creation and switching are cheaper"
+      - "A crash in one thread can bring down the whole process"
+  - id: system-call
+    kind: concept
+    difficulty: easy
+    prompt: "What is a system call? Walk through what happens when a C program calls read() on a file."
+    key_points:
+      - "Interface for user programs to request kernel services"
+      - "Library wrapper puts the call number and args in registers"
+      - "Trap instruction switches CPU to kernel mode"
+      - "Kernel does the work, returns result and switches back to user mode"
+      - "Examples: fork, exec, open, read, write"
+  - id: fork-count
+    kind: output
+    difficulty: easy
+    prompt: "How many times is 'hi' printed?\nfor (int i = 0; i < 3; i++) fork();\nprintf(\"hi\\n\");"
+    key_points:
+      - "Answer: 8"
+      - "Every fork doubles the number of processes"
+      - "After 3 forks there are 2^3 processes"
+      - "Each process executes printf once"
+  - id: fork-address-space
+    kind: output
+    difficulty: medium
+    prompt: "What is printed?\nint x = 5;\nif (fork() == 0) { x++; printf(\"%d \", x); }\nelse { wait(NULL); printf(\"%d\", x); }"
+    key_points:
+      - "Output: 6 5"
+      - "fork returns 0 in the child and the child PID in the parent"
+      - "Child and parent have separate copies of x"
+      - "wait makes the parent print after the child"
+  - id: zombie-orphan
+    kind: scenario
+    difficulty: medium
+    prompt: "A server forks a child per request but never calls wait. ps shows many entries in state Z. What are they, why is it a problem, and how do you fix it? How is an orphan different?"
+    key_points:
+      - "Zombie: child exited but parent has not read its exit status"
+      - "Zombies keep PID table entries and can exhaust PIDs"
+      - "Fix: wait/waitpid, SIGCHLD handler, or ignore SIGCHLD"
+      - "Orphan: parent died first; init/systemd adopts and reaps it"
+  - id: context-switch-cost
+    kind: design
+    difficulty: medium
+    prompt: "Why is a context switch between threads of the same process cheaper than between two processes?"
+    key_points:
+      - "Process switch changes the address space (page table base)"
+      - "That flushes or invalidates TLB entries and hurts cache locality"
+      - "Thread switch saves and restores only registers, PC and stack pointer"
+      - "Both still pay kernel entry and scheduler cost"
+  - id: threads-or-processes
+    kind: design
+    difficulty: hard
+    prompt: "You are building a browser. Would you run each tab as a thread or a process? Defend your choice and its costs."
+    key_points:
+      - "Processes isolate crashes and memory corruption per tab"
+      - "Processes allow sandboxing with fewer privileges"
+      - "Cost: more memory and slower IPC than shared memory"
+      - "Threads are cheaper but one bad tab can kill everything"
+      - "Chrome uses a multi-process model for these reasons"
+  - id: fork-exec-cow
+    kind: concept
+    difficulty: hard
+    prompt: "Explain how a shell runs 'ls'. Why is fork followed by exec not as wasteful as copying the whole parent memory?"
+    key_points:
+      - "Shell forks, child calls exec to load ls, parent waits"
+      - "fork uses copy-on-write: pages shared read-only until written"
+      - "exec replaces the address space, so few pages are ever copied"
+      - "vfork/posix_spawn avoid even page table duplication"

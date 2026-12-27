@@ -1,0 +1,82 @@
+topic: fe-perf-core-web-vitals
+questions:
+  - id: cwv-definitions
+    kind: concept
+    difficulty: easy
+    prompt: "Define LCP, INP and CLS and the thresholds for 'good'. How are they assessed?"
+    key_points:
+      - "LCP good at 2.5s or less, INP at 200ms or less, CLS at 0.1 or less"
+      - "Assessed at the 75th percentile of real-user field data (CrUX, RUM)"
+      - "INP replaced FID in March 2024"
+      - "INP covers input delay, processing time and presentation delay, reporting near the worst interaction"
+      - "Lab tools (Lighthouse) estimate but do not equal field data"
+  - id: cls-causes
+    kind: concept
+    difficulty: easy
+    prompt: "What commonly causes layout shifts, and how do you prevent each?"
+    key_points:
+      - "Images/video/iframes without dimensions: set width/height or aspect-ratio"
+      - "Ads/embeds injected late: reserve space"
+      - "Web fonts swapping: fallback metric overrides, font-display choice"
+      - "Content inserted above existing content (banners): use overlays or reserve space"
+      - "Animate transform/opacity, not top/left/height"
+  - id: inp-filter-click
+    kind: debugging
+    difficulty: medium
+    prompt: "Field data shows INP of 600ms on the 'apply filter' click of a product listing. How do you find and fix the cause?"
+    key_points:
+      - "Use web-vitals attribution: input delay vs processing vs presentation delay, plus LoAF scripts"
+      - "Reproduce in DevTools Performance with CPU throttling"
+      - "Break up long tasks and yield (scheduler.yield or setTimeout fallback)"
+      - "Use startTransition/useDeferredValue so the urgent update paints first"
+      - "Reduce re-render scope and DOM size; give immediate visual feedback"
+  - id: lcp-hero
+    kind: scenario
+    difficulty: medium
+    prompt: "LCP is 4.5s on mobile and the LCP element is the hero image. How do you break this down and fix it?"
+    key_points:
+      - "Split LCP into TTFB, resource load delay, load duration, render delay"
+      - "Make the image discoverable in HTML (SSR), not injected by client JS or CSS background"
+      - "fetchpriority=high, no loading=lazy, preload if discovered late"
+      - "Serve right-sized AVIF/WebP via srcset from a CDN"
+      - "Remove render-blocking CSS/JS that delays rendering after download"
+  - id: rum-web-vitals
+    kind: hands_on
+    difficulty: medium
+    prompt: "Wire real-user monitoring of Core Web Vitals into a React app and send it to your analytics endpoint."
+    key_points:
+      - "Use the web-vitals library: onLCP, onINP, onCLS (attribution build for debugging)"
+      - "Send with navigator.sendBeacon or fetch keepalive"
+      - "Include metric id, value, rating, route, device/connection info"
+      - "Values can update; dedupe by metric id on the backend"
+      - "Aggregate at p75 per page type, not averages"
+  - id: lab-vs-field
+    kind: scenario
+    difficulty: medium
+    prompt: "Lighthouse gives 98 but Search Console reports poor INP. Your manager asks which is right. Explain."
+    key_points:
+      - "Lighthouse is lab data on one simulated device with no real interactions"
+      - "TBT in Lighthouse is only a proxy for INP"
+      - "Field data reflects real users, low-end Android devices and real interactions"
+      - "CrUX is a 28-day rolling p75, so fixes take time to show"
+      - "Add RUM to see which interactions and pages are slow"
+  - id: yield-long-task
+    kind: hands_on
+    difficulty: hard
+    prompt: "A click handler processes 10,000 items synchronously before updating the UI. Refactor it so INP stays good."
+    key_points:
+      - "Update the UI first (spinner/selection state) so the next paint happens quickly"
+      - "Process in chunks and yield between them: scheduler.yield with setTimeout fallback"
+      - "Cancel stale work when a new interaction starts"
+      - "Move pure computation to a Web Worker when possible"
+      - "Verify in the Performance panel that no task exceeds about 50ms"
+  - id: spa-cls-late
+    kind: debugging
+    difficulty: hard
+    prompt: "CLS is poor in field data for an SPA page that looks stable on load. Where could the shifts come from?"
+    key_points:
+      - "CLS uses session windows (up to 5s, 1s gaps) over the whole page lifetime, reporting the worst window"
+      - "Late shifts: ads, infinite scroll inserts, cookie banners, toasts pushing content"
+      - "Shifts within 500ms of user input are excluded, others count"
+      - "Animations of layout properties count; transform-based ones do not"
+      - "Client-side route changes do not reset CLS by default; use attribution to find shifting nodes"

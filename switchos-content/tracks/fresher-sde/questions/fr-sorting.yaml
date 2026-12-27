@@ -1,0 +1,81 @@
+topic: fr-sorting
+questions:
+  - id: stability
+    kind: concept
+    difficulty: easy
+    prompt: "What does it mean for a sorting algorithm to be stable? Which of bubble, selection, insertion, merge and quick sort are stable in their standard forms, and when does stability matter?"
+    key_points:
+      - "Stable: equal keys keep their original relative order"
+      - "Stable: bubble, insertion, merge sort"
+      - "Not stable: selection sort (long-distance swaps) and typical quicksort"
+      - "Matters when sorting by multiple keys in passes, e.g. sort by name then stably by marks"
+      - "Java's object sort (TimSort) and Python's sort are stable"
+  - id: bubble-pass
+    kind: output
+    difficulty: easy
+    prompt: "Show the array after the first full pass of bubble sort (ascending, compare adjacent pairs left to right, swap if left > right) on [5, 1, 4, 2, 8]. How many swaps happen in this pass?"
+    key_points:
+      - "After pass 1: [1, 4, 2, 5, 8]"
+      - "Swaps: (5,1), (5,4), (5,2): 3 swaps; (5,8) is not swapped"
+      - "After each pass the largest remaining element bubbles to the end"
+      - "An early-exit flag stops when a pass makes no swaps"
+  - id: insertion-nearly-sorted
+    kind: concept
+    difficulty: easy
+    prompt: "Why is insertion sort a good choice for small or nearly sorted arrays even though its worst case is O(n^2)? Give best, worst and space complexity."
+    key_points:
+      - "Best case O(n) when already sorted: each element needs one comparison"
+      - "Worst case O(n^2) when reverse sorted"
+      - "Running time is O(n + number of inversions), small for nearly sorted data"
+      - "In-place O(1) extra space, stable, low overhead"
+      - "Used inside hybrid sorts (TimSort, introsort) for small subarrays"
+  - id: merge-sort-analysis
+    kind: concept
+    difficulty: medium
+    prompt: "Explain how merge sort works and derive its time complexity. What extra space does it need, and why is it preferred for sorting linked lists?"
+    key_points:
+      - "Split into halves, sort each recursively, merge two sorted halves in linear time"
+      - "Recurrence T(n) = 2T(n/2) + O(n) gives O(n log n) in best, average and worst case"
+      - "Array version needs O(n) auxiliary space plus O(log n) recursion stack"
+      - "Linked lists can be merged by relinking nodes, so no extra array is needed and random access is not required"
+      - "Stable when merge takes from the left half on ties"
+  - id: merge-sort-infinite
+    kind: debugging
+    difficulty: medium
+    prompt: "void sort(int[] a, int lo, int hi) {\n  if (lo >= hi) return;\n  int mid = (lo + hi) / 2;\n  sort(a, lo, mid - 1);\n  sort(a, mid, hi);\n  merge(a, lo, mid, hi);\n}\nThis overflows the stack on some inputs. Why? Fix the split."
+    key_points:
+      - "For lo = 0, hi = 1: mid = 0, so sort(a, 0, 1) calls sort(a, 0, 1) again forever"
+      - "The right half [mid, hi] does not shrink when mid == lo"
+      - "Fix: sort(lo, mid) and sort(mid + 1, hi) with mid = lo + (hi - lo) / 2"
+      - "merge must then treat [lo, mid] and [mid+1, hi] as the two halves"
+      - "Always check that each recursive call gets a strictly smaller range"
+  - id: counting-sort-fit
+    kind: scenario
+    difficulty: medium
+    prompt: "You must sort 10^7 exam marks, each an integer from 0 to 100. Which sorting approach do you use and why? What are its complexity and limitations?"
+    key_points:
+      - "Counting sort: count occurrences of each value, then output values in order"
+      - "Time O(n + k) with k = 101, space O(k) for counts (O(n) more for a stable output array)"
+      - "Beats O(n log n) comparison sorts because it does not compare elements"
+      - "Only works when keys are integers in a small known range"
+      - "For records sorted by mark, use prefix-sum positions to keep it stable"
+  - id: quicksort-worst
+    kind: concept
+    difficulty: hard
+    prompt: "When does quicksort hit O(n^2)? How do randomized pivots and 3-way partitioning help, what is its space usage, and why is it often faster than merge sort in practice?"
+    key_points:
+      - "Worst case when pivots are always smallest or largest, e.g. first-element pivot on sorted input"
+      - "Random pivot (or median-of-three) makes expected time O(n log n) for every input"
+      - "Many duplicates: 3-way partition (<, =, >) avoids quadratic behaviour"
+      - "In-place; stack O(log n) expected, O(n) worst unless you recurse on the smaller side first"
+      - "Cache-friendly sequential access and small constants make it fast; introsort falls back to heapsort"
+  - id: bubble-swap-count
+    kind: hands_on
+    difficulty: hard
+    prompt: "Given an array of n up to 2*10^5 integers, compute how many swaps bubble sort would perform to sort it ascending, without running bubble sort. Write the solution and state its complexity."
+    key_points:
+      - "Bubble sort swaps exactly once per inversion: pairs i < j with a[i] > a[j]"
+      - "Count inversions with a modified merge sort"
+      - "When taking a[j] from the right half before a[i], add (mid - i + 1) remaining left elements"
+      - "Equal elements are not inversions: take from left when a[i] <= a[j]"
+      - "Answer can reach about 2*10^10, use 64-bit; time O(n log n), space O(n)"

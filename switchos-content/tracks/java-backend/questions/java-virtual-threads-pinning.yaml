@@ -1,0 +1,81 @@
+topic: java-virtual-threads-pinning
+questions:
+  - id: vt-basics
+    kind: concept
+    difficulty: easy
+    prompt: "What are virtual threads, how do they differ from platform threads, and how do you enable them in Spring Boot?"
+    key_points:
+      - "JVM-managed threads mounted on a small pool of carrier platform threads (a ForkJoinPool, ~cores)"
+      - "On blocking I/O the virtual thread unmounts and its stack is stored on the heap, freeing the carrier"
+      - "Cheap to create (millions possible); final since Java 21 (JEP 444)"
+      - "Executors.newVirtualThreadPerTaskExecutor() or Thread.ofVirtual()"
+      - "Spring Boot 3.2+: spring.threads.virtual.enabled=true for Tomcat, @Async, schedulers"
+  - id: vt-when-not
+    kind: concept
+    difficulty: easy
+    prompt: "When do virtual threads not help, and what common habits should you drop when adopting them?"
+    key_points:
+      - "No gain for CPU-bound work; they improve throughput for blocking I/O, not speed"
+      - "Do not pool virtual threads; create one per task"
+      - "Limit access to scarce resources with semaphores instead of small thread pools"
+      - "Avoid caching expensive objects in ThreadLocal; millions of threads multiply memory"
+  - id: pinning-jep491
+    kind: concept
+    difficulty: medium
+    prompt: "What is pinning? How did JEP 491 in JDK 24 change it, and what still pins a virtual thread today?"
+    key_points:
+      - "Pinned: virtual thread blocks but cannot unmount, so the carrier is held"
+      - "Before JDK 24 blocking inside synchronized (or Object.wait) pinned the carrier"
+      - "JEP 491 lets virtual threads acquire, hold and release monitors independently of carriers, so synchronized no longer pins"
+      - "Still pins: blocking inside native methods/JNI or foreign function calls, and waiting on class initialisation"
+      - "Detect with JFR event jdk.VirtualThreadPinned; the old jdk.tracePinnedThreads flag is gone"
+  - id: hikari-bottleneck
+    kind: scenario
+    difficulty: medium
+    prompt: "After enabling virtual threads, the service accepts far more concurrent requests, but now you see 'Connection is not available, request timed out after 30000ms' from HikariCP. What is going on?"
+    key_points:
+      - "Thread count no longer throttles concurrency, so thousands of requests hit a pool of ~10 connections"
+      - "Bottleneck moved to the database pool; requests wait connectionTimeout (30s default) then fail"
+      - "Do not just raise pool size: DB has max_connections and per-connection cost"
+      - "Add a semaphore/bulkhead in front of DB work, shorten transactions, set sensible timeouts"
+      - "Load-test and watch hikaricp_connections_pending and DB CPU"
+  - id: migrate-service
+    kind: hands_on
+    difficulty: medium
+    prompt: "Migrate an existing Spring Boot 3 service from a 200-thread Tomcat pool to virtual threads and prove it helped. What exact steps and measurements?"
+    key_points:
+      - "Run on JDK 24+ to avoid synchronized pinning; set spring.threads.virtual.enabled=true"
+      - "Baseline and compare with a load test (k6/Gatling/JMeter): throughput, p99, error rate"
+      - "Record JFR and check jdk.VirtualThreadPinned events and carrier utilisation"
+      - "Audit ThreadLocal-heavy libraries and custom executors still using platform threads"
+      - "Add concurrency limits for DB and downstream clients"
+  - id: structured-concurrency
+    kind: concept
+    difficulty: medium
+    prompt: "What problem does structured concurrency solve, and what is its status and API shape as of JDK 25?"
+    key_points:
+      - "Treats a group of related subtasks as one unit: they start and finish within a lexical scope"
+      - "Failure or cancellation of one subtask can cancel the others; no leaked threads"
+      - "Still a preview API in JDK 25 (JEP 505), needs --enable-preview"
+      - "JDK 25 shape: StructuredTaskScope.open(Joiner), fork subtasks, join(), with joiners such as all-successful or any-successful"
+      - "Thread dumps show the parent-child task hierarchy"
+  - id: scoped-values
+    kind: design
+    difficulty: hard
+    prompt: "You store tenantId and user context in ThreadLocal today. Should you move to ScopedValue with virtual threads? Discuss trade-offs."
+    key_points:
+      - "ScopedValue is final in JDK 25 (JEP 506): immutable, bound for a bounded dynamic scope via ScopedValue.where(...).run(...)"
+      - "No remove() needed, so no leaks; cheaper than InheritableThreadLocal copying"
+      - "Automatically visible to subtasks forked in a StructuredTaskScope"
+      - "ThreadLocal is mutable and per-thread; with millions of virtual threads large values cost memory"
+      - "Libraries (Spring Security context, MDC, tracing) still largely use ThreadLocal; migration is incremental"
+  - id: pinned-carriers
+    kind: debugging
+    difficulty: hard
+    prompt: "A Java 21 service on virtual threads hits a throughput cliff under load. Thread dump shows few carrier threads, all inside a synchronized method in an old JDBC driver doing socket reads. Explain and fix."
+    key_points:
+      - "On JDK 21-23, blocking inside synchronized pins the virtual thread to its carrier"
+      - "With ~cores carriers pinned, no other virtual thread can run"
+      - "Confirm with JFR jdk.VirtualThreadPinned or jcmd <pid> Thread.dump_to_file -format=json"
+      - "Fix: upgrade to JDK 24+ (JEP 491), or upgrade the driver to ReentrantLock-based code"
+      - "Temporary: raise jdk.virtualThreadScheduler.parallelism, which only masks it"

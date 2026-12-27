@@ -1,0 +1,78 @@
+topic: ops-dns-in-depth
+questions:
+  - id: record-types
+    kind: concept
+    difficulty: easy
+    prompt: "Explain A, AAAA, CNAME, MX, TXT, NS and SOA records. Why can't you put a CNAME at the zone apex?"
+    key_points:
+      - "A/AAAA map names to IPv4/IPv6"
+      - "CNAME aliases a name to another name"
+      - "MX for mail, TXT for verification and SPF, NS delegation, SOA zone metadata"
+      - "CNAME cannot coexist with other records at the apex (SOA, NS)"
+      - "Providers offer ALIAS/ANAME records to work around it"
+  - id: resolution-flow
+    kind: concept
+    difficulty: easy
+    prompt: "Walk through what happens when a browser resolves api.example.com for the first time."
+    key_points:
+      - "Check local caches: browser, OS, resolver"
+      - "Recursive resolver queries root, then TLD, then authoritative servers"
+      - "Answers cached according to TTL"
+      - "Negative answers are also cached"
+  - id: dig-trace-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Use dig to trace resolution of a real domain from the root, compare answers from two public resolvers, and find its authoritative name servers and TTLs."
+    key_points:
+      - "Use trace mode to follow delegation"
+      - "Query specific resolvers by address"
+      - "Query NS and SOA records"
+      - "Done when you can explain each step of the trace and the TTL countdown between repeated queries"
+  - id: local-dns-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Run a local DNS server (dnsmasq or CoreDNS in Docker) serving a private zone. Point a test container at it and resolve your custom names."
+    key_points:
+      - "Configure a zone with A and CNAME records"
+      - "Run container with custom DNS server setting"
+      - "Verify with dig against the local server"
+      - "Done when a client resolves names and you can change a record and see it update after TTL"
+  - id: ttl-migration
+    kind: scenario
+    difficulty: medium
+    prompt: "You must move a website to a new IP with minimal disruption. The record's TTL is 24 hours. Plan the cutover."
+    key_points:
+      - "Lower TTL at least one old-TTL period in advance"
+      - "Keep old and new servers running during transition"
+      - "Change the record, verify from multiple resolvers"
+      - "Raise TTL again after stable"
+      - "Some clients ignore TTL; monitor old server traffic"
+  - id: nxdomain-intermittent
+    kind: debugging
+    difficulty: medium
+    prompt: "Pods or servers intermittently fail to resolve an internal hostname, while dig often works. What could be wrong?"
+    key_points:
+      - "One of several resolvers misconfigured or unreachable"
+      - "Negative caching of an earlier NXDOMAIN"
+      - "Search domains and ndots causing extra lookups and timeouts"
+      - "UDP packet loss or resolver rate limits"
+      - "Check resolv.conf and test each nameserver directly"
+  - id: dns-output
+    kind: output
+    difficulty: hard
+    prompt: "dig shows www.example.com CNAME to app.cdn.net, which has an A record with TTL 60, while the CNAME has TTL 3600. How long might a resolver cache each part, and what happens when the CDN changes the IP?"
+    key_points:
+      - "Each record cached by its own TTL"
+      - "CNAME may be cached for an hour, A record for a minute"
+      - "IP change at the CDN propagates within about 60 seconds"
+      - "Changing the CNAME target would take up to an hour"
+  - id: dns-outage-design
+    kind: design
+    difficulty: hard
+    prompt: "Your DNS provider had a multi-hour outage and your site was unreachable. Design a more resilient DNS setup."
+    key_points:
+      - "Use multiple authoritative providers with synced zones"
+      - "Keep reasonable TTLs to ride through short outages"
+      - "Automate zone sync via IaC"
+      - "Monitor resolution from multiple regions"
+      - "Consider DNSSEC implications with multi-provider"

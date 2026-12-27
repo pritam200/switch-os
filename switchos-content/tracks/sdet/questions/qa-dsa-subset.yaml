@@ -1,0 +1,74 @@
+topic: qa-dsa-subset
+questions:
+  - id: reverse-string
+    kind: hands_on
+    difficulty: easy
+    prompt: "Write a function to check if a string is a palindrome ignoring case and non-alphanumeric characters."
+    key_points:
+      - "Two pointers from both ends"
+      - "Skip non-alphanumeric"
+      - "Compare lowercase characters"
+      - "O(n) time, O(1) extra space"
+  - id: char-frequency
+    kind: hands_on
+    difficulty: easy
+    prompt: "Find the first non-repeating character in a string."
+    key_points:
+      - "Count frequencies with HashMap or int array"
+      - "Second pass to find first count 1"
+      - "O(n) time"
+      - "Return sentinel if none"
+  - id: two-sum
+    kind: hands_on
+    difficulty: medium
+    prompt: "Given an array and target, return indices of two numbers adding to target."
+    key_points:
+      - "HashMap of value to index"
+      - "Check complement before inserting"
+      - "O(n) time, O(n) space"
+      - "Handle duplicates and no-solution case"
+  - id: valid-brackets
+    kind: hands_on
+    difficulty: medium
+    prompt: "Check whether a string of brackets ()[]{} is balanced."
+    key_points:
+      - "Use a stack"
+      - "Push opening, on closing check top matches"
+      - "Empty stack at end means valid"
+      - "Early fail on mismatch or empty stack"
+  - id: anagram-groups
+    kind: scenario
+    difficulty: medium
+    prompt: "Group words that are anagrams of each other. Explain approach and complexity."
+    key_points:
+      - "Key by sorted word or char counts"
+      - "HashMap key to list"
+      - "Sorting key O(k log k) per word"
+      - "Count key gives O(k)"
+  - id: linked-list-reverse
+    kind: hands_on
+    difficulty: medium
+    prompt: "Reverse a singly linked list iteratively."
+    key_points:
+      - "Track prev, curr, next"
+      - "Re-point curr.next to prev"
+      - "Advance pointers until null"
+      - "Return prev as new head, O(n) time O(1) space"
+  - id: output-hashmap
+    kind: output
+    difficulty: hard
+    prompt: "Java: Map<String,Integer> m = new HashMap<>(); for (String w : \"a b a c b a\".split(\" \")) m.merge(w, 1, Integer::sum); System.out.println(m.get(\"a\") + m.get(\"b\") + m.getOrDefault(\"d\", 0));"
+    key_points:
+      - "Counts: a=3, b=2, c=1"
+      - "Prints 5"
+      - "merge inserts 1 or sums existing"
+      - "getOrDefault avoids NullPointerException on unboxing"
+  - id: cycle-detection
+    kind: debugging
+    difficulty: hard
+    prompt: "Your linked list traversal loops forever on some inputs. How do you detect a cycle efficiently?"
+    key_points:
+      - "Floyd's slow and fast pointers"
+      - "If they meet, cycle exists"
+      - "O(n) time, O(1) space"
+      - "Find start by resetting one pointer to head"

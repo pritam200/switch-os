@@ -1,0 +1,81 @@
+topic: fr-time-space-complexity
+questions:
+  - id: big-o-meaning
+    kind: concept
+    difficulty: easy
+    prompt: "What does it mean when we say an algorithm is O(n log n)? Why do we drop constants and lower-order terms, and what is the difference between worst-case and average-case complexity?"
+    key_points:
+      - "Big-O is an upper bound on growth rate as input size n grows large"
+      - "Constants and smaller terms do not change growth class: 3n^2 + 5n is O(n^2)"
+      - "Worst case is the maximum over all inputs of size n; average case is the expectation over a distribution"
+      - "Example: quicksort is O(n log n) average but O(n^2) worst"
+      - "Constants still matter in practice for close candidates"
+  - id: constraints-to-complexity
+    kind: scenario
+    difficulty: easy
+    prompt: "A problem gives n up to: (a) 20, (b) 500, (c) 10^5, (d) 10^7. For each, what is the slowest complexity you would aim for, assuming roughly 10^8 simple operations per second and a 1-second limit?"
+    key_points:
+      - "(a) n <= 20: O(2^n * n) is fine (about 2*10^7), e.g. bitmask enumeration"
+      - "(b) n <= 500: O(n^3) is about 1.25*10^8, borderline but usually fine"
+      - "(c) n <= 10^5: O(n log n) or O(n sqrt n); O(n^2) = 10^10 is too slow"
+      - "(d) n <= 10^7: O(n) with small constants; even reading input needs fast I/O"
+      - "Constraints are a strong hint about the intended algorithm"
+  - id: doubling-loop-count
+    kind: output
+    difficulty: easy
+    prompt: "int count = 0;\nfor (int i = 1; i <= 16; i *= 2)\n  for (int j = 0; j < i; j++)\n    count++;\nprint(count);\nWhat is printed? In general, what is the complexity of this pattern for limit n?"
+    key_points:
+      - "Output: 31"
+      - "i takes values 1, 2, 4, 8, 16, so count = 1+2+4+8+16 = 31"
+      - "In general the sum is a geometric series below 2n"
+      - "So the nested loop is O(n), not O(n log n)"
+      - "Do not judge complexity just by counting nested loops"
+  - id: harmonic-loop
+    kind: concept
+    difficulty: medium
+    prompt: "Give the time complexity of each and justify:\n(1) for i in 1..n: for j in i..n: work()\n(2) for i in 1..n: for (j = i; j <= n; j += i) work()\n(3) for (i = n; i > 0; i /= 2) work()"
+    key_points:
+      - "(1) n + (n-1) + ... + 1 = n(n+1)/2, so O(n^2)"
+      - "(2) inner loop runs n/i times; sum of n/i = n * H(n), so O(n log n)"
+      - "(3) i halves each time, so O(log n)"
+      - "Pattern (2) is the sieve-style or divisor-enumeration loop"
+      - "H(n) = 1 + 1/2 + ... + 1/n is about ln n"
+  - id: recursion-complexity
+    kind: concept
+    difficulty: medium
+    prompt: "Give time and space complexity for: (a) naive recursive Fibonacci, (b) merge sort, (c) binary search written recursively. Explain how the recursion tree or recurrence leads to each answer."
+    key_points:
+      - "(a) Naive fib: T(n) = T(n-1) + T(n-2) + O(1), exponential (about 1.618^n, often stated O(2^n)); space O(n) for stack depth"
+      - "(b) Merge sort: T(n) = 2T(n/2) + O(n) gives O(n log n) time; O(n) extra space for merging plus O(log n) stack"
+      - "(c) Recursive binary search: T(n) = T(n/2) + O(1) gives O(log n) time and O(log n) stack space"
+      - "Stack space equals max recursion depth, not total number of calls"
+  - id: hidden-quadratic
+    kind: debugging
+    difficulty: medium
+    prompt: "A candidate claims this dedupe is O(n):\nres = []\nfor x in arr:\n    if x not in res:\n        res.append(x)\nWhat is the real complexity, what input shows it, and how would you fix it while keeping first-occurrence order?"
+    key_points:
+      - "'x not in res' is a linear scan of res, so worst case O(n^2) when all elements are distinct"
+      - "Input of n distinct values makes res grow to n, giving about n^2/2 comparisons"
+      - "Fix: keep a seen set alongside res; membership becomes O(1) average"
+      - "Result is O(n) time and O(n) extra space, order preserved"
+      - "Python shortcut: list(dict.fromkeys(arr)) keeps first-occurrence order"
+  - id: amortized-two-pointer
+    kind: design
+    difficulty: hard
+    prompt: "This loop has a while inside a for, yet it is O(n). Explain why, and contrast amortized analysis with average-case analysis.\nj = 0\nfor i in range(n):\n    while j < n and a[j] - a[i] <= k:\n        j += 1\n    best = max(best, j - i)"
+    key_points:
+      - "j only moves forward and never resets, so the inner while runs at most n times in total"
+      - "Total work is O(n) for i plus O(n) for j = O(n)"
+      - "Amortized: a guaranteed bound on total cost over a sequence of operations, no probability involved"
+      - "Average-case: expected cost over a random input distribution; a bad input can still be slow"
+      - "Other amortized examples: dynamic array push_back, monotonic stack pops"
+  - id: pairs-divisible-by-k
+    kind: hands_on
+    difficulty: hard
+    prompt: "Given n up to 10^5 non-negative integers and k up to 10^5, count pairs (i < j) whose sum is divisible by k. An O(n^2) check is too slow; write an O(n + k) solution."
+    key_points:
+      - "Count how many numbers have each remainder r = a[i] % k"
+      - "Pairs with both remainder 0: c[0] * (c[0] - 1) / 2"
+      - "For 1 <= r < k - r: add c[r] * c[k - r]"
+      - "If k is even, add c[k/2] * (c[k/2] - 1) / 2 separately"
+      - "Use 64-bit for the answer (up to about 5*10^9); time O(n + k), space O(k)"

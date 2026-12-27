@@ -1,0 +1,80 @@
+topic: spring-mvc-rest
+questions:
+  - id: controller-vs-restcontroller
+    kind: concept
+    difficulty: easy
+    prompt: "What is the difference between @Controller and @RestController, and how does a returned Java object become JSON?"
+    key_points:
+      - "@RestController = @Controller + @ResponseBody on every method"
+      - "@Controller returns view names unless @ResponseBody or ResponseEntity"
+      - "HttpMessageConverters (Jackson's MappingJackson2HttpMessageConverter) serialise based on Accept header"
+      - "ResponseEntity controls status and headers explicitly"
+  - id: 415-406
+    kind: debugging
+    difficulty: easy
+    prompt: "A client gets 415 on a POST and another client gets 406 on a GET to your Spring endpoints. What does each mean and what do you check?"
+    key_points:
+      - "415 Unsupported Media Type: request Content-Type not accepted (missing application/json or consumes mismatch)"
+      - "406 Not Acceptable: no converter can produce a type matching the Accept header"
+      - "Check consumes/produces on the mapping and that a converter (Jackson) is on the classpath"
+      - "Also check missing getters or unserialisable types causing converter rejection"
+  - id: request-lifecycle
+    kind: concept
+    difficulty: medium
+    prompt: "Trace an HTTP request through Spring MVC from the servlet container to the response."
+    key_points:
+      - "Servlet filters (including Spring Security) run before DispatcherServlet"
+      - "DispatcherServlet asks HandlerMappings for a handler, then a HandlerAdapter invokes it"
+      - "HandlerInterceptors preHandle/postHandle/afterCompletion around the handler"
+      - "Argument resolvers and message converters bind @PathVariable, @RequestBody; validation runs"
+      - "Return values go through converters; exceptions go to HandlerExceptionResolvers (@ExceptionHandler)"
+  - id: validation
+    kind: hands_on
+    difficulty: medium
+    prompt: "Add validation to POST /users with fields name, email, age and a nested address. Bad input must return 400 with a list of field errors."
+    key_points:
+      - "Add spring-boot-starter-validation; annotate DTO with @NotBlank, @Email, @Min/@Max"
+      - "@Valid on @RequestBody and on the nested address field to cascade"
+      - "MethodArgumentNotValidException carries BindingResult field errors; map them in @RestControllerAdvice"
+      - "@Validated on the class for @PathVariable/@RequestParam constraints (HandlerMethodValidationException in 6.1+)"
+      - "Write a @WebMvcTest asserting status 400 and error body"
+  - id: problem-details
+    kind: concept
+    difficulty: medium
+    prompt: "How do you implement consistent error responses in Spring Boot 3 using @RestControllerAdvice and ProblemDetail?"
+    key_points:
+      - "ProblemDetail implements RFC 9457 (supersedes RFC 7807): type, title, status, detail, instance plus custom properties"
+      - "Return ProblemDetail or ErrorResponseException from @ExceptionHandler methods"
+      - "Extend ResponseEntityExceptionHandler to cover Spring's built-in exceptions"
+      - "spring.mvc.problemdetails.enabled=true enables it for built-in exceptions"
+      - "Do not leak stack traces; include a correlation/trace id"
+  - id: api-versioning
+    kind: design
+    difficulty: medium
+    prompt: "You must ship v2 of the orders API with breaking changes while v1 clients keep working for six months. How would you version it in Spring?"
+    key_points:
+      - "Options: URI path (/v2/orders), header, query param, media type"
+      - "Spring Framework 7 / Boot 4 add first-class versioning: version attribute on mappings plus ApiVersionConfigurer strategy"
+      - "Before that: separate controllers or path prefixes"
+      - "Share service layer; map versions at the DTO boundary"
+      - "Communicate deprecation with Deprecation/Sunset headers and track v1 usage metrics before removal"
+  - id: large-upload
+    kind: scenario
+    difficulty: hard
+    prompt: "Users must upload files up to 2 GB through your Spring Boot API. Current uploads fail with 413 or OOM. How would you design this?"
+    key_points:
+      - "Default spring.servlet.multipart.max-file-size is 1MB and max-request-size 10MB; proxies (nginx client_max_body_size) also limit"
+      - "Avoid buffering in memory: stream the InputStream, set file-size-threshold so parts spill to disk"
+      - "Better: pre-signed S3/GCS URLs so the client uploads directly; API only issues URLs and processes events"
+      - "Multipart or resumable uploads for retries; checksum validation"
+      - "Virus scan and processing asynchronously after upload"
+  - id: filter-exception
+    kind: debugging
+    difficulty: hard
+    prompt: "Exceptions thrown inside your custom JWT filter are not handled by @RestControllerAdvice. Clients get a generic 500 or HTML error page. Why, and how do you fix it?"
+    key_points:
+      - "Filters run before DispatcherServlet; @ExceptionHandler only applies to handler execution"
+      - "Error ends up at the container /error path (BasicErrorController)"
+      - "In Spring Security, use AuthenticationEntryPoint (401) and AccessDeniedHandler (403)"
+      - "Or catch in the filter and delegate to HandlerExceptionResolver to reuse advice"
+      - "Write a ProblemDetail JSON body directly with the correct status"

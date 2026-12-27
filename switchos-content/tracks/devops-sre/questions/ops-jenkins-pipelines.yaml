@@ -1,0 +1,74 @@
+topic: ops-jenkins-pipelines
+questions:
+  - id: declarative-vs-scripted
+    kind: concept
+    difficulty: easy
+    prompt: "Compare declarative and scripted Jenkins pipelines."
+    key_points:
+      - "Declarative: structured pipeline block, stages, post, easier validation"
+      - "Scripted: full Groovy flexibility"
+      - "script blocks allow Groovy inside declarative"
+      - "Prefer declarative for readability"
+  - id: agents
+    kind: concept
+    difficulty: medium
+    prompt: "Explain the Jenkins controller and agents, and why builds should not run on the controller."
+    key_points:
+      - "Controller schedules and stores config and history"
+      - "Agents execute builds; labels select agents"
+      - "Builds on controller risk security and stability"
+      - "Kubernetes plugin gives ephemeral pod agents"
+  - id: shared-library
+    kind: design
+    difficulty: medium
+    prompt: "30 repos have near-identical Jenkinsfiles. How do shared libraries help and how would you structure one?"
+    key_points:
+      - "vars/ for global steps like standardPipeline()"
+      - "src/ for Groovy classes"
+      - "Version the library with tags and pin it in Jenkinsfiles"
+      - "Test library changes before rollout"
+  - id: lab-jenkins-docker
+    kind: hands_on
+    difficulty: easy
+    prompt: "Lab: run Jenkins LTS in Docker, create a pipeline job from a Jenkinsfile in a Git repo with build, test and archive stages."
+    key_points:
+      - "Run jenkins/jenkins:lts with a volume for jenkins_home"
+      - "Install suggested plugins; create Pipeline from SCM"
+      - "Jenkinsfile uses stages and post always for cleanup"
+      - "Done when a build passes and shows an archived artifact"
+  - id: lab-parallel
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: extend your Jenkinsfile with parallel test stages and a manual approval input before a fake deploy stage."
+    key_points:
+      - "parallel block with two stages"
+      - "input step waiting for approval with timeout"
+      - "When-condition limiting deploy to main branch"
+      - "Done when Blue Ocean or stage view shows parallel branches and the pause"
+  - id: disk-full
+    kind: scenario
+    difficulty: medium
+    prompt: "Jenkins becomes unresponsive and builds fail with 'No space left on device'. How do you recover and prevent it?"
+    key_points:
+      - "Clean old workspaces and build history"
+      - "buildDiscarder logRotator settings"
+      - "Move builds to ephemeral agents"
+      - "Monitor disk; back up jenkins_home config"
+  - id: credential-leak
+    kind: debugging
+    difficulty: hard
+    prompt: "A secret appears in plain text in a Jenkins console log despite using withCredentials. How could this happen?"
+    key_points:
+      - "Masking only works for exact strings; transformed or base64 values leak"
+      - "Groovy string interpolation with double quotes exposes values"
+      - "Use single-quoted sh so the shell expands env vars"
+      - "set -x echoing commands; rotate the secret"
+  - id: migrate-gha
+    kind: scenario
+    difficulty: hard
+    prompt: "Your company wants to move from Jenkins to GitHub Actions. How do you plan the migration without breaking delivery?"
+    key_points:
+      - "Inventory jobs, plugins, credentials and triggers"
+      - "Pilot with low-risk repos; run both in parallel"
+      - "Map shared libraries to reusable workflows/composite actions"
+      - "Plan secrets, self-hosted runners and cutover criteria"

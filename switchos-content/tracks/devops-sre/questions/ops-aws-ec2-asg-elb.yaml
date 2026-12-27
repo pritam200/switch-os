@@ -1,0 +1,77 @@
+topic: ops-aws-ec2-asg-elb
+questions:
+  - id: ebs-vs-instance-store
+    kind: concept
+    difficulty: easy
+    prompt: "Compare EBS and instance store volumes. What happens to each on stop, start and terminate?"
+    key_points:
+      - "EBS is network storage that persists across stop/start"
+      - "Instance store is local and lost on stop or terminate"
+      - "Root EBS deleted on terminate by default; data volumes configurable"
+      - "Snapshots back up EBS"
+  - id: purchase-options
+    kind: concept
+    difficulty: easy
+    prompt: "Explain on-demand, reserved/savings plans and spot instances. Which workloads suit spot?"
+    key_points:
+      - "On-demand: flexible, highest unit price"
+      - "Savings plans/reserved: commitment for discount"
+      - "Spot: big discount, can be interrupted with short notice"
+      - "Spot fits stateless, fault-tolerant, batch or CI workers"
+  - id: user-data-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Launch a free-tier EC2 instance with user data that installs Nginx and serves a page showing the instance ID. Verify the user data log on the box and then terminate."
+    key_points:
+      - "User data script installs and starts Nginx"
+      - "Fetch instance ID via the metadata service with IMDSv2 token"
+      - "Check cloud-init output log for errors"
+      - "Done when the page shows the instance ID in a browser and the instance is terminated after"
+  - id: asg-alb-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Create a launch template, an Auto Scaling group of 2 instances behind an ALB, and kill one instance. Show the ASG replaces it and the ALB keeps serving. Clean up."
+    key_points:
+      - "Launch template with user data"
+      - "Target group health checks"
+      - "ASG across two AZs attached to the target group"
+      - "Done when terminated instance is replaced automatically with no failed requests from a curl loop"
+  - id: unhealthy-targets
+    kind: debugging
+    difficulty: medium
+    prompt: "All ALB targets show unhealthy right after deployment but the app works when you curl it on the instance. What do you check?"
+    key_points:
+      - "Health check path, port and expected status codes"
+      - "SG on instances allows traffic from the ALB SG"
+      - "App listens on the right interface and port"
+      - "Health check grace period too short"
+      - "Redirects returning 301 count as unhealthy if not matched"
+  - id: scaling-policy
+    kind: scenario
+    difficulty: medium
+    prompt: "Traffic spikes every weekday at 10:00 and your CPU-based scaling reacts too late, causing errors. How do you fix it?"
+    key_points:
+      - "Scheduled scaling ahead of known peaks"
+      - "Predictive scaling"
+      - "Lower target utilisation and faster warm-up"
+      - "Bake AMIs to reduce boot time"
+      - "Scale on request count per target instead of CPU"
+  - id: imds
+    kind: concept
+    difficulty: hard
+    prompt: "What is the instance metadata service, and why was IMDSv2 introduced? How does SSRF relate?"
+    key_points:
+      - "IMDS gives instance info and role credentials at a link-local address"
+      - "SSRF bugs could fetch credentials via IMDSv1 GET"
+      - "IMDSv2 requires a session token via PUT with hop limit"
+      - "Enforce IMDSv2 on all instances"
+  - id: golden-ami-design
+    kind: design
+    difficulty: hard
+    prompt: "Design an image pipeline for EC2: building, testing, distributing and rolling out golden AMIs to Auto Scaling groups."
+    key_points:
+      - "Build AMIs with Packer or Image Builder from code"
+      - "Bake in patches and agents; config at boot"
+      - "Test and scan images before promotion"
+      - "Roll out via launch template version and instance refresh"
+      - "Rollback to previous AMI version"

@@ -1,0 +1,78 @@
+topic: ops-http-tls-certificates
+questions:
+  - id: http-status
+    kind: concept
+    difficulty: easy
+    prompt: "What do 301, 302, 304, 401, 403, 404, 429, 502, 503 and 504 mean, and which ones point to a proxy or upstream problem?"
+    key_points:
+      - "3xx redirects and caching, 4xx client errors, 5xx server errors"
+      - "401 unauthenticated vs 403 forbidden"
+      - "429 rate limited"
+      - "502 bad upstream response, 503 unavailable, 504 upstream timeout"
+      - "502/504 often come from a load balancer or proxy"
+  - id: tls-handshake
+    kind: concept
+    difficulty: easy
+    prompt: "Describe a TLS 1.3 handshake at a high level. What does the certificate prove and what does SNI do?"
+    key_points:
+      - "Client hello with supported ciphers and key share"
+      - "Server responds with key share, certificate, finished"
+      - "Certificate proves server controls the name, signed by a trusted CA"
+      - "SNI tells the server which hostname so it picks the right cert"
+      - "TLS 1.3 completes in one round trip"
+  - id: self-signed-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Create your own local CA with openssl, issue a certificate for app.local, configure Nginx in Docker to serve HTTPS, and make curl trust it without the insecure flag."
+    key_points:
+      - "Generate CA key and cert, then a server key and CSR"
+      - "Include the name in Subject Alternative Name"
+      - "Sign with the CA, configure Nginx"
+      - "Done when curl with the CA cert file succeeds and fails without it"
+  - id: cert-inspect-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Inspect a public site's certificate chain from the command line: subject, SANs, issuer, expiry and chain order. Write a script that warns if any of a list of domains expires within 30 days."
+    key_points:
+      - "Use openssl s_client with servername and x509 output"
+      - "Extract dates and compute days left"
+      - "Loop over domains from a file"
+      - "Done when script exits non-zero and prints domains within threshold"
+  - id: cert-expired
+    kind: scenario
+    difficulty: medium
+    prompt: "Production API clients start failing with certificate errors at midnight. What do you check and how do you prevent recurrence?"
+    key_points:
+      - "Check expiry with openssl or the browser"
+      - "Renew and deploy the cert; restart or reload servers"
+      - "Check intermediate chain is complete"
+      - "Automate renewal (ACME) and monitor expiry"
+      - "Inventory all certificates including internal ones"
+  - id: chain-incomplete
+    kind: debugging
+    difficulty: medium
+    prompt: "A site works in Chrome but curl and a Java client fail with 'unable to get local issuer certificate'. What is likely wrong?"
+    key_points:
+      - "Server not sending the intermediate certificate"
+      - "Browsers may fetch or cache intermediates; other clients do not"
+      - "Fix by serving the full chain"
+      - "Java also needs CA in its truststore for private CAs"
+  - id: mtls-design
+    kind: design
+    difficulty: hard
+    prompt: "Design mutual TLS between internal services. Cover certificate issuance, rotation and revocation."
+    key_points:
+      - "Internal CA or service mesh issuing short-lived certs"
+      - "Automated rotation before expiry"
+      - "Identity in SAN, e.g. SPIFFE IDs"
+      - "Revocation via short lifetimes rather than CRL reliance"
+      - "Plan for CA key protection and rotation"
+  - id: http-version-output
+    kind: output
+    difficulty: hard
+    prompt: "What practical differences would you see between HTTP/1.1, HTTP/2 and HTTP/3 when loading a page with 80 small assets over a lossy mobile network?"
+    key_points:
+      - "HTTP/1.1: limited parallel connections, head-of-line blocking per connection"
+      - "HTTP/2 multiplexes over one TCP connection but TCP loss stalls all streams"
+      - "HTTP/3 over QUIC avoids TCP head-of-line blocking"
+      - "QUIC also offers faster connection setup and migration"

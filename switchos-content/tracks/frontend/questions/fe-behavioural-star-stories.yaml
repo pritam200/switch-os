@@ -1,0 +1,82 @@
+topic: fe-behavioural-star-stories
+questions:
+  - id: tell-me-about-yourself
+    kind: hands_on
+    difficulty: easy
+    prompt: "Say your 60 to 90 second answer to 'Tell me about yourself' out loud now, as you would open a frontend interview."
+    key_points:
+      - "Current role, scope and tech stack in one or two lines"
+      - "Two concrete achievements with numbers (performance gains, features shipped, users)"
+      - "What you are looking for next and why it fits this role"
+      - "Under 90 seconds, no life story"
+      - "End with a hook the interviewer can ask about"
+  - id: why-switch
+    kind: scenario
+    difficulty: easy
+    prompt: "Why are you looking to leave your current company?"
+    key_points:
+      - "Positive framing: growth, scope, product, learning"
+      - "No complaints about manager or company"
+      - "Honest and consistent with your resume timeline"
+      - "Connect your reason to this role specifically"
+      - "Short answer, then move on"
+  - id: tech-disagreement
+    kind: scenario
+    difficulty: medium
+    prompt: "Tell me about a time you disagreed with a senior engineer or product manager on a technical decision."
+    key_points:
+      - "Situation and stakes: what was being decided and why it mattered"
+      - "Task: your position and the reasoning behind it"
+      - "Action: data, prototype or trade-off doc; listened to their view"
+      - "Result: decision made, outcome measured, relationship intact"
+      - "Reflection: what you learned or would do differently"
+  - id: own-incident
+    kind: scenario
+    difficulty: medium
+    prompt: "Describe a production issue in the frontend that you owned from detection to resolution."
+    key_points:
+      - "Situation: impact on users and how it was detected"
+      - "Task: your role and responsibility"
+      - "Action: triage, mitigation (rollback or flag), root cause, fix"
+      - "Result: time to resolve, users affected, metrics"
+      - "Prevention: tests, monitoring or process change you drove"
+  - id: failure-mistake
+    kind: scenario
+    difficulty: medium
+    prompt: "Tell me about a mistake you made at work and how you handled it."
+    key_points:
+      - "Pick a real mistake with real consequences, not a disguised strength"
+      - "Take ownership without blaming others"
+      - "Actions to fix it and communicate quickly"
+      - "Result and what changed afterwards"
+      - "Lesson learned applied in a later situation"
+  - id: tight-deadline
+    kind: scenario
+    difficulty: medium
+    prompt: "Describe a time you had a deadline you could not meet with the full scope. What did you do?"
+    key_points:
+      - "Situation: deadline, scope and constraint"
+      - "Raised the risk early with data, not at the last minute"
+      - "Proposed options: cut scope, phase release, add help, move date"
+      - "Result: what shipped and when, quality maintained"
+      - "How stakeholders were kept informed"
+  - id: influence-without-authority
+    kind: scenario
+    difficulty: hard
+    prompt: "Tell me about a technical initiative you drove across teams without formal authority, such as a migration or performance programme."
+    key_points:
+      - "Problem with evidence (metrics, incidents, developer pain)"
+      - "How you built buy-in: proposal, prototype, quick wins"
+      - "Handled pushback and aligned priorities with other teams"
+      - "Measurable result (e.g. LCP improved, bundle size cut, adoption rate)"
+      - "How you made it sustainable: docs, lint rules, ownership"
+  - id: notice-counter-offer
+    kind: scenario
+    difficulty: hard
+    prompt: "Your notice period is 90 days. What if your company makes a counter offer? Answer the way you would to a hiring manager."
+    key_points:
+      - "Be clear and honest about the notice period and any buyout or early release possibility"
+      - "Show motivation beyond money: role, growth, product"
+      - "State you would not use their offer as leverage"
+      - "Give a realistic joining timeline and how you would stay engaged meanwhile"
+      - "Stay calm and consistent; avoid over-promising"

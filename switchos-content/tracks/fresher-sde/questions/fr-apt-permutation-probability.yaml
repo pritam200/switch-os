@@ -1,0 +1,70 @@
+topic: fr-apt-permutation-probability
+questions:
+  - id: level-arrangements
+    kind: output
+    difficulty: easy
+    prompt: "How many distinct arrangements of the letters of LEVEL are there?"
+    key_points:
+      - "5 letters with L twice and E twice"
+      - "5! / (2! x 2!) = 120 / 4"
+      - "Answer: 30"
+  - id: committee
+    kind: output
+    difficulty: easy
+    prompt: "In how many ways can a 3-person committee be chosen from 8 people? Why is this a combination, not a permutation?"
+    key_points:
+      - "Order does not matter in a committee"
+      - "C(8,3) = 8 x 7 x 6 / 6"
+      - "Answer: 56"
+      - "Permutation would count roles: P(8,3) = 336"
+  - id: dice-seven
+    kind: output
+    difficulty: easy
+    prompt: "Two fair dice are thrown. Probability the sum is 7?"
+    key_points:
+      - "36 equally likely outcomes"
+      - "Favourable: (1,6) (2,5) (3,4) (4,3) (5,2) (6,1) = 6"
+      - "Answer: 1/6"
+  - id: vowels-together
+    kind: output
+    difficulty: medium
+    prompt: "How many arrangements of SCHOOL have both O's together? How many in total?"
+    key_points:
+      - "Total = 6! / 2! = 360"
+      - "Treat OO as one unit: S, C, H, L, OO = 5 units"
+      - "5! = 120, and the two O's are identical"
+      - "Answer: 120"
+  - id: at-least-one-head
+    kind: output
+    difficulty: medium
+    prompt: "A coin is tossed 4 times. Probability of at least one head?"
+    key_points:
+      - "Complement: no heads = (1/2)^4 = 1/16"
+      - "1 - 1/16"
+      - "Answer: 15/16"
+  - id: two-red
+    kind: output
+    difficulty: medium
+    prompt: "A bag has 5 red and 3 blue balls. Two are drawn without replacement. Probability both are red?"
+    key_points:
+      - "C(5,2) / C(8,2) = 10 / 28"
+      - "Answer: 5/14"
+      - "Same as 5/8 x 4/7"
+  - id: circular-apart
+    kind: output
+    difficulty: hard
+    prompt: "6 friends sit at a round table. In how many arrangements are two particular friends NOT next to each other?"
+    key_points:
+      - "Total circular = (6 - 1)! = 120"
+      - "Together: tie them as one unit: (5 - 1)! x 2 = 48"
+      - "Not together = 120 - 48"
+      - "Answer: 72"
+  - id: bayes-boxes
+    kind: output
+    difficulty: hard
+    prompt: "Box 1 has 3 red and 2 black balls; box 2 has 1 red and 4 black. A box is picked at random and a red ball is drawn. Probability it came from box 1?"
+    key_points:
+      - "P(red and box1) = 1/2 x 3/5 = 3/10"
+      - "P(red and box2) = 1/2 x 1/5 = 1/10"
+      - "P(red) = 4/10"
+      - "Bayes: (3/10) / (4/10) = 3/4"

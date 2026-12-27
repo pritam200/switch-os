@@ -1,0 +1,80 @@
+topic: fr-arrays-strings-memory-model
+questions:
+  - id: stack-vs-heap
+    kind: concept
+    difficulty: easy
+    prompt: "In C++ or Java, where do a local array like int a[100] (C++), new int[n], and a Java int[] live in memory? What practical difference does that make in interviews and contests?"
+    key_points:
+      - "C++ local fixed arrays live on the stack; new/malloc and vector buffers live on the heap"
+      - "Java arrays are always objects on the heap; the local variable holds a reference on the stack"
+      - "Stack is small (often 1-8 MB), so huge local arrays can crash with stack overflow; declare them global or on heap"
+      - "Heap memory must be freed in C++ (or use vector/smart pointers); Java uses garbage collection"
+      - "Stack allocation is very fast and freed automatically when the function returns"
+  - id: java-array-reassign
+    kind: output
+    difficulty: easy
+    prompt: "static void f(int[] a) {\n  a[0] = 9;\n  a = new int[]{5};\n}\nint[] x = {1, 2};\nf(x);\nSystem.out.println(x[0]);\nWhat prints and why?"
+    key_points:
+      - "Prints 9"
+      - "Java is always pass by value; for arrays the value passed is the reference"
+      - "a[0] = 9 mutates the shared array, so the caller sees it"
+      - "a = new int[]{5} only rebinds the local copy of the reference; x still points to the original array"
+  - id: python-list-alias
+    kind: output
+    difficulty: easy
+    prompt: "a = [1, 2]\nb = a\nb += [3]\nc = a\nc = c + [4]\nprint(a, c)\nWhat prints? Explain the difference between += and + here."
+    key_points:
+      - "Prints [1, 2, 3] [1, 2, 3, 4]"
+      - "b = a makes an alias; b += [3] extends the same list in place, so a changes"
+      - "c + [4] builds a new list and rebinds c, so a is untouched"
+      - "Use a.copy() or a[:] for a shallow copy, copy.deepcopy for nested lists"
+  - id: string-concat-cost
+    kind: concept
+    difficulty: medium
+    prompt: "Why is building a string with s = s + ch inside a loop of n iterations slow in Java and Python, but fine in C++ with s += ch? What should you use instead?"
+    key_points:
+      - "Java and Python strings are immutable, so each concatenation copies the whole string: O(n^2) total"
+      - "Use StringBuilder in Java and list append plus ''.join in Python: O(n) total"
+      - "C++ std::string is mutable; += appends in amortized O(1) like a vector"
+      - "C++ s = s + ch still creates a temporary and copies, so prefer +="
+      - "Immutability gives safe sharing, hashing and string pooling as benefits"
+  - id: nested-list-trap
+    kind: debugging
+    difficulty: medium
+    prompt: "grid = [[0] * 3] * 3\ngrid[0][0] = 1\nprint(grid)\nWhat prints, what is the bug, and how do you build the grid correctly?"
+    key_points:
+      - "Prints [[1, 0, 0], [1, 0, 0], [1, 0, 0]]"
+      - "The outer * 3 copies the reference to the same inner list three times"
+      - "Fix: grid = [[0] * 3 for _ in range(3)] creates independent rows"
+      - "[0] * 3 is fine for the inner row because ints are immutable"
+      - "Same idea in Java: filling an array with the same object reference shares it"
+  - id: cpp-vector-passing
+    kind: design
+    difficulty: medium
+    prompt: "In C++, compare passing a vector<int> of size 10^6 to a function by value, by reference, and by const reference. Which would you choose for a read-only helper called 10^5 times, and for one that must modify the caller's data?"
+    key_points:
+      - "By value copies all elements on every call: O(n) time and memory each call; 10^5 calls of 10^6 would time out"
+      - "By reference (vector<int>&) shares the data and lets the function modify it"
+      - "By const reference (const vector<int>&) avoids the copy and prevents accidental modification; best for read-only"
+      - "Pass by value is reasonable only when the function needs its own copy anyway (can then std::move)"
+      - "Java and Python always pass a reference value, so no deep copy happens implicitly"
+  - id: dangling-pointer
+    kind: debugging
+    difficulty: hard
+    prompt: "int* make() {\n  int a[3] = {1, 2, 3};\n  return a;\n}\nint* p = make();\nprintf(\"%d\", p[1]);\nWhat is wrong? It sometimes prints 2. Explain and fix it."
+    key_points:
+      - "a is a local array on the stack; its lifetime ends when make returns"
+      - "p is a dangling pointer; reading p[1] is undefined behaviour, and printing 2 is just luck"
+      - "Later calls can overwrite that stack region, giving garbage or crashes"
+      - "Fix: return std::vector<int> (moved efficiently), or allocate with new and delete later, or use a static/global"
+      - "Compilers often warn: address of local variable returned"
+  - id: collapse-spaces-inplace
+    kind: hands_on
+    difficulty: hard
+    prompt: "Given a char array containing words separated by one or more spaces, possibly with leading/trailing spaces, rewrite it in place so words are separated by exactly one space with no leading or trailing spaces. Return the new length. O(n) time, O(1) extra space."
+    key_points:
+      - "Use a read index and a write index; write never overtakes read"
+      - "Skip spaces; when a word starts and write > 0, write one space before copying the word"
+      - "Copy word characters until the next space"
+      - "Handle all-space and empty input (return 0)"
+      - "Time O(n), extra space O(1)"

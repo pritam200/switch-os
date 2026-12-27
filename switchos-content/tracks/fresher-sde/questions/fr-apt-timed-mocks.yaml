@@ -1,0 +1,78 @@
+topic: fr-apt-timed-mocks
+questions:
+  - id: pattern-research
+    kind: concept
+    difficulty: easy
+    prompt: "Before a service-company drive (TCS NQT, Infosys, Accenture, Cognizant), what details of the test pattern should you confirm, and where?"
+    key_points:
+      - "Sections, question counts and per-section time limits"
+      - "Negative marking or not"
+      - "Whether sections lock after submission or are adaptive"
+      - "Coding round language options and input format"
+      - "Check the official hiring page or latest notification; patterns change yearly"
+  - id: skip-rule
+    kind: scenario
+    difficulty: easy
+    prompt: "You are 2 minutes into one quant question with no clear path. What do you do and why?"
+    key_points:
+      - "Set a per-question time cap based on section time / questions"
+      - "Mark and move on; return if time remains"
+      - "One question is not worth losing three easier ones"
+      - "Guess only if there is no negative marking or you can eliminate options"
+  - id: first-mock
+    kind: hands_on
+    difficulty: easy
+    prompt: "Take one full timed mock in a company pattern. Done when you have a sheet with score, accuracy per section, time per section and a list of every wrong or skipped question with the reason."
+    key_points:
+      - "Use a strict timer and no breaks"
+      - "Record attempted, correct and accuracy per section"
+      - "Tag each mistake: concept gap, calculation slip, misread, time"
+      - "Pick the top 2 weak topics for this week's practice"
+  - id: pace-check
+    kind: output
+    difficulty: medium
+    prompt: "30 questions in 35 minutes. After 14 minutes you have done 10. What average time per question can you afford for the rest?"
+    key_points:
+      - "Remaining time 21 min = 1260 s"
+      - "Remaining questions 20"
+      - "1260 / 20 = 63 s each"
+      - "Original budget was 70 s, so you are slightly behind"
+  - id: mock-plan
+    kind: design
+    difficulty: medium
+    prompt: "You have 4 weeks before a drive and can spend 1.5 hours a day on aptitude. Plan mocks vs topic practice."
+    key_points:
+      - "Week 1: diagnostic mock, then topic drills on weak areas"
+      - "Weeks 2-3: 2-3 sectional mocks plus one full mock per week"
+      - "Week 4: full mocks every other day with analysis"
+      - "Analysis time roughly equal to test time"
+      - "Revise formulas and error log daily"
+  - id: coding-round
+    kind: hands_on
+    difficulty: medium
+    prompt: "Solve two easy-medium coding problems in 45 minutes in an online judge style editor reading stdin. Done when both pass sample and your own edge cases with no extra prints."
+    key_points:
+      - "Read input exactly as specified (multiple test cases, spacing)"
+      - "No prompts like 'Enter n' in output"
+      - "Test edge cases: n = 1, empty, max values"
+      - "Use fast I/O for large input"
+      - "Submit the brute force first if the optimal is not clear"
+  - id: negative-marking-ev
+    kind: output
+    difficulty: hard
+    prompt: "+1 for correct, -0.25 for wrong. (a) Expected score of a blind guess among 4 options? (b) After eliminating 2 options? (c) What penalty makes a blind guess worth zero?"
+    key_points:
+      - "(a) 0.25 x 1 - 0.75 x 0.25 = 0.0625"
+      - "(b) 0.5 x 1 - 0.5 x 0.25 = 0.375"
+      - "(c) 0.25 - 0.75p = 0 gives p = 1/3"
+      - "Eliminating options makes guessing clearly worth it"
+  - id: plateau
+    kind: debugging
+    difficulty: hard
+    prompt: "Your mock scores have been stuck at about 60% for three weeks despite daily practice. How do you find the root cause?"
+    key_points:
+      - "Look at the error log: which tag dominates?"
+      - "Concept gaps need targeted learning, not more mocks"
+      - "Time pressure errors need speed drills and skip rules"
+      - "Check accuracy vs attempts: rushing lowers accuracy"
+      - "Change one thing per week and measure"

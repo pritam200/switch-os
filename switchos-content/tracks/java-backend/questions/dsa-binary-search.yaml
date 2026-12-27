@@ -1,0 +1,79 @@
+topic: dsa-binary-search
+questions:
+  - id: lower-bound
+    kind: hands_on
+    difficulty: easy
+    prompt: "Write lowerBound(int[] a, int target) in Java that returns the first index whose value is >= target, or a.length if none. Walk me through your loop invariant."
+    key_points:
+      - "Half-open range lo=0, hi=a.length with loop while lo < hi"
+      - "mid = lo + (hi - lo) / 2 to avoid int overflow"
+      - "a[mid] < target -> lo = mid + 1, else hi = mid; invariant: answer in [lo, hi]"
+      - "Returns lo; O(log n) time, O(1) space"
+      - "Tests: empty array, all smaller, all larger, duplicates of target"
+  - id: overflow-mid
+    kind: debugging
+    difficulty: easy
+    prompt: "A teammate's binary search uses int mid = (lo + hi) / 2 and works in tests but fails on an array of size near 2^31 in a batch job. What is wrong and how do you fix it?"
+    key_points:
+      - "lo + hi overflows int and becomes negative, giving ArrayIndexOutOfBounds"
+      - "Fix with lo + (hi - lo) / 2 or (lo + hi) >>> 1"
+      - "The JDK's Arrays.binarySearch uses the unsigned shift form"
+      - "Same bug appears with long ranges in search-on-answer; use long arithmetic"
+  - id: rotated-search
+    kind: concept
+    difficulty: medium
+    prompt: "Search a target in a rotated sorted array with distinct values, e.g. [4,5,6,7,0,1,2]. Explain how you decide which half to discard in O(log n)."
+    key_points:
+      - "At each mid, at least one half [lo..mid] or [mid..hi] is sorted"
+      - "Compare a[lo] <= a[mid] to identify the sorted half"
+      - "If target lies within the sorted half's range go there, else go to the other half"
+      - "Duplicates break the guarantee: worst case degrades to O(n) when a[lo]==a[mid]==a[hi]"
+  - id: koko-bananas
+    kind: concept
+    difficulty: medium
+    prompt: "Explain binary search on the answer using the problem: minimum eating speed k so that all banana piles finish within h hours. Why is it valid and what is the complexity?"
+    key_points:
+      - "Feasibility is monotonic: if speed k works, every speed > k works"
+      - "Search space k in [1, max(pile)]; predicate sums ceil(p / k) over piles"
+      - "Find first k where predicate true (lower-bound style)"
+      - "Complexity O(n log maxPile); use long for hour sum to avoid overflow"
+      - "ceil via (p + k - 1) / k"
+  - id: ship-capacity-scenario
+    kind: scenario
+    difficulty: medium
+    prompt: "You must pick the smallest daily truck capacity so a warehouse ships ordered packages within D days, packages loaded in order. Product wants the answer in milliseconds for 10^5 packages. How do you approach it?"
+    key_points:
+      - "Recognise search on answer: low = max weight, high = sum of weights"
+      - "Greedy feasibility check counts days in one O(n) pass"
+      - "Total O(n log(sum)), about 10^5 * 50 operations, well under a millisecond budget"
+      - "Order constraint makes greedy correct; no sorting allowed"
+      - "Mention long for sums and edge case D >= n"
+  - id: first-last-debug
+    kind: debugging
+    difficulty: medium
+    prompt: "This finds the last occurrence of x but loops forever on [2,2]:\nwhile(lo<hi){int m=(lo+hi)/2; if(a[m]<=x) lo=m; else hi=m-1;}\nWhy, and how do you fix it?"
+    key_points:
+      - "With lo=0, hi=1 mid rounds down to 0; lo=m makes no progress"
+      - "When the update is lo=mid, use upper mid: lo + (hi - lo + 1) / 2"
+      - "Alternatively compute upperBound(x) - 1 with half-open range"
+      - "Rule: every branch must strictly shrink the range"
+  - id: median-two-arrays
+    kind: concept
+    difficulty: hard
+    prompt: "Find the median of two sorted arrays of sizes m and n in O(log(min(m,n))). Explain the partition idea and boundary handling."
+    key_points:
+      - "Binary search the cut i in the smaller array; j = (m + n + 1) / 2 - i"
+      - "Valid when A[i-1] <= B[j] and B[j-1] <= A[i]"
+      - "Use -infinity / +infinity sentinels for empty sides"
+      - "Odd total: max of left; even: average of max-left and min-right"
+      - "Searching the smaller array keeps j in bounds"
+  - id: split-array-design
+    kind: design
+    difficulty: hard
+    prompt: "A job scheduler must split N ordered tasks with durations across K workers, contiguous chunks only, minimising the longest worker time. Compare a DP solution and binary search on answer; which do you ship?"
+    key_points:
+      - "DP over (prefix, k) is O(K * N^2) or O(K * N log N) with optimisations"
+      - "Search on answer: range [max, sum], greedy check O(N), total O(N log sum)"
+      - "Monotonic feasibility makes binary search correct; greedy packing is optimal for a fixed cap"
+      - "Binary search is simpler and faster for large N; DP needed only if cost is non-additive"
+      - "Mention integer durations; for doubles iterate fixed precision"

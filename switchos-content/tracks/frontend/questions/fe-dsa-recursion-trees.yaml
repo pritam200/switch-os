@@ -1,0 +1,82 @@
+topic: fe-dsa-recursion-trees
+questions:
+  - id: dfs-bfs
+    kind: concept
+    difficulty: easy
+    prompt: "Explain DFS (pre-order, in-order, post-order) and BFS, with a DOM example for each."
+    key_points:
+      - "DFS goes deep first; recursion or explicit stack"
+      - "Pre-order visits node before children (document order in the DOM)"
+      - "Post-order visits children first (e.g. computing subtree sizes)"
+      - "BFS uses a queue, level by level (finding the nearest matching node)"
+      - "In-order is specific to binary trees"
+  - id: max-depth
+    kind: hands_on
+    difficulty: easy
+    prompt: "Find the maximum depth of a binary tree, then of a DOM subtree."
+    key_points:
+      - "Recursive: 1 + max(depth(left), depth(right)); null is 0"
+      - "For DOM, take the max over element.children"
+      - "BFS level counting as an iterative alternative"
+      - "O(n) time; recursion depth equals tree height"
+      - "Handle empty tree"
+  - id: get-by-class
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement getElementsByClassName(root, className) without using querySelector or the native method."
+    key_points:
+      - "Traverse descendants recursively or with a stack"
+      - "Check element.classList.contains(className)"
+      - "Return results in document order (pre-order)"
+      - "Exclude or include root as the native method does (descendants only)"
+      - "Support multiple space-separated class names as a bonus"
+  - id: flatten-object
+    kind: hands_on
+    difficulty: medium
+    prompt: "Flatten a nested object into dot-notation keys: {a: {b: 1, c: [2, 3]}} becomes {'a.b': 1, 'a.c.0': 2, 'a.c.1': 3}."
+    key_points:
+      - "Recursive helper with a key prefix"
+      - "Recurse into plain objects and arrays"
+      - "Decide on empty objects/arrays and null values"
+      - "Detect circular references with a WeakSet"
+      - "Write the inverse unflatten as a follow-up"
+  - id: common-ancestor
+    kind: hands_on
+    difficulty: medium
+    prompt: "Given two DOM nodes, find their lowest common ancestor."
+    key_points:
+      - "Collect ancestors of the first node into a Set"
+      - "Walk up from the second node until one is in the Set"
+      - "O(depth) time"
+      - "Alternative: equalise depths then step up together"
+      - "Mention node.contains and Range.commonAncestorContainer"
+  - id: deep-clone-crash
+    kind: debugging
+    difficulty: medium
+    prompt: "A recursive deepClone crashes with 'Maximum call stack size exceeded' on some app state. Find the causes and fix."
+    key_points:
+      - "Circular references cause infinite recursion: track seen objects in a WeakMap"
+      - "Extremely deep structures can exceed the stack: use an iterative approach"
+      - "structuredClone handles cycles, Maps, Sets and Dates natively"
+      - "structuredClone does not clone functions, DOM nodes or class prototypes"
+      - "Ask whether a deep clone is really needed (immutable updates)"
+  - id: mirror-node
+    kind: scenario
+    difficulty: hard
+    prompt: "Two DOM trees A and B have identical structure. Given a node in A, find the corresponding node in B."
+    key_points:
+      - "Walk up from the node to the root of A, recording the child index at each level"
+      - "Replay the index path down from the root of B"
+      - "O(depth * siblings) time, or O(depth) with stored indexes"
+      - "Alternative: traverse both trees in parallel until the node is found"
+      - "Use children vs childNodes consistently"
+  - id: vdom-render
+    kind: hands_on
+    difficulty: hard
+    prompt: "Write render(vnode) that converts {type, props, children} (children may be strings) into real DOM, then outline how you would diff two vnode trees."
+    key_points:
+      - "Strings become text nodes; elements via createElement"
+      - "Set props: attributes, event listeners for on* props, style objects"
+      - "Recursively append rendered children"
+      - "Diff: replace on type change, patch changed props, recurse into children"
+      - "Keys help match reordered children"

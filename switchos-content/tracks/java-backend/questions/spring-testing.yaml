@@ -1,0 +1,81 @@
+topic: spring-testing
+questions:
+  - id: test-levels
+    kind: concept
+    difficulty: easy
+    prompt: "What is the difference between unit, slice and full integration tests in a Spring Boot project? Roughly what proportion of each would you aim for?"
+    key_points:
+      - "Unit: plain JUnit with mocks, no Spring context, milliseconds"
+      - "Slice: partial context like @WebMvcTest or @DataJpaTest"
+      - "Integration: @SpringBootTest with real infrastructure via Testcontainers"
+      - "Pyramid: many unit, fewer slice, a focused set of integration and contract tests"
+  - id: mock-vs-spy
+    kind: concept
+    difficulty: easy
+    prompt: "Explain @Mock, @Spy and @InjectMocks in Mockito, and the difference between @Mock and @MockitoBean."
+    key_points:
+      - "@Mock: all methods stubbed returning defaults; @Spy wraps a real object calling real methods unless stubbed"
+      - "Stub spies with doReturn().when(spy).m() to avoid calling the real method"
+      - "@InjectMocks builds the class under test injecting mocks"
+      - "@MockitoBean (Spring Framework 6.2) replaces a bean in the context; Boot's @MockBean is deprecated since 3.4"
+      - "Context-level mocks change the cache key and slow test suites"
+  - id: test-slices
+    kind: concept
+    difficulty: medium
+    prompt: "What do @WebMvcTest and @DataJpaTest load, and what are the common surprises with each?"
+    key_points:
+      - "@WebMvcTest loads MVC infrastructure, controllers, advice, filters, but not services; provide them as @MockitoBean"
+      - "Security config is applied; use spring-security-test helpers"
+      - "@DataJpaTest loads JPA repositories and EntityManager, each test transactional and rolled back"
+      - "It replaces the DataSource with embedded DB unless @AutoConfigureTestDatabase(replace = NONE)"
+      - "Use MockMvc or MockMvcTester (6.2+) to assert status and JSON"
+  - id: testcontainers-postgres
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a repository test that runs against a real PostgreSQL using Testcontainers in a Spring Boot 3 project."
+    key_points:
+      - "Add testcontainers postgresql and junit-jupiter dependencies"
+      - "@Testcontainers with a static @Container PostgreSQLContainer using a pinned image tag"
+      - "@ServiceConnection (Boot 3.1+) wires datasource properties; older: @DynamicPropertySource"
+      - "@AutoConfigureTestDatabase(replace = NONE) with @DataJpaTest"
+      - "Apply real Flyway/Liquibase migrations; reuse containers across classes for speed"
+  - id: slow-suite
+    kind: scenario
+    difficulty: medium
+    prompt: "The CI test stage takes 40 minutes; logs show the Spring context starting over 60 times. How do you bring it down?"
+    key_points:
+      - "Spring caches contexts by configuration key; each unique combination starts a new context"
+      - "Differences in @MockitoBean sets, @TestPropertySource, profiles and @DirtiesContext break caching"
+      - "Standardise base test classes, remove unnecessary @DirtiesContext"
+      - "Push logic tests down to unit tests or slices"
+      - "Singleton Testcontainers, parallel test execution, Gradle/Maven forks"
+  - id: test-strategy
+    kind: design
+    difficulty: medium
+    prompt: "For an order service with REST API, PostgreSQL, Kafka events and a call to an inventory service, what tests would you write at each layer?"
+    key_points:
+      - "Unit tests for domain rules and pricing logic"
+      - "@WebMvcTest for request validation, status codes and error format"
+      - "Repository tests on Testcontainers for custom queries and constraints"
+      - "Integration test with Kafka container and WireMock for inventory"
+      - "Consumer-driven contract tests (Pact or Spring Cloud Contract) with the inventory team"
+  - id: flaky-ci
+    kind: debugging
+    difficulty: hard
+    prompt: "A test passes locally but fails roughly 1 in 5 runs on CI. What categories of causes do you check, and how do you fix each?"
+    key_points:
+      - "Time: LocalDate.now() and time zones; inject java.time.Clock"
+      - "Ordering: relying on HashMap/HashSet iteration or unordered DB results"
+      - "Shared state: static fields, data left by other tests, test order dependence"
+      - "Async: Thread.sleep instead of Awaitility for Kafka/@Async outcomes"
+      - "Resources: fixed ports, slow container startup; reproduce with repeated runs and randomised order"
+  - id: tx-test-masking
+    kind: debugging
+    difficulty: hard
+    prompt: "All @DataJpaTest and @Transactional integration tests pass, but production throws LazyInitializationException and constraint violations the tests never caught. Why?"
+    key_points:
+      - "Test-managed transaction wraps the whole test, so the session stays open and lazy loading always works"
+      - "Transaction rolls back without flushing, so DB constraints and triggers are never exercised"
+      - "Call entityManager.flush() and clear() in tests to force SQL and detach"
+      - "For API-level tests, do not annotate with @Transactional; clean data explicitly"
+      - "Assert query counts to catch N+1"

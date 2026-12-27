@@ -1,0 +1,80 @@
+topic: fr-subsets-combinations-permutations
+questions:
+  - id: counting-basics
+    kind: concept
+    difficulty: easy
+    prompt: "How many subsets, permutations and size-k combinations does a set of n distinct elements have? Explain the include/exclude decision tree for subsets."
+    key_points:
+      - "Subsets: 2^n (each element is in or out)"
+      - "Permutations: n!"
+      - "Combinations of size k: C(n, k) = n! / (k! (n - k)!)"
+      - "Subset recursion: at index i, branch on include a[i] or exclude it; leaves at depth n are the subsets"
+      - "Generating all subsets costs O(n * 2^n) including copying each output"
+  - id: subset-order-output
+    kind: output
+    difficulty: easy
+    prompt: "a = [1, 2, 3]\ndef go(i, cur):\n    if i == len(a): print(cur); return\n    cur.append(a[i]); go(i + 1, cur); cur.pop()\n    go(i + 1, cur)\ngo(0, [])\nList the printed subsets in order."
+    key_points:
+      - "[1, 2, 3], [1, 2], [1, 3], [1], [2, 3], [2], [3], []"
+      - "Include branch runs before exclude, so larger subsets come first"
+      - "8 lines in total (2^3)"
+      - "pop() undoes the choice before exploring the exclude branch"
+  - id: bitmask-subsets
+    kind: concept
+    difficulty: easy
+    prompt: "How do you enumerate all subsets of n elements using bitmasks? What does bit j of the mask mean, what is the complexity, and up to what n is it practical?"
+    key_points:
+      - "Loop mask from 0 to 2^n - 1"
+      - "Bit j set (mask >> j & 1) means element j is included"
+      - "Time O(n * 2^n)"
+      - "Practical up to about n = 20 (about 10^6 masks)"
+      - "Use 1 << n carefully: shifting by 31 or more overflows a 32-bit int"
+  - id: shared-list-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "res = []\ndef go(i, cur):\n    if i == len(a):\n        res.append(cur)\n        return\n    cur.append(a[i]); go(i + 1, cur); cur.pop()\n    go(i + 1, cur)\ngo(0, [])\nprint(res)\nFor a = [1, 2], what prints, and why?"
+    key_points:
+      - "Prints [[], [], [], []]"
+      - "res stores 4 references to the same list cur, which is empty after all pops"
+      - "Fix: res.append(cur[:]) or list(cur) to store a snapshot"
+      - "Java has the same bug: use new ArrayList<>(cur)"
+  - id: perm-swap-vs-used
+    kind: design
+    difficulty: medium
+    prompt: "Compare generating permutations by in-place swapping versus building with a used[] array. Consider output order, extra space and handling duplicate values."
+    key_points:
+      - "Swap method: fix position i by swapping each j >= i into it, recurse, swap back; O(1) extra besides recursion"
+      - "Swap method does not produce lexicographic order"
+      - "used[] method: pick any unused element for the next slot; with sorted input it gives lexicographic order; O(n) extra"
+      - "Duplicates: used[] with sorting, skip a[i] if a[i] == a[i-1] and a[i-1] is unused; swap method needs a per-level seen set"
+      - "Both are O(n * n!) time including output"
+  - id: combos-pruned
+    kind: hands_on
+    difficulty: medium
+    prompt: "Print all size-k combinations of the numbers 1..n in increasing order. Write it recursively with pruning so branches that cannot reach size k are cut early."
+    key_points:
+      - "go(start, cur): if len(cur) == k record a copy and return"
+      - "Loop i from start up to n - (k - len(cur)) + 1 so enough numbers remain"
+      - "Append i, recurse with start = i + 1, then pop"
+      - "Number of outputs C(n, k); time O(k * C(n, k))"
+      - "Recursion depth k"
+  - id: subsets-with-dupes
+    kind: scenario
+    difficulty: hard
+    prompt: "Generate all distinct subsets of a list that can contain repeated values, for example [1, 2, 2], without using a set to remove duplicates afterwards. How many subsets does [1, 2, 2] have, and how does the algorithm avoid repeats?"
+    key_points:
+      - "Sort first so equal values are adjacent"
+      - "In the loop-style recursion, skip a[i] when i > start and a[i] == a[i-1] (same value at the same level)"
+      - "[1, 2, 2] has 6 distinct subsets: [], [1], [2], [1,2], [2,2], [1,2,2]"
+      - "Worst case O(n * 2^n)"
+      - "Skipping only at the same level still allows [2, 2] using both copies"
+  - id: perms-with-dupes
+    kind: hands_on
+    difficulty: hard
+    prompt: "Print all distinct permutations of a string that may contain repeated characters, in lexicographic order, without using a set. For example 'aab' gives aab, aba, baa. Write it."
+    key_points:
+      - "Count each character (frequency map, sorted keys)"
+      - "Recurse: for each character with count > 0 in sorted order, use it, recurse, restore count"
+      - "Choosing by distinct character naturally avoids duplicates"
+      - "Alternative: sort and apply next-permutation repeatedly"
+      - "Output size n! / product of factorials of counts; time O(n * outputs)"

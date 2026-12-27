@@ -1,0 +1,82 @@
+topic: ms-observability
+questions:
+  - id: three-pillars
+    kind: concept
+    difficulty: easy
+    prompt: "What are logs, metrics and traces, and what question does each answer best?"
+    key_points:
+      - "Metrics: cheap aggregated numbers; is something wrong and how much"
+      - "Traces: path and timing of one request across services; where is it slow"
+      - "Logs: detailed events; why did it happen"
+      - "Correlate via trace id in logs and exemplars on metrics"
+      - "Continuous profiling is often called the fourth signal"
+  - id: structured-logging
+    kind: concept
+    difficulty: easy
+    prompt: "Why use structured JSON logs, and how do you set them up in Spring Boot with trace ids included?"
+    key_points:
+      - "Machine-parseable fields enable search and aggregation"
+      - "Boot 3.4+: logging.structured.format.console=ecs (or logstash, gelf)"
+      - "Micrometer Tracing puts traceId/spanId into MDC automatically"
+      - "Never log secrets or PII; mask at the layout"
+      - "Consistent fields: service, env, version"
+  - id: custom-metrics
+    kind: hands_on
+    difficulty: medium
+    prompt: "Add business metrics to an order service: orders placed by payment method, and checkout latency with percentiles. Expose them to Prometheus."
+    key_points:
+      - "micrometer-registry-prometheus; expose /actuator/prometheus"
+      - "Counter.builder(\"orders.placed\").tag(\"method\", m).register(registry).increment()"
+      - "Timer with publishPercentileHistogram for server-side quantiles via histogram_quantile"
+      - "Or @Timed/@Observed on methods"
+      - "Tags must be low-cardinality; write a sample PromQL query"
+  - id: cardinality-explosion
+    kind: debugging
+    difficulty: medium
+    prompt: "After a release, Prometheus memory usage doubles and queries time out. The release added a userId tag to a request metric. Explain and fix."
+    key_points:
+      - "Each unique tag combination is a new time series"
+      - "userId creates millions of series: cardinality explosion"
+      - "Remove high-cardinality tags; use logs or traces for per-user detail"
+      - "Also watch raw URIs instead of templates; Spring uses the uri template tag"
+      - "Set MeterFilter limits (maximumAllowableTags) as guardrails"
+  - id: tracing-basics
+    kind: concept
+    difficulty: medium
+    prompt: "How does distributed tracing work across services, and how is it wired in Spring Boot 3?"
+    key_points:
+      - "Trace made of spans with parent-child links; trace id propagated in headers"
+      - "W3C traceparent is the default propagation format"
+      - "Micrometer Tracing with OpenTelemetry bridge, exporting via OTLP to a collector"
+      - "Sampling: head-based probability (management.tracing.sampling.probability) vs tail-based at the collector"
+      - "Instrumented clients (RestClient, WebClient, KafkaTemplate) propagate automatically"
+  - id: broken-traces
+    kind: scenario
+    difficulty: medium
+    prompt: "Traces show the HTTP request span but stop at @Async methods and Kafka producers; consumers start new unrelated traces. How do you fix propagation?"
+    key_points:
+      - "Context lives in ThreadLocal; new threads do not inherit it"
+      - "Use ContextPropagatingTaskDecorator on task executors (or the Boot auto-configured executor)"
+      - "Enable observation on KafkaTemplate and listener containers (observationEnabled=true)"
+      - "Build HTTP clients from Boot-provided builders, not new RestTemplate()"
+      - "Verify with one end-to-end trace in Tempo/Jaeger"
+  - id: slo-alerting
+    kind: design
+    difficulty: hard
+    prompt: "Define SLIs and SLOs for a payments API, and design alerting that pages humans only when it truly matters."
+    key_points:
+      - "SLIs: availability (non-5xx share), latency (share under 300 ms), correctness"
+      - "SLO, e.g. 99.9% over 30 days, gives an error budget of about 43 minutes"
+      - "Multi-window, multi-burn-rate alerts (e.g. 14.4x over 1h and 5m) instead of static thresholds"
+      - "Alert on user-facing symptoms; use cause metrics for dashboards"
+      - "Error budget policy guides release freezes"
+  - id: p99-regression
+    kind: scenario
+    difficulty: hard
+    prompt: "After a release, p99 latency doubled while p50 stayed flat. How would you find the cause using your observability stack?"
+    key_points:
+      - "Tail-only regression points to contention, GC, pool waits, retries or a slow path for some inputs"
+      - "Use histogram exemplars to jump from the p99 bucket to concrete traces"
+      - "Compare spans between slow and fast traces; check DB and downstream spans"
+      - "Check hikaricp_connections_pending, GC pause metrics, thread pool queues"
+      - "Profile with JFR or a continuous profiler; diff against the previous version"

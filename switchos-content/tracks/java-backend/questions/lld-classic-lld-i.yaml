@@ -1,0 +1,82 @@
+topic: lld-classic-lld-i
+questions:
+  - id: lru-cache
+    kind: hands_on
+    difficulty: easy
+    prompt: "Implement an LRU cache with get and put in O(1). Code it without LinkedHashMap."
+    key_points:
+      - "HashMap<Key, Node> plus doubly linked list with head/tail sentinels"
+      - "get moves node to front; put inserts at front"
+      - "Evict tail when capacity exceeded and remove from map"
+      - "Handle update of existing key"
+      - "Discuss thread safety separately"
+  - id: parking-entities
+    kind: concept
+    difficulty: easy
+    prompt: "What are the core classes and responsibilities in a parking lot LLD?"
+    key_points:
+      - "ParkingLot, Floor, ParkingSpot, Vehicle, Ticket, EntryGate, ExitGate"
+      - "SpotAllocationStrategy (nearest, by floor)"
+      - "PricingStrategy (hourly, flat)"
+      - "ParkingService coordinates park and unpark"
+      - "Spot availability index per type for O(1) find"
+  - id: vending-state
+    kind: design
+    difficulty: medium
+    prompt: "Design a vending machine. Why is the state pattern a good fit and what states exist?"
+    key_points:
+      - "States: Idle, HasMoney, Dispensing, OutOfStock"
+      - "Each state handles insertCoin, selectItem, dispense, refund"
+      - "Invalid action in a state throws or is ignored"
+      - "Inventory and coin change computation"
+      - "Refund on cancel; handle insufficient change"
+  - id: elevator-design
+    kind: design
+    difficulty: medium
+    prompt: "Design an elevator system for a 20-floor building with 4 elevators. How do you assign requests?"
+    key_points:
+      - "Entities: ElevatorController, Elevator, Request (floor, direction), Door, Display"
+      - "Elevator state: direction, current floor, stops set"
+      - "Scheduling: SCAN/LOOK serving in one direction"
+      - "Dispatcher strategy picks elevator by cost (distance, direction, load)"
+      - "Discuss external vs internal requests"
+  - id: parking-concurrency
+    kind: scenario
+    difficulty: medium
+    prompt: "In your parking lot design, two entry gates assign the same spot at the same time. How do you fix it?"
+    key_points:
+      - "Spot allocation must be atomic"
+      - "Per-type free spot queue using ConcurrentLinkedQueue or BlockingQueue poll"
+      - "Or synchronized allocator / AtomicBoolean compareAndSet on spot"
+      - "In a DB-backed version, SELECT ... FOR UPDATE SKIP LOCKED"
+      - "Release spot on unpark in finally path"
+  - id: lru-ttl
+    kind: hands_on
+    difficulty: medium
+    prompt: "Extend your LRU cache to support per-entry TTL expiry. How do you evict expired entries efficiently?"
+    key_points:
+      - "Store expiry timestamp in node"
+      - "Lazy expiry on get: remove if expired"
+      - "Background cleanup via min-heap/DelayQueue on expiry time"
+      - "Or sampled eviction like Redis"
+      - "Use a Clock abstraction for testability"
+  - id: elevator-debug
+    kind: debugging
+    difficulty: hard
+    prompt: "In testing your elevator simulation, an elevator keeps going up and down between two floors and some requests are never served. What design flaws cause this?"
+    key_points:
+      - "Choosing nearest request each time causes oscillation and starvation"
+      - "Fix with LOOK: continue in current direction while stops remain"
+      - "Assign requests to an elevator once; avoid re-assigning every tick"
+      - "Track pending requests with age to prevent starvation"
+      - "Unit test with deterministic scenarios"
+  - id: vending-payments
+    kind: concept
+    difficulty: hard
+    prompt: "Your vending machine must now accept UPI as well as coins, with network failures possible. How do you extend the design safely?"
+    key_points:
+      - "PaymentMethod strategy: CoinPayment, UpiPayment"
+      - "New state AwaitingPaymentConfirmation with timeout"
+      - "Dispense only after confirmed payment; idempotent callback handling"
+      - "Refund/reversal flow on timeout or dispense failure"
+      - "Persist transaction log for reconciliation"

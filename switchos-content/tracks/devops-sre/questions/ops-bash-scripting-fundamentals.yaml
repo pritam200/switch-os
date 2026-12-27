@@ -1,0 +1,76 @@
+topic: ops-bash-scripting-fundamentals
+questions:
+  - id: quoting
+    kind: output
+    difficulty: easy
+    prompt: "Given f='my file.txt', what is the difference between rm $f and rm \"$f\"? Why is quoting variables the default habit?"
+    key_points:
+      - "Unquoted expansion undergoes word splitting and globbing"
+      - "rm $f tries to remove 'my' and 'file.txt'"
+      - "Quoted passes one argument"
+      - "Quote all expansions unless splitting is intended"
+  - id: exit-codes
+    kind: concept
+    difficulty: easy
+    prompt: "What are exit codes in Bash? How do you check the last one, and what do && and || do with them?"
+    key_points:
+      - "0 means success, non-zero means failure"
+      - "$? holds the last exit status"
+      - "&& runs next only on success, || only on failure"
+      - "Use exit N in scripts to signal results to callers"
+  - id: args-script-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a Bash script that takes a directory and a number of days, lists files older than that, and prints a usage message and exits 2 on wrong arguments. Include a function and a loop."
+    key_points:
+      - "Validate argument count and that the directory exists"
+      - "Use a function for usage"
+      - "Loop over find results safely"
+      - "Done when correct args list files, bad args print usage and exit 2, and shellcheck reports no warnings"
+  - id: service-check-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a script that reads a list of host:port pairs from a file and reports which are reachable, with a final summary and a non-zero exit if any fail."
+    key_points:
+      - "Read file with a while read loop"
+      - "Check with a timeout-bounded connection attempt"
+      - "Track counts in variables"
+      - "Done when summary line is correct and exit status reflects failures"
+  - id: test-brackets
+    kind: concept
+    difficulty: medium
+    prompt: "Explain the differences between [ ], [[ ]] and (( )) in Bash, with an example of when each is the right choice."
+    key_points:
+      - "[ is the POSIX test command; needs careful quoting"
+      - "[[ is a Bash keyword with pattern and regex matching, safer with empty vars"
+      - "(( )) for arithmetic evaluation"
+      - "Use [[ in Bash scripts, [ for POSIX sh portability"
+  - id: loop-subshell-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "A script does 'count=0; cat list | while read x; do count=$((count+1)); done; echo $count' and always prints 0. Why?"
+    key_points:
+      - "Pipeline runs the while loop in a subshell"
+      - "Variable changes are lost when the subshell exits"
+      - "Use input redirection on the loop or process substitution"
+      - "lastpipe option is another fix in Bash"
+  - id: script-review
+    kind: debugging
+    difficulty: hard
+    prompt: "Review a deploy script: cd $DIR; rm -rf *; tar xzf $1. List every way this can go badly wrong and rewrite the logic safely."
+    key_points:
+      - "If cd fails or DIR is empty, rm runs in the wrong directory"
+      - "Unquoted variables break on spaces"
+      - "Use set -euo pipefail, cd with || exit, and check DIR is non-empty"
+      - "Validate the archive argument exists"
+      - "Extract to a temp dir and swap atomically"
+  - id: portable-scripting
+    kind: design
+    difficulty: hard
+    prompt: "Your scripts must run on Ubuntu, Amazon Linux, and macOS laptops. What portability pitfalls do you watch for and how do you test?"
+    key_points:
+      - "Bash vs sh vs zsh differences; use an explicit shebang"
+      - "GNU vs BSD tools differ (sed in-place, date, readlink)"
+      - "Bash version on macOS is old by default"
+      - "Test in CI on multiple OS images"
+      - "Use shellcheck and avoid non-portable flags"

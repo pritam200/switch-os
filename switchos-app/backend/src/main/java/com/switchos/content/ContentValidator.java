@@ -38,6 +38,7 @@ public final class ContentValidator {
             }
             checkTrack(track, resources, problems, topicsAcrossTracks, issues);
             checkCheckpoints(track, issues);
+            checkQuestionBanks(track, issues);
         }
         Set<String> competencySlugs = new HashSet<>();
         bundle.tracks().forEach(t -> (t.track().competencies() == null ? List.<CompetencyDef>of() : t.track().competencies())
@@ -109,6 +110,51 @@ public final class ContentValidator {
                 int options = q.options() == null ? 0 : q.options().size();
                 if (blank(q.stem()) || options < 2 || q.answer() == null || q.answer() < 0 || q.answer() >= options || blank(q.explanation())) {
                     issues.add(ContentIssue.error(w, "question " + (i + 1) + " needs a stem, 2+ options, a valid answer index and an explanation"));
+                }
+            }
+        }
+    }
+
+    static final Set<String> QUESTION_KINDS = Set.of("concept", "scenario", "design", "debugging", "hands_on", "output");
+    private static final java.util.regex.Pattern QUESTION_ID = java.util.regex.Pattern.compile("[a-z0-9]+(-[a-z0-9]+)*");
+
+    private void checkQuestionBanks(Track track, List<ContentIssue> issues) {
+        Set<String> topicSlugs = new HashSet<>();
+        track.topics().forEach(t -> topicSlugs.add(t.slug()));
+        Set<String> seen = new HashSet<>();
+        for (ContentModel.QuestionBankDef bank : track.questionBanks()) {
+            String w = "tracks/" + track.track().slug() + "/questions/" + bank.topic() + ".yaml";
+            if (!topicSlugs.contains(bank.topic())) {
+                issues.add(ContentIssue.error(w, "topic '" + bank.topic() + "' is not in this track"));
+            }
+            if (!seen.add(String.valueOf(bank.topic()))) {
+                issues.add(ContentIssue.error(w, "duplicate question bank for this topic"));
+            }
+            List<ContentModel.BankQuestionDef> qs = bank.questions() == null ? List.of() : bank.questions();
+            if (qs.size() < 3 || qs.size() > 20) {
+                issues.add(ContentIssue.error(w, "a question bank has 3 to 20 questions, found " + qs.size()));
+            }
+            Set<String> ids = new HashSet<>();
+            for (int i = 0; i < qs.size(); i++) {
+                var q = qs.get(i);
+                String at = "question " + (i + 1);
+                if (q.id() == null || !QUESTION_ID.matcher(q.id()).matches() || q.id().length() > 60) {
+                    issues.add(ContentIssue.error(w, at + ": id must be kebab-case, at most 60 characters"));
+                } else if (!ids.add(q.id())) {
+                    issues.add(ContentIssue.error(w, at + ": duplicate id '" + q.id() + "'"));
+                }
+                if (!QUESTION_KINDS.contains(q.kind())) {
+                    issues.add(ContentIssue.error(w, at + ": kind must be one of " + QUESTION_KINDS));
+                }
+                if (!DIFFICULTIES.contains(q.difficulty())) {
+                    issues.add(ContentIssue.error(w, at + ": difficulty must be easy, medium or hard"));
+                }
+                if (blank(q.prompt()) || q.prompt().length() > 600) {
+                    issues.add(ContentIssue.error(w, at + ": prompt is required and at most 600 characters"));
+                }
+                int points = q.keyPoints() == null ? 0 : q.keyPoints().size();
+                if (points < 2 || points > 8 || q.keyPoints().stream().anyMatch(ContentValidator::blank)) {
+                    issues.add(ContentIssue.error(w, at + ": needs 2 to 8 non-empty key_points"));
                 }
             }
         }
@@ -205,6 +251,12 @@ public final class ContentValidator {
         if (t.learn() == null || blank(t.learn().primary())) {
             curation.accept(tw, "no primary Learn resource yet");
             return;
+        }
+        if (t.learn().focus() != null && (blank(t.learn().focus()) || t.learn().focus().length() > 400)) {
+            issues.add(ContentIssue.error(tw, "learn.focus must be 1 to 400 characters"));
+        }
+        if (t.learn().minutes() != null && (t.learn().minutes() < 5 || t.learn().minutes() > 2400)) {
+            issues.add(ContentIssue.error(tw, "learn.minutes must be 5 to 2400"));
         }
         ResourceDef primary = resources.get(t.learn().primary());
         if (primary == null) {

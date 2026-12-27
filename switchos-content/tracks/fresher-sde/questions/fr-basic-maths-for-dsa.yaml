@@ -1,0 +1,81 @@
+topic: fr-basic-maths-for-dsa
+questions:
+  - id: euclid-gcd
+    kind: concept
+    difficulty: easy
+    prompt: "Explain why gcd(a, b) = gcd(b, a mod b) works, what the time complexity of Euclid's algorithm is, and how to compute lcm safely without overflow."
+    key_points:
+      - "Any common divisor of a and b also divides a - q*b = a mod b, and vice versa, so the set of common divisors is unchanged"
+      - "Base case gcd(a, 0) = a"
+      - "Time O(log(min(a, b))) because the numbers shrink at least by half every two steps"
+      - "lcm(a, b) = a / gcd(a, b) * b; dividing first avoids overflow of a * b"
+      - "C++ has std::gcd, Python math.gcd, Java BigInteger.gcd"
+  - id: gcd-trace
+    kind: output
+    difficulty: easy
+    prompt: "Trace gcd(48, 18) using the iterative Euclid loop while (b != 0) { t = a % b; a = b; b = t; }. List the (a, b) pairs, the number of modulo operations, the gcd, and lcm(48, 18)."
+    key_points:
+      - "Pairs: (48, 18) -> (18, 12) -> (12, 6) -> (6, 0)"
+      - "3 modulo operations"
+      - "gcd = 6"
+      - "lcm = 48 / 6 * 18 = 144"
+  - id: increasing-digits
+    kind: hands_on
+    difficulty: easy
+    prompt: "Write a function that returns true if the digits of a non-negative integer n (up to 10^18) are strictly increasing from left to right, without converting n to a string. Single-digit numbers count as true."
+    key_points:
+      - "Peel digits from the right with n % 10 and n / 10"
+      - "Going right to left, each digit must be strictly smaller than the previous one seen"
+      - "Use a 64-bit type for n"
+      - "Handle n = 0 and single digits"
+      - "Time O(number of digits) = O(log10 n), space O(1)"
+  - id: prime-sqrt-sieve
+    kind: concept
+    difficulty: medium
+    prompt: "Why is it enough to test divisors up to sqrt(n) for a primality check? How does the Sieve of Eratosthenes work, why can marking start at i*i, and what are its time and space costs?"
+    key_points:
+      - "If n = a * b with a <= b, then a <= sqrt(n), so a composite n has a divisor at most sqrt(n)"
+      - "Trial division is O(sqrt n) per number"
+      - "Sieve: for each prime i, mark multiples as composite"
+      - "Start at i*i because smaller multiples k*i (k < i) were already marked by smaller primes"
+      - "Sieve time O(n log log n), space O(n); good when many primality queries up to n"
+  - id: sieve-overflow
+    kind: debugging
+    difficulty: medium
+    prompt: "vector<bool> isP(n + 1, true);\nfor (int i = 2; i <= n; i++)\n  if (isP[i])\n    for (int j = i * i; j <= n; j += i)\n      isP[j] = false;\nWith n = 10^5 this crashes or misbehaves. Find the bug and fix it."
+    key_points:
+      - "For large i, i * i overflows 32-bit int (e.g. 99991^2 is about 10^10)"
+      - "Overflow yields a negative or wrong j, causing out-of-bounds writes"
+      - "Fix: run the outer loop only while (long long)i * i <= n"
+      - "Or compute j as long long"
+      - "Also isP[0] and isP[1] must be set to false"
+  - id: modular-arithmetic
+    kind: concept
+    difficulty: medium
+    prompt: "Many problems ask for the answer modulo 10^9 + 7. Why this number? Explain how to do addition, subtraction, multiplication and division under a modulus without errors."
+    key_points:
+      - "10^9 + 7 is prime and fits in 32-bit; the sum of two residues fits in int and the product fits in 64-bit"
+      - "Add: (a + b) % m; Multiply: (a * b) % m using 64-bit before taking mod"
+      - "Subtract: ((a - b) % m + m) % m to avoid negative results"
+      - "Division: multiply by modular inverse; since m is prime, inverse of b is b^(m-2) mod m (Fermat)"
+      - "Take mod after every operation to keep numbers bounded"
+  - id: fast-power
+    kind: hands_on
+    difficulty: hard
+    prompt: "Write power(a, b, m) that returns a^b mod m for 0 <= a < 10^9, 0 <= b <= 10^18 and 1 <= m <= 10^9 + 7. State the complexity and the overflow precautions."
+    key_points:
+      - "Binary exponentiation: while b > 0, if b is odd multiply result by a; square a; halve b"
+      - "Time O(log b) (about 60 iterations for 10^18), space O(1) iteratively"
+      - "Use 64-bit for intermediate products; (10^9)^2 fits in signed 64-bit"
+      - "Reduce a mod m first; return 1 % m when b = 0 to handle m = 1"
+      - "Recursive version uses O(log b) stack"
+  - id: inclusion-exclusion-count
+    kind: scenario
+    difficulty: hard
+    prompt: "How many integers in [1, N] are divisible by 3 or 5, for N up to 10^18? Describe the approach, give the answer for N = 100, and explain how it generalizes to a list of several divisors."
+    key_points:
+      - "Inclusion-exclusion: N/3 + N/5 - N/15 using integer division"
+      - "For N = 100: 33 + 20 - 6 = 47"
+      - "O(1) per query; looping to N is impossible at 10^18"
+      - "For k divisors, iterate over all 2^k non-empty subsets, add or subtract N / lcm(subset) by subset size parity"
+      - "Use lcm, not product, and stop early when lcm exceeds N to avoid overflow"

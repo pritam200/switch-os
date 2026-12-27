@@ -1,0 +1,77 @@
+topic: dsa-sliding-window
+questions:
+  - id: fixed-vs-variable
+    kind: concept
+    difficulty: easy
+    prompt: "Explain fixed-size and variable-size sliding windows and the conditions that make the technique valid."
+    key_points:
+      - "Fixed: window of size k, add right element and remove left each step"
+      - "Variable: expand right, shrink left while the window violates a constraint"
+      - "Valid when the condition is monotonic: shrinking never breaks a satisfied constraint"
+      - "Each element enters and leaves once: O(n)"
+  - id: max-sum-k
+    kind: hands_on
+    difficulty: easy
+    prompt: "Find the maximum sum of any contiguous subarray of size k."
+    key_points:
+      - "Compute sum of first k elements"
+      - "Slide: sum += a[i] - a[i - k], track max"
+      - "O(n) time, O(1) space"
+      - "Handle k > n and use long for overflow"
+  - id: longest-unique-substring
+    kind: hands_on
+    difficulty: medium
+    prompt: "Find the length of the longest substring without repeating characters."
+    key_points:
+      - "Map char -> last index (or int[128] for ASCII)"
+      - "On repeat, left = max(left, last[c] + 1); never move left backwards"
+      - "Track max of right - left + 1"
+      - "O(n) time"
+  - id: negatives-break
+    kind: concept
+    difficulty: medium
+    prompt: "Why does the standard sliding window fail for 'shortest subarray with sum at least k' when the array contains negative numbers? What works instead?"
+    key_points:
+      - "With negatives, adding elements can decrease the sum, so shrinking/expanding is no longer monotonic"
+      - "Use prefix sums and a monotonic increasing deque of indices"
+      - "Pop front while prefix[i] - prefix[front] >= k, recording length"
+      - "Pop back while prefix[back] >= prefix[i]"
+      - "O(n) overall"
+  - id: anagram-window-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "A function finding all start indices of anagrams of p in s misses matches at the end of s. It loops while (right < s.length() - 1). What else would you check in such window code?"
+    key_points:
+      - "Off-by-one loop bound skips the last character"
+      - "Check window size condition (right - left + 1 == p.length()) is evaluated after adding the char"
+      - "Ensure count arrays are decremented when the left char leaves"
+      - "Compare counts via a matched counter instead of comparing arrays each step"
+  - id: per-user-window-limiter
+    kind: design
+    difficulty: medium
+    prompt: "Implement 'at most 100 requests per user in any 60-second window' in a Java service. Compare a timestamp deque with a sliding window counter."
+    key_points:
+      - "Deque of timestamps per user: drop older than now - 60s; allow if size < 100; exact but O(limit) memory per user"
+      - "Sliding window counter: current and previous minute counts, weighted estimate; O(1) memory"
+      - "Concurrency: ConcurrentHashMap with per-user locking or atomic structures"
+      - "Evict idle users; across instances move to Redis"
+  - id: min-window-substring
+    kind: hands_on
+    difficulty: hard
+    prompt: "Find the minimum window in s that contains all characters of t, including duplicates."
+    key_points:
+      - "need counts for t; window counts for s; 'formed' counts satisfied distinct chars"
+      - "Expand right until formed == required, then shrink left while valid, recording min"
+      - "Decrement formed when a needed count drops below requirement"
+      - "O(|s| + |t|) time"
+      - "Return empty string when no window exists"
+  - id: sliding-window-max
+    kind: hands_on
+    difficulty: hard
+    prompt: "Return the maximum of each window of size k as it slides over the array, in O(n)."
+    key_points:
+      - "Deque of indices with decreasing values"
+      - "Pop from back while current value >= back value"
+      - "Pop front when index is out of window (i - k)"
+      - "Front is the current max; each index pushed and popped once"
+      - "Heap alternative is O(n log k)"

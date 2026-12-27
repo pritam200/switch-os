@@ -1,0 +1,81 @@
+topic: fr-binary-search-on-answer
+questions:
+  - id: bs-answer-idea
+    kind: concept
+    difficulty: easy
+    prompt: "What does 'binary search on the answer' mean? What property must the problem have, and how do you compute the overall time complexity?"
+    key_points:
+      - "Search over candidate answer values instead of array indices"
+      - "Need a monotonic feasibility check: if value v works, every larger (or smaller) value also works"
+      - "Choose lo and hi that surely contain the answer"
+      - "Total time = O(log(hi - lo) * cost of check)"
+      - "Typical phrases: minimize the maximum, maximize the minimum, smallest speed or capacity"
+  - id: spot-bs-answer
+    kind: scenario
+    difficulty: easy
+    prompt: "A courier must deliver n parcels in order within D days; each day they carry consecutive parcels up to a capacity C. Find the minimum C. Why is this binary search on answer, and what are lo and hi?"
+    key_points:
+      - "Feasibility: given C, greedily pack days and check days used <= D"
+      - "Monotonic: if C works, any larger capacity works"
+      - "lo = max parcel weight (each parcel must fit), hi = total weight (one day)"
+      - "Time O(n log(sum))"
+      - "Greedy check is O(n)"
+  - id: int-sqrt-trace
+    kind: output
+    difficulty: easy
+    prompt: "x = 20; lo, hi, ans = 1, 20, 0\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if mid * mid <= x: ans = mid; lo = mid + 1\n    else: hi = mid - 1\nprint(ans)\nWhat is printed, and how many loop iterations run?"
+    key_points:
+      - "Prints 4"
+      - "mid sequence: 10, 5, 2, 3, 4"
+      - "5 iterations"
+      - "ans stores the last mid that satisfied mid^2 <= x"
+      - "In C++/Java use 64-bit for mid * mid or compare mid <= x / mid"
+  - id: chapter-allocation
+    kind: hands_on
+    difficulty: medium
+    prompt: "n chapters with page counts must be assigned in order to k students; each student gets a contiguous block and every chapter is assigned. Minimize the maximum pages any student reads. Write the solution (n up to 10^5, pages up to 10^9)."
+    key_points:
+      - "Binary search on the answer between max(pages) and sum(pages)"
+      - "check(limit): greedily give chapters to a student until adding one exceeds limit, then start a new student; feasible if students <= k"
+      - "If feasible, try smaller (hi = mid), else go larger"
+      - "Use 64-bit for sums"
+      - "Time O(n log(sum)), space O(1)"
+  - id: wrong-lower-bound
+    kind: debugging
+    difficulty: medium
+    prompt: "For the 'minimize max part sum into k parts' problem a candidate uses lo = 0, hi = sum(a) and this check:\ncur = 0; parts = 1\nfor x in a:\n  if cur + x > mid: parts += 1; cur = x\n  else: cur += x\nreturn parts <= k\nWhy can it return a wrong answer?"
+    key_points:
+      - "If some x > mid, the check starts a new part with cur = x, which already exceeds mid, yet still counts it as valid"
+      - "So too-small mids can look feasible, giving an answer below max(a)"
+      - "Fix: set lo = max(a), or return False when x > mid"
+      - "Always make sure the check rejects values that are impossible on their own"
+  - id: when-not-monotonic
+    kind: design
+    difficulty: medium
+    prompt: "When should you prefer a linear scan over candidate answers instead of binary search on answer, and what happens if the feasibility function is not monotonic?"
+    key_points:
+      - "Linear scan is fine when the answer range is small (e.g. up to 10^5) and the check is cheap"
+      - "Binary search needs monotonic feasibility; otherwise it may skip the true answer"
+      - "Verify monotonicity by reasoning: if v works, does v + 1 always work?"
+      - "Non-monotonic cases may need ternary search (unimodal), DP or brute force"
+      - "Binary search cost is log(range) checks, usually about 30 to 60"
+  - id: max-min-distance
+    kind: scenario
+    difficulty: hard
+    prompt: "Place c routers in n possible house positions on a line (n up to 10^5, positions up to 10^9) so that the minimum distance between any two routers is as large as possible. Explain the approach and complexity."
+    key_points:
+      - "Sort positions"
+      - "Binary search on distance d from 1 (or 0) to max - min"
+      - "check(d): greedily place at the first position, then at each next position at least d away; feasible if placed >= c"
+      - "If feasible, try a larger d, else smaller"
+      - "Time O(n log n + n log(range))"
+  - id: real-valued-search
+    kind: concept
+    difficulty: hard
+    prompt: "How do you binary search a real-valued answer, for example the cube root of x to 6 decimal places? Compare a fixed iteration count with an epsilon loop, and mention precision pitfalls."
+    key_points:
+      - "Keep lo and hi as doubles; set lo = mid or hi = mid without +1 / -1"
+      - "Fixed iterations (e.g. 100) shrink the range by 2^100, always terminating safely"
+      - "while (hi - lo > eps) can loop forever if eps is below floating precision for large values"
+      - "For x < 1 the cube root is larger than x, so set hi = max(1, x)"
+      - "Print with the required precision; relative error matters for big values"

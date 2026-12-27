@@ -1,0 +1,80 @@
+topic: dsa-trees
+questions:
+  - id: traversals
+    kind: concept
+    difficulty: easy
+    prompt: "Explain preorder, inorder, postorder and level-order traversal and give one real use for each."
+    key_points:
+      - "Preorder (root, left, right): serialise or copy a tree"
+      - "Inorder (left, root, right): sorted order in a BST"
+      - "Postorder (left, right, root): delete or compute subtree aggregates like size/height"
+      - "Level-order with a queue: shortest depth, right-side view, printing by level"
+      - "All O(n) time; DFS O(h) stack, BFS O(w) queue"
+  - id: max-depth
+    kind: hands_on
+    difficulty: easy
+    prompt: "Write maxDepth for a binary tree both recursively and with BFS. Which would you use for a degenerate tree of 10^6 nodes in Java?"
+    key_points:
+      - "Recursive: 1 + max(depth(left), depth(right)), base null -> 0"
+      - "BFS: count levels by processing queue size per level"
+      - "Recursion on a skewed tree of 10^6 nodes overflows default thread stack"
+      - "Prefer iterative BFS or explicit stack for unbounded depth"
+  - id: lca
+    kind: concept
+    difficulty: medium
+    prompt: "Find the lowest common ancestor of two nodes in a binary tree (not BST). Explain the recursion and what happens if one node is absent."
+    key_points:
+      - "Return node if it is null, p or q"
+      - "Recurse left and right; if both non-null current node is LCA"
+      - "Otherwise return whichever side is non-null"
+      - "Assumes both exist; if not, track found flags and verify both seen"
+      - "O(n) time, O(h) space"
+  - id: diameter
+    kind: concept
+    difficulty: medium
+    prompt: "Compute the diameter of a binary tree. Why does a naive solution become O(n^2), and how do you make it O(n)?"
+    key_points:
+      - "Diameter at node = height(left) + height(right) in edges"
+      - "Calling height separately from every node recomputes subtrees: O(n^2) on skewed trees"
+      - "Single postorder pass returns height and updates a global max"
+      - "Clarify edges vs nodes count with interviewer"
+  - id: serialize
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement serialize and deserialize of a binary tree to a String so an org-chart service can cache it in Redis."
+    key_points:
+      - "Preorder with null markers like '#' separated by commas"
+      - "Deserialize with a queue/iterator consuming tokens recursively"
+      - "Level-order format also works; must encode nulls"
+      - "Discuss size: n values plus n+1 null markers"
+      - "Mention JSON is easier for interop but larger"
+  - id: path-sum-debug
+    kind: debugging
+    difficulty: medium
+    prompt: "A 'count paths summing to target' solution passes small tests but returns wrong counts when values are negative and times out on 10^5 nodes. What went wrong and what is the right approach?"
+    key_points:
+      - "Early pruning when running sum exceeds target is invalid with negatives"
+      - "Brute force from every node is O(n^2) on skewed trees"
+      - "Prefix-sum HashMap: count of (currSum - target) seen on current root path"
+      - "Increment map entering a node, decrement on backtrack"
+      - "Use long for sums to avoid overflow"
+  - id: max-path-sum
+    kind: concept
+    difficulty: hard
+    prompt: "Find the maximum path sum in a binary tree where a path can start and end at any node. Explain what the recursive function returns versus what it records."
+    key_points:
+      - "Return best downward path: node.val + max(0, left, right)"
+      - "Record candidate through node: node.val + max(0,left) + max(0,right)"
+      - "Clamp negative child gains to 0"
+      - "Initialise global with Integer.MIN_VALUE for all-negative trees"
+      - "O(n) time, O(h) stack"
+  - id: tree-at-scale
+    kind: design
+    difficulty: hard
+    prompt: "A category hierarchy with 2 million nodes lives in PostgreSQL and the API must return any subtree and ancestor chain fast. How do you model and traverse it?"
+    key_points:
+      - "Adjacency list with recursive CTE (WITH RECURSIVE) is simple but costs per depth"
+      - "Materialised path (ltree or path string) gives prefix queries for subtrees with an index"
+      - "Closure table gives O(1)-join ancestors/descendants at write cost O(depth)"
+      - "Nested sets fast reads but expensive inserts"
+      - "Cache hot subtrees in Redis; invalidate on moves"

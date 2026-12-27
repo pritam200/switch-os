@@ -1,0 +1,79 @@
+topic: fe-js-event-loop
+questions:
+  - id: event-loop-overview
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the JavaScript event loop: call stack, task (macrotask) queue, microtask queue, and how they interact."
+    key_points:
+      - "JS runs on a single thread with one call stack"
+      - "Web APIs (timers, network) queue callbacks as tasks when ready"
+      - "After each task, the microtask queue is fully drained"
+      - "Microtasks: promise reactions, queueMicrotask, MutationObserver"
+      - "Rendering opportunity happens between tasks, not during microtask draining"
+  - id: classic-order
+    kind: output
+    difficulty: easy
+    prompt: "Predict the output:\nconsole.log('1');\nsetTimeout(() => console.log('2'), 0);\nPromise.resolve().then(() => console.log('3'));\nconsole.log('4');"
+    key_points:
+      - "Logs 1, 4, 3, 2"
+      - "Synchronous logs run first"
+      - "Promise callback is a microtask, drained right after the script task"
+      - "setTimeout callback is a later task"
+  - id: nested-order
+    kind: output
+    difficulty: medium
+    prompt: "Predict the output:\nsetTimeout(() => console.log('a'), 0);\nPromise.resolve().then(() => {\n  console.log('b');\n  setTimeout(() => console.log('c'), 0);\n}).then(() => console.log('d'));\nqueueMicrotask(() => console.log('e'));\nconsole.log('f');"
+    key_points:
+      - "Logs f, b, e, d, a, c"
+      - "b and e are queued microtasks in registration order"
+      - "d is queued only after b's callback resolves, so after e"
+      - "Timer a was queued before c, so a then c"
+  - id: async-await-order
+    kind: output
+    difficulty: medium
+    prompt: "Predict the output:\nasync function x() {\n  console.log('1');\n  await null;\n  console.log('2');\n}\nconsole.log('3');\nx();\nPromise.resolve().then(() => console.log('4'));\nconsole.log('5');"
+    key_points:
+      - "Logs 3, 1, 5, 2, 4"
+      - "async function body runs synchronously until the first await"
+      - "Code after await resumes as a microtask queued before the then callback"
+      - "Both microtasks run after the synchronous code finishes"
+  - id: microtask-starvation
+    kind: debugging
+    difficulty: medium
+    prompt: "After a refactor, a page freezes with no visible error. The code recursively schedules Promise.resolve().then(processNext) to process a large queue. Why does the UI freeze when setTimeout-based batching did not?"
+    key_points:
+      - "Microtask queue is drained completely before rendering or next task"
+      - "Recursive microtasks never yield, starving rendering and input"
+      - "setTimeout yields to the event loop between batches"
+      - "Use scheduler.yield() where supported, setTimeout, or MessageChannel to chunk work"
+      - "Consider a Web Worker for heavy CPU processing"
+  - id: node-vs-browser
+    kind: concept
+    difficulty: medium
+    prompt: "How does the Node.js event loop differ from the browser's? Where do process.nextTick and setImmediate fit?"
+    key_points:
+      - "Node uses libuv phases: timers, pending callbacks, poll, check, close"
+      - "process.nextTick queue runs before promise microtasks"
+      - "setImmediate runs in the check phase after poll"
+      - "Browser has rendering steps between tasks; Node has none"
+      - "setTimeout(0) vs setImmediate order is nondeterministic from main module, deterministic inside I/O callbacks"
+  - id: long-task-scenario
+    kind: scenario
+    difficulty: hard
+    prompt: "On a low-end Android phone, typing in a search box feels laggy while a product list of 5,000 items is being filtered on each keystroke. Explain what the event loop is doing and propose fixes."
+    key_points:
+      - "Filtering blocks the main thread as a long task (>50ms), so input events wait"
+      - "Poor INP results from input delay plus processing time"
+      - "Debounce input and use useDeferredValue/startTransition to keep typing responsive"
+      - "Chunk work with scheduler.yield or move filtering to a Web Worker"
+      - "Virtualise the list so rendering cost stays small"
+  - id: event-loop-design-order
+    kind: design
+    difficulty: hard
+    prompt: "You need to run a callback after the current React commit but before the browser paints, and another after paint. Which primitives would you use and why?"
+    key_points:
+      - "Before paint: useLayoutEffect or a microtask after commit; requestAnimationFrame runs before the next paint"
+      - "After paint: setTimeout/MessageChannel inside rAF, or useEffect which usually runs after paint"
+      - "Microtasks run before rendering, so they cannot observe a painted frame"
+      - "Measure layout synchronously in layout effects to avoid flicker"
+      - "Avoid forcing layout thrash by batching reads before writes"

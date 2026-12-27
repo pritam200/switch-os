@@ -23,6 +23,7 @@ public final class Scheduler {
     static final int MAX_CHUNK = 45;
     static final int MIN_CHUNK = 15;
     static final int REVISE_MINUTES = 10;
+    static final int FIRST_DAY_MINUTES = 60;
 
     public record Window(String label, LocalTime start, int minutes) {
         public LocalTime end() {
@@ -69,8 +70,18 @@ public final class Scheduler {
             }
             int total = (int) Math.round(t.hours() * 60);
             Map<Slot, Integer> done = doneMinutes.getOrDefault(t.slug(), Map.of());
-            addChunks(items, t, Slot.LEARN, (int) Math.round(total * 0.4) - done.getOrDefault(Slot.LEARN, 0));
-            addChunks(items, t, Slot.PRACTICE, (int) Math.round(total * 0.5) - done.getOrDefault(Slot.PRACTICE, 0));
+            List<WorkItem> learn = new ArrayList<>();
+            List<WorkItem> practice = new ArrayList<>();
+            addChunks(learn, t, Slot.LEARN, (int) Math.round(total * 0.4) - done.getOrDefault(Slot.LEARN, 0));
+            addChunks(practice, t, Slot.PRACTICE, (int) Math.round(total * 0.5) - done.getOrDefault(Slot.PRACTICE, 0));
+            for (int i = 0; i < Math.max(learn.size(), practice.size()); i++) {
+                if (i < learn.size()) {
+                    items.add(learn.get(i));
+                }
+                if (i < practice.size()) {
+                    items.add(practice.get(i));
+                }
+            }
             int check = Math.max(MIN_CHUNK, (int) Math.round(total * 0.1));
             if (done.getOrDefault(Slot.CHECK, 0) == 0) {
                 items.add(new WorkItem(t.slug(), t.title(), Slot.CHECK, check));
@@ -103,6 +114,7 @@ public final class Scheduler {
         learnFinishedOn.forEach((topic, day) -> addRevisions(reviseDue, topic, day));
 
         List<Task> tasks = new ArrayList<>();
+        boolean firstDay = true;
         for (int i = 0; i < days; i++) {
             LocalDate date = from.plusDays(i);
             List<Window> windows = availability.windows().getOrDefault(date.getDayOfWeek(), List.of());
@@ -111,6 +123,14 @@ public final class Scheduler {
             }
             boolean revisionOnly = availability.switchDays().contains(date);
             int[] left = windows.stream().mapToInt(Window::minutes).toArray();
+            if (firstDay && learnFinishedOn.isEmpty() && missed.isEmpty()) {
+                int budget = FIRST_DAY_MINUTES;
+                for (int w = 0; w < left.length; w++) {
+                    left[w] = Math.min(left[w], budget);
+                    budget -= left[w];
+                }
+            }
+            firstDay = false;
             boolean catchUpDay = date.getDayOfWeek() == availability.catchUpDay();
 
             for (String topic : reviseDue.getOrDefault(date, List.of())) {

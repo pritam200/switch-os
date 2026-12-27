@@ -1,0 +1,76 @@
+topic: qa-rest-assured-basics
+questions:
+  - id: given-when-then
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the given/when/then structure in Rest Assured with a simple GET example."
+    key_points:
+      - "given() sets up headers, params, auth, body"
+      - "when() sends the request: get, post etc."
+      - "then() validates status, headers, body"
+      - "Example: given().baseUri(u).when().get(\"/users/1\").then().statusCode(200)"
+  - id: hamcrest-matchers
+    kind: output
+    difficulty: easy
+    prompt: "What does this assert? then().body(\"data.size()\", greaterThan(0)).body(\"data[0].email\", containsString(\"@\"))"
+    key_points:
+      - "Uses Groovy GPath on JSON response"
+      - "data array has at least one element"
+      - "First element email contains @"
+      - "Matchers from Hamcrest; failures show path and actual value"
+  - id: specs-hands-on
+    kind: hands_on
+    difficulty: medium
+    prompt: "Create a RequestSpecification with base URI, JSON content type and auth header, and a ResponseSpecification expecting 200 and JSON. Use both in a test. Done when three tests reuse them."
+    key_points:
+      - "RequestSpecBuilder().setBaseUri().setContentType(ContentType.JSON).addHeader()"
+      - "ResponseSpecBuilder().expectStatusCode(200).expectContentType(JSON)"
+      - "given().spec(req) ... then().spec(res)"
+      - "Build in a base class or factory, not duplicated per test"
+  - id: logging
+    kind: concept
+    difficulty: medium
+    prompt: "How do you log requests and responses in Rest Assured without flooding CI logs or leaking secrets?"
+    key_points:
+      - "log().all() on request or response"
+      - "log().ifValidationFails() for both directions"
+      - "enableLoggingOfRequestAndResponseIfValidationFails() globally"
+      - "Blacklist headers like Authorization via LogConfig"
+      - "Attach to report with filters like AllureRestAssured"
+  - id: extract-response
+    kind: hands_on
+    difficulty: medium
+    prompt: "Create a user with POST, extract the id from the response, and use it in a GET. Write it in Rest Assured."
+    key_points:
+      - "String id = given()...post(\"/users\").then().statusCode(201).extract().path(\"id\")"
+      - "given().pathParam(\"id\", id).get(\"/users/{id}\")"
+      - "Assert fields match what was sent"
+      - "Clean up with DELETE"
+  - id: ssl-proxy-issue
+    kind: debugging
+    difficulty: medium
+    prompt: "Rest Assured tests fail on a corporate laptop with PKIX path building failed but work on CI. What is going on and how do you fix it properly?"
+    key_points:
+      - "JVM truststore lacks corporate or proxy root CA"
+      - "Import CA into JDK cacerts or a custom truststore"
+      - "relaxedHTTPSValidation() only as temporary local workaround, never in CI"
+      - "Check proxy settings for JVM"
+  - id: filters
+    kind: design
+    difficulty: hard
+    prompt: "Design custom Rest Assured filters for your framework. What would you implement as filters?"
+    key_points:
+      - "Filter interface intercepts request/response"
+      - "Auth token injection and refresh"
+      - "Correlation id header for tracing"
+      - "Report attachment of request/response"
+      - "Timing metrics and secret masking"
+  - id: parallel-static-config
+    kind: debugging
+    difficulty: hard
+    prompt: "After enabling TestNG parallel methods, Rest Assured tests randomly hit wrong base URLs. Code sets RestAssured.baseURI in @BeforeMethod. Explain and fix."
+    key_points:
+      - "RestAssured static fields are global, shared across threads"
+      - "Parallel tests overwrite each other's config"
+      - "Use per-test RequestSpecification instead of static state"
+      - "Set global config once only if identical for all tests"

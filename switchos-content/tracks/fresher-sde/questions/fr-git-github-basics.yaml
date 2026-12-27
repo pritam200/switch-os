@@ -1,0 +1,80 @@
+topic: fr-git-github-basics
+questions:
+  - id: three-areas
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the working directory, the staging area (index) and the repository in Git. What do git add, git commit and git status do in terms of these areas?"
+    key_points:
+      - "Working directory: your files as currently edited"
+      - "Staging area: a snapshot of changes selected for the next commit"
+      - "Repository: committed history stored in .git"
+      - "git add copies changes to staging; git commit records the staged snapshot; git status shows differences between the three"
+      - "Staging lets you commit part of your changes (e.g. git add -p)"
+  - id: fetch-vs-pull
+    kind: concept
+    difficulty: easy
+    prompt: "What is the difference between git fetch and git pull? When would you prefer fetch?"
+    key_points:
+      - "git fetch downloads new commits and updates remote-tracking branches like origin/main, without touching your branch"
+      - "git pull = fetch + merge (or rebase with --rebase) into the current branch"
+      - "Prefer fetch to inspect incoming changes first (git log HEAD..origin/main) before integrating"
+      - "pull can create unexpected merge commits or conflicts on a dirty branch"
+  - id: committed-wrong-files
+    kind: scenario
+    difficulty: easy
+    prompt: "You pushed a commit that included node_modules/ and a .env file with an API key. What steps do you take now, and how do you stop it happening again?"
+    key_points:
+      - "Add node_modules/ and .env to .gitignore"
+      - "git rm -r --cached node_modules .env to untrack them but keep local copies, then commit"
+      - "The key is still in history: rotate/revoke it immediately; that matters more than cleaning history"
+      - "Optionally rewrite history (git filter-repo) and force-push, coordinating with the team"
+      - ".gitignore only affects untracked files, which is why rm --cached is needed"
+  - id: merge-vs-rebase
+    kind: design
+    difficulty: medium
+    prompt: "Your feature branch is behind main. Compare git merge main and git rebase main for bringing it up to date. What are the trade-offs, and what is the golden rule about rebasing?"
+    key_points:
+      - "Merge keeps true history and adds a merge commit; safe for shared branches"
+      - "Rebase replays your commits on top of main, producing a linear history with new commit hashes"
+      - "Rebase can mean resolving conflicts once per replayed commit"
+      - "Golden rule: do not rebase commits others have already pulled; it rewrites shared history"
+      - "After rebasing a pushed personal branch you need git push --force-with-lease"
+  - id: branch-history-output
+    kind: output
+    difficulty: medium
+    prompt: "Starting from an empty repo: commit A on main; git checkout -b feature; commit B; git checkout main; commit C; git merge feature (no fast-forward possible). How many commits are in main's history now, and what are the parents of the newest commit?"
+    key_points:
+      - "4 commits: A, B, C and the merge commit M"
+      - "M has two parents: C (first parent, main) and B (second parent, feature)"
+      - "Fast-forward is impossible because main has C, which feature does not"
+      - "git log --oneline --graph shows the fork at A and the join at M"
+  - id: reset-vs-revert
+    kind: concept
+    difficulty: medium
+    prompt: "Explain git reset --soft, --mixed and --hard, and git revert. Which is safe to undo a commit already pushed to a shared main branch, and why?"
+    key_points:
+      - "--soft moves HEAD back and keeps changes staged"
+      - "--mixed (default) moves HEAD and unstages changes but keeps them in the working directory"
+      - "--hard moves HEAD and discards changes in staging and working directory"
+      - "git revert creates a new commit that undoes a previous one without rewriting history"
+      - "On shared branches use revert; reset plus force-push breaks others' clones"
+  - id: merge-conflict
+    kind: scenario
+    difficulty: hard
+    prompt: "While merging, Git reports conflicts in two files: in one you and a teammate changed the same line; in the other, you edited a file the teammate deleted. Walk through resolving both and finishing the merge."
+    key_points:
+      - "Same-line conflict: the file shows <<<<<<<, =======, >>>>>>> markers around both versions"
+      - "Edit the file to the correct combined result, remove markers, then git add it"
+      - "Modify/delete conflict: decide to keep (git add file) or accept deletion (git rm file)"
+      - "Run tests/build before git commit (or git merge --continue)"
+      - "git merge --abort returns to the pre-merge state if needed"
+  - id: squash-and-pr
+    kind: hands_on
+    difficulty: hard
+    prompt: "Write the exact git commands to: create a branch from the latest main, make two commits, squash them into one commit, bring the branch up to date with main (which moved meanwhile), and push it so you can open a pull request on GitHub."
+    key_points:
+      - "git checkout main && git pull, then git checkout -b feature-x"
+      - "Make edits; git add and git commit twice"
+      - "Squash: git reset --soft HEAD~2 then git commit, or interactive rebase with squash"
+      - "git fetch origin then git rebase origin/main, resolving conflicts with git rebase --continue"
+      - "git push -u origin feature-x (use --force-with-lease if it was pushed before); open the PR on GitHub"

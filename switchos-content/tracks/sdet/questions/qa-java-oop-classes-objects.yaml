@@ -1,0 +1,77 @@
+topic: qa-java-oop-classes-objects
+questions:
+  - id: class-vs-object
+    kind: concept
+    difficulty: easy
+    prompt: "Explain class vs object using a LoginPage page object as the example. What does `new LoginPage(driver)` actually do?"
+    key_points:
+      - "Class is the blueprint; object is a runtime instance on the heap"
+      - "new allocates memory, runs the constructor, returns a reference"
+      - "Each instance has its own field values such as its driver reference"
+      - "Methods describe behaviour shared by all instances"
+  - id: static-vs-instance
+    kind: concept
+    difficulty: easy
+    prompt: "What does `static` mean on a field and on a method? Give one good and one risky use of static in a test framework."
+    key_points:
+      - "Static belongs to the class, shared by all instances"
+      - "Static methods cannot use instance fields without an object"
+      - "Good: pure utility methods like random data generators"
+      - "Risky: static WebDriver field shared across parallel tests"
+  - id: constructor-chaining-output
+    kind: output
+    difficulty: medium
+    prompt: "What is printed?\nclass Base { Base() { System.out.print(\"B \"); } }\nclass Page extends Base {\n  Page() { this(\"x\"); System.out.print(\"P \"); }\n  Page(String s) { System.out.print(\"S \"); }\n}\nnew Page();"
+    key_points:
+      - "Prints: B S P"
+      - "this(\"x\") delegates to the other constructor first"
+      - "That constructor implicitly calls super(), so Base runs first"
+      - "this() and super() must be the first statement and cannot both appear"
+  - id: this-super-usage
+    kind: concept
+    difficulty: medium
+    prompt: "In a BasePage/LoginPage hierarchy, show where you would use `this` and where `super`. Why must a subclass constructor call `super(driver)` if BasePage has no no-arg constructor?"
+    key_points:
+      - "this refers to the current instance; disambiguates fields from params"
+      - "super calls parent constructor or parent method"
+      - "If parent has only a parameterised constructor, implicit super() fails to compile"
+      - "Return this from page methods enables fluent chaining"
+  - id: page-object-handson
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a LoginPage class for Selenium with private locators, a constructor taking WebDriver, and a `login(user, pass)` method that returns a DashboardPage. Done when a test can call `new LoginPage(driver).login(u,p).getHeader()`."
+    key_points:
+      - "Locators are private By fields, not exposed to tests"
+      - "Constructor stores driver; optionally verifies page loaded"
+      - "login types into fields, clicks submit, returns new DashboardPage(driver)"
+      - "No assertions inside the page object; tests own assertions"
+      - "Uses explicit waits for elements rather than sleeps"
+  - id: static-driver-parallel
+    kind: debugging
+    difficulty: medium
+    prompt: "After switching TestNG to parallel=\"methods\", tests randomly type into the wrong browser window and fail. The framework has `public static WebDriver driver;` in BaseTest. Explain and fix."
+    key_points:
+      - "A static field is shared by all threads, so threads overwrite each other's driver"
+      - "Use ThreadLocal<WebDriver> with get/set/remove"
+      - "Call remove() in teardown to avoid leaks with thread pools"
+      - "Alternative: instance driver field with a new test class instance per thread (not default in TestNG)"
+  - id: object-equality-design
+    kind: design
+    difficulty: hard
+    prompt: "You compare a User object built from the API response with one built from the UI table. When should you override equals and hashCode, and what goes wrong if you override only equals?"
+    key_points:
+      - "Default equals compares references, so two equal-looking objects differ"
+      - "Override both together based on business fields"
+      - "Only equals overridden breaks HashSet/HashMap lookups"
+      - "Java records generate equals/hashCode/toString automatically"
+      - "Consider field-by-field assertions (e.g., AssertJ usingRecursiveComparison) for better failure messages"
+  - id: static-init-order
+    kind: scenario
+    difficulty: hard
+    prompt: "A ConfigReader class loads properties in a static block. Tests fail with ExceptionInInitializerError on CI only, and later references throw NoClassDefFoundError. What is happening?"
+    key_points:
+      - "Static initialiser threw (e.g., file not found on CI path)"
+      - "First failure is ExceptionInInitializerError; the class is then unusable, later uses give NoClassDefFoundError"
+      - "Look at the root cause in the first stack trace, not the later ones"
+      - "Load config from classpath resources, not absolute paths"
+      - "Prefer lazy, explicit loading with clear error messages"

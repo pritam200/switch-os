@@ -1,0 +1,80 @@
+topic: ops-devops-sre-role-landscape
+questions:
+  - id: devops-vs-sre
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the difference between DevOps as a culture and SRE as a job function. How would you describe each in one minute to an interviewer at an Indian product company?"
+    key_points:
+      - "DevOps: culture and practices breaking dev/ops silos, automation, fast feedback"
+      - "SRE: Google-originated discipline applying software engineering to operations"
+      - "SRE uses SLOs, error budgets and toil limits as concrete mechanisms"
+      - "Note that many Indian job titles use DevOps to mean CI/CD plus cloud infra work"
+  - id: role-titles-india
+    kind: concept
+    difficulty: easy
+    prompt: "Compare the day-to-day of a DevOps Engineer, SRE, Platform Engineer and Cloud Engineer as these titles are typically used in Indian service companies vs product startups."
+    key_points:
+      - "Service companies: DevOps often means pipelines, tickets, client infra under SLAs"
+      - "Product startups: broader ownership, on-call, cost and reliability"
+      - "Platform engineering builds internal developer platforms and golden paths"
+      - "Cloud engineer leans toward provisioning, networking, migrations"
+      - "Mention that interview loops differ: Linux/networking depth vs system design"
+  - id: error-budget-scenario
+    kind: scenario
+    difficulty: medium
+    prompt: "Your service has a 99.9% monthly availability SLO and has already burned 80% of its error budget by day 12. Product wants to ship a big feature tomorrow. What do you do?"
+    key_points:
+      - "Compute budget: 99.9% is about 43 minutes per 30 days; 80% gone leaves about 9 minutes"
+      - "Error budget policy: freeze risky launches or require extra safeguards"
+      - "Ship behind a feature flag or canary with fast rollback"
+      - "Prioritise reliability work causing the burn"
+      - "Make the decision with product using data, not opinion"
+  - id: toil-audit-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Pick one week of your current or past job (or a sample on-call log you write yourself). Classify every ops task as toil or engineering and propose automation for the top two toil items."
+    key_points:
+      - "Use the SRE toil definition: manual, repetitive, automatable, no lasting value, scales with load"
+      - "Produce a table of tasks with minutes spent and toil yes/no"
+      - "Estimate toil percentage; SRE guidance caps toil around 50%"
+      - "Done when two automation proposals have effort and time saved estimates"
+  - id: sli-slo-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Run a small web app locally (any language) and define one availability SLI and one latency SLI for it. Measure them over 10 minutes of synthetic traffic and state whether a chosen SLO is met."
+    key_points:
+      - "Generate traffic with a loop of curl or a tool like hey or k6"
+      - "Availability SLI: good requests over total, e.g. non-5xx"
+      - "Latency SLI: share of requests under a threshold such as 300 ms"
+      - "Inject some errors or slowness to see the SLI move"
+      - "Done when you report both SLI values against your written SLO targets"
+  - id: postmortem-culture
+    kind: scenario
+    difficulty: medium
+    prompt: "A junior engineer ran a command that deleted a production config and caused a 40-minute outage. Leadership wants to know who to blame. How do you run the postmortem?"
+    key_points:
+      - "Blameless postmortem: focus on systems and process, not individuals"
+      - "Timeline, impact, root cause and contributing factors"
+      - "Ask why the system allowed a single command to cause this"
+      - "Action items with owners: guardrails, reviews, backups, access controls"
+      - "Share learnings widely; psychological safety improves future reporting"
+  - id: dora-metrics
+    kind: design
+    difficulty: hard
+    prompt: "You join a team with no delivery metrics. Design how you would measure the four DORA metrics from existing tools (Git, CI, incident tracker) without buying a new product."
+    key_points:
+      - "Deployment frequency from CI/CD deploy events or tags"
+      - "Lead time for changes: commit time to production deploy time"
+      - "Change failure rate: deploys linked to incidents or rollbacks"
+      - "Time to restore: incident open to resolved timestamps"
+      - "Discuss data quality, avoiding gaming, and using trends not targets"
+  - id: career-switch-pitch
+    kind: design
+    difficulty: hard
+    prompt: "You are a Java developer with 4 years of experience switching to SRE. Design a 90-day plan and a portfolio that would convince a hiring manager in Bengaluru you can be on-call."
+    key_points:
+      - "Fundamentals first: Linux, networking, one cloud, containers"
+      - "Portfolio: IaC repo, CI/CD pipeline, monitored app with dashboards and alerts"
+      - "Write a mock postmortem and runbook to show ops thinking"
+      - "Leverage dev background: debugging, code reviews, automation in Python/Go"
+      - "Mention certifications only as supporting evidence, not a substitute"

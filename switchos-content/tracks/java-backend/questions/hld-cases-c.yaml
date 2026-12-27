@@ -1,0 +1,80 @@
+topic: hld-cases-c
+questions:
+  - id: ticket-booking
+    kind: design
+    difficulty: easy
+    prompt: "What are the core entities and APIs of a movie ticket booking system like BookMyShow?"
+    key_points:
+      - "Entities: Movie, Theatre, Screen, Show, Seat, Booking, Payment"
+      - "APIs: search shows, get seat map, hold seats, confirm booking"
+      - "Seat states: available, held, booked"
+      - "Hold with expiry during payment"
+  - id: payment-states
+    kind: concept
+    difficulty: easy
+    prompt: "What states does a payment go through in an Indian payment system integrated with a gateway, and why is 'pending' important?"
+    key_points:
+      - "Created, Authorised/Processing, Success, Failed, Refunded"
+      - "UPI and netbanking can stay pending for minutes"
+      - "Never assume failure on timeout; query status or wait for webhook"
+      - "Reconcile with gateway settlement reports"
+  - id: seat-hold
+    kind: design
+    difficulty: medium
+    prompt: "How do you hold seats during checkout so two users cannot book the same seat, at high concurrency for a blockbuster release?"
+    key_points:
+      - "Atomic conditional update: UPDATE seats SET status='HELD', hold_until=... WHERE status='AVAILABLE'"
+      - "Or Redis SET seat_key user NX EX 600"
+      - "Expiry releases abandoned holds"
+      - "Final booking enforced by DB unique constraint"
+      - "Virtual queue for extreme demand"
+  - id: ride-matching
+    kind: design
+    difficulty: medium
+    prompt: "Design driver matching for a ride-hailing app in Bengaluru with 100k active drivers updating location every 4 seconds."
+    key_points:
+      - "Location updates ~25k writes/s to an in-memory geo index (Redis GEO, H3 cells)"
+      - "Match: query nearby cells, rank by ETA, offer to driver with timeout"
+      - "Lock driver during offer to avoid double assignment"
+      - "Store trip state in DB; location history to cold storage"
+      - "Partition by city/region"
+  - id: payment-idempotency
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement an idempotent POST /payments endpoint in Spring Boot using an Idempotency-Key header."
+    key_points:
+      - "Store key with request hash and response in DB with unique constraint"
+      - "First request processes; repeat returns stored response"
+      - "Concurrent duplicate returns 409 or waits while in-progress"
+      - "Different body with same key returns 422"
+      - "Key TTL e.g. 24 hours"
+  - id: double-charge
+    kind: scenario
+    difficulty: medium
+    prompt: "Customers report being charged twice. Your service retries gateway calls on timeout. What is the root cause and fix?"
+    key_points:
+      - "Timeout does not mean failure; first charge may have succeeded"
+      - "Pass idempotency key/order id to the gateway"
+      - "On timeout, query payment status before retrying"
+      - "Reconciliation and auto-refund of duplicates"
+      - "Log correlation ids end to end"
+  - id: ledger
+    kind: design
+    difficulty: hard
+    prompt: "Design a ledger for a wallet product that must never lose money and be auditable."
+    key_points:
+      - "Double-entry: every transaction has balanced debit and credit entries"
+      - "Append-only entries; balance derived or maintained with row lock/optimistic version"
+      - "Strong consistency in a relational DB with ACID transactions"
+      - "Idempotency on transaction ids"
+      - "Daily reconciliation with bank/gateway; immutable audit trail"
+  - id: surge-debug
+    kind: debugging
+    difficulty: hard
+    prompt: "During rain in Mumbai, ride requests time out and drivers receive offers for trips already taken. Find likely causes."
+    key_points:
+      - "Matching service overloaded; offer timeouts expire while drivers accept"
+      - "Driver lock not atomic: two trips offered to same driver"
+      - "Stale location data causing poor matches"
+      - "Fixes: atomic driver reservation with TTL, backpressure, surge pricing to balance demand"
+      - "Observability on match latency and offer acceptance"

@@ -1,0 +1,80 @@
+topic: db-replication-and-partitioning-sharding
+questions:
+  - id: replication-types
+    kind: concept
+    difficulty: easy
+    prompt: "Explain leader-follower, multi-leader and leaderless replication, and synchronous versus asynchronous replication."
+    key_points:
+      - "Leader-follower: writes to primary, followers replay its log (PostgreSQL streaming replication)"
+      - "Multi-leader: writes in several regions; needs conflict resolution"
+      - "Leaderless (Dynamo, Cassandra): quorum reads/writes to any replicas"
+      - "Sync replication: no data loss on failover but higher write latency; async: fast but can lose recent writes"
+  - id: partition-vs-shard
+    kind: concept
+    difficulty: easy
+    prompt: "What is the difference between partitioning and sharding? Why would you partition a table without sharding?"
+    key_points:
+      - "Partitioning splits a table inside one database (PostgreSQL declarative range/list/hash)"
+      - "Sharding spreads data across separate database servers"
+      - "Partitioning gives pruning, faster retention (drop partition), smaller indexes"
+      - "Sharding adds write capacity but complicates queries, transactions and operations"
+  - id: read-your-writes
+    kind: scenario
+    difficulty: medium
+    prompt: "After updating their profile, users sometimes see their old data. Reads go to replicas. How do you fix this without sending all reads to the primary?"
+    key_points:
+      - "Asynchronous replica lag causes stale reads"
+      - "Route a user's reads to the primary for a short window after their write"
+      - "Or track the write's LSN and read from a replica only once it has replayed past it"
+      - "Sticky sessions per user reduce inconsistency across replicas"
+      - "Monitor lag (pg_stat_replication replay_lag) and drop lagging replicas from rotation"
+  - id: shard-key
+    kind: design
+    difficulty: medium
+    prompt: "You must shard an orders database. How do you choose the shard key, and what goes wrong with a poor choice?"
+    key_points:
+      - "High cardinality and even distribution"
+      - "Most queries should hit one shard (customer_id for customer-centric access)"
+      - "Monotonic keys with range sharding create a hot latest shard"
+      - "Hash sharding spreads load but kills range scans; consistent hashing or virtual shards ease resharding"
+      - "Cross-shard queries need scatter-gather or separate read models"
+  - id: pg-partitioning
+    kind: hands_on
+    difficulty: medium
+    prompt: "Partition an events table by month in PostgreSQL, show partition pruning in a plan, and implement a 12-month retention policy."
+    key_points:
+      - "CREATE TABLE events (...) PARTITION BY RANGE (created_at); monthly partitions FOR VALUES FROM ... TO ..."
+      - "Primary key and unique constraints must include the partition key"
+      - "EXPLAIN shows only matching partitions scanned when filtering on created_at"
+      - "Retention: DETACH PARTITION (CONCURRENTLY) then DROP, far cheaper than DELETE"
+      - "Pre-create partitions with pg_partman or a scheduled job; add a default partition"
+  - id: replica-lag
+    kind: debugging
+    difficulty: medium
+    prompt: "A PostgreSQL read replica's lag keeps growing to several minutes during the day. What could cause it and how do you check?"
+    key_points:
+      - "Write bursts generating WAL faster than the replica's replay (startup process replays WAL single-threaded)"
+      - "Long queries on the replica conflicting with replay; max_standby_streaming_delay lets replay wait"
+      - "hot_standby_feedback avoids cancellations but causes bloat on primary"
+      - "Undersized replica disk/CPU or network bandwidth"
+      - "Check pg_stat_replication on primary and pg_last_wal_replay_lsn on replica"
+  - id: failover-split-brain
+    kind: scenario
+    difficulty: hard
+    prompt: "The primary database crashes and an async replica is promoted. Later the old primary comes back and also accepts writes. What went wrong and how should failover be designed?"
+    key_points:
+      - "Async replication means recent commits on the old primary may be lost (RPO > 0)"
+      - "Split brain: two primaries diverge; data must be reconciled manually"
+      - "Use a consensus-backed manager (Patroni with etcd/Consul) with leader lock and fencing"
+      - "Old primary must be fenced and rebuilt (pg_rewind) as a replica"
+      - "synchronous_commit with a sync standby trades latency for zero data loss"
+  - id: cross-shard
+    kind: design
+    difficulty: hard
+    prompt: "After sharding by customer_id, product asks for a dashboard of top-selling products across all customers and for transfers between two customers. How do you handle cross-shard work?"
+    key_points:
+      - "Analytics: stream changes (CDC) into a warehouse or OLAP store rather than scatter-gather on OLTP"
+      - "Scatter-gather for occasional queries with timeouts and partial-result handling"
+      - "Cross-shard transfers: saga with compensations or ledger entries instead of 2PC"
+      - "Global secondary indexes or lookup tables for non-shard-key lookups"
+      - "Tools like Citus or Vitess handle routing and some distributed queries"

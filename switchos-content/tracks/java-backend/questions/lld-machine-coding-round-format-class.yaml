@@ -1,0 +1,82 @@
+topic: lld-machine-coding-round-format-class
+questions:
+  - id: round-format
+    kind: concept
+    difficulty: easy
+    prompt: "What does a typical 90-minute machine-coding round at companies like Flipkart, Swiggy or PhonePe evaluate?"
+    key_points:
+      - "Working, runnable code within time, usually in-memory without DB"
+      - "Clean class design, separation of concerns, extensibility"
+      - "Handling edge cases and validation"
+      - "Readable naming, small methods, some tests or a demo driver"
+      - "Ability to explain and extend design in follow-up"
+  - id: clarify
+    kind: scenario
+    difficulty: easy
+    prompt: "You are given 'Design a library management system' with no more detail. What clarifying questions do you ask in the first 5-10 minutes?"
+    key_points:
+      - "Core actors: member, librarian; core actions: add book, issue, return, search"
+      - "Constraints: max books per member, loan period, fines"
+      - "Scope: copies vs titles, reservations, concurrency"
+      - "Interface: CLI driver, REST, or just classes with a main"
+      - "Confirm what is out of scope to protect time"
+  - id: class-diagram
+    kind: hands_on
+    difficulty: medium
+    prompt: "Draw a class diagram for a parking lot with multiple floors, spot types and tickets, then code the core entities in 20 minutes."
+    key_points:
+      - "Entities: ParkingLot, Floor, Spot (type), Vehicle (type), Ticket, Payment"
+      - "Relationships: lot has floors, floor has spots, ticket references spot and vehicle"
+      - "Service layer: ParkingService for park/unpark; strategy for spot allocation and pricing"
+      - "Enums for SpotType and VehicleType"
+      - "Demo main exercising the flow"
+  - id: package-structure
+    kind: concept
+    difficulty: medium
+    prompt: "How do you structure packages and layers in a machine-coding solution so it looks production-ready?"
+    key_points:
+      - "model/entities, service, repository (in-memory), strategy, exception, driver"
+      - "Interfaces for repositories to allow swapping storage"
+      - "Custom exceptions with clear messages"
+      - "No business logic in main/driver"
+      - "Constants/enums over magic strings"
+  - id: time-management
+    kind: scenario
+    difficulty: medium
+    prompt: "With 30 minutes left, your design is clean but only half the features work. What do you prioritise?"
+    key_points:
+      - "Get the core end-to-end flow running first"
+      - "Stub or cut secondary features and say so"
+      - "Ensure code compiles and the demo runs; non-running code scores poorly"
+      - "Leave TODOs showing how extension would fit the design"
+      - "Communicate status to the evaluator"
+  - id: extensibility
+    kind: design
+    difficulty: medium
+    prompt: "The evaluator asks: 'Now add a new pricing model and a new vehicle type.' How should your design make this a small change?"
+    key_points:
+      - "Pricing via PricingStrategy interface; add new implementation"
+      - "Vehicle type via enum plus spot compatibility mapping, not if-else scattered"
+      - "Open/closed: new behaviour through new classes"
+      - "Factory or registry to select strategies"
+      - "Show the change is localised"
+  - id: review-debug
+    kind: debugging
+    difficulty: hard
+    prompt: "Reviewing your submission, the evaluator says it fails when two users book the same seat at once. The code uses a HashMap of seat status. What do you change?"
+    key_points:
+      - "HashMap check-then-act is a race"
+      - "Use ConcurrentHashMap.putIfAbsent/compute for atomic reservation"
+      - "Or lock per show/seat with ReentrantLock or synchronized blocks"
+      - "Hold lock only for minimal critical section"
+      - "Add a test with ExecutorService and CountDownLatch to reproduce"
+  - id: testing-in-round
+    kind: hands_on
+    difficulty: hard
+    prompt: "Add meaningful JUnit 5 tests to your machine-coding solution in 15 minutes. Which tests do you write first?"
+    key_points:
+      - "Happy path of core use case"
+      - "Key validations: invalid input, capacity full"
+      - "Boundary conditions such as exact limit"
+      - "Concurrency test if shared state exists"
+      - "Use @ParameterizedTest for multiple variants and AssertJ for readability"

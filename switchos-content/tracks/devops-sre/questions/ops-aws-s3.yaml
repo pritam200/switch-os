@@ -1,0 +1,77 @@
+topic: ops-aws-s3
+questions:
+  - id: storage-classes
+    kind: concept
+    difficulty: easy
+    prompt: "Compare S3 Standard, Intelligent-Tiering, Standard-IA, Glacier tiers. What costs beyond storage per GB matter?"
+    key_points:
+      - "Standard for frequent access"
+      - "Intelligent-Tiering moves objects automatically for a small monitoring fee"
+      - "IA and Glacier: cheaper storage but retrieval fees and minimum durations"
+      - "Request costs and data transfer matter"
+  - id: versioning
+    kind: concept
+    difficulty: easy
+    prompt: "What does S3 versioning do, and what happens when you delete an object in a versioned bucket?"
+    key_points:
+      - "Keeps all versions of objects"
+      - "Delete adds a delete marker; older versions remain"
+      - "Restore by removing the marker"
+      - "Combine with lifecycle to expire old versions"
+  - id: static-site-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Host a static website from a private S3 bucket served through CloudFront with origin access control. Confirm direct S3 URLs are denied."
+    key_points:
+      - "Bucket stays private with block public access on"
+      - "CloudFront distribution with OAC and bucket policy for it"
+      - "Upload index page"
+      - "Done when CloudFront URL serves the page and direct S3 object URL returns AccessDenied"
+  - id: lifecycle-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Configure a bucket with versioning and a lifecycle rule moving objects to a cheaper class after 30 days and expiring noncurrent versions after 7. Verify the rule via CLI."
+    key_points:
+      - "Enable versioning"
+      - "Lifecycle JSON with transition and noncurrent expiration"
+      - "Apply and read back configuration"
+      - "Done when the rule is visible via CLI and overwritten objects show multiple versions"
+  - id: public-bucket
+    kind: scenario
+    difficulty: medium
+    prompt: "A security tool reports that a bucket with customer exports is public. What do you do immediately and to prevent recurrence?"
+    key_points:
+      - "Enable block public access immediately"
+      - "Review bucket policy and ACLs"
+      - "Check access logs or CloudTrail data events for downloads"
+      - "Account-level block public access and SCPs"
+      - "Notify per incident process"
+  - id: 403-debug
+    kind: debugging
+    difficulty: medium
+    prompt: "A role can list a bucket but gets 403 on GetObject for some objects. What could cause this?"
+    key_points:
+      - "Objects encrypted with a KMS key the role cannot use"
+      - "Object owned by another account with ACLs"
+      - "Bucket policy deny conditions"
+      - "Policy resource ARN missing the /* object part"
+  - id: replication-design
+    kind: design
+    difficulty: hard
+    prompt: "Design S3 data protection for business-critical data: accidental deletion, ransomware and region failure."
+    key_points:
+      - "Versioning plus MFA delete or Object Lock"
+      - "Cross-region replication to another account"
+      - "Least privilege on delete permissions"
+      - "Lifecycle policies balancing cost"
+      - "Test restores regularly"
+  - id: s3-perf
+    kind: scenario
+    difficulty: hard
+    prompt: "A data pipeline writing millions of small objects to S3 sees throttling (503 SlowDown) and slow listing. How do you fix it?"
+    key_points:
+      - "S3 scales request rates per prefix"
+      - "Spread keys across prefixes"
+      - "Batch small files into larger objects"
+      - "Retries with backoff"
+      - "Use inventory reports instead of listing everything"

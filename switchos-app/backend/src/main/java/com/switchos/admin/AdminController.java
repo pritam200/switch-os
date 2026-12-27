@@ -28,16 +28,16 @@ public class AdminController {
         this.jdbc = jdbc;
     }
 
-    public record Stats(int users, int signupsLast7Days, int trialing, int active, int pastDue, int tasksDoneLast7Days,
+    public record AdminStats(int users, int signupsLast7Days, int trialing, int active, int pastDue, int tasksDoneLast7Days,
                         int pendingInterviewReports, int pendingOfferStories, Map<String, Integer> waitlistByTrack) {
     }
 
     @GetMapping("/stats")
-    public Stats stats() {
+    public AdminStats stats() {
         Map<String, Integer> waitlist = new java.util.LinkedHashMap<>();
         jdbc.sql("select track_slug, count(*) from waitlist group by track_slug order by 2 desc")
                 .query((rs, n) -> waitlist.put(rs.getString(1), rs.getInt(2))).list();
-        return new Stats(
+        return new AdminStats(
                 count("select count(*) from app_user"),
                 count("select count(*) from app_user where created_at > now() - interval '7 days'"),
                 count("select count(*) from subscription where status = 'trialing'"),

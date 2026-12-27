@@ -1,0 +1,74 @@
+topic: ops-k8s-architecture
+questions:
+  - id: components
+    kind: concept
+    difficulty: easy
+    prompt: "Name the control plane and node components of Kubernetes and the single job of each."
+    key_points:
+      - "kube-apiserver: front door, validation, only component talking to etcd"
+      - "etcd: consistent key-value store of cluster state"
+      - "scheduler assigns pods to nodes; controller-manager runs reconcile loops"
+      - "kubelet runs pods via CRI runtime; kube-proxy or CNI handles service routing"
+  - id: apply-flow
+    kind: concept
+    difficulty: medium
+    prompt: "Walk through what happens from 'kubectl apply -f deployment.yaml' to containers running on a node."
+    key_points:
+      - "kubectl sends request; apiserver authn, authz, admission, validation, persist to etcd"
+      - "Deployment controller creates ReplicaSet; ReplicaSet controller creates Pods"
+      - "Scheduler watches unscheduled pods, binds to node"
+      - "kubelet sees bound pod, calls container runtime, CNI sets networking, reports status"
+  - id: reconcile
+    kind: concept
+    difficulty: medium
+    prompt: "What does it mean that Kubernetes is declarative and level-triggered? Give an example of a controller reconciling drift."
+    key_points:
+      - "You declare desired state; controllers converge actual state toward it"
+      - "Controllers watch and compare repeatedly, not just react to one event"
+      - "Delete a pod owned by a ReplicaSet and a new one is created"
+      - "Explains why manual changes to managed objects get reverted"
+  - id: apiserver-down
+    kind: scenario
+    difficulty: medium
+    prompt: "The API server of your self-managed cluster goes down for 10 minutes. What happens to running workloads, and what stops working?"
+    key_points:
+      - "Running pods keep running; kubelet keeps containers alive"
+      - "No new scheduling, scaling, deployments or kubectl access"
+      - "Controllers cannot reconcile; failed pods are not replaced across nodes"
+      - "Service routing mostly continues with existing rules; endpoint updates stop"
+  - id: lab-kind-explore
+    kind: hands_on
+    difficulty: easy
+    prompt: "Lab: create a kind cluster with one control plane and two workers. Identify where etcd, apiserver, scheduler run and how they are started."
+    key_points:
+      - "kind create cluster with a config defining 3 nodes"
+      - "kubectl get pods -n kube-system -o wide shows static control plane pods"
+      - "docker exec into control plane node and list /etc/kubernetes/manifests"
+      - "Done when you can explain static pods and show kubelet running as a systemd service"
+  - id: lab-watch-scheduler
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: on kind, scale the scheduler to stop (move its static manifest out), create a deployment, observe pods, then restore it."
+    key_points:
+      - "Move kube-scheduler.yaml out of manifests dir; scheduler pod disappears"
+      - "Create deployment; pods stay Pending with no node assigned"
+      - "Restore manifest; pods get scheduled"
+      - "Done when you can show events before and after and explain which component did what"
+  - id: etcd-latency
+    kind: debugging
+    difficulty: hard
+    prompt: "kubectl commands are slow and apiserver logs show 'etcdserver: request timed out' and slow fdatasync warnings. What is the likely root cause and how do you confirm it?"
+    key_points:
+      - "etcd is disk latency sensitive; slow fsync on shared or burstable disks"
+      - "Check etcd metrics like wal_fsync_duration and backend commit duration"
+      - "Look for large object counts or huge events filling etcd"
+      - "Fix: dedicated SSD, defrag, compaction, keep etcd quorum nodes healthy"
+  - id: ha-control-plane
+    kind: design
+    difficulty: hard
+    prompt: "Design a highly available control plane for a self-managed cluster. How many etcd members, why, and how do clients reach the apiserver?"
+    key_points:
+      - "Odd number of etcd members (3 or 5) for quorum; tolerates (n-1)/2 failures"
+      - "Stacked vs external etcd trade-offs"
+      - "Multiple apiservers behind a load balancer or VIP"
+      - "Spread across failure zones; scheduler and controller-manager use leader election"

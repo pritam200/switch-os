@@ -1,0 +1,76 @@
+topic: ops-k8s-services-ingress-gateway-api
+questions:
+  - id: service-types
+    kind: concept
+    difficulty: easy
+    prompt: "Explain ClusterIP, NodePort, LoadBalancer and headless Services and when to use each."
+    key_points:
+      - "ClusterIP: internal virtual IP; default"
+      - "NodePort: opens a port on every node; mostly for testing or behind external LB"
+      - "LoadBalancer: cloud LB provisioned via controller"
+      - "Headless (clusterIP: None): DNS returns pod IPs, used by StatefulSets"
+  - id: no-endpoints
+    kind: debugging
+    difficulty: medium
+    prompt: "curl to a Service ClusterIP times out. Pods are Running. kubectl get endpointslices shows no addresses. What is wrong?"
+    key_points:
+      - "Service selector does not match pod labels"
+      - "Or pods not Ready so excluded from endpoints"
+      - "Also check targetPort matches container port name or number"
+      - "Fix labels/selector and verify with get endpointslices"
+  - id: dns-names
+    kind: output
+    difficulty: easy
+    prompt: "A pod in namespace shop calls 'payments'. The Service payments lives in namespace billing. What happens and what name should it use?"
+    key_points:
+      - "Short name resolves in the caller's namespace via search domains, so it fails"
+      - "Use payments.billing or payments.billing.svc.cluster.local"
+      - "Search path in resolv.conf adds namespace suffixes"
+      - "ndots setting causes extra lookups for external names"
+  - id: gateway-vs-ingress
+    kind: concept
+    difficulty: medium
+    prompt: "Why was the Gateway API created, and how do GatewayClass, Gateway and HTTPRoute split responsibilities compared with Ingress?"
+    key_points:
+      - "Ingress is limited and relies on vendor annotations"
+      - "GatewayClass picks implementation, owned by infra provider"
+      - "Gateway defines listeners, owned by platform/cluster ops"
+      - "HTTPRoute owned by app teams; supports header matching, weights, cross-namespace with ReferenceGrant"
+      - "Gateway API is GA and is the forward path; ingress-nginx retirement pushes migration"
+  - id: lab-ingress-kind
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: on kind, install an ingress or Gateway API controller and route /api to one service and / to another using host foo.local."
+    key_points:
+      - "Create kind cluster with extraPortMappings for 80/443"
+      - "Install controller (e.g. Envoy Gateway or NGINX Gateway Fabric) and Gateway API CRDs"
+      - "Create two deployments and services plus HTTPRoute or Ingress with path rules"
+      - "Done when curl -H 'Host: foo.local' localhost/api and / return different backends"
+  - id: lab-canary-route
+    kind: hands_on
+    difficulty: hard
+    prompt: "Lab: using Gateway API HTTPRoute backendRefs weights, send 90% traffic to v1 and 10% to v2, then measure the split."
+    key_points:
+      - "Deploy v1 and v2 echoing their version"
+      - "HTTPRoute with two backendRefs weights 90 and 10"
+      - "Loop 200 curls and count responses per version"
+      - "Done when the observed split is roughly 90/10 and changing weights shifts it"
+  - id: kube-proxy-modes
+    kind: concept
+    difficulty: medium
+    prompt: "How does kube-proxy implement Services, and what changes with IPVS, nftables mode or an eBPF CNI that replaces kube-proxy?"
+    key_points:
+      - "Watches Services and EndpointSlices and programs node rules"
+      - "iptables mode: rule chains scale poorly with many services"
+      - "nftables mode is the newer default-direction backend; IPVS uses hash tables"
+      - "eBPF (Cilium) replaces kube-proxy with in-kernel load balancing"
+  - id: intermittent-502
+    kind: scenario
+    difficulty: hard
+    prompt: "Users see intermittent 502s from the load balancer only during deployments and node scale-down. Explain likely causes across the LB, Service and pod layers."
+    key_points:
+      - "LB still sending to pods or nodes being drained; health check intervals too long"
+      - "Pod termination without preStop delay; endpoints removed after SIGTERM"
+      - "externalTrafficPolicy and node draining behaviour"
+      - "Keepalive timeouts mismatched between LB and app"
+      - "Fix with readiness gates, connection draining and graceful shutdown"

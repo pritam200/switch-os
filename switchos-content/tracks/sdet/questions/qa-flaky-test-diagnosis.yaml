@@ -1,0 +1,77 @@
+topic: qa-flaky-test-diagnosis
+questions:
+  - id: flaky-definition
+    kind: concept
+    difficulty: easy
+    prompt: "What is a flaky test and why is it harmful?"
+    key_points:
+      - "Passes and fails without code change"
+      - "Erodes trust; people ignore real failures"
+      - "Wastes CI time on reruns"
+      - "Can hide real race bugs in the product"
+  - id: root-cause-taxonomy
+    kind: concept
+    difficulty: easy
+    prompt: "List common root-cause categories of flaky tests."
+    key_points:
+      - "Timing and async waits"
+      - "Shared state and test order dependence"
+      - "Test data collisions"
+      - "Environment and third-party instability"
+      - "Product race conditions"
+  - id: sleep-fix
+    kind: debugging
+    difficulty: medium
+    prompt: "A teammate fixed a flaky test with Thread.sleep(5000). Review it."
+    key_points:
+      - "Sleep slows suite and still fails on slower runs"
+      - "Replace with explicit waits or auto-waiting assertions"
+      - "Wait for a specific condition (element state, network response)"
+      - "Find why it was flaky first"
+  - id: retries-vs-fix
+    kind: scenario
+    difficulty: medium
+    prompt: "Team proposes retries: 3 for all tests to make CI green. Respond."
+    key_points:
+      - "Retries hide flakiness, do not fix it"
+      - "Use limited retries plus tracking flaky rate"
+      - "Quarantine with owner and deadline"
+      - "Fix root causes; retries for infra noise only"
+  - id: reproduce-flaky
+    kind: hands_on
+    difficulty: medium
+    prompt: "A test fails 1 in 30 runs. Show how you reproduce it locally with Playwright. Done when you can trigger failure reliably."
+    key_points:
+      - "npx playwright test file --repeat-each=50 --workers=4"
+      - "Turn on trace: 'on' to capture all runs"
+      - "CPU throttling or slower network to amplify timing"
+      - "Run alone vs in suite to detect order dependence"
+  - id: order-dependence
+    kind: debugging
+    difficulty: medium
+    prompt: "A test passes alone but fails in the full suite. How do you find the culprit?"
+    key_points:
+      - "Depends on state left by another test"
+      - "Bisect: run subsets of preceding tests"
+      - "Check shared users, global config, DB state"
+      - "Make each test set up own state"
+  - id: flaky-program
+    kind: design
+    difficulty: hard
+    prompt: "Design a program to bring flaky rate from 8 percent to under 1 percent in a quarter."
+    key_points:
+      - "Measure flake rate per test from CI history"
+      - "Quarantine top offenders, assign owners"
+      - "Fix by category: waits, data, env"
+      - "Prevent: review rules, lint for sleeps, repeat-each on new tests"
+      - "Report progress weekly"
+  - id: product-race
+    kind: scenario
+    difficulty: hard
+    prompt: "Investigating a flaky test, you find the UI sometimes shows stale totals after quick edits. Is it a test or product issue? How do you advocate?"
+    key_points:
+      - "Could be real product race condition"
+      - "Reproduce manually or with fast scripted actions"
+      - "Collect trace, network timings, evidence"
+      - "Raise bug with impact on users"
+      - "Do not paper over with waits in test"

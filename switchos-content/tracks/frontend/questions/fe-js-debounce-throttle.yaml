@@ -1,0 +1,77 @@
+topic: fe-js-debounce-throttle
+questions:
+  - id: debounce-vs-throttle
+    kind: concept
+    difficulty: easy
+    prompt: "Explain debounce versus throttle with one real UI example each."
+    key_points:
+      - "Debounce: run after calls stop for N ms (search input, resize end)"
+      - "Throttle: run at most once per N ms during continuous calls (scroll, mousemove)"
+      - "Debounce can delay forever if events keep coming"
+      - "Throttle guarantees periodic execution"
+  - id: basic-debounce
+    kind: hands_on
+    difficulty: easy
+    prompt: "Implement debounce(fn, wait) preserving this and the latest arguments."
+    key_points:
+      - "Keep a timer id in closure"
+      - "clearTimeout on each call then setTimeout again"
+      - "Invoke fn.apply(this, args) with the latest args"
+      - "Use a regular function wrapper to capture this"
+  - id: debounce-leading-trailing
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement debounce with leading and trailing options plus cancel() and flush()."
+    key_points:
+      - "leading: invoke on first call when no timer is active"
+      - "trailing: invoke after quiet period only if called again since last invoke"
+      - "cancel clears timer and pending args"
+      - "flush invokes pending call immediately and clears timer"
+      - "Avoid double invocation when both leading and trailing with a single call"
+  - id: throttle-impl
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement throttle(fn, wait) that also fires a trailing call with the last arguments."
+    key_points:
+      - "Track last invoke timestamp"
+      - "Invoke immediately if wait elapsed"
+      - "Otherwise schedule a trailing call for remaining time with latest args"
+      - "Clear trailing timer when an immediate call happens"
+  - id: debounce-react-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "In a React search box, const onChange = debounce(q => search(q), 300) is declared in the component body and every keystroke still fires a request. Why, and what is the fix?"
+    key_points:
+      - "A new debounced function is created each render, each with its own timer"
+      - "Memoise it with useMemo/useRef, or create outside the component"
+      - "Or debounce the value with a useDebounce hook and effect"
+      - "Cancel pending calls on unmount to avoid setState after unmount"
+  - id: search-race
+    kind: scenario
+    difficulty: medium
+    prompt: "With a debounced autocomplete, users still sometimes see results for an older query. What is happening and how do you fix it?"
+    key_points:
+      - "Debounce reduces requests but responses can arrive out of order"
+      - "Abort the previous request with AbortController"
+      - "Or ignore stale responses by comparing a request id/latest query"
+      - "Libraries keyed by query (TanStack Query) handle this"
+  - id: raf-throttle
+    kind: design
+    difficulty: hard
+    prompt: "For a scroll-linked sticky header animation, would you throttle with setTimeout, use requestAnimationFrame, or something else? Discuss jank and modern alternatives."
+    key_points:
+      - "Timer throttling can misalign with frames and cause jank"
+      - "rAF-throttle runs at most once per frame, synced to paint"
+      - "Passive scroll listeners avoid blocking scrolling"
+      - "IntersectionObserver for visibility thresholds avoids scroll handlers"
+      - "CSS scroll-driven animations or position: sticky can remove JS entirely"
+  - id: rate-limit-api
+    kind: scenario
+    difficulty: hard
+    prompt: "An infinite-scroll feed triggers duplicate page loads when users fling scroll quickly, sometimes skipping or duplicating items. How would you redesign the trigger logic?"
+    key_points:
+      - "Use IntersectionObserver on a sentinel instead of scroll events"
+      - "Guard with an isLoading flag or in-flight promise per page"
+      - "Use cursor-based pagination to avoid duplicates when data shifts"
+      - "Dedupe items by id when merging pages"
+      - "Throttle is a band-aid; state-based guards fix the root cause"

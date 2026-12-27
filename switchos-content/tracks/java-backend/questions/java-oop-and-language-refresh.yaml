@@ -1,0 +1,78 @@
+topic: java-oop-and-language-refresh
+questions:
+  - id: equals-hashcode-contract
+    kind: concept
+    difficulty: easy
+    prompt: "What is the contract between equals() and hashCode(), and what breaks in a HashMap if a class overrides only equals()?"
+    key_points:
+      - "Equal objects must return equal hash codes; unequal objects may collide"
+      - "equals must be reflexive, symmetric, transitive, consistent, and false for null"
+      - "Overriding only equals: equal keys land in different buckets, so get/contains miss and duplicates appear in HashSet"
+      - "Use the same fields in both; Objects.hash or records generate a consistent pair"
+  - id: try-finally-return
+    kind: output
+    difficulty: easy
+    prompt: "What does this print?\nstatic int f() {\n  try { return 1; }\n  finally { return 2; }\n}\nSystem.out.println(f());"
+    key_points:
+      - "Prints 2"
+      - "finally runs after the try's return value is computed and its return overrides it"
+      - "A return in finally also silently discards any exception thrown in try"
+      - "Never return or throw from finally; static analysers flag it"
+  - id: mutable-key-in-set
+    kind: debugging
+    difficulty: medium
+    prompt: "A Person is added to a HashSet. Later its email (used in hashCode) is updated. Now set.contains(person) is false, yet set.size() is still 1 and remove() fails. Explain and fix."
+    key_points:
+      - "The entry sits in the bucket computed from the old hash; lookup uses the new hash and probes a different bucket"
+      - "The element is effectively leaked: it cannot be found or removed by normal means"
+      - "Fields used in hashCode/equals must be immutable while the object is a key or set member"
+      - "Fix: make key fields final, key on a stable id, or remove-mutate-reinsert"
+  - id: immutable-money
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write an immutable Money class (amount, currency) that is safe to share across threads and use as a map key. Then add a method that returns a new Money with a list of applied discounts."
+    key_points:
+      - "Class final (or record), all fields private final, no setters"
+      - "Use BigDecimal for amount and java.util.Currency, validated in the constructor"
+      - "Defensive copy of mutable inputs/outputs: List.copyOf for the discounts list"
+      - "Operations return new instances; equals/hashCode on value fields (watch BigDecimal scale: compareTo vs equals)"
+      - "Final fields give safe publication under the JMM without synchronisation"
+  - id: generics-erasure-pecs
+    kind: concept
+    difficulty: medium
+    prompt: "Explain type erasure and PECS. Why can you not do new T() or check obj instanceof List<String>, and when would you write List<? extends Number> versus List<? super Integer>?"
+    key_points:
+      - "Generic types are erased to their bounds at compile time; no runtime type argument exists"
+      - "So no new T(), no generic array creation, no instanceof with parameterised types (unbounded wildcard is fine)"
+      - "Producer Extends: read from ? extends T, cannot add (except null)"
+      - "Consumer Super: write T into ? super T, reads come out as Object"
+      - "Workarounds: pass Class<T> or Supplier<T>; bridge methods keep overriding working after erasure"
+  - id: exception-strategy
+    kind: design
+    difficulty: medium
+    prompt: "You are defining the exception strategy for a Spring service layer. Checked or unchecked exceptions for business errors like InsufficientBalance? How do they map to API responses?"
+    key_points:
+      - "Checked exceptions force handling but leak through lambdas/streams and every signature"
+      - "Most Spring codebases use unchecked domain exceptions in a small hierarchy"
+      - "Also note @Transactional rolls back only on unchecked by default, a reason to prefer them"
+      - "Map centrally in @RestControllerAdvice to status codes and ProblemDetail"
+      - "Wrap low-level exceptions with cause preserved; never swallow or log-and-rethrow at every layer"
+  - id: equals-with-inheritance
+    kind: design
+    difficulty: hard
+    prompt: "Point(x,y) has equals. ColorPoint extends Point and adds color, overriding equals to compare color too. What contract breaks, and how would you design this correctly?"
+    key_points:
+      - "point.equals(colorPoint) is true but colorPoint.equals(point) is false: symmetry broken"
+      - "Ignoring color when comparing with a plain Point breaks transitivity instead"
+      - "There is no way to extend an instantiable class with a value field and keep the equals contract"
+      - "Prefer composition (ColorPoint has a Point) or make Point final / a record"
+      - "getClass() checks keep symmetry but break Liskov substitution for subclasses"
+  - id: suppressed-exceptions
+    kind: debugging
+    difficulty: hard
+    prompt: "A production log shows only 'IOException: stream closed' from close(), but the real failure was an earlier write error that nobody can see. The code uses try/finally to close the stream. Explain and fix."
+    key_points:
+      - "Exception thrown from finally (close) replaces the original exception from the try block"
+      - "try-with-resources closes in reverse order and attaches close failures via addSuppressed"
+      - "Original exception propagates; suppressed ones available via getSuppressed() and printed in stack traces"
+      - "Resource must implement AutoCloseable; effectively final variables can be used in the resource header since Java 9"

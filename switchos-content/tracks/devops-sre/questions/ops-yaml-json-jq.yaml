@@ -1,0 +1,77 @@
+topic: ops-yaml-json-jq
+questions:
+  - id: yaml-gotchas
+    kind: concept
+    difficulty: easy
+    prompt: "List common YAML gotchas that break CI or Kubernetes configs."
+    key_points:
+      - "Indentation with tabs is invalid"
+      - "Unquoted values like yes/no/on may become booleans in some parsers"
+      - "Leading zeros and colons in strings need quoting"
+      - "Multi-line strings: literal vs folded block styles"
+      - "Anchors and aliases can surprise readers"
+  - id: jq-basic-output
+    kind: output
+    difficulty: easy
+    prompt: "Given JSON {\"items\":[{\"name\":\"a\",\"ok\":true},{\"name\":\"b\",\"ok\":false}]}, what do the filters .items[].name and [.items[] | select(.ok)] | length output?"
+    key_points:
+      - "First outputs \"a\" and \"b\" as separate JSON strings"
+      - "Second outputs 1"
+      - "-r prints raw strings without quotes"
+      - "select keeps elements where the expression is true"
+  - id: aws-jq-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Use the AWS CLI with JSON output and jq to list running instances as a table of id, type, private IP and Name tag. Then do the same with the CLI's built-in query option and compare."
+    key_points:
+      - "Pipe describe output to jq"
+      - "Extract Name tag with select on Key"
+      - "Use @tsv or column for formatting"
+      - "Done when both approaches produce the same table"
+  - id: yaml-convert-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Take a docker-compose or Kubernetes YAML file, convert it to JSON, change an image tag with jq or yq, convert back, and validate the result."
+    key_points:
+      - "Use yq or Python to convert"
+      - "Edit a nested field with a filter"
+      - "Validate with docker compose config or a schema"
+      - "Done when diff shows only the intended change"
+  - id: jq-transform
+    kind: output
+    difficulty: medium
+    prompt: "Write a jq filter that turns an array of {\"team\":..,\"cost\":..} objects into an object of team to total cost. Explain each step."
+    key_points:
+      - "group_by on team"
+      - "map to objects with summed cost"
+      - "from_entries or reduce to build the object"
+      - "Mention reduce as an alternative"
+  - id: yaml-indent-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "A GitHub Actions workflow fails with a parse error or a step is silently ignored. The YAML looks fine in the editor. How do you debug?"
+    key_points:
+      - "Check indentation and mixed tabs"
+      - "Use a YAML linter or the editor schema"
+      - "Misplaced key can be valid YAML but wrong structure"
+      - "Convert to JSON to see the actual structure"
+  - id: config-schema
+    kind: design
+    difficulty: hard
+    prompt: "Your team keeps breaking a shared YAML config used by many services. Design validation so bad configs never reach production."
+    key_points:
+      - "Define a JSON Schema for the config"
+      - "Validate in pre-commit and CI"
+      - "Semantic checks beyond schema in a script"
+      - "Fail the PR with clear messages"
+      - "Version the schema"
+  - id: jq-large-json
+    kind: scenario
+    difficulty: hard
+    prompt: "A 5 GB JSON export must be filtered for records matching a condition on a box with 2 GB RAM. jq runs out of memory. How do you approach it?"
+    key_points:
+      - "jq loads full documents by default"
+      - "Use streaming mode or convert to JSON Lines"
+      - "Process line-delimited JSON one object at a time"
+      - "Alternative tools or Python ijson streaming"
+      - "Ask for exports in JSONL format going forward"

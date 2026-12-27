@@ -1,0 +1,75 @@
+topic: dsa-two-pointers
+questions:
+  - id: when-two-pointers
+    kind: concept
+    difficulty: easy
+    prompt: "When do two-pointer techniques apply? Explain opposite-end pointers versus fast/slow pointers."
+    key_points:
+      - "Opposite ends on sorted arrays or symmetric checks (pair sum, palindrome)"
+      - "Same direction read/write pointers for in-place filtering"
+      - "Fast/slow for linked list cycles and middle element"
+      - "Reduces O(n^2) pair checks to O(n) by using order to discard candidates"
+  - id: valid-palindrome
+    kind: hands_on
+    difficulty: easy
+    prompt: "Check whether a string is a palindrome considering only alphanumeric characters and ignoring case."
+    key_points:
+      - "Pointers at both ends moving inward"
+      - "Skip non-alphanumeric with Character.isLetterOrDigit"
+      - "Compare with Character.toLowerCase"
+      - "O(n) time, O(1) space; avoid building a cleaned copy unless asked"
+  - id: three-sum
+    kind: hands_on
+    difficulty: medium
+    prompt: "Return all unique triplets in an array that sum to zero."
+    key_points:
+      - "Sort, then fix i and run two pointers on the rest"
+      - "Skip duplicate values for i, and for left/right after a match"
+      - "Break early when nums[i] > 0"
+      - "O(n^2) time, O(1) extra apart from output"
+  - id: container-water-proof
+    kind: concept
+    difficulty: medium
+    prompt: "For the 'container with most water' problem, why is it safe to always move the pointer at the shorter line?"
+    key_points:
+      - "Area = min(h[l], h[r]) * (r - l)"
+      - "Moving the taller line inward cannot increase min height and width shrinks"
+      - "So all pairs with the shorter line are no better than the current one and can be discarded"
+      - "Gives O(n) instead of O(n^2)"
+  - id: three-sum-duplicates
+    kind: debugging
+    difficulty: medium
+    prompt: "A 3Sum solution returns [[-1,0,1],[-1,0,1]] for input [-1,0,1,2,-1,-4]. What is missing?"
+    key_points:
+      - "Not skipping equal values of nums[i] after sorting (both -1s produce the same triplet)"
+      - "Add if (i > 0 && nums[i] == nums[i-1]) continue"
+      - "Also skip duplicates of left/right after a match"
+      - "Using a Set of lists hides the bug but costs extra memory"
+  - id: cycle-start
+    kind: hands_on
+    difficulty: medium
+    prompt: "Detect whether a linked list has a cycle and return the node where the cycle begins, using O(1) space."
+    key_points:
+      - "Floyd: slow moves 1, fast moves 2; meeting means a cycle"
+      - "Reset one pointer to head; move both by 1; they meet at cycle start"
+      - "Reason: distance from head to start equals distance from meeting point to start modulo cycle length"
+      - "Handle null and single-node lists"
+  - id: trapping-rain
+    kind: hands_on
+    difficulty: hard
+    prompt: "Compute how much rain water is trapped between bars, in O(n) time and O(1) space."
+    key_points:
+      - "Water at i = min(maxLeft, maxRight) - h[i]"
+      - "Two pointers with leftMax and rightMax"
+      - "Move the side with the smaller max, since that side's bound is known"
+      - "Alternatives: prefix max arrays O(n) space, monotonic stack"
+  - id: merge-huge-files
+    kind: design
+    difficulty: hard
+    prompt: "You have two sorted 50 GB files of user ids and 2 GB of RAM. Produce the ids present in both. Then generalise to 100 sorted files."
+    key_points:
+      - "Stream both files with buffered readers and advance the smaller pointer: O(n + m) I/O"
+      - "Only current lines in memory"
+      - "For k files, k-way merge with a min-heap of size k: O(N log k)"
+      - "Handle duplicates within a file"
+      - "If files are unsorted, external sort first"

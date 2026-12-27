@@ -1,0 +1,82 @@
+topic: fe-browser-storage
+questions:
+  - id: storage-compare
+    kind: concept
+    difficulty: easy
+    prompt: "Compare cookies, localStorage, sessionStorage and IndexedDB on capacity, lifetime, scope and API style."
+    key_points:
+      - "Cookies: about 4 KB each, sent with matching HTTP requests, lifetime via Expires/Max-Age"
+      - "localStorage: a few MB per origin, persistent, synchronous string-only API"
+      - "sessionStorage: per tab and origin, cleared when tab closes"
+      - "IndexedDB: async, large quota, stores structured data and blobs, transactional"
+      - "None of the JS-accessible stores are safe for secrets under XSS"
+  - id: cookie-attributes
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the HttpOnly, Secure, SameSite, Domain, Path and Max-Age cookie attributes."
+    key_points:
+      - "HttpOnly: not readable from document.cookie, mitigates token theft by XSS"
+      - "Secure: only sent over HTTPS"
+      - "SameSite=Lax (default in most browsers), Strict, or None (requires Secure) controls cross-site sending"
+      - "Domain and Path scope which hosts/paths receive the cookie"
+      - "Max-Age/Expires set lifetime; absent means session cookie"
+  - id: token-storage
+    kind: design
+    difficulty: medium
+    prompt: "Where should a SPA store auth tokens? Compare localStorage, in-memory and HttpOnly cookies."
+    key_points:
+      - "localStorage tokens are readable by any injected script (XSS)"
+      - "HttpOnly, Secure, SameSite cookies keep tokens away from JS"
+      - "Cookies need CSRF defences: SameSite plus CSRF token or origin checks"
+      - "Short-lived access token in memory with refresh via HttpOnly cookie is a common pattern"
+      - "XSS prevention matters regardless of storage choice"
+  - id: indexeddb-offline
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement an offline draft store for a long feedback form using IndexedDB: save on change, restore on load, clear on submit."
+    key_points:
+      - "indexedDB.open with version and onupgradeneeded to create the object store"
+      - "Use readwrite transactions to put and delete; readonly to get"
+      - "Wrap request callbacks in promises or use a small wrapper like idb"
+      - "Debounce saves to avoid excessive writes"
+      - "Handle blocked/versionchange events when schema changes across tabs"
+  - id: quota-error
+    kind: debugging
+    difficulty: medium
+    prompt: "Error monitoring shows QuotaExceededError from localStorage.setItem for some users. What causes this and how do you handle it?"
+    key_points:
+      - "Origin quota exhausted by large or accumulating data"
+      - "Some private browsing modes and embedded webviews have tiny or zero quota"
+      - "Always wrap storage access in try/catch and degrade gracefully"
+      - "Evict old keys with timestamps or LRU"
+      - "Move large data to IndexedDB; check navigator.storage.estimate()"
+  - id: cross-tab-sync
+    kind: scenario
+    difficulty: medium
+    prompt: "A user logs out in one tab but other open tabs still show account pages and can make requests. How do you sync auth state across tabs?"
+    key_points:
+      - "The storage event fires in other tabs when localStorage changes"
+      - "BroadcastChannel sends explicit logout messages between same-origin tabs"
+      - "On message, clear in-memory state and redirect to login"
+      - "Server must invalidate the session so stale tabs get 401s"
+      - "Handle 401 globally by logging out"
+  - id: storage-partitioning
+    kind: concept
+    difficulty: hard
+    prompt: "Your chat widget embedded on customer sites loses its logged-in state in some browsers. How do third-party cookie restrictions and storage partitioning cause this, and what are the options?"
+    key_points:
+      - "Safari and Firefox block third-party cookies by default; Chrome restricts them depending on user settings"
+      - "Storage in iframes is partitioned by top-level site, so state does not carry across sites"
+      - "CHIPS (Partitioned cookie attribute) allows per-top-site cookies"
+      - "Storage Access API lets the iframe request unpartitioned access after user interaction"
+      - "Alternative: first-party integration where the host passes a token"
+  - id: cache-api
+    kind: design
+    difficulty: hard
+    prompt: "When would you use the Cache Storage API with a service worker versus IndexedDB for an offline-capable app?"
+    key_points:
+      - "Cache Storage holds Request/Response pairs, ideal for static assets and HTTP responses"
+      - "IndexedDB suits structured app data that is queried and updated"
+      - "Service worker strategies: cache-first for hashed assets, network-first or stale-while-revalidate for APIs"
+      - "Version cache names and delete old caches on activate"
+      - "Storage can be evicted; request navigator.storage.persist() for critical data"

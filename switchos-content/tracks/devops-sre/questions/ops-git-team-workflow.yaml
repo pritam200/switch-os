@@ -1,0 +1,77 @@
+topic: ops-git-team-workflow
+questions:
+  - id: trunk-vs-gitflow
+    kind: concept
+    difficulty: easy
+    prompt: "Compare trunk-based development and GitFlow. Which suits continuous deployment and why?"
+    key_points:
+      - "Trunk-based: short-lived branches, frequent merges to main"
+      - "GitFlow: develop, release, hotfix branches; heavier"
+      - "Trunk-based suits CD with feature flags"
+      - "GitFlow can suit versioned products with scheduled releases"
+  - id: semver
+    kind: concept
+    difficulty: easy
+    prompt: "Explain semantic versioning. Given 2.4.1, what version follows a bug fix, a new backward-compatible feature, and a breaking change?"
+    key_points:
+      - "MAJOR.MINOR.PATCH"
+      - "Bug fix: 2.4.2"
+      - "New feature: 2.5.0"
+      - "Breaking change: 3.0.0"
+      - "Pre-release tags like -rc.1"
+  - id: branch-protection-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "On a GitHub repo, set up branch protection on main: required PR review, required passing CI check, no direct pushes. Demonstrate a blocked direct push and a merged PR."
+    key_points:
+      - "Add a simple CI workflow that runs on pull requests"
+      - "Configure a ruleset or branch protection with required checks"
+      - "Attempt a direct push and show rejection"
+      - "Done when a PR merges only after CI passes and approval"
+  - id: release-tag-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Create an annotated tag for a release, push it, and have a GitHub Actions workflow triggered by the tag build an artifact and create a GitHub release with notes."
+    key_points:
+      - "Annotated tag with message"
+      - "Workflow trigger on tag push pattern"
+      - "Upload artifact to the release"
+      - "Done when the release page shows the artifact and notes for the tag"
+  - id: long-branch
+    kind: scenario
+    difficulty: medium
+    prompt: "A feature branch has lived for 6 weeks and now has hundreds of conflicts with main. How do you land it, and how do you avoid this next time?"
+    key_points:
+      - "Merge main in incrementally or rebase in chunks"
+      - "Split into smaller PRs"
+      - "Use feature flags to merge incomplete work safely"
+      - "Encourage daily integration"
+  - id: pr-review
+    kind: design
+    difficulty: medium
+    prompt: "What makes a good PR for infrastructure changes? What should a reviewer check in a Terraform or pipeline PR?"
+    key_points:
+      - "Small, focused, with context and linked ticket"
+      - "Include plan output or dry-run results"
+      - "Check blast radius, security groups, IAM changes"
+      - "Rollback plan"
+      - "Automated checks: lint, format, policy"
+  - id: hotfix-scenario
+    kind: scenario
+    difficulty: hard
+    prompt: "Production is on v3.2.0, main already has unreleased features for v3.3. A critical bug must be fixed in production today. Walk through the Git workflow."
+    key_points:
+      - "Branch from the v3.2.0 tag"
+      - "Fix, test, tag v3.2.1 and deploy"
+      - "Cherry-pick or merge the fix back to main"
+      - "Ensure CI builds from the tag reproducibly"
+  - id: monorepo-design
+    kind: design
+    difficulty: hard
+    prompt: "Your org debates monorepo vs polyrepo for 20 services and shared Terraform modules. What trade-offs and CI implications would you raise?"
+    key_points:
+      - "Monorepo: atomic cross-cutting changes, shared tooling"
+      - "Needs path-based CI triggers and build caching"
+      - "Polyrepo: independent versioning, clearer ownership"
+      - "Shared module versioning and dependency updates"
+      - "CODEOWNERS for review routing"

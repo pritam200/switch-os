@@ -1,0 +1,82 @@
+topic: fe-mc-data-table
+questions:
+  - id: table-sort
+    kind: hands_on
+    difficulty: easy
+    prompt: "Build a table that sorts by clicking column headers, toggling ascending and descending."
+    key_points:
+      - "Sort state: column key and direction"
+      - "Copy before sorting (toSorted or [...rows].sort)"
+      - "Compare numbers numerically and strings with localeCompare or Intl.Collator"
+      - "aria-sort on the active header; headers are buttons"
+      - "Stable sort preserves original order for ties"
+  - id: table-filter
+    kind: hands_on
+    difficulty: easy
+    prompt: "Add a global text filter and a per-column filter to the table."
+    key_points:
+      - "Filtered rows derived from rows and filter state, not stored separately"
+      - "Case-insensitive matching"
+      - "Combine filters with AND"
+      - "Apply filter before sort and pagination"
+      - "Show empty state when no rows match"
+  - id: table-pagination
+    kind: hands_on
+    difficulty: medium
+    prompt: "Add client-side pagination with a page size selector."
+    key_points:
+      - "Slice the filtered, sorted rows by page and size"
+      - "Reset to page 1 when filters or page size change"
+      - "Clamp current page when total pages shrink"
+      - "Show range text like '21 to 40 of 135'"
+      - "Disable navigation at bounds"
+  - id: props-copied-state
+    kind: debugging
+    difficulty: medium
+    prompt: "The table component copies props.rows into useState for sorting. When the parent refreshes data, the table shows old rows. Why and how do you fix it?"
+    key_points:
+      - "useState initial value is used only on first render"
+      - "Derive sorted/filtered rows from props with useMemo instead of copying"
+      - "Keep only UI state (sort, filters, page) in state"
+      - "If a reset is needed, use a key to remount"
+      - "Avoid syncing props to state with effects"
+  - id: server-side-table
+    kind: design
+    difficulty: medium
+    prompt: "The dataset is too big for the client. Design server-side sort, filter and pagination for the table."
+    key_points:
+      - "Table state in URL search params for shareability and back button"
+      - "Debounce filter input; abort stale requests"
+      - "Keep previous data visible while loading the next page"
+      - "API returns rows and total count (or cursor)"
+      - "Handle empty and error states"
+  - id: row-selection
+    kind: hands_on
+    difficulty: medium
+    prompt: "Add row selection with a header checkbox for select all."
+    key_points:
+      - "Store selected ids in a Set, not row indexes"
+      - "Header checkbox indeterminate when some but not all are selected"
+      - "Clarify select all on current page vs all matching rows"
+      - "Selection survives sorting and pagination"
+      - "Keyboard-accessible checkboxes with labels"
+  - id: hundred-k-rows
+    kind: scenario
+    difficulty: hard
+    prompt: "A client-side table with 100,000 rows takes seconds to sort and filter, and typing in the filter lags. Fix it."
+    key_points:
+      - "Virtualise rows (and columns if wide)"
+      - "Memoise filter and sort with useMemo keyed on inputs"
+      - "Reuse one Intl.Collator instead of localeCompare per comparison"
+      - "useDeferredValue for the filter input"
+      - "Move sorting/filtering to a Web Worker or the server"
+  - id: headless-table-api
+    kind: design
+    difficulty: hard
+    prompt: "Design a reusable headless table API used by many teams."
+    key_points:
+      - "Column definitions: id, header, accessor, cell renderer, sort function, enable flags"
+      - "State for sort, filter, pagination, selection; controlled or uncontrolled"
+      - "Returns row models and prop getters; UI rendering left to the consumer"
+      - "Accessibility built into helpers (aria-sort, labels)"
+      - "Supports server-side mode and stays type-safe with generics"

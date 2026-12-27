@@ -1,0 +1,79 @@
+topic: qa-java-setup-ide-maven
+questions:
+  - id: jdk-vs-jre
+    kind: concept
+    difficulty: easy
+    prompt: "What is the difference between the JDK and the JRE, and which one does a test automation engineer need installed on a CI agent that compiles and runs Selenium tests?"
+    key_points:
+      - "JDK includes the compiler (javac), tools and a runtime; JRE alone only runs compiled code"
+      - "Modern JDKs no longer ship a separate JRE download; you install a JDK"
+      - "CI compiles test sources with Maven, so it needs a full JDK"
+      - "Mention JAVA_HOME pointing to the JDK used by Maven"
+  - id: lts-choice
+    kind: concept
+    difficulty: easy
+    prompt: "Your team is choosing between JDK 21 and JDK 25 for a new automation framework. What does LTS mean and what would you check before picking one?"
+    key_points:
+      - "LTS = long-term support release with years of updates; 21 (2023) and 25 (2025) are both LTS"
+      - "Check that Selenium, TestNG/JUnit, Maven plugins and reporting libs support the version"
+      - "Align with the version the application team and CI images use"
+      - "Pick a vendor build (Temurin, Corretto, Oracle) and pin it in CI"
+  - id: maven-coords
+    kind: concept
+    difficulty: medium
+    prompt: "Explain groupId, artifactId, version and scope in a Maven dependency. Why would selenium-java usually be declared with test scope in a framework module that only contains tests?"
+    key_points:
+      - "groupId/artifactId/version uniquely identify an artifact in a repository"
+      - "Scope controls which classpath the jar is on: compile, test, provided, runtime"
+      - "test scope keeps it off the main/runtime classpath of the shipped artifact"
+      - "In a pure test framework project, compile scope is also acceptable if code lives in src/main"
+  - id: java-home-mismatch
+    kind: debugging
+    difficulty: medium
+    prompt: "IntelliJ runs your tests fine, but `mvn test` in the terminal fails with `release version 21 not supported`. What is going on and how do you fix it?"
+    key_points:
+      - "Terminal Maven is using an older JDK than the project's maven.compiler.release"
+      - "Check `mvn -v` and `java -version`; inspect JAVA_HOME and PATH"
+      - "IntelliJ uses its own Project SDK setting, independent of the shell"
+      - "Fix JAVA_HOME (or use a toolchain/sdkman) so Maven uses JDK 21+"
+      - "Optionally enforce with maven-enforcer-plugin requireJavaVersion"
+  - id: new-project-handson
+    kind: hands_on
+    difficulty: medium
+    prompt: "From scratch, create a Maven project in IntelliJ targeting Java 21 with Selenium 4 and TestNG, and a single test that opens a page and asserts its title. Done when `mvn test` passes from the terminal."
+    key_points:
+      - "pom.xml sets maven.compiler.release to 21"
+      - "Adds selenium-java and testng dependencies with explicit versions"
+      - "Configures maven-surefire-plugin so TestNG tests are picked up"
+      - "Test lives under src/test/java and the driver is quit in teardown"
+      - "Verifies via terminal, not just the IDE run button"
+  - id: dependency-not-found
+    kind: debugging
+    difficulty: medium
+    prompt: "On a fresh laptop, `mvn test` fails with `Could not resolve dependencies ... Could not transfer artifact` for a company-internal library. Your colleague's machine works. Walk through your diagnosis."
+    key_points:
+      - "Internal artifacts come from a private repository configured in ~/.m2/settings.xml or the pom"
+      - "Check settings.xml mirrors, server credentials and proxy settings"
+      - "Corporate proxy or TLS inspection can break downloads; check certificates"
+      - "Run with -U to force update and -X to see which repo URL failed"
+      - "Avoid copying the colleague's ~/.m2 repository folder as a fix"
+  - id: project-structure-design
+    kind: design
+    difficulty: hard
+    prompt: "You are setting up a repo that will hold UI tests, API tests and shared utilities for three product teams. Would you use one Maven module or a multi-module build? Justify the layout."
+    key_points:
+      - "Multi-module: parent pom with core/utils, ui-tests, api-tests modules"
+      - "dependencyManagement in parent keeps versions consistent across modules"
+      - "Teams can run only their module (-pl) to keep feedback fast"
+      - "Trade-off: more build config and release coordination vs a single simple module"
+      - "Shared code changes need versioning or a single repo build to avoid drift"
+  - id: ci-reproducible-build
+    kind: scenario
+    difficulty: hard
+    prompt: "Tests pass locally but a week later the same commit fails in CI because a transitive dependency changed behaviour. How do you make the automation build reproducible?"
+    key_points:
+      - "Pin all direct versions; avoid version ranges and LATEST/RELEASE"
+      - "Use dependencyManagement or a BOM to lock transitive versions"
+      - "Inspect with `mvn dependency:tree` to find who pulled the new version"
+      - "Pin JDK and Maven versions in CI images or via the Maven wrapper (mvnw)"
+      - "Use enforcer rules (dependencyConvergence) to catch conflicts early"

@@ -1,0 +1,82 @@
+topic: fe-mc-star-rating-accordion-tabs
+questions:
+  - id: star-rating
+    kind: hands_on
+    difficulty: easy
+    prompt: "Build a StarRating component: props value, max (default 5), onChange. Hover previews, click commits."
+    key_points:
+      - "Controlled value with separate hover state that resets on mouse leave"
+      - "Render max stars; filled if index < (hover || value)"
+      - "Use buttons or radio inputs so it is keyboard operable"
+      - "Accessible name such as '3 of 5 stars'"
+      - "Optional: click the same star again to clear"
+  - id: accordion
+    kind: hands_on
+    difficulty: easy
+    prompt: "Build an Accordion from an array of {title, content}. Support single-open and multi-open modes."
+    key_points:
+      - "Heading contains a button with aria-expanded and aria-controls"
+      - "Panel has id, role=region and aria-labelledby; hidden when collapsed"
+      - "Single mode stores one open id; multi mode stores a set"
+      - "Enter/Space work natively on buttons"
+      - "Stable keys from item ids"
+  - id: tabs-aria
+    kind: hands_on
+    difficulty: medium
+    prompt: "Build an accessible Tabs component with full keyboard support."
+    key_points:
+      - "role=tablist, tab, tabpanel with aria-selected, aria-controls, aria-labelledby"
+      - "Roving tabindex: only the active tab has tabIndex 0"
+      - "Arrow Left/Right move between tabs, Home/End jump, wrap around"
+      - "Decide automatic vs manual activation (Enter/Space)"
+      - "Panels for inactive tabs hidden or not rendered"
+  - id: half-stars
+    kind: hands_on
+    difficulty: medium
+    prompt: "Extend the star rating to support half-star selection and a read-only display mode for averages like 3.7."
+    key_points:
+      - "Detect left or right half from pointer position within the star"
+      - "Render partial fill via overlay width or clip-path"
+      - "Read-only mode: no handlers, role=img with aria-label of the value"
+      - "Keyboard steps by 0.5 with arrow keys"
+      - "Round display value consistently (e.g. nearest half)"
+  - id: tabs-compound-api
+    kind: design
+    difficulty: medium
+    prompt: "Design Tabs as a compound component API (Tabs, Tabs.List, Tabs.Tab, Tabs.Panel). How does state flow?"
+    key_points:
+      - "Parent provides state and setters through context"
+      - "Support controlled (value, onValueChange) and uncontrolled (defaultValue)"
+      - "Generate ids with useId for aria links"
+      - "Children read context; throw a helpful error when used outside Tabs"
+      - "Option to lazy-render or keep mounted inactive panels"
+  - id: native-details
+    kind: scenario
+    difficulty: medium
+    prompt: "The interviewer asks whether you could build the accordion with native <details> and <summary>. Discuss trade-offs."
+    key_points:
+      - "Built-in keyboard and screen reader support with no JS"
+      - "The name attribute groups details for exclusive (one-open) behaviour in modern browsers"
+      - "Find-in-page opens matching closed details"
+      - "Less control over animation and state (toggle event to sync)"
+      - "Styling marker and open/close animation needs newer CSS"
+  - id: buggy-stars
+    kind: debugging
+    difficulty: hard
+    prompt: "Find the bugs:\n{[...Array(5)].map((_, i) => <span onClick={setRating(i)} className={i <= rating ? 'on' : ''}>*</span>)}"
+    key_points:
+      - "onClick={setRating(i)} calls during render: infinite re-render loop; use () => setRating(i + 1)"
+      - "Off-by-one: index 0 should mean 1 star; comparison should be i < rating"
+      - "Missing key on mapped elements"
+      - "span is not focusable or announced; use button or radio input"
+      - "No hover reset or accessible label"
+  - id: animated-accordion
+    kind: hands_on
+    difficulty: hard
+    prompt: "Make the accordion panel open and close with a smooth height animation without measuring height in JS on every frame."
+    key_points:
+      - "CSS grid trick: grid-template-rows 0fr to 1fr with inner overflow hidden"
+      - "Or interpolate-size: allow-keywords to animate height to auto where supported"
+      - "Respect prefers-reduced-motion"
+      - "Collapsed content must be hidden from tab order and screen readers (inert or hidden after transition)"
+      - "Avoid layout thrash from reading offsetHeight per frame"

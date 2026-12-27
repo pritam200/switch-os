@@ -1,0 +1,82 @@
+topic: fe-sec-xss-csp
+questions:
+  - id: xss-types
+    kind: concept
+    difficulty: easy
+    prompt: "Explain stored, reflected and DOM-based XSS with one example each."
+    key_points:
+      - "Stored: malicious script saved (e.g. a comment) and served to other users"
+      - "Reflected: payload in a URL parameter echoed into the response"
+      - "DOM-based: client JS writes attacker-controlled data (location.hash) into a sink like innerHTML"
+      - "Impact: session riding, data theft, defacement, keylogging"
+      - "Defences: output encoding, sanitisation, CSP, Trusted Types"
+  - id: react-xss-gaps
+    kind: concept
+    difficulty: easy
+    prompt: "React escapes text by default. Where can XSS still happen in a React app?"
+    key_points:
+      - "dangerouslySetInnerHTML with unsanitised content"
+      - "User-controlled URLs in href/src (javascript: scheme); validate schemes yourself"
+      - "Direct DOM access through refs (innerHTML, insertAdjacentHTML)"
+      - "Serialised state injected into SSR HTML"
+      - "Third-party libraries rendering markdown/HTML"
+  - id: render-markdown
+    kind: scenario
+    difficulty: medium
+    prompt: "Users can write comments in markdown that render as HTML. How do you make this safe?"
+    key_points:
+      - "Sanitise generated HTML with an allowlist sanitiser like DOMPurify"
+      - "Strip event handler attributes and javascript: URLs"
+      - "Add rel=noopener noreferrer (and nofollow/ugc) on links"
+      - "Sanitise server-side too if HTML is stored or shared with other clients"
+      - "CSP and Trusted Types as defence in depth"
+  - id: csp-design
+    kind: design
+    difficulty: medium
+    prompt: "Write and explain a Content Security Policy for a React SPA that calls one API and uses no inline scripts."
+    key_points:
+      - "Strict CSP: script-src with nonce or hashes plus 'strict-dynamic'"
+      - "object-src 'none', base-uri 'none' or 'self', frame-ancestors to stop clickjacking"
+      - "connect-src limited to your API origins"
+      - "Avoid 'unsafe-inline' and 'unsafe-eval'"
+      - "Roll out with Content-Security-Policy-Report-Only and a reporting endpoint first"
+  - id: hash-innerhtml
+    kind: debugging
+    difficulty: medium
+    prompt: "Code: document.getElementById('msg').innerHTML = decodeURIComponent(location.hash.slice(1)); What is wrong and how would you exploit and fix it?"
+    key_points:
+      - "DOM XSS: attacker-controlled source (hash) flows into innerHTML sink"
+      - "Script tags do not run via innerHTML, but <img src=x onerror=...> does"
+      - "Hash is not sent to the server, so server-side filters never see it"
+      - "Fix: use textContent, or sanitise if HTML is required"
+      - "Trusted Types would block the raw string assignment"
+  - id: ssr-state-escape
+    kind: hands_on
+    difficulty: medium
+    prompt: "Your SSR template does <script>window.__STATE__ = ${JSON.stringify(state)}</script>. Show how it can be exploited and write a safe version."
+    key_points:
+      - "A string containing </script> closes the tag and allows injected HTML/script"
+      - "JSON.stringify does not escape <, >, & or U+2028/U+2029"
+      - "Escape < as \\u003c (and similar) or use a library like serialize-javascript"
+      - "Or embed in <script type='application/json'> and JSON.parse its textContent"
+      - "Use a CSP nonce on any inline script"
+  - id: trusted-types
+    kind: concept
+    difficulty: hard
+    prompt: "What are Trusted Types and how do they help eliminate DOM XSS in a large codebase?"
+    key_points:
+      - "CSP directive require-trusted-types-for 'script' makes sinks like innerHTML reject plain strings"
+      - "Only values created by named policies (trustedTypes.createPolicy) are accepted"
+      - "Centralises sanitisation into a few reviewable policies"
+      - "Roll out in report-only mode to find violations; framework support varies"
+      - "Browser support is strongest in Chromium; treat as progressive enhancement and check current support"
+  - id: xss-token-theft
+    kind: scenario
+    difficulty: hard
+    prompt: "A pentest found XSS in your app. The access token is stored in localStorage. What can the attacker do, and would an HttpOnly cookie have prevented it?"
+    key_points:
+      - "XSS can read localStorage and exfiltrate long-lived tokens to use anywhere"
+      - "HttpOnly cookies cannot be read by JS, so the token cannot be stolen directly"
+      - "But XSS can still make authenticated requests from the victim's page"
+      - "Fixing the XSS is the primary remedy; storage choice limits blast radius"
+      - "Short-lived in-memory access tokens, refresh via HttpOnly cookie, CSP connect-src to limit exfiltration"

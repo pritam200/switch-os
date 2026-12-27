@@ -1,0 +1,80 @@
+topic: qa-maven-npm-build
+questions:
+  - id: lifecycle-phases
+    kind: concept
+    difficulty: easy
+    prompt: "List the main phases of Maven's default lifecycle. What runs when you type `mvn test`?"
+    key_points:
+      - "validate, compile, test-compile, test, package, verify, install, deploy"
+      - "Running a phase runs all earlier phases first"
+      - "mvn test compiles main and test code then runs Surefire"
+      - "clean is a separate lifecycle"
+  - id: package-json
+    kind: concept
+    difficulty: easy
+    prompt: "What are dependencies, devDependencies and scripts in package.json for a Playwright project?"
+    key_points:
+      - "dependencies: needed at runtime of the app"
+      - "devDependencies: tooling like @playwright/test and TypeScript"
+      - "scripts define commands like \"test\": \"playwright test\""
+      - "package-lock.json pins exact resolved versions"
+  - id: surefire-groups
+    kind: hands_on
+    difficulty: medium
+    prompt: "Configure Maven so `mvn test -Dgroups=smoke` runs only TestNG smoke tests and `mvn test -DsuiteXmlFile=regression.xml` runs a suite file. Done when both commands run the expected tests."
+    key_points:
+      - "Configure maven-surefire-plugin in the pom"
+      - "Pass the suite file via suiteXmlFiles bound to a property"
+      - "groups property filters TestNG groups"
+      - "Verify counts in the Surefire report"
+      - "Defaults avoid failing when no property is supplied"
+  - id: dependency-conflict
+    kind: debugging
+    difficulty: medium
+    prompt: "After adding a reporting library, Selenium tests fail with NoSuchMethodError in a Guava or Netty class. What is happening and how do you fix it?"
+    key_points:
+      - "Two versions of a transitive dependency; the wrong one won on the classpath"
+      - "Inspect with mvn dependency:tree -Dverbose"
+      - "Maven picks the nearest definition, not the newest"
+      - "Fix via exclusions or pinning the version in dependencyManagement"
+      - "Selenium publishes a BOM to keep its versions aligned"
+  - id: npm-ci-vs-install
+    kind: concept
+    difficulty: medium
+    prompt: "What is the difference between `npm install` and `npm ci`, and which belongs in a CI pipeline? Why also run `npx playwright install --with-deps`?"
+    key_points:
+      - "npm ci installs exactly from package-lock.json and fails if out of sync"
+      - "npm ci deletes node_modules first for a clean install"
+      - "npm install may update the lockfile"
+      - "Playwright browsers are downloaded separately from the npm package"
+      - "--with-deps installs OS libraries needed on Linux agents"
+  - id: tests-not-running
+    kind: debugging
+    difficulty: medium
+    prompt: "`mvn test` prints BUILD SUCCESS with `Tests run: 0`. Your test classes exist. List the likely causes."
+    key_points:
+      - "Class names do not match Surefire includes (*Test, Test*, *Tests, *TestCase) and no suite XML"
+      - "Tests are under src/main/java instead of src/test/java"
+      - "Missing or mismatched TestNG/JUnit provider dependency"
+      - "Wrong suite XML or groups filter excluding everything"
+      - "skipTests set in a profile or property"
+  - id: failsafe-design
+    kind: design
+    difficulty: hard
+    prompt: "Should UI tests run in Maven's test phase via Surefire, or integration-test via Failsafe? Explain the trade-off."
+    key_points:
+      - "Surefire stops the build immediately on failure in test phase"
+      - "Failsafe runs in integration-test and lets post-integration-test cleanup run"
+      - "verify phase then fails the build after teardown"
+      - "Useful when starting/stopping app servers or containers around tests"
+      - "Separates fast unit tests from slow UI tests"
+  - id: ci-cache-scenario
+    kind: scenario
+    difficulty: hard
+    prompt: "Your CI pipeline spends 6 minutes downloading Maven dependencies and Playwright browsers on every run. How would you cut it down safely?"
+    key_points:
+      - "Cache ~/.m2/repository keyed on a hash of pom.xml files"
+      - "Cache npm cache keyed on package-lock.json, then npm ci"
+      - "Cache Playwright browsers keyed on the Playwright version, or use the official Playwright Docker image"
+      - "Use a nearby repository mirror/proxy"
+      - "Invalidate caches when lock files change"

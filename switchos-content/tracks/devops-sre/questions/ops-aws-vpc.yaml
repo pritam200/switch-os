@@ -1,0 +1,77 @@
+topic: ops-aws-vpc
+questions:
+  - id: sg-vs-nacl
+    kind: concept
+    difficulty: easy
+    prompt: "Compare security groups and network ACLs. Which are stateful and what does that mean for return traffic?"
+    key_points:
+      - "SGs: stateful, attached to ENIs, allow rules only"
+      - "NACLs: stateless, subnet level, allow and deny, ordered rules"
+      - "Stateful means return traffic is automatically allowed"
+      - "NACLs need explicit ephemeral port rules for responses"
+  - id: public-private
+    kind: concept
+    difficulty: easy
+    prompt: "What makes a subnet public vs private in AWS? What does an instance need to be reachable from the internet?"
+    key_points:
+      - "Public subnet route table has a default route to an IGW"
+      - "Instance needs a public IP or Elastic IP"
+      - "Security group and NACL must allow the traffic"
+      - "Private subnets use NAT for outbound only"
+  - id: vpc-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Build a VPC with one public and one private subnet across two AZs, an IGW, route tables and a bastion. SSH to a private instance through the bastion. Avoid NAT gateway cost or delete it right after."
+    key_points:
+      - "Create VPC, subnets, IGW and routes"
+      - "Bastion SG allows SSH only from your IP"
+      - "Private SG allows SSH only from bastion SG"
+      - "Done when you reach the private instance via ProxyJump and tear everything down afterwards"
+  - id: endpoint-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "From a private instance with no NAT, access S3 using a gateway VPC endpoint. Prove that S3 works while general internet access fails."
+    key_points:
+      - "Create a gateway endpoint attached to the private route table"
+      - "Use instance role for S3 access"
+      - "Test curl to a public site fails"
+      - "Done when an S3 list or copy succeeds from the private instance"
+  - id: cannot-connect
+    kind: debugging
+    difficulty: medium
+    prompt: "You cannot reach a web server on an EC2 instance in a public subnet on port 80. Walk through the layers you check."
+    key_points:
+      - "Instance has a public IP and the app listens on 0.0.0.0:80"
+      - "SG inbound allows port 80 from your IP or anywhere"
+      - "NACL allows inbound 80 and outbound ephemeral ports"
+      - "Route table has 0.0.0.0/0 to IGW"
+      - "OS firewall and VPC flow logs for rejects"
+  - id: flow-logs
+    kind: scenario
+    difficulty: medium
+    prompt: "Security asks you to find which internal hosts talk to an unknown external IP. How do you investigate using VPC features?"
+    key_points:
+      - "Enable VPC flow logs to CloudWatch or S3"
+      - "Query by destination address"
+      - "Map ENIs to instances"
+      - "Look at accepted vs rejected records"
+      - "Consider DNS query logging for names"
+  - id: vpc-peering-vs-tgw
+    kind: design
+    difficulty: hard
+    prompt: "Compare VPC peering, Transit Gateway and PrivateLink for connecting 15 VPCs across accounts. Which would you choose and why?"
+    key_points:
+      - "Peering is non-transitive; mesh grows quickly"
+      - "Transit Gateway hub-and-spoke with central routing, per-GB cost"
+      - "PrivateLink exposes specific services, works with overlapping CIDRs"
+      - "Choose by number of VPCs, traffic, overlap and cost"
+  - id: nat-cost
+    kind: scenario
+    difficulty: hard
+    prompt: "NAT gateway data processing is your biggest network cost. Most traffic is to S3 and ECR. How do you reduce it?"
+    key_points:
+      - "Gateway endpoint for S3 (no charge)"
+      - "Interface endpoints for ECR and other services where cheaper"
+      - "Pull-through caches for container images"
+      - "Check cross-AZ traffic to NAT; one NAT per AZ"
+      - "Measure with flow logs and cost reports"

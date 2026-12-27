@@ -1,0 +1,76 @@
+topic: fe-dom-events-delegation
+questions:
+  - id: propagation-phases
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the capture, target and bubble phases of DOM events. How do you listen in the capture phase?"
+    key_points:
+      - "Capture goes from window down to target, bubble goes back up"
+      - "addEventListener(type, fn, { capture: true }) for capture"
+      - "Some events do not bubble (focus, blur, mouseenter); use focusin/focusout"
+      - "Target phase runs listeners on the target itself"
+  - id: stop-vs-prevent
+    kind: concept
+    difficulty: easy
+    prompt: "Difference between stopPropagation, stopImmediatePropagation and preventDefault?"
+    key_points:
+      - "preventDefault cancels the browser default action (form submit, link nav)"
+      - "stopPropagation prevents further propagation to other nodes"
+      - "stopImmediatePropagation also stops other listeners on the same node"
+      - "Stopping propagation can break analytics and outside-click handlers"
+  - id: delegation-impl
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement a delegate(root, selector, eventType, handler) utility and use it for a list where items are added dynamically."
+    key_points:
+      - "Attach one listener on root"
+      - "Use event.target.closest(selector) to find the matching element"
+      - "Check root.contains(match) to stay within scope"
+      - "Call handler with the matched element; works for future children"
+      - "Return a function to remove the listener"
+  - id: propagation-output
+    kind: output
+    difficulty: medium
+    prompt: "Clicking the button logs what?\nouter.addEventListener('click', () => log('outer-bubble'));\nouter.addEventListener('click', () => log('outer-capture'), true);\nbtn.addEventListener('click', () => log('btn'));\n(btn is inside outer)"
+    key_points:
+      - "outer-capture, btn, outer-bubble"
+      - "Capture listeners on ancestors run first"
+      - "Target listeners run, then bubbling to outer"
+  - id: outside-click-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "A dropdown closes immediately after opening. The open button toggles state and a document click listener closes it on outside click. Why?"
+    key_points:
+      - "The same click bubbles to document after the toggle opens it"
+      - "The document handler sees the click and closes the dropdown"
+      - "Check if event target is inside the dropdown or trigger via contains()"
+      - "Or register the document listener after the opening event finishes"
+      - "Prefer pointerdown and composedPath() with shadow DOM"
+  - id: passive-listeners
+    kind: concept
+    difficulty: medium
+    prompt: "What are passive event listeners and why do they matter for scroll performance?"
+    key_points:
+      - "passive: true promises the listener will not call preventDefault"
+      - "Browser can scroll immediately without waiting for JS"
+      - "Chrome defaults touchstart/touchmove/wheel on window/document to passive"
+      - "Use CSS touch-action to control gestures instead of preventDefault"
+  - id: react-events
+    kind: design
+    difficulty: hard
+    prompt: "How does React's event system work since React 17? Why might a native document listener and a React onClick with stopPropagation interact unexpectedly?"
+    key_points:
+      - "React attaches delegated listeners at the root container, not document"
+      - "React synthetic events wrap native events; no pooling since 17"
+      - "e.stopPropagation in React stops native propagation above the root"
+      - "Native listeners on inner elements fire before React handlers"
+      - "Portals propagate React events through the React tree, not the DOM tree"
+  - id: abort-controller-cleanup
+    kind: scenario
+    difficulty: hard
+    prompt: "A vanilla JS widget adds a dozen listeners on window and document and must clean up completely when destroyed. How would you implement this cleanly?"
+    key_points:
+      - "Pass a shared AbortController signal to each addEventListener"
+      - "controller.abort() removes all listeners at once"
+      - "Avoids keeping references to every handler"
+      - "Also cancel timers, observers and pending fetches in destroy"

@@ -1,0 +1,78 @@
+topic: qa-java-strings
+questions:
+  - id: immutability
+    kind: concept
+    difficulty: easy
+    prompt: "Why are Java Strings immutable, and what happens in memory when you call `s.toUpperCase()` without assigning the result?"
+    key_points:
+      - "Immutable: any modifying method returns a new String"
+      - "Original s is unchanged; the result is discarded if not assigned"
+      - "Enables safe sharing, string pool interning, and safe use as map keys"
+      - "Thread-safe by design"
+  - id: sb-vs-concat
+    kind: concept
+    difficulty: easy
+    prompt: "When would you use StringBuilder instead of `+` concatenation? Give an example from building a test report or dynamic XPath."
+    key_points:
+      - "Concatenation in a loop creates many intermediate strings"
+      - "StringBuilder is mutable and appends in place"
+      - "Compiler already optimises simple single-expression concatenation"
+      - "StringBuffer is the synchronized, slower variant; rarely needed"
+      - "Example: building a large HTML/CSV report row by row"
+  - id: string-pool-output
+    kind: output
+    difficulty: medium
+    prompt: "Predict the output:\nString a = \"test\";\nString b = \"te\" + \"st\";\nString c = new String(\"test\");\nSystem.out.println(a == b);\nSystem.out.println(a == c);\nSystem.out.println(a == c.intern());"
+    key_points:
+      - "true, false, true"
+      - "\"te\" + \"st\" is a compile-time constant and resolves to the pooled literal"
+      - "new String creates a separate heap object"
+      - "intern() returns the pooled instance"
+  - id: palindrome-handson
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a method that checks if a sentence is a palindrome ignoring case, spaces and punctuation (\"A man, a plan, a canal: Panama\" -> true). Done when it passes 4 test inputs including empty string."
+    key_points:
+      - "Normalises by removing non-alphanumerics and lowering case"
+      - "Uses two pointers or compares with a reversed StringBuilder"
+      - "Empty or single-char input returns true"
+      - "States time complexity O(n)"
+      - "Covers inputs via a small TestNG DataProvider or JUnit parameterized test"
+  - id: char-frequency-handson
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write Java code that prints the first non-repeating character in a string, e.g. \"swiss\" -> 'w'. Done when it also handles a string where every character repeats."
+    key_points:
+      - "Counts frequencies with LinkedHashMap or an int array"
+      - "LinkedHashMap preserves insertion order for the second pass"
+      - "Returns a sentinel or Optional when none found"
+      - "Two passes, O(n) time"
+      - "Mentions case sensitivity as an explicit decision"
+  - id: gettext-mismatch
+    kind: debugging
+    difficulty: medium
+    prompt: "An assertion fails with: expected [Welcome, Priya] but found [Welcome, Priya]. The values look identical in the log. What could cause this and how do you find out?"
+    key_points:
+      - "Hidden characters: non-breaking space (\\u00A0), zero-width chars, trailing newline"
+      - "Print lengths or code points of both strings to compare"
+      - "Normalise with strip() and replace \\u00A0 before comparing, if acceptable"
+      - "Decide whether the hidden char is a real product bug worth reporting"
+  - id: parse-price-scenario
+    kind: scenario
+    difficulty: hard
+    prompt: "Your test reads prices like \"Rs. 1,24,999.00\" and \"₹1,999\" from an Indian e-commerce site and must sum them. Describe how you would parse them robustly."
+    key_points:
+      - "Strip currency symbols and labels with a regex keeping digits and decimal point"
+      - "Indian lakh grouping means commas are not at fixed positions; remove all commas"
+      - "Convert with new BigDecimal(cleaned) rather than double"
+      - "Fail loudly with the raw text in the message when parsing fails"
+      - "Consider locale-specific formats if the site is localised"
+  - id: split-regex-trap
+    kind: output
+    difficulty: hard
+    prompt: "What does this print and why?\nString v = \"4.2.1\";\nSystem.out.println(v.split(\".\").length);\nSystem.out.println(\"a,b,,\".split(\",\").length);"
+    key_points:
+      - "First prints 0: split takes a regex and \".\" matches every character; trailing empties are removed"
+      - "Fix with split(\"\\\\.\") or Pattern.quote(\".\")"
+      - "Second prints 2: trailing empty strings are dropped by default"
+      - "Use split(\",\", -1) to keep trailing empties (gives 4)"

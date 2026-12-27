@@ -1,0 +1,81 @@
+topic: hld-interview-framework
+questions:
+  - id: framework-steps
+    kind: concept
+    difficulty: easy
+    prompt: "Walk me through how you structure a 45-60 minute system design interview."
+    key_points:
+      - "Functional and non-functional requirements, explicit scope cuts (5 min)"
+      - "Back-of-envelope: QPS, storage, bandwidth (5 min)"
+      - "API design and core data model"
+      - "High-level diagram with main components and data flow"
+      - "Deep dives on bottlenecks, failure modes, trade-offs; leave time for interviewer-led questions"
+  - id: nfr-list
+    kind: concept
+    difficulty: easy
+    prompt: "What non-functional requirements do you always clarify, and why do they change the design?"
+    key_points:
+      - "Scale: DAU, read/write ratio, peak QPS"
+      - "Latency targets (p99) and availability (e.g. 99.9 vs 99.99)"
+      - "Consistency needs: strong vs eventual per feature"
+      - "Durability, data retention, compliance (e.g. data localisation in India)"
+      - "They drive choices like caching, replication and storage engine"
+  - id: api-first
+    kind: hands_on
+    difficulty: medium
+    prompt: "For a 'design Instagram stories' prompt, write the core REST APIs and the main tables/collections in 10 minutes."
+    key_points:
+      - "POST /stories (media upload via pre-signed URL), GET /feed/stories, POST /stories/{id}/views"
+      - "Story(id, userId, mediaUrl, createdAt, expiresAt)"
+      - "StoryView(storyId, viewerId, viewedAt) with composite key"
+      - "Cursor-based pagination, auth via token"
+      - "TTL 24h handled by expiry index or storage lifecycle"
+  - id: deep-dive-choice
+    kind: scenario
+    difficulty: medium
+    prompt: "You finished the high-level design with 20 minutes left and the interviewer says 'pick something to go deep on'. How do you choose?"
+    key_points:
+      - "Pick the hardest or highest-risk component for this system (e.g. fan-out for feeds)"
+      - "State why it is the bottleneck using your estimates"
+      - "Discuss two alternatives and trade-offs before choosing"
+      - "Cover failure handling and scaling of that component"
+      - "Check with interviewer if that is what they want"
+  - id: tradeoff-articulation
+    kind: concept
+    difficulty: medium
+    prompt: "How do you articulate trade-offs convincingly in a design interview? Give an example sentence pattern."
+    key_points:
+      - "Name options, criteria and pick with justification tied to requirements"
+      - "Example: 'Push fan-out gives low read latency but costly writes for celebrities, so hybrid'"
+      - "Quantify where possible using estimates"
+      - "Acknowledge what you give up and how you would mitigate"
+  - id: common-mistakes
+    kind: debugging
+    difficulty: medium
+    prompt: "An interviewer's feedback said: 'Jumped into components, no numbers, buzzwords without reasoning.' Diagnose what went wrong and how you fix it next time."
+    key_points:
+      - "Skipped requirement clarification and estimates"
+      - "Named Kafka/Redis without explaining the problem they solve"
+      - "Fix: start with requirements, then numbers that justify each component"
+      - "Drive the conversation with checkpoints"
+      - "Practise with a timer and record yourself"
+  - id: senior-expectations
+    kind: design
+    difficulty: hard
+    prompt: "What separates a 'hire' answer from a 'strong hire' answer for an SDE-2/SDE-3 system design round at an Indian product company?"
+    key_points:
+      - "Owns the conversation and scopes sensibly"
+      - "Quantitative reasoning drives choices"
+      - "Deep dives into failure modes, consistency, idempotency, hot keys"
+      - "Operational concerns: observability, deployment, migrations, cost"
+      - "Evolves design from MVP to scale rather than overbuilding upfront"
+  - id: ambiguous-prompt
+    kind: scenario
+    difficulty: hard
+    prompt: "The prompt is just 'Design Zomato.' How do you narrow scope while showing breadth?"
+    key_points:
+      - "List major subsystems: restaurant search, menu, ordering, payments, delivery assignment, tracking"
+      - "Ask which to focus on; propose 2-3 core flows"
+      - "State assumptions on scale (orders/day, cities)"
+      - "Mention out-of-scope items briefly to show awareness"
+      - "Design one flow end to end with depth"

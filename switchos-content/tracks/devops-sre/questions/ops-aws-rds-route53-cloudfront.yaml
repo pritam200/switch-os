@@ -1,0 +1,78 @@
+topic: ops-aws-rds-route53-cloudfront
+questions:
+  - id: multi-az-vs-replica
+    kind: concept
+    difficulty: easy
+    prompt: "Compare RDS Multi-AZ and read replicas. Which helps availability and which helps read scaling?"
+    key_points:
+      - "Multi-AZ: synchronous standby for failover"
+      - "Read replicas: asynchronous copies for read scaling"
+      - "Replicas can be promoted but may lag"
+      - "Failover changes the endpoint's DNS target"
+  - id: routing-policies
+    kind: concept
+    difficulty: easy
+    prompt: "Explain Route 53 routing policies: simple, weighted, latency, failover and geolocation. Give a use case for each."
+    key_points:
+      - "Simple: single record"
+      - "Weighted: canary traffic split"
+      - "Latency: route to lowest-latency region"
+      - "Failover with health checks for DR"
+      - "Geolocation for compliance or localisation"
+  - id: rds-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Create a free-tier RDS Postgres in a private subnet, connect from an EC2 instance in the same VPC, create a table, take a snapshot and restore it as a new instance. Delete everything after."
+    key_points:
+      - "DB subnet group with private subnets"
+      - "SG allows 5432 only from the app SG"
+      - "Connect with psql from EC2"
+      - "Done when restored instance contains the table, then both are deleted without final snapshot charges"
+  - id: cloudfront-cache-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Put CloudFront in front of an S3 or simple origin and show cache hits vs misses in response headers. Change the file and invalidate it, then confirm the new content."
+    key_points:
+      - "Inspect X-Cache header for hit or miss"
+      - "Set cache TTLs via cache policy"
+      - "Run an invalidation"
+      - "Done when the new content is served after invalidation and repeat requests hit the cache"
+  - id: db-connection-storm
+    kind: scenario
+    difficulty: medium
+    prompt: "After a deploy, RDS hits max connections and the app errors out. What do you do?"
+    key_points:
+      - "Check connection counts per app instance and pool sizes"
+      - "Roll back or scale down pools"
+      - "Use a connection pooler like RDS Proxy or PgBouncer"
+      - "Find connection leaks"
+      - "Alert on connection usage"
+  - id: stale-cache
+    kind: debugging
+    difficulty: medium
+    prompt: "Users still see an old version of your JS app hours after deploy via CloudFront. Explain why and how to fix deploys."
+    key_points:
+      - "Long TTLs cache old files at the edge and in browsers"
+      - "Use content-hashed filenames for assets"
+      - "Short TTL for index.html"
+      - "Invalidate only what is needed"
+      - "Check Cache-Control headers from origin"
+  - id: failover-dns
+    kind: design
+    difficulty: hard
+    prompt: "Design DNS-based failover between ap-south-1 and a DR region for a web app with RDS. What are the moving parts and pitfalls?"
+    key_points:
+      - "Route 53 failover records with health checks"
+      - "Cross-region read replica or backup restore for DB"
+      - "Promotion procedure and replication lag (RPO)"
+      - "TTL and client caching affect cutover"
+      - "Regular DR drills"
+  - id: rds-failover-output
+    kind: output
+    difficulty: hard
+    prompt: "During a Multi-AZ failover, what does the application experience, and why do some apps keep failing even after the standby is promoted?"
+    key_points:
+      - "Endpoint DNS points to new primary; brief outage"
+      - "Existing connections drop"
+      - "Apps or JVMs that cache DNS too long keep hitting the old IP"
+      - "Connection pools need validation and reconnect logic"

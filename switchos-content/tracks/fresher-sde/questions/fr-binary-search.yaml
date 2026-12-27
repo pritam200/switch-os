@@ -1,0 +1,80 @@
+topic: fr-binary-search
+questions:
+  - id: bs-basics
+    kind: concept
+    difficulty: easy
+    prompt: "What must be true about the data for binary search to work? Why is it O(log n), and why do people write mid = lo + (hi - lo) / 2?"
+    key_points:
+      - "The array (or predicate) must be sorted / monotonic"
+      - "Each step halves the search space, so about log2(n) steps"
+      - "lo + (hi - lo) / 2 avoids integer overflow of lo + hi in C++/Java"
+      - "Be consistent with inclusive [lo, hi] or half-open [lo, hi) bounds"
+      - "Space O(1) iterative"
+  - id: bs-trace
+    kind: output
+    difficulty: easy
+    prompt: "Binary search for 7 in [1, 3, 5, 7, 9, 11] with lo = 0, hi = 5, mid = (lo + hi) // 2, lo = mid + 1 or hi = mid - 1. List each mid and the returned index. How many iterations?"
+    key_points:
+      - "mid = 2 (5 < 7) so lo = 3"
+      - "mid = 4 (9 > 7) so hi = 3"
+      - "mid = 3 (7 == 7) found"
+      - "Returns index 3 after 3 iterations"
+  - id: lower-upper-bound
+    kind: concept
+    difficulty: easy
+    prompt: "Define lower_bound and upper_bound on a sorted array. How do you count the occurrences of x, and find the largest element smaller than x, using them?"
+    key_points:
+      - "lower_bound(x): first index with a[i] >= x"
+      - "upper_bound(x): first index with a[i] > x"
+      - "Occurrences of x = upper_bound(x) - lower_bound(x)"
+      - "Largest element < x is at lower_bound(x) - 1 if that index is >= 0"
+      - "Both O(log n); Python bisect_left / bisect_right, Java needs custom code or TreeSet"
+  - id: infinite-loop-bs
+    kind: debugging
+    difficulty: medium
+    prompt: "Find the last index with a[i] <= x:\nwhile (lo < hi) {\n  int mid = (lo + hi) / 2;\n  if (a[mid] <= x) lo = mid;\n  else hi = mid - 1;\n}\nThis hangs on some inputs. Why, and how do you fix it?"
+    key_points:
+      - "When hi = lo + 1, mid = lo; if a[mid] <= x then lo = mid makes no progress: infinite loop"
+      - "Fix: round mid up, mid = lo + (hi - lo + 1) / 2, when the branch sets lo = mid"
+      - "Rule: lo = mid pairs with upper mid; hi = mid pairs with lower mid"
+      - "Also handle the case where no element is <= x after the loop"
+  - id: rotated-search
+    kind: scenario
+    difficulty: medium
+    prompt: "Search for a target in a sorted array of distinct values that was rotated at an unknown pivot, e.g. [6, 7, 9, 1, 3, 4]. Explain how binary search still works in O(log n)."
+    key_points:
+      - "At any mid, at least one half [lo, mid] or [mid, hi] is sorted"
+      - "Check which half is sorted by comparing a[lo] with a[mid]"
+      - "If target lies within the sorted half's range, search there; otherwise search the other half"
+      - "O(log n) time, O(1) space"
+      - "Alternative: find the rotation point first, then binary search the right segment"
+  - id: first-last-position
+    kind: hands_on
+    difficulty: medium
+    prompt: "Given a sorted array with duplicates and a target, return the first and last index of the target, or [-1, -1]. Must be O(log n). Write it."
+    key_points:
+      - "Run two binary searches: one biased left (on match, record and go left) and one biased right"
+      - "Or compute lower_bound(target) and upper_bound(target) - 1"
+      - "Check that the found index holds the target before returning"
+      - "A single search then linear expansion degrades to O(n) when all elements equal the target"
+      - "O(log n) time, O(1) space"
+  - id: peak-element
+    kind: scenario
+    difficulty: hard
+    prompt: "An unsorted array has no two equal neighbours; treat positions outside the array as minus infinity. Find any index whose value is greater than both neighbours in O(log n). Why does binary search work without sorting?"
+    key_points:
+      - "Compare a[mid] with a[mid + 1]"
+      - "If a[mid] < a[mid + 1], a peak exists to the right (values rise and must eventually fall at the boundary); else one exists at mid or to the left"
+      - "Binary search works on any monotonic predicate, not only sorted data"
+      - "Loop while lo < hi with hi = mid or lo = mid + 1"
+      - "O(log n) time, O(1) space"
+  - id: rotated-duplicates
+    kind: concept
+    difficulty: hard
+    prompt: "Why can searching a rotated sorted array degrade to O(n) when duplicates are allowed? Give an example and the usual workaround."
+    key_points:
+      - "If a[lo] == a[mid] == a[hi], you cannot tell which half is sorted"
+      - "Example: [1, 1, 1, 0, 1] vs [1, 0, 1, 1, 1] look the same at lo, mid, hi"
+      - "Workaround: shrink lo += 1 and hi -= 1 and continue"
+      - "Worst case (nearly all equal) becomes O(n); average is still close to O(log n)"
+      - "No comparison-based method can beat O(n) in that worst case"

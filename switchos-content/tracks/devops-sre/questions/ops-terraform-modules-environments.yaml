@@ -1,0 +1,74 @@
+topic: ops-terraform-modules-environments
+questions:
+  - id: module-why
+    kind: concept
+    difficulty: easy
+    prompt: "What is a Terraform module and what makes a good module interface?"
+    key_points:
+      - "Any directory of .tf files; root and child modules"
+      - "Small clear inputs with validation and defaults"
+      - "Useful outputs; no hidden provider config"
+      - "Versioned via registry or git tags"
+  - id: workspaces-vs-dirs
+    kind: concept
+    difficulty: medium
+    prompt: "Compare Terraform workspaces and directory-per-environment for dev/stage/prod."
+    key_points:
+      - "Workspaces share code and backend config with separate state"
+      - "Easy to apply to wrong workspace by mistake"
+      - "Directories allow different config and access per env"
+      - "Many teams use directories plus shared modules"
+  - id: opentofu
+    kind: concept
+    difficulty: easy
+    prompt: "What is OpenTofu and why did it appear? What should a team consider before switching?"
+    key_points:
+      - "Fork after Terraform license change to BSL"
+      - "Linux Foundation project, mostly compatible CLI"
+      - "Features diverge, e.g. state encryption"
+      - "Check provider registry, tooling support, state compatibility"
+  - id: lab-module
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: write a local module that creates a Docker network and N containers, then call it twice for dev and prod with different counts."
+    key_points:
+      - "Module with variables, validation and outputs"
+      - "Root calls module twice with different inputs"
+      - "Outputs from both module instances"
+      - "Done when docker ps shows correct counts per environment"
+  - id: lab-envs
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: lay out envs/dev and envs/prod directories using the same module with separate local backends, and show a change applied only to dev."
+    key_points:
+      - "Each env has its own backend and tfvars"
+      - "Module source pinned to a path or git ref"
+      - "Change dev variable and apply"
+      - "Done when prod plan shows no changes"
+  - id: module-upgrade
+    kind: scenario
+    difficulty: medium
+    prompt: "A shared module's new version renames resources, and teams upgrading see plans that destroy load balancers. How should the module author prevent this?"
+    key_points:
+      - "Add moved blocks inside the module"
+      - "Semantic versioning; breaking change in major"
+      - "Changelog and upgrade notes"
+      - "Test upgrade paths in CI"
+  - id: wrong-env
+    kind: debugging
+    difficulty: hard
+    prompt: "An engineer applied the prod configuration to the dev account and created duplicates. What safeguards would have stopped it?"
+    key_points:
+      - "Provider assume_role per env with allowed_account_ids"
+      - "Separate state and credentials per environment"
+      - "CI-only applies with environment approvals"
+      - "Prompts showing account in plan output"
+  - id: platform-design
+    kind: design
+    difficulty: hard
+    prompt: "Design the Terraform repository and pipeline structure for 3 AWS accounts and 10 teams."
+    key_points:
+      - "Shared modules repo, versioned"
+      - "Live repos per account/env with small states"
+      - "Plan on PR, apply on merge, policy checks (OPA/Sentinel)"
+      - "OIDC to cloud; tools like Atlantis or Terragrunt optional"

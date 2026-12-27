@@ -1,0 +1,83 @@
+topic: qa-playwright-fixtures-config-parallelism
+questions:
+  - id: builtin-fixtures
+    kind: concept
+    difficulty: easy
+    prompt: "What are Playwright Test fixtures? Name the built-in ones you use most and explain how a test receives them."
+    key_points:
+      - "Fixtures are set-up/teardown units injected by destructuring the test function argument"
+      - "Built-ins: page, context, browser, browserName, request"
+      - "page and context are test-scoped and isolated per test by default"
+      - "Only fixtures a test actually requests are set up (lazy)"
+      - "Teardown runs automatically after use() returns, even on failure"
+  - id: workers-vs-fullyparallel
+    kind: concept
+    difficulty: easy
+    prompt: "Explain workers and fullyParallel in playwright.config.ts. By default, do tests in the same file run in parallel?"
+    key_points:
+      - "Workers are separate OS processes, each with its own browser instance"
+      - "By default files run in parallel across workers, tests inside a file run in order"
+      - "fullyParallel: true lets tests within a file be distributed across workers"
+      - "test.describe.configure({ mode: 'parallel' | 'serial' }) overrides per describe"
+      - "Worker count defaults to half the CPU cores; often set lower on CI"
+  - id: custom-fixture-hands-on
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a custom fixture loggedInPage that extends test, creates a user via API, logs in, yields the page, and deletes the user afterwards. Done when two tests use it independently."
+    key_points:
+      - "Use test.extend<{ loggedInPage: Page }>({ ... })"
+      - "Arrange in the fixture body, then await use(page), then cleanup after use"
+      - "Use the request fixture or APIRequestContext for user creation and deletion"
+      - "Each test gets its own user so tests stay independent under parallelism"
+      - "Export the extended test and expect from a shared fixtures file"
+  - id: projects-matrix
+    kind: design
+    difficulty: medium
+    prompt: "You need the suite to run on Chromium, Firefox and mobile Safari, plus a smoke-only run on Chromium. How do you model this with projects?"
+    key_points:
+      - "Define one project per browser using devices presets (e.g. devices['iPhone 15'])"
+      - "Smoke project uses grep: /@smoke/ or a dedicated testDir/testMatch"
+      - "Run a subset with npx playwright test --project=chromium"
+      - "Use dependencies for a setup project that others rely on"
+      - "Keep shared settings in top-level use and override per project"
+  - id: retries-config
+    kind: scenario
+    difficulty: medium
+    prompt: "Your lead wants retries: 2 on CI and 0 locally. How do you configure it, and how do you stop retries from hiding real flakiness?"
+    key_points:
+      - "retries: process.env.CI ? 2 : 0 in config"
+      - "Reports mark tests that passed on retry as flaky, track that count"
+      - "Capture trace: 'on-first-retry' to debug what failed"
+      - "Treat flaky as a bug with an owner, not as a pass"
+      - "Can fail the build on flaky with --fail-on-flaky-tests in recent versions"
+  - id: worker-scoped-fixture
+    kind: output
+    difficulty: medium
+    prompt: "A fixture is declared { db: [async ({}, use) => { const c = await connect(); await use(c); await c.close(); }, { scope: 'worker' }] }. With 3 workers and 30 tests, how many times does connect run and when does close run?"
+    key_points:
+      - "Worker-scoped fixtures are created once per worker process"
+      - "connect runs about 3 times (once per worker that uses it), not 30"
+      - "Close runs when the worker shuts down, after its last test"
+      - "A worker restarts after a test failure, which re-creates worker fixtures"
+      - "Worker fixtures cannot depend on test-scoped fixtures like page"
+  - id: shared-state-parallel-bug
+    kind: debugging
+    difficulty: hard
+    prompt: "Tests pass with --workers=1 but fail randomly with 4 workers. They all use the same admin account and edit the same settings page. Diagnose and fix."
+    key_points:
+      - "Root cause is shared mutable state across parallel workers"
+      - "Give each worker or test its own data, e.g. using testInfo.workerIndex or parallelIndex"
+      - "Create isolated users/tenants via API in fixtures"
+      - "Use serial mode only for genuinely ordered flows, not as the default fix"
+      - "Verify by running with --repeat-each and high workers"
+  - id: fixture-architecture
+    kind: design
+    difficulty: hard
+    prompt: "Design the fixture layer for a 600-test suite covering three user roles, API clients and test data factories. How do you keep it composable and fast?"
+    key_points:
+      - "Layered fixtures: worker-scoped auth state and API clients, test-scoped pages and data"
+      - "Use mergeTests to combine fixture modules instead of one giant file"
+      - "Option fixtures (e.g. role) set per project or via test.use"
+      - "Automatic fixtures ({ auto: true }) only for cross-cutting concerns like logging"
+      - "Factories clean up what they create; avoid global teardown for per-test data"
+      - "Measure setup cost, keep expensive work at worker scope"

@@ -1,0 +1,80 @@
+topic: fr-mock-interviews-revision
+questions:
+  - id: revision-sheet
+    kind: hands_on
+    difficulty: easy
+    prompt: "Make one-page revision sheets for OS, DBMS, CN and OOP. Done when each fits on one page and includes definitions, one numerical type and three likely questions."
+    key_points:
+      - "Key definitions and comparisons in tables"
+      - "Formulas and one solved numerical per subject"
+      - "Top interview questions with one-line answers"
+      - "Re-read before each interview day"
+  - id: drive-day
+    kind: scenario
+    difficulty: easy
+    prompt: "What should you prepare the night before and the morning of a campus drive?"
+    key_points:
+      - "Printed resumes, ID, admit card, charged laptop if needed"
+      - "Know the schedule and venue or test link"
+      - "Light revision of your sheets, not new topics"
+      - "Sleep well; eat before the test"
+  - id: think-aloud
+    kind: concept
+    difficulty: easy
+    prompt: "Why does the interviewer want you to think aloud in a coding round, and how do you do it well?"
+    key_points:
+      - "They grade approach, not just the final code"
+      - "Clarify the problem and constraints first"
+      - "State brute force, then improve with reasoning"
+      - "Explain complexity and test with examples"
+      - "Silence makes it hard to give hints"
+  - id: peer-mock
+    kind: hands_on
+    difficulty: medium
+    prompt: "Run a 45-minute mock with a friend: 1 coding question, 10 min CS fundamentals, 5 min HR. Done when you have a scored rubric (problem solving, communication, CS basics, code quality) and three action items."
+    key_points:
+      - "Interviewer uses a fixed rubric and times each part"
+      - "Record or take notes on mistakes"
+      - "Swap roles to learn the evaluator's view"
+      - "Turn feedback into specific action items"
+      - "Repeat weekly and compare scores"
+  - id: blank-out
+    kind: scenario
+    difficulty: medium
+    prompt: "You blank on a question you know (e.g. difference between process and thread). How do you recover in the interview?"
+    key_points:
+      - "Pause and breathe; it is fine to take a few seconds"
+      - "Restate the question and start from basics"
+      - "Use an example to rebuild the answer"
+      - "Ask to come back to it if needed"
+      - "Do not panic or bluff"
+  - id: seven-day-plan
+    kind: design
+    difficulty: medium
+    prompt: "The drive is in 7 days. Your tracker shows DBMS normalization and OS deadlock as 'Needs revision' and DP as 'Attempted'. Plan the week."
+    key_points:
+      - "Prioritise items marked needs revision and frequently asked"
+      - "Mix: daily DP problems plus one CS subject block"
+      - "Spaced revision: revisit weak topics on days 1, 3 and 6"
+      - "One full mock on day 5 and analysis"
+      - "Day 7: light review only"
+  - id: failing-interviews
+    kind: debugging
+    difficulty: hard
+    prompt: "You clear mocks but have failed 3 technical interviews. Feedback mentions 'struggled to explain approach'. Find the root cause and fix it."
+    key_points:
+      - "Mocks may be too friendly or too familiar"
+      - "Root cause: solving silently, then explaining late"
+      - "Practice with strangers and unseen problems"
+      - "Record yourself and review explanations"
+      - "Use a fixed structure: clarify, approach, complexity, code, test"
+  - id: dont-know
+    kind: scenario
+    difficulty: hard
+    prompt: "The interviewer asks about something you have never studied, like Kubernetes. How do you answer without bluffing?"
+    key_points:
+      - "Say honestly that you have not worked with it"
+      - "Share what you do know nearby (containers, Docker basics)"
+      - "Reason aloud from first principles if asked"
+      - "Show curiosity: how you would learn it"
+      - "Bluffing is worse than admitting a gap"

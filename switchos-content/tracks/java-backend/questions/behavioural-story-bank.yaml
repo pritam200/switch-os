@@ -1,0 +1,81 @@
+topic: behavioural-story-bank
+questions:
+  - id: tell-me-about-yourself
+    kind: concept
+    difficulty: easy
+    prompt: "Tell me about yourself. Give a 90-second answer tailored to a Java backend SDE-2 role."
+    key_points:
+      - "Present: current role, stack (Java, Spring Boot, Kafka), scope and scale"
+      - "Past: one or two highlights with measurable impact"
+      - "Future: why this role and company fit your next step"
+      - "Under 2 minutes; no full resume recitation"
+      - "End with a hook the interviewer can ask about"
+  - id: star-structure
+    kind: concept
+    difficulty: easy
+    prompt: "What is the STAR format and what mistakes make STAR answers weak?"
+    key_points:
+      - "Situation and Task briefly (20%), Action in detail (60%), Result with numbers (20%)"
+      - "Say 'I', not only 'we', for your actions"
+      - "Weak: long context, vague actions, no measurable result"
+      - "Add a reflection or learning at the end"
+  - id: build-bank
+    kind: hands_on
+    difficulty: medium
+    prompt: "Build your story bank: write 8 STAR stories and map each to prompts like conflict, failure, ownership, tight deadline, ambiguity, mentoring, disagreeing with a manager, and biggest impact."
+    key_points:
+      - "8-10 distinct stories from the last 2-3 years"
+      - "Each story mapped to 2-3 prompts so you can reuse it"
+      - "Quantified results (latency cut, incidents reduced, revenue, time saved)"
+      - "Rehearse each aloud in under 3 minutes"
+      - "Mix technical and people stories"
+  - id: biggest-impact
+    kind: scenario
+    difficulty: medium
+    prompt: "Tell me about the project you are most proud of."
+    key_points:
+      - "S/T: business problem and why it mattered"
+      - "A: your specific technical decisions and leadership"
+      - "R: measurable outcome, e.g. p99 latency 800 ms to 120 ms"
+      - "Trade-offs you made and what you would do differently"
+      - "Keep it relevant to target role"
+  - id: tight-deadline
+    kind: scenario
+    difficulty: medium
+    prompt: "Describe a time you delivered under a very tight deadline. What did you cut and why?"
+    key_points:
+      - "S/T: deadline, stakes and constraints"
+      - "A: scoped MVP with stakeholders, deferred non-critical items explicitly"
+      - "A: managed risk with feature flags, testing on critical paths"
+      - "R: delivered on time with outcome; follow-up for deferred items"
+      - "Learning about estimation or communication"
+  - id: ambiguity
+    kind: scenario
+    difficulty: medium
+    prompt: "Tell me about a time requirements were unclear. How did you move forward?"
+    key_points:
+      - "S/T: vague requirement and impact of waiting"
+      - "A: asked clarifying questions, wrote a short design/doc with assumptions"
+      - "A: built a prototype or spike to get feedback quickly"
+      - "R: aligned stakeholders and delivered; measurable result"
+      - "Shows bias for action with checkpoints"
+  - id: weak-story-debug
+    kind: debugging
+    difficulty: hard
+    prompt: "Here is a candidate's answer: 'Our team migrated to microservices, it was hard, we did it in 6 months and it worked well.' What is wrong with it and how would you rewrite it?"
+    key_points:
+      - "No personal ownership: uses 'we' with no specific actions"
+      - "No stakes or context of why"
+      - "No measurable result"
+      - "Rewrite: specific decisions (strangler pattern, service boundaries), challenges and numbers"
+      - "Add reflection on what you learned"
+  - id: mentoring
+    kind: scenario
+    difficulty: hard
+    prompt: "Tell me about a time you raised the bar for your team, for example improving engineering practices or mentoring."
+    key_points:
+      - "S/T: gap observed (flaky tests, no code reviews, slow onboarding)"
+      - "A: proposed change, got buy-in, led by example"
+      - "A: measured adoption and adjusted"
+      - "R: quantified improvement (build time, defect rate, onboarding time)"
+      - "Credit others while showing your initiative"

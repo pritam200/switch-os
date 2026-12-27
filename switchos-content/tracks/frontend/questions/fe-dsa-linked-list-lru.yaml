@@ -1,0 +1,82 @@
+topic: fe-dsa-linked-list-lru
+questions:
+  - id: reverse-list
+    kind: hands_on
+    difficulty: easy
+    prompt: "Reverse a singly linked list iteratively, then recursively."
+    key_points:
+      - "Iterative: prev, curr, next pointers; O(n) time, O(1) space"
+      - "Recursive: reverse the rest, then point next.next back; O(n) stack"
+      - "Return the new head"
+      - "Handle empty and single-node lists"
+      - "Draw the pointers while explaining"
+  - id: list-vs-array
+    kind: concept
+    difficulty: easy
+    prompt: "Linked list vs array: trade-offs, and where linked structures show up in frontend frameworks."
+    key_points:
+      - "Array: O(1) index access, cache friendly, O(n) insert in middle"
+      - "Linked list: O(1) insert/delete with a node reference, O(n) access"
+      - "JS has no built-in linked list"
+      - "React's fiber tree links nodes via child, sibling and return pointers"
+      - "Hooks are stored as a linked list on each fiber"
+  - id: detect-cycle
+    kind: hands_on
+    difficulty: medium
+    prompt: "Detect whether a linked list has a cycle, and find where the cycle starts."
+    key_points:
+      - "Floyd's slow and fast pointers"
+      - "They meet inside the cycle if one exists"
+      - "Reset one pointer to head; move both one step until they meet at the cycle start"
+      - "O(n) time, O(1) space"
+      - "Alternative: Set of visited nodes, O(n) space"
+  - id: merge-sorted-lists
+    kind: hands_on
+    difficulty: medium
+    prompt: "Merge two sorted linked lists into one sorted list."
+    key_points:
+      - "Dummy head node simplifies edge cases"
+      - "Compare heads, attach smaller, advance"
+      - "Attach the remainder at the end"
+      - "O(n + m) time, O(1) extra space"
+      - "Extend to k lists with a heap or divide and conquer"
+  - id: lru-with-map
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement an LRU cache with get and put in JavaScript using Map."
+    key_points:
+      - "Map preserves insertion order"
+      - "get: if present, delete and re-set to mark as recent"
+      - "put: delete existing key, set, then evict map.keys().next().value if over capacity"
+      - "O(1) average per operation"
+      - "Explain why this works and its limits in other languages"
+  - id: api-lru-cache
+    kind: scenario
+    difficulty: medium
+    prompt: "Your SPA refetches the same product details repeatedly. You propose an LRU cache for API responses. What design details matter?"
+    key_points:
+      - "Capacity by entry count or approximate bytes"
+      - "TTL so data does not go stale"
+      - "Key by URL plus params; skip caching user-sensitive or error responses"
+      - "Invalidate on mutations"
+      - "Existing data libraries (query caches) may already solve this"
+  - id: lru-dll
+    kind: hands_on
+    difficulty: hard
+    prompt: "Implement an LRU cache with O(1) get and put using a hash map and a doubly linked list (no reliance on Map ordering)."
+    key_points:
+      - "Map of key to node; list ordered from most to least recent"
+      - "Sentinel head and tail nodes avoid null checks"
+      - "get moves the node to the front"
+      - "put updates and moves existing nodes, or inserts and evicts the tail when over capacity"
+      - "Remove evicted keys from the map too"
+  - id: lru-bugs
+    kind: debugging
+    difficulty: hard
+    prompt: "An LRU cache passes simple tests but in production evicts hot keys and sometimes exceeds capacity. List likely bugs."
+    key_points:
+      - "get does not refresh recency"
+      - "put on an existing key adds a duplicate node instead of updating and moving"
+      - "Eviction removes from the list but not the map, or vice versa"
+      - "Capacity check before vs after insert off by one"
+      - "Write tests for update-existing-key and access-order cases"

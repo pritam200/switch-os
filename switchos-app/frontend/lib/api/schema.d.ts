@@ -4,6 +4,38 @@
  */
 
 export interface paths {
+    "/api/v1/resources/{id}/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["resourceProgress"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/practice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/onboarding": {
         parameters: {
             query?: never;
@@ -388,6 +420,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/tracker": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["tracker"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/topics/{slug}": {
         parameters: {
             query?: never;
@@ -404,6 +452,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/topics/{slug}/practice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["topicPractice"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/today": {
         parameters: {
             query?: never;
@@ -412,6 +476,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["today"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/today/practice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["todayPractice"];
         put?: never;
         post?: never;
         delete?: never;
@@ -516,6 +596,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/practice/due": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["due"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/plan": {
         parameters: {
             query?: never;
@@ -524,6 +620,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["plan"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/plan/schedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["schedule"];
         put?: never;
         post?: never;
         delete?: never;
@@ -728,6 +840,60 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        ResourceUpdate: {
+            done?: boolean;
+            /** Format: int32 */
+            helpful?: number;
+        };
+        ResourceState: {
+            done?: boolean;
+            /** Format: int32 */
+            helpful?: number;
+        };
+        Update: {
+            key?: string;
+            topic?: string;
+            status?: string;
+            /** Format: int32 */
+            minutes?: number;
+            note?: string;
+        };
+        ItemProgress: {
+            key?: string;
+            status?: string;
+            /** Format: int32 */
+            attempts?: number;
+            /** Format: int32 */
+            minutesSpent?: number;
+            note?: string;
+            /** Format: date */
+            nextReviewOn?: string;
+            /** Format: date */
+            firstSolvedOn?: string;
+        };
+        Stats: {
+            /** Format: int32 */
+            xp?: number;
+            /** Format: int32 */
+            level?: number;
+            levelName?: string;
+            /** Format: int32 */
+            xpIntoLevel?: number;
+            /** Format: int32 */
+            xpPerLevel?: number;
+            /** Format: int32 */
+            streakDays?: number;
+            /** Format: int32 */
+            longestStreak?: number;
+            activeToday?: boolean;
+            badges?: string[];
+        };
+        UpdateResult: {
+            progress?: components["schemas"]["ItemProgress"];
+            /** Format: int32 */
+            xpAwarded?: number;
+            stats?: components["schemas"]["Stats"];
+        };
         OnboardingInput: {
             track: string;
             /** Format: int32 */
@@ -840,23 +1006,6 @@ export interface components {
             /** Format: email */
             email: string;
             track: string;
-        };
-        Stats: {
-            /** Format: int32 */
-            xp?: number;
-            /** Format: int32 */
-            level?: number;
-            levelName?: string;
-            /** Format: int32 */
-            xpIntoLevel?: number;
-            /** Format: int32 */
-            xpPerLevel?: number;
-            /** Format: int32 */
-            streakDays?: number;
-            /** Format: int32 */
-            longestStreak?: number;
-            activeToday?: boolean;
-            badges?: string[];
         };
         SprintRequest: {
             company: string;
@@ -1020,6 +1169,77 @@ export interface components {
             name?: string;
             status?: string;
         };
+        CountBy: {
+            key?: string;
+            /** Format: int32 */
+            count?: number;
+        };
+        DueItem: {
+            item?: components["schemas"]["Item"];
+            progress?: components["schemas"]["ItemProgress"];
+            overdue?: boolean;
+        };
+        HeatDay: {
+            /** Format: date */
+            date?: string;
+            /** Format: int32 */
+            count?: number;
+        };
+        Item: {
+            key?: string;
+            topicSlug?: string;
+            kind?: string;
+            title?: string;
+            difficulty?: string;
+            url?: string;
+            premium?: boolean;
+            keyPoints?: string[];
+            /** Format: int32 */
+            minutes?: number;
+        };
+        TopicTrack: {
+            slug?: string;
+            title?: string;
+            unit?: string;
+            /** Format: int32 */
+            total?: number;
+            /** Format: int32 */
+            solved?: number;
+            /** Format: int32 */
+            revise?: number;
+            /** Format: int32 */
+            attempted?: number;
+            /** Format: int32 */
+            dueCount?: number;
+        };
+        Tracker: {
+            /** Format: int32 */
+            total?: number;
+            /** Format: int32 */
+            solved?: number;
+            /** Format: int32 */
+            mastered?: number;
+            /** Format: int32 */
+            revise?: number;
+            /** Format: int32 */
+            attempted?: number;
+            /** Format: int32 */
+            notStarted?: number;
+            /** Format: int32 */
+            problemsSolved?: number;
+            /** Format: int32 */
+            questionsSolved?: number;
+            solvedByDifficulty?: components["schemas"]["CountBy"][];
+            solvedByKind?: components["schemas"]["CountBy"][];
+            /** Format: int32 */
+            minutesSpent?: number;
+            /** Format: int32 */
+            activeDays?: number;
+            topics?: components["schemas"]["TopicTrack"][];
+            heatmap?: components["schemas"]["HeatDay"][];
+            due?: components["schemas"]["DueItem"][];
+            stats?: components["schemas"]["Stats"];
+        };
         LearnResource: {
             role?: string;
             id?: string;
@@ -1046,6 +1266,19 @@ export interface components {
             problems?: components["schemas"]["Problem"][];
             hasCheckpoint?: boolean;
         };
+        Row: {
+            item?: components["schemas"]["Item"];
+            progress?: components["schemas"]["ItemProgress"];
+        };
+        TopicPractice: {
+            focus?: string;
+            /** Format: int32 */
+            minutes?: number;
+            items?: components["schemas"]["Row"][];
+            resources?: {
+                [key: string]: components["schemas"]["ResourceState"];
+            };
+        };
         Today: {
             /** Format: date */
             date?: string;
@@ -1055,6 +1288,12 @@ export interface components {
             /** Format: int32 */
             minutesDone?: number;
             stats?: components["schemas"]["Stats"];
+        };
+        TodayPractice: {
+            tasks?: {
+                [key: string]: components["schemas"]["Row"][];
+            };
+            due?: components["schemas"]["DueItem"][];
         };
         Referral: {
             status?: string;
@@ -1081,6 +1320,60 @@ export interface components {
             companyType?: string;
             body?: string;
             createdAt?: string;
+        };
+        PlanSchedule: {
+            /** Format: date */
+            today?: string;
+            /** Format: date */
+            start?: string;
+            /** Format: date */
+            end?: string;
+            /** Format: int32 */
+            totalTasks?: number;
+            /** Format: int32 */
+            doneTasks?: number;
+            /** Format: int32 */
+            missedTasks?: number;
+            weeks?: components["schemas"]["ScheduleWeek"][];
+        };
+        ScheduleDay: {
+            /** Format: date */
+            date?: string;
+            /** Format: int32 */
+            dayNo?: number;
+            today?: boolean;
+            past?: boolean;
+            /** Format: int32 */
+            minutes?: number;
+            tasks?: components["schemas"]["ScheduleTask"][];
+        };
+        ScheduleTask: {
+            /** Format: int64 */
+            id?: number;
+            slot?: string;
+            topicSlug?: string;
+            topicTitle?: string;
+            unit?: string;
+            /** Format: int32 */
+            minutes?: number;
+            /** Format: int32 */
+            xp?: number;
+            status?: string;
+            focus?: string;
+            items?: components["schemas"]["Row"][];
+        };
+        ScheduleWeek: {
+            /** Format: int32 */
+            weekNo?: number;
+            /** Format: date */
+            start?: string;
+            headline?: string;
+            units?: string[];
+            /** Format: int32 */
+            minutes?: number;
+            /** Format: int32 */
+            minutesDone?: number;
+            days?: components["schemas"]["ScheduleDay"][];
         };
         CompanyView: {
             slug?: string;
@@ -1111,13 +1404,34 @@ export interface components {
             google?: boolean;
         };
         CsrfToken: {
-            headerName?: string;
             parameterName?: string;
             token?: string;
+            headerName?: string;
         };
         CsrfResponse: {
             headerName?: string;
             token?: string;
+        };
+        AdminStats: {
+            /** Format: int32 */
+            users?: number;
+            /** Format: int32 */
+            signupsLast7Days?: number;
+            /** Format: int32 */
+            trialing?: number;
+            /** Format: int32 */
+            active?: number;
+            /** Format: int32 */
+            pastDue?: number;
+            /** Format: int32 */
+            tasksDoneLast7Days?: number;
+            /** Format: int32 */
+            pendingInterviewReports?: number;
+            /** Format: int32 */
+            pendingOfferStories?: number;
+            waitlistByTrack?: {
+                [key: string]: number;
+            };
         };
         Release: {
             /** Format: int64 */
@@ -1156,6 +1470,56 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    resourceProgress: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResourceUpdate"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResourceState"];
+                };
+            };
+        };
+    };
+    update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Update"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UpdateResult"];
+                };
+            };
+        };
+    };
     onboarding: {
         parameters: {
             query?: never;
@@ -1775,6 +2139,26 @@ export interface operations {
             };
         };
     };
+    tracker: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Tracker"];
+                };
+            };
+        };
+    };
     topic: {
         parameters: {
             query?: never;
@@ -1797,6 +2181,28 @@ export interface operations {
             };
         };
     };
+    topicPractice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TopicPractice"];
+                };
+            };
+        };
+    };
     today: {
         parameters: {
             query?: never;
@@ -1813,6 +2219,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Today"];
+                };
+            };
+        };
+    };
+    todayPractice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TodayPractice"];
                 };
             };
         };
@@ -1957,6 +2383,26 @@ export interface operations {
             };
         };
     };
+    due: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DueItem"][];
+                };
+            };
+        };
+    };
     plan: {
         parameters: {
             query?: never;
@@ -1973,6 +2419,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PlanView"];
+                };
+            };
+        };
+    };
+    schedule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanSchedule"];
                 };
             };
         };
@@ -2182,7 +2648,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Stats"];
+                    "application/json": components["schemas"]["AdminStats"];
                 };
             };
         };

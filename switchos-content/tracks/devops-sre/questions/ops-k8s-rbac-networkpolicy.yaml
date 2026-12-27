@@ -1,0 +1,76 @@
+topic: ops-k8s-rbac-networkpolicy
+questions:
+  - id: role-vs-clusterrole
+    kind: concept
+    difficulty: easy
+    prompt: "Explain Role, ClusterRole, RoleBinding and ClusterRoleBinding. Can a RoleBinding reference a ClusterRole?"
+    key_points:
+      - "Role is namespaced; ClusterRole is cluster-wide or reusable"
+      - "RoleBinding grants within one namespace; ClusterRoleBinding grants everywhere"
+      - "Yes: RoleBinding to ClusterRole scopes its rules to that namespace"
+      - "RBAC is additive; there are no deny rules"
+  - id: sa-forbidden
+    kind: debugging
+    difficulty: medium
+    prompt: "A pod using the Kubernetes API logs 'pods is forbidden: User system:serviceaccount:app:default cannot list resource pods'. How do you fix it with least privilege?"
+    key_points:
+      - "Create a dedicated ServiceAccount instead of default"
+      - "Role with only get/list/watch on pods in that namespace"
+      - "RoleBinding to the ServiceAccount; set serviceAccountName"
+      - "Verify with kubectl auth can-i --as=system:serviceaccount:app:<sa>"
+  - id: netpol-default
+    kind: output
+    difficulty: medium
+    prompt: "You apply a NetworkPolicy with podSelector: {} and policyTypes: [Ingress] and no ingress rules in namespace shop. What traffic is affected?"
+    key_points:
+      - "All pods in shop deny all inbound traffic"
+      - "Egress is unaffected since only Ingress listed"
+      - "Traffic within the namespace is also blocked"
+      - "Only enforced if the CNI supports NetworkPolicy"
+  - id: lab-rbac
+    kind: hands_on
+    difficulty: easy
+    prompt: "Lab: create a ServiceAccount 'reader' that can only read pods in namespace dev. Prove what it can and cannot do."
+    key_points:
+      - "Create namespace, SA, Role, RoleBinding"
+      - "kubectl auth can-i list pods --as=system:serviceaccount:dev:reader -n dev returns yes"
+      - "Same for delete pods or other namespace returns no"
+      - "Done when you show yes/no outputs for at least 4 checks"
+  - id: lab-netpol
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: on kind with Calico or Cilium, create frontend, backend and db pods. Allow frontend to backend and backend to db only, default deny the rest."
+    key_points:
+      - "Default kind CNI does not enforce policies; install one that does"
+      - "Default deny ingress in the namespace"
+      - "Allow rules using podSelector labels and ports"
+      - "Done when curl/nc tests show allowed paths work and frontend to db fails"
+  - id: dns-broken-egress
+    kind: debugging
+    difficulty: medium
+    prompt: "After adding a default-deny egress policy, every app fails to reach other services even though explicit egress rules exist for them. Why?"
+    key_points:
+      - "DNS lookups to CoreDNS in kube-system are now blocked"
+      - "Add egress allowing UDP and TCP 53 to kube-dns pods"
+      - "Use namespaceSelector plus podSelector for kube-system"
+      - "Test with nslookup from a pod"
+  - id: token-leak
+    kind: scenario
+    difficulty: hard
+    prompt: "A pod in a public-facing namespace is compromised. What could the attacker do with its mounted ServiceAccount token, and what controls limit the blast radius?"
+    key_points:
+      - "Token grants whatever RBAC the SA has; default SA often minimal but check bindings"
+      - "automountServiceAccountToken false where not needed"
+      - "Bound, short-lived projected tokens instead of legacy secrets"
+      - "NetworkPolicy egress to restrict reaching apiserver and other services"
+      - "Audit logs to detect usage; rotate"
+  - id: multi-tenant
+    kind: design
+    difficulty: hard
+    prompt: "Design namespace-level isolation for 10 product teams sharing one cluster."
+    key_points:
+      - "Namespace per team with RBAC bound to team groups via OIDC"
+      - "ResourceQuota and LimitRange per namespace"
+      - "Default deny NetworkPolicies plus allowed shared services"
+      - "Pod Security Admission restricted; policy engine for guardrails"
+      - "Know limits: soft multi-tenancy; vCluster or separate clusters for hard isolation"

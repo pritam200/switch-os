@@ -1,0 +1,77 @@
+topic: fe-js-promises
+questions:
+  - id: promise-states
+    kind: concept
+    difficulty: easy
+    prompt: "What is a Promise? Describe its states and what problem it solves compared with callbacks."
+    key_points:
+      - "States: pending, fulfilled, rejected; settled once and immutable"
+      - "Avoids callback pyramids and inversion of control"
+      - "then returns a new promise enabling chaining"
+      - "Errors propagate down the chain to the nearest catch"
+  - id: promisify
+    kind: hands_on
+    difficulty: easy
+    prompt: "Write promisify(fn) that converts a Node-style callback function (err, result) into a function returning a Promise."
+    key_points:
+      - "Return function taking args and returning new Promise"
+      - "Call fn with args plus a callback (err, value)"
+      - "reject(err) when err is truthy else resolve(value)"
+      - "Preserve this with fn.apply(this, ...)"
+  - id: chaining-output
+    kind: output
+    difficulty: medium
+    prompt: "Predict the output:\nPromise.resolve(1)\n  .then(v => { throw new Error('x' + v); })\n  .then(() => console.log('A'))\n  .catch(e => { console.log(e.message); return 2; })\n  .then(v => console.log('B', v))\n  .finally(() => console.log('C'));"
+    key_points:
+      - "Logs x1, then B 2, then C"
+      - "Throw in then rejects the next promise, skipping 'A'"
+      - "catch handles it and returning 2 fulfills the chain"
+      - "finally runs regardless and does not change the value"
+  - id: missing-return-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "fetchUser().then(u => { fetchOrders(u.id); }).then(orders => render(orders)) renders undefined. Find the bug."
+    key_points:
+      - "The inner promise is not returned, so the next then gets undefined"
+      - "Return fetchOrders(u.id) or use concise arrow body"
+      - "Unreturned promise also means its rejection is not caught by the chain"
+      - "async/await makes this mistake less likely"
+  - id: unhandled-rejection
+    kind: scenario
+    difficulty: medium
+    prompt: "Sentry shows many 'Unhandled promise rejection' errors from the checkout page. How do you track down the source and prevent them?"
+    key_points:
+      - "Rejections without a catch fire the unhandledrejection event"
+      - "Listen to window unhandledrejection to log context in monitoring"
+      - "Audit fire-and-forget calls; add catch or await within try/catch"
+      - "Ensure source maps upload so stack traces point to real code"
+      - "Lint with no-floating-promises in TypeScript ESLint"
+  - id: retry-with-backoff
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement retry(fn, retries, delayMs) which calls an async fn and retries on failure with exponential backoff, rejecting with the last error."
+    key_points:
+      - "Loop or recurse, awaiting fn each attempt"
+      - "On failure wait delayMs * 2^attempt before retrying"
+      - "Reject with the last error when retries are exhausted"
+      - "Add jitter and only retry idempotent or retryable errors (5xx, network)"
+      - "Support AbortSignal to cancel pending retries"
+  - id: then-resolution-output
+    kind: output
+    difficulty: hard
+    prompt: "Predict the output:\nconst p = new Promise(r => { console.log('s'); r('v'); r('w'); console.log('e'); });\np.then(v => console.log(v));\nconsole.log('end');"
+    key_points:
+      - "Logs s, e, end, v"
+      - "Executor runs synchronously"
+      - "Second resolve is ignored since promise is already settled"
+      - "Code after resolve still executes; then callback is a microtask"
+  - id: promise-cache-design
+    kind: design
+    difficulty: hard
+    prompt: "Several components on a product page request the same /pricing endpoint at mount. Design a promise-based request deduplication cache. What about failures and staleness?"
+    key_points:
+      - "Cache the in-flight promise keyed by request, not just the resolved data"
+      - "Concurrent callers share one network request"
+      - "On rejection, evict the entry so the next call retries"
+      - "Add TTL or stale-while-revalidate for freshness"
+      - "Libraries like TanStack Query already handle dedupe, retries and invalidation"

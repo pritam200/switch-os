@@ -1,0 +1,81 @@
+topic: fr-hashing
+questions:
+  - id: hashmap-internals
+    kind: concept
+    difficulty: easy
+    prompt: "How does a hash map store and find a key internally? Explain buckets, the hash function, collision handling, load factor and rehashing, and the average vs worst-case costs."
+    key_points:
+      - "Hash function maps the key to a bucket index (hash % capacity)"
+      - "Collisions handled by chaining (list or tree per bucket) or open addressing (probing)"
+      - "Load factor = size / capacity; past a threshold (e.g. 0.75) the table grows and rehashes all keys"
+      - "Average O(1) insert/find/delete; worst case O(n) when many keys collide"
+      - "Keys need consistent hash and equality"
+  - id: counter-output
+    kind: output
+    difficulty: easy
+    prompt: "from collections import Counter\nc = Counter(\"banana\")\nprint(c.most_common(1), len(c), c[\"z\"])\nWhat is printed?"
+    key_points:
+      - "Output: [('a', 3)] 3 0"
+      - "Counts are a:3, n:2, b:1, so 3 distinct keys"
+      - "most_common(1) returns a list with the top (key, count) tuple"
+      - "Missing keys return 0 in a Counter instead of raising KeyError"
+  - id: same-multiset
+    kind: scenario
+    difficulty: easy
+    prompt: "Given two arrays of up to 10^5 integers each, decide whether one is a rearrangement of the other (same values with the same counts). Compare a hashing approach with a sorting approach."
+    key_points:
+      - "Lengths must match first"
+      - "Hashing: count values from the first array, decrement with the second, any non-zero means false: O(n) average time, O(n) space"
+      - "Sorting both and comparing: O(n log n) time, O(1) to O(n) extra space depending on the sort"
+      - "Sorting avoids hash worst cases and may be fine for small n"
+      - "Mention that either approach must handle negative values (no plain count array)"
+  - id: first-unique-stream
+    kind: hands_on
+    difficulty: medium
+    prompt: "Characters arrive one by one. After each arrival, output the first character seen so far that has appeared exactly once, or '#' if none. Example 'aabc' gives a # b b. Write it so each step is amortized O(1)."
+    key_points:
+      - "Keep a frequency count per character (map or array of 26/256)"
+      - "Keep a queue of candidates in arrival order"
+      - "On each arrival push the char, then pop from the front while the front's count > 1"
+      - "Front of the queue is the answer, or '#' if empty"
+      - "Each char is pushed and popped at most once: O(n) total, O(alphabet) or O(n) space"
+  - id: missing-hashcode
+    kind: debugging
+    difficulty: medium
+    prompt: "class Point { int x, y; Point(int x, int y) {...} boolean equals(Object o) {...correct...} }\nMap<Point, String> m = new HashMap<>();\nm.put(new Point(1, 2), \"A\");\nm.get(new Point(1, 2)) returns null. Why, and what is the rule?"
+    key_points:
+      - "equals is overridden but hashCode is not, so two equal points get different identity hash codes"
+      - "HashMap looks in the bucket for the new object's hash, misses the stored entry"
+      - "Rule: equal objects must have equal hash codes; override both together"
+      - "Fix: hashCode returning Objects.hash(x, y), or use a Java record"
+      - "Python analogue: define both __eq__ and __hash__"
+  - id: dup-detect-tradeoff
+    kind: design
+    difficulty: medium
+    prompt: "To check if an array of n integers has any duplicate you can use a hash set, sort the array, or use a boolean array indexed by value. Compare time, space and when each is the right choice."
+    key_points:
+      - "Hash set: O(n) average time, O(n) extra space, works for any hashable values"
+      - "Sort then check neighbours: O(n log n) time, O(1) extra if in-place sorting is allowed, but modifies input"
+      - "Boolean/bit array: O(n + range) time and O(range) space, best when values are in a small known range"
+      - "Hash set can return early at the first duplicate"
+      - "Adversarial inputs can hurt hashing; sorting has a guaranteed bound"
+  - id: equal-pair-sums
+    kind: scenario
+    difficulty: hard
+    prompt: "Given n up to 2000 distinct integers, find two different pairs (a, b) and (c, d) with four distinct indices such that a + b = c + d. Describe an approach better than O(n^4) and its complexity."
+    key_points:
+      - "Enumerate all pairs i < j: about n^2 / 2 = 2*10^6 pairs"
+      - "Store each pair sum in a hash map from sum to a pair of indices"
+      - "When a sum repeats, the stored pair and the current pair give the answer"
+      - "Since elements are distinct, two pairs with the same sum cannot share exactly one index, so any repeat is valid"
+      - "Time O(n^2) average, space O(n^2) worst case"
+  - id: mutable-keys
+    kind: concept
+    difficulty: hard
+    prompt: "Python raises TypeError for d[[1, 2]] = 'x', but Java lets you use an ArrayList as a HashMap key. What goes wrong in Java if you modify the list after inserting it, and what is the general rule for hash keys?"
+    key_points:
+      - "Hash of the list is computed from its contents at insertion time and used to pick the bucket"
+      - "After mutation, the list's hash changes, so lookups go to a different bucket and fail; the entry becomes unreachable"
+      - "Even a lookup with an equal list may miss, and containsKey can return false for the stored key"
+      - "Rule: keys must be immutable, or at least not mutated while in the map"
+      - "Python forbids lists as keys for this reason; use tuples or frozenset"

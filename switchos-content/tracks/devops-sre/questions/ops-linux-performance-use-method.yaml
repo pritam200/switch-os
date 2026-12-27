@@ -1,0 +1,79 @@
+topic: ops-linux-performance-use-method
+questions:
+  - id: load-average
+    kind: concept
+    difficulty: easy
+    prompt: "What does a load average of 8.0 mean on a 4-core machine vs a 16-core machine? What does Linux include in load that other systems do not?"
+    key_points:
+      - "Load counts runnable plus uninterruptible (D state) tasks"
+      - "Compare to core count: 8 on 4 cores is saturated, on 16 cores is fine"
+      - "Linux includes tasks blocked on disk IO, so high load may be IO not CPU"
+      - "Look at 1, 5, 15 minute trends"
+  - id: use-method
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the USE method. Apply it to CPU, memory, disk and network with one tool for each."
+    key_points:
+      - "Utilisation, Saturation, Errors for every resource"
+      - "CPU: mpstat/top utilisation, run queue for saturation"
+      - "Memory: free/vmstat, swapping and OOM for saturation"
+      - "Disk: iostat utilisation and await/queue"
+      - "Network: interface throughput, drops and errors"
+  - id: stress-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "In a VM or container, use stress-ng (or a script) to create CPU, memory and IO pressure one at a time. For each, identify the bottleneck using only standard tools."
+    key_points:
+      - "Run the 60-second checklist: uptime, dmesg, vmstat, mpstat, pidstat, iostat, free, sar"
+      - "CPU stress shows high us and run queue"
+      - "IO stress shows high wa and disk await"
+      - "Memory stress shows falling available memory and swap or OOM"
+      - "Done when you have notes mapping each stress to the metric that revealed it"
+  - id: oom-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Run a container with a 256 MB memory limit and a program that keeps allocating memory. Observe the OOM kill and find the evidence afterwards."
+    key_points:
+      - "Set limit with docker run memory flag"
+      - "Container exits with code 137"
+      - "docker inspect shows OOMKilled true"
+      - "Kernel log via dmesg shows the OOM killer entry"
+      - "Done when you can explain exit code, inspect output and kernel log together"
+  - id: high-iowait
+    kind: debugging
+    difficulty: medium
+    prompt: "top shows 60% wa and the app is slow, CPU user time is low. How do you find the cause?"
+    key_points:
+      - "iowait means CPUs idle waiting on IO"
+      - "iostat extended stats per device: await, util, queue"
+      - "iotop or pidstat -d to find the process"
+      - "Check for backups, log storms, swapping or a throttled cloud volume (burst credits)"
+      - "Fix: move workload, bigger volume tier, tune queries"
+  - id: free-memory-output
+    kind: output
+    difficulty: medium
+    prompt: "free -h shows 'free' as 200 MB but 'available' as 6 GB on an 8 GB box. Is the server short of memory? Explain."
+    key_points:
+      - "Linux uses spare memory for page cache"
+      - "Cache is reclaimable, so available is the useful number"
+      - "Low free is normal and healthy"
+      - "Real pressure shows as low available, swapping, or OOM kills"
+  - id: latency-spike-scenario
+    kind: scenario
+    difficulty: hard
+    prompt: "p99 latency of an API jumps from 80 ms to 2 s every day at 02:00 for 20 minutes. CPU looks normal on dashboards. Investigate."
+    key_points:
+      - "Correlate with scheduled jobs: backups, cron, log rotation, batch ETL"
+      - "Check disk IO, network and DB metrics at that time"
+      - "Check GC pauses and CPU steal or throttling in containers"
+      - "Dashboards may average away spikes; use higher resolution"
+      - "Fix by moving or throttling the job and adding alerting on p99"
+  - id: cpu-throttle
+    kind: debugging
+    difficulty: hard
+    prompt: "A Java service in a container shows 30% CPU usage but responds slowly, and latency improves when the CPU limit is raised. What is happening?"
+    key_points:
+      - "CFS quota throttling: bursts exceed quota within each period"
+      - "Check cgroup cpu.stat throttled counters"
+      - "Averages hide short bursts; many threads amplify it"
+      - "Raise or remove limits, tune thread pools, check JVM container awareness"

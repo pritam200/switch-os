@@ -1,0 +1,76 @@
+topic: ops-python-automation-boto3
+questions:
+  - id: subprocess-safe
+    kind: concept
+    difficulty: easy
+    prompt: "How do you run a shell command from Python safely, capture output and fail on non-zero exit? Why avoid shell=True with user input?"
+    key_points:
+      - "subprocess.run with a list of arguments"
+      - "Capture output and use check to raise on failure"
+      - "shell=True allows injection via untrusted input"
+      - "Set timeouts to avoid hangs"
+  - id: boto3-creds
+    kind: concept
+    difficulty: easy
+    prompt: "How does boto3 find credentials? Why should scripts on EC2 or in CI avoid hardcoded access keys?"
+    key_points:
+      - "Credential chain: env vars, shared config/profile, SSO, instance or task role"
+      - "Roles provide short-lived credentials automatically"
+      - "Hardcoded keys leak through Git and logs"
+      - "Use profiles locally and roles or OIDC in CI"
+  - id: ec2-inventory-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Using boto3 on a free-tier account, write a script that lists all EC2 instances across all regions with state, type and Name tag, and outputs CSV. Use paginators."
+    key_points:
+      - "Get regions dynamically"
+      - "Use paginators for describe calls"
+      - "Handle missing Name tags"
+      - "Done when CSV lists instances from every region, including an empty result case"
+  - id: untagged-cleanup-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a boto3 script that finds unattached EBS volumes and unused Elastic IPs, prints estimated monthly cost, and deletes only with an explicit flag. Test with a volume you create."
+    key_points:
+      - "Dry-run by default"
+      - "Filter volumes by available state"
+      - "Explicit flag required to delete"
+      - "Done when the test volume is reported, then deleted only when the flag is passed"
+  - id: requests-retry
+    kind: debugging
+    difficulty: medium
+    prompt: "A Python script calling an internal API occasionally hangs forever in a cron job. What is missing and how do you fix it?"
+    key_points:
+      - "requests has no default timeout"
+      - "Set connect and read timeouts"
+      - "Add retries with backoff for transient errors"
+      - "Log failures and exit non-zero"
+  - id: throttling
+    kind: scenario
+    difficulty: medium
+    prompt: "A boto3 automation that tags thousands of resources fails with ThrottlingException. How do you make it reliable?"
+    key_points:
+      - "AWS API rate limits per account and region"
+      - "Configure retry mode with backoff in botocore config"
+      - "Batch calls where APIs support it"
+      - "Add jitter and concurrency limits"
+      - "Log progress so reruns can resume"
+  - id: yaml-safe-load
+    kind: debugging
+    difficulty: hard
+    prompt: "A script loads a YAML config from users with yaml.load and a security review flags it. Also, values like 'no' and '08' become unexpected types. Explain both issues."
+    key_points:
+      - "Unsafe loaders can construct arbitrary Python objects"
+      - "Use safe_load"
+      - "YAML 1.1 parses yes/no as booleans and some numbers oddly"
+      - "Quote strings or validate with a schema"
+  - id: automation-tool-design
+    kind: design
+    difficulty: hard
+    prompt: "Design a Python tool that rotates IAM access keys for service users across 5 AWS accounts and updates secrets in a secrets manager. Cover auth, safety and rollback."
+    key_points:
+      - "Assume a role per account via STS"
+      - "Create new key, update secret, verify, then deactivate old"
+      - "Delete old only after a grace period"
+      - "Dry-run mode and audit logs"
+      - "Idempotent steps and alerting on failure"

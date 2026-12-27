@@ -1,0 +1,76 @@
+topic: dsa-tries
+questions:
+  - id: trie-basics
+    kind: concept
+    difficulty: easy
+    prompt: "What is a trie and what are the complexities of insert, search and startsWith?"
+    key_points:
+      - "Tree where each edge is a character; path from root spells a prefix"
+      - "All operations O(L) for word length L, independent of number of words"
+      - "isEnd flag marks complete words"
+      - "Space can be large: up to alphabet size children per node"
+  - id: implement-trie
+    kind: hands_on
+    difficulty: easy
+    prompt: "Implement a Trie class in Java with insert, search and startsWith."
+    key_points:
+      - "Node with TrieNode[26] children or Map<Character, TrieNode>"
+      - "Array is faster for lowercase a-z; map for large alphabets/Unicode"
+      - "search requires isEnd; startsWith does not"
+      - "Iterative traversal"
+  - id: word-search-ii
+    kind: concept
+    difficulty: medium
+    prompt: "Find all dictionary words present in a character grid. Why is a trie better than searching each word separately?"
+    key_points:
+      - "Build a trie of words; DFS the grid once following trie edges"
+      - "Prunes paths that are not prefixes of any word"
+      - "Store the word at end nodes and null it after finding to avoid duplicates"
+      - "Prune leaf nodes after match to speed up"
+  - id: autocomplete
+    kind: design
+    difficulty: medium
+    prompt: "Design an in-memory autocomplete that returns the top 5 popular completions for a prefix with p99 under 5 ms."
+    key_points:
+      - "Trie with each node caching top-5 completions by popularity"
+      - "Query O(L) to reach node then return cached list"
+      - "Updates propagate top-K along the path"
+      - "Rebuild periodically from logs rather than on every search"
+      - "Memory trade-off; shard by first letters if large"
+  - id: wildcard-search
+    kind: hands_on
+    difficulty: medium
+    prompt: "Design addWord and search where search may contain '.' matching any single character."
+    key_points:
+      - "Trie insertion as usual"
+      - "On '.', DFS into all non-null children"
+      - "Worst case O(26^L) for all-dot patterns"
+      - "Bucket words by length as a cheap prefilter"
+  - id: memory-debug
+    kind: debugging
+    difficulty: medium
+    prompt: "A trie of 5 million product names using TrieNode[256] children per node causes OutOfMemoryError. How do you diagnose and fix it?"
+    key_points:
+      - "Heap dump shows millions of mostly empty arrays: each 256-ref array is ~1 KB with compressed oops"
+      - "Use HashMap or sorted small arrays per node for sparse children"
+      - "Compressed (radix/Patricia) trie merges single-child chains"
+      - "Consider an FST (as in Lucene) or a search engine instead"
+  - id: xor-trie
+    kind: concept
+    difficulty: hard
+    prompt: "Find the maximum XOR of any two numbers in an array of 10^5 integers. How does a binary trie help?"
+    key_points:
+      - "Insert numbers as 31/32-bit paths from MSB to LSB"
+      - "For each number greedily walk the opposite bit when available"
+      - "O(n * 32) time"
+      - "Brute force O(n^2) is too slow"
+  - id: ip-routing
+    kind: scenario
+    difficulty: hard
+    prompt: "An API gateway must match request IPs against 200k CIDR blocks to apply rate-limit tiers, at 50k RPS. What structure do you use?"
+    key_points:
+      - "Binary trie keyed by IP bits for longest prefix match"
+      - "Lookup O(32) for IPv4, O(128) for IPv6"
+      - "Compressed trie or multibit trie reduces depth and memory"
+      - "Build immutable structure and swap atomically on config refresh"
+      - "Libraries exist; avoid linear scans over CIDR lists"

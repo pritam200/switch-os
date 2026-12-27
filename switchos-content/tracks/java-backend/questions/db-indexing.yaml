@@ -1,0 +1,80 @@
+topic: db-indexing
+questions:
+  - id: btree-basics
+    kind: concept
+    difficulty: easy
+    prompt: "How does a B-tree index work, and why does it speed up both equality and range queries? What does it cost?"
+    key_points:
+      - "Balanced tree with sorted keys; lookups O(log n) with few page reads due to high fan-out"
+      - "Leaf pages linked in order, enabling range scans and ORDER BY without sorting"
+      - "Every insert/update/delete must maintain each index: write amplification and storage"
+      - "Low-selectivity predicates often still use a sequential scan"
+  - id: clustered-vs-heap
+    kind: concept
+    difficulty: easy
+    prompt: "What is a clustered index? How do MySQL InnoDB and PostgreSQL differ in how table rows are stored?"
+    key_points:
+      - "InnoDB stores rows inside the primary key B-tree (clustered); secondary indexes store the PK"
+      - "PostgreSQL stores rows in an unordered heap; all indexes point to tuple ids"
+      - "CLUSTER in PostgreSQL reorders once but is not maintained"
+      - "Random PKs (UUIDv4) cause page splits in InnoDB; sequential or UUIDv7 keys are friendlier"
+  - id: composite-order
+    kind: concept
+    difficulty: medium
+    prompt: "You have an index on (tenant_id, status, created_at). Which of these queries can use it efficiently: by tenant only, by tenant and created_at range, by status only?"
+    key_points:
+      - "Leftmost prefix rule: tenant_id alone yes; tenant_id + status + created_at range ideal"
+      - "tenant_id + created_at range: uses tenant_id prefix, status gap limits range use"
+      - "status only: traditionally not usable; PostgreSQL 18 B-tree skip scan can help when tenant_id has few distinct values"
+      - "Rule of thumb: equality columns first, range/sort column last"
+      - "Column order also determines which ORDER BY can be served from the index"
+  - id: covering-index
+    kind: concept
+    difficulty: medium
+    prompt: "What is a covering index, and what extra condition must hold in PostgreSQL for an index-only scan to avoid touching the heap?"
+    key_points:
+      - "Index contains all columns the query needs, so table rows need not be fetched"
+      - "PostgreSQL INCLUDE (col) adds non-key payload columns"
+      - "Index-only scan still checks the visibility map; pages not all-visible require heap fetches"
+      - "Regular vacuuming keeps the visibility map current (watch 'Heap Fetches' in EXPLAIN ANALYZE)"
+      - "Wider indexes cost more on writes and memory"
+  - id: explain-analyze
+    kind: hands_on
+    difficulty: medium
+    prompt: "Given a slow query, run EXPLAIN (ANALYZE, BUFFERS) in PostgreSQL and walk through what you look for, then add an index and prove the improvement."
+    key_points:
+      - "Node types: Seq Scan, Index Scan, Index Only Scan, Bitmap Heap Scan, joins (Nested Loop, Hash, Merge)"
+      - "Compare estimated vs actual rows; big mismatches indicate stale or insufficient stats"
+      - "loops multiply per-iteration time; Buffers shared hit vs read shows cache vs disk"
+      - "Check Sort spilling to disk and Rows Removed by Filter"
+      - "Create the index, ANALYZE, re-run and compare timing and buffers"
+  - id: index-not-used
+    kind: debugging
+    difficulty: medium
+    prompt: "An index exists on users(email), yet WHERE lower(email) = 'a@b.com' and WHERE email LIKE '%@gmail.com' both do sequential scans. Explain and fix."
+    key_points:
+      - "Functions on a column prevent use of a plain index: create an expression index on lower(email)"
+      - "Leading wildcard LIKE cannot use a B-tree; consider pg_trgm GIN index or a reversed-domain column"
+      - "Implicit casts and mismatched types also prevent index use"
+      - "Similarly rewrite date(created_at) = X as a half-open range"
+      - "Non-C collations need text_pattern_ops for prefix LIKE"
+  - id: plan-regression
+    kind: scenario
+    difficulty: hard
+    prompt: "A query that ran in 20 ms for months now takes 8 seconds after a big data load; nothing in code changed. How do you investigate and fix it in PostgreSQL?"
+    key_points:
+      - "Find it in pg_stat_statements; capture the bad plan with auto_explain or EXPLAIN ANALYZE"
+      - "Likely stale statistics or skew changing the plan; run ANALYZE and raise statistics target for skewed columns"
+      - "Prepared statements may switch to a generic plan after 5 executions; check plan_cache_mode"
+      - "Check bloat and dead tuples (autovacuum lag), and missing indexes for new access patterns"
+      - "Add extended statistics for correlated columns (CREATE STATISTICS)"
+  - id: write-heavy-index
+    kind: design
+    difficulty: hard
+    prompt: "You need a new index on a 500-million-row PostgreSQL table that receives 5,000 writes per second. How do you add it safely, and how do you decide whether it is worth it?"
+    key_points:
+      - "CREATE INDEX CONCURRENTLY avoids blocking writes but takes longer and can leave an INVALID index on failure"
+      - "Each index slows writes; indexing an updated column can block HOT updates"
+      - "Consider partial indexes (WHERE status = 'PENDING') to keep them small"
+      - "Drop unused indexes found via pg_stat_user_indexes idx_scan = 0"
+      - "Run during low traffic and monitor replication lag and I/O"

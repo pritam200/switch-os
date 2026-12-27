@@ -1,0 +1,78 @@
+topic: fe-js-this-call-apply-bind
+questions:
+  - id: this-rules
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the rules that determine the value of this in a regular function call, a method call, a constructor call, and an arrow function."
+    key_points:
+      - "Default binding: undefined in strict mode, globalThis in sloppy mode"
+      - "Implicit binding: object before the dot at call time"
+      - "Explicit binding via call/apply/bind; new binding to the fresh object"
+      - "Arrow functions have no own this; they use the enclosing lexical this"
+      - "Precedence: new > explicit > implicit > default"
+  - id: call-apply-bind-diff
+    kind: concept
+    difficulty: easy
+    prompt: "What is the difference between call, apply and bind? When would you pick each?"
+    key_points:
+      - "call invokes immediately with args listed individually"
+      - "apply invokes immediately with args as an array"
+      - "bind returns a new function with this and optional leading args fixed"
+      - "bind is used for callbacks/handlers; spread has largely replaced apply"
+  - id: lost-this-output
+    kind: output
+    difficulty: medium
+    prompt: "Predict the output in strict mode:\nconst user = {\n  name: 'Asha',\n  greet() { return this?.name; },\n  later() { return () => this.name; }\n};\nconst g = user.greet;\nconsole.log(g());\nconsole.log(user.later()());"
+    key_points:
+      - "g() logs undefined: method detached, this is undefined, optional chaining avoids throw"
+      - "user.later()() logs 'Asha': arrow captures this from later's call"
+      - "Implicit binding is lost once the method reference is extracted"
+  - id: bind-polyfill
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a polyfill Function.prototype.myBind that supports partial application of arguments."
+    key_points:
+      - "Store original function (this) and the bound context"
+      - "Return a function that concatenates bound args with call-time args"
+      - "Invoke via fn.apply(context, allArgs)"
+      - "Handle non-function receiver with TypeError"
+      - "Bonus: when called with new, ignore bound this and preserve prototype"
+  - id: class-handler-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "A class-based widget does button.addEventListener('click', this.handleClick) and inside handleClick this.state is undefined. Explain and list fixes."
+    key_points:
+      - "Passing the method detaches it; DOM calls handler with this = the element"
+      - "Fix with this.handleClick = this.handleClick.bind(this) in constructor"
+      - "Or define as class field arrow: handleClick = () => {}"
+      - "Or wrap: addEventListener('click', e => this.handleClick(e))"
+      - "Keep a stable reference if you need removeEventListener later"
+  - id: bind-new-precedence
+    kind: output
+    difficulty: hard
+    prompt: "Predict the output:\nfunction P(n) { this.n = n; }\nconst B = P.bind({ n: 99 }, 5);\nconst o = new B();\nconsole.log(o.n, o instanceof P);"
+    key_points:
+      - "Logs 5 true"
+      - "new overrides the bound this, creating a fresh object"
+      - "Bound leading argument 5 is still applied"
+      - "Bound functions use target's prototype for instanceof"
+  - id: arrow-method-tradeoff
+    kind: design
+    difficulty: medium
+    prompt: "In a component library, should methods be defined as class field arrow functions or prototype methods? Discuss memory, inheritance and testing trade-offs."
+    key_points:
+      - "Arrow class fields create a new function per instance (more memory)"
+      - "Prototype methods are shared and can be overridden/super-called by subclasses"
+      - "Arrow fields auto-bind this, useful for callbacks"
+      - "Prototype methods are easier to spy on via prototype in tests"
+      - "Choose arrow fields only for methods passed as callbacks"
+  - id: this-in-settimeout
+    kind: scenario
+    difficulty: hard
+    prompt: "An analytics SDK object has track() that calls setTimeout(function () { this.flush(); }, 0) and production logs 'this.flush is not a function'. Explain why and what the most robust fix is."
+    key_points:
+      - "The callback is a plain function call, not a method call, so this is not the SDK object"
+      - "Browsers invoke timer callbacks with this = window (even in strict code); Node passes the Timeout object"
+      - "Use an arrow function to capture lexical this"
+      - "Or bind, or reference the instance explicitly via a closure variable"
+      - "Add a test that calls track via a detached reference to catch regressions"

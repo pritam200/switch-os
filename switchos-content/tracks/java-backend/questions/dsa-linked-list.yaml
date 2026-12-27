@@ -1,0 +1,80 @@
+topic: dsa-linked-list
+questions:
+  - id: reverse-list
+    kind: hands_on
+    difficulty: easy
+    prompt: "Reverse a singly linked list iteratively and recursively in Java. State the space cost of each."
+    key_points:
+      - "Iterative: prev=null, curr=head; save next, point curr.next to prev, advance"
+      - "Iterative is O(n) time O(1) space"
+      - "Recursive reverses rest then head.next.next = head; head.next = null"
+      - "Recursive uses O(n) stack; risk of StackOverflowError on long lists"
+  - id: cycle-detect
+    kind: concept
+    difficulty: easy
+    prompt: "How does Floyd's tortoise and hare detect a cycle, and how do you find the node where the cycle starts?"
+    key_points:
+      - "Slow moves 1, fast moves 2; they meet inside the cycle if one exists"
+      - "fast or fast.next null means no cycle"
+      - "Reset one pointer to head, move both by 1; they meet at cycle start"
+      - "Math: distance head-to-start equals distance meet-to-start modulo cycle length"
+      - "O(n) time, O(1) space vs HashSet O(n) space"
+  - id: merge-k-lists
+    kind: concept
+    difficulty: medium
+    prompt: "Merge k sorted linked lists with N total nodes. Compare a min-heap approach with divide-and-conquer pairwise merging."
+    key_points:
+      - "PriorityQueue of k heads keyed by value: O(N log k), O(k) extra space"
+      - "Pairwise merge in rounds: also O(N log k), no heap, O(1) extra iteratively"
+      - "Naive sequential merging is O(N k)"
+      - "Use a dummy head node to simplify splicing"
+      - "Comparator.comparingInt avoids subtraction overflow"
+  - id: remove-nth-end
+    kind: debugging
+    difficulty: medium
+    prompt: "A function to remove the nth node from the end throws NullPointerException when n equals the list length. What is the likely bug and the clean fix?"
+    key_points:
+      - "Removing the head needs a predecessor that does not exist"
+      - "Use a dummy node pointing to head and return dummy.next"
+      - "Advance fast n+1 steps from dummy, then move both until fast is null"
+      - "Slow then sits before the target; slow.next = slow.next.next"
+  - id: reorder-list
+    kind: hands_on
+    difficulty: medium
+    prompt: "Reorder L0->L1->...->Ln into L0->Ln->L1->Ln-1... in place with O(1) extra space. Outline and code the steps."
+    key_points:
+      - "Find middle with slow/fast pointers"
+      - "Reverse the second half"
+      - "Interleave the two halves node by node"
+      - "Cut the first half at the middle to avoid a cycle"
+      - "O(n) time, O(1) space"
+  - id: linkedlist-vs-arraylist
+    kind: scenario
+    difficulty: medium
+    prompt: "A service uses java.util.LinkedList as a queue of 5 million pending events and profiling shows high GC and cache misses. What do you change and why?"
+    key_points:
+      - "Each LinkedList node is a separate object (~24-32 bytes overhead) scattered in heap"
+      - "ArrayDeque is array-backed, cache-friendly, amortised O(1) at both ends"
+      - "For concurrent producers/consumers use ArrayBlockingQueue or LinkedBlockingQueue with bounds"
+      - "Bound the queue to apply backpressure instead of growing unbounded"
+      - "Verify with JFR or async-profiler allocation profile before and after"
+  - id: copy-random-pointer
+    kind: concept
+    difficulty: hard
+    prompt: "Deep copy a linked list where each node has next and random pointers. Give an O(1) extra space approach."
+    key_points:
+      - "Interleave: insert copy of each node right after the original"
+      - "Set copy.random = orig.random == null ? null : orig.random.next"
+      - "Unweave into original and copy lists, restoring the original"
+      - "HashMap<orig, copy> approach is simpler but O(n) space"
+      - "Must restore input; interviewer checks for mutation side-effects"
+  - id: lru-backing
+    kind: design
+    difficulty: hard
+    prompt: "You need an O(1) LRU cache for a hot path in a Spring service. Why is a doubly linked list plus HashMap the standard design, and what would you use in production instead of hand-rolling it?"
+    key_points:
+      - "Map gives O(1) lookup to node; DLL gives O(1) move-to-front and evict-tail"
+      - "Sentinel head/tail nodes remove null checks"
+      - "LinkedHashMap(accessOrder=true) with removeEldestEntry gives the same in a few lines"
+      - "Not thread-safe; production uses Caffeine (W-TinyLFU, concurrent, size/time eviction)"
+      - "Mention memory per entry and when a distributed cache like Redis is needed instead"

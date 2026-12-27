@@ -1,0 +1,74 @@
+topic: ops-k8s-pods-deployments-rollouts
+questions:
+  - id: rs-vs-deploy
+    kind: concept
+    difficulty: easy
+    prompt: "What is the relationship between Pod, ReplicaSet and Deployment, and why do you rarely create ReplicaSets directly?"
+    key_points:
+      - "Pod is the unit; ReplicaSet keeps N pods matching a selector"
+      - "Deployment manages ReplicaSets to provide rolling updates and rollback history"
+      - "Each pod template change creates a new ReplicaSet"
+      - "Direct ReplicaSets lose rollout management"
+  - id: maxsurge-output
+    kind: output
+    difficulty: medium
+    prompt: "A Deployment has replicas: 4, maxSurge: 1, maxUnavailable: 0. You change the image. Describe the sequence of pod counts during the rollout."
+    key_points:
+      - "At most 5 pods total, never fewer than 4 available"
+      - "One new pod created, waits until Ready, then one old pod terminated"
+      - "Repeats until all 4 are new"
+      - "If new pod never becomes Ready, rollout stalls with old pods still serving"
+  - id: lab-rollout-undo
+    kind: hands_on
+    difficulty: easy
+    prompt: "Lab: deploy nginx with 3 replicas on kind, update to a non-existent image tag, observe, then roll back."
+    key_points:
+      - "kubectl set image to a bad tag; pods show ImagePullBackOff"
+      - "kubectl rollout status hangs; old pods remain serving due to maxUnavailable"
+      - "kubectl rollout history then rollout undo"
+      - "Done when all pods run the original image and rollout status reports success"
+  - id: lab-zero-downtime
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: prove a rolling update is zero downtime. Run a curl loop against a Service while updating the image; then break it by removing the readiness probe and adding slow startup."
+    key_points:
+      - "Readiness probe plus preStop sleep gives no failed requests during rollout"
+      - "Without readiness, traffic hits pods before ready causing errors"
+      - "Log curl status codes to a file and count non-200s"
+      - "Done when you can show zero errors in the good run and errors in the broken run"
+  - id: stuck-rollout
+    kind: debugging
+    difficulty: medium
+    prompt: "kubectl rollout status shows 'Waiting for deployment to finish: 1 out of 3 new replicas have been updated' for 20 minutes. Where do you look and what are common causes?"
+    key_points:
+      - "kubectl describe deployment for progressDeadlineSeconds and conditions"
+      - "Check new pods: ImagePullBackOff, CrashLoopBackOff, failing readiness"
+      - "Pending pods due to resource quota or insufficient capacity"
+      - "PodDisruptionBudget or maxUnavailable 0 with no surge capacity"
+  - id: bad-deploy-prod
+    kind: scenario
+    difficulty: medium
+    prompt: "A deploy at 6 pm causes 5xx errors to rise from 0.1% to 8%. Readiness probes pass. Walk through your response."
+    key_points:
+      - "Mitigate first: rollout undo or shift traffic back, then investigate"
+      - "Readiness passing means probe does not test real dependency paths"
+      - "Correlate deploy timestamp with error metrics and logs"
+      - "Follow up: canary or progressive delivery with automated analysis, better probes"
+  - id: graceful-shutdown
+    kind: concept
+    difficulty: hard
+    prompt: "During rollouts some in-flight requests fail with connection resets. Explain pod termination sequence and how to make shutdown graceful."
+    key_points:
+      - "Pod marked terminating; endpoint removal and SIGTERM happen in parallel"
+      - "Proxies may still route briefly after SIGTERM"
+      - "Use preStop sleep, handle SIGTERM by draining, set terminationGracePeriodSeconds"
+      - "App must stop accepting new conns and finish in-flight work"
+  - id: revision-history
+    kind: output
+    difficulty: hard
+    prompt: "You run 'kubectl rollout undo deployment/api' twice in a row with no other changes. What revision is running after the second undo, and why?"
+    key_points:
+      - "First undo returns to previous revision; it is recorded as a new revision"
+      - "Second undo goes back to the revision that was just undone"
+      - "So you toggle between the two latest templates"
+      - "Use --to-revision for a specific target and check rollout history"

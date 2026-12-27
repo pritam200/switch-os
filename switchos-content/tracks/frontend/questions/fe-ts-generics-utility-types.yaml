@@ -1,0 +1,76 @@
+topic: fe-ts-generics-utility-types
+questions:
+  - id: generic-basics
+    kind: concept
+    difficulty: easy
+    prompt: "Why use generics? Write a generic identity and a generic first(arr) function."
+    key_points:
+      - "Generics preserve the relationship between input and output types"
+      - "function first<T>(arr: T[]): T | undefined"
+      - "Type argument usually inferred from usage"
+      - "Avoids any while staying reusable"
+  - id: utility-types-tour
+    kind: concept
+    difficulty: easy
+    prompt: "Explain Partial, Required, Pick, Omit, Record, ReturnType and Awaited with a quick example each."
+    key_points:
+      - "Partial/Required toggle optional modifiers on all properties"
+      - "Pick/Omit select or drop keys"
+      - "Record<K, V> builds an object type from key and value types"
+      - "ReturnType extracts function return type; Awaited unwraps promise types"
+      - "Common pairing: Awaited<ReturnType<typeof fetchUser>>"
+  - id: constraints-keyof
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a type-safe getProp(obj, key) where key must be a key of obj and the return type is the property type. Then a pluck(arr, key)."
+    key_points:
+      - "function getProp<T, K extends keyof T>(obj: T, key: K): T[K]"
+      - "Indexed access type T[K] gives precise return type"
+      - "pluck returns T[K][]"
+      - "Wrong keys are compile errors with autocomplete"
+  - id: implement-utility
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement your own MyPartial, MyPick, MyOmit and MyReadonly using mapped types."
+    key_points:
+      - "Mapped type: { [P in keyof T]?: T[P] }"
+      - "Pick: { [P in K]: T[P] } with K extends keyof T"
+      - "Omit: Pick<T, Exclude<keyof T, K>> or key remapping with as"
+      - "Readonly adds readonly modifier; -? and -readonly remove modifiers"
+  - id: conditional-infer
+    kind: concept
+    difficulty: medium
+    prompt: "Explain conditional types and infer. Implement MyReturnType and ElementType<T> for arrays."
+    key_points:
+      - "T extends U ? X : Y evaluated per type"
+      - "infer declares a type variable captured from the matched structure"
+      - "MyReturnType<T> = T extends (...args: any[]) => infer R ? R : never"
+      - "Conditional types distribute over unions when T is a naked type parameter"
+  - id: deep-partial
+    kind: hands_on
+    difficulty: hard
+    prompt: "Write DeepPartial<T> for form draft state and explain edge cases with arrays, functions and Dates."
+    key_points:
+      - "Recursive mapped type applying ? at each level"
+      - "Handle arrays separately to map element types"
+      - "Leave functions and Dates as-is to avoid mangling them"
+      - "Recursion depth limits can hit on very deep types"
+  - id: api-client-design
+    kind: design
+    difficulty: medium
+    prompt: "Design types for an API client where api.get('/orders/:id', { id }) infers params from the path and the response type from a route map."
+    key_points:
+      - "Central route map type: path to { params, response }"
+      - "Generic K extends keyof Routes constrains the path argument"
+      - "Template literal types can extract :param names from the path"
+      - "Return Promise<Routes[K]['response']>"
+      - "Generate types from OpenAPI to avoid drift"
+  - id: generic-default-bug
+    kind: debugging
+    difficulty: hard
+    prompt: "function useStore<T>(initial?: T) returns state typed as unknown when called without an argument, and callers cast everywhere. Explain and improve the signature."
+    key_points:
+      - "Without an argument, T cannot be inferred and falls back to unknown"
+      - "Add a default type parameter or overloads"
+      - "Require explicit type argument when no initial value: useStore<User>()"
+      - "Return T | undefined to reflect missing initial value honestly"

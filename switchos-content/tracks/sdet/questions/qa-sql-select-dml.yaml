@@ -1,0 +1,76 @@
+topic: qa-sql-select-dml
+questions:
+  - id: select-basics
+    kind: concept
+    difficulty: easy
+    prompt: "Write a query to get the 10 most recent orders with status 'FAILED' for a given customer, newest first."
+    key_points:
+      - "SELECT columns FROM orders WHERE customer_id = ? AND status = 'FAILED'"
+      - "ORDER BY created_at DESC"
+      - "LIMIT 10 (or TOP / FETCH FIRST depending on DB)"
+      - "Avoid SELECT * in test code"
+  - id: dml-basics
+    kind: concept
+    difficulty: easy
+    prompt: "Explain INSERT, UPDATE and DELETE. What precaution do you take before running UPDATE or DELETE in a shared test DB?"
+    key_points:
+      - "INSERT adds rows, UPDATE modifies, DELETE removes"
+      - "Always use WHERE; run the SELECT version first"
+      - "Use transactions to rollback"
+      - "Prefer TRUNCATE only for owned tables"
+  - id: verify-ui-in-db
+    kind: scenario
+    difficulty: medium
+    prompt: "After submitting a registration form, how do you verify the backend stored the data correctly using SQL?"
+    key_points:
+      - "Query user by unique email"
+      - "Assert fields, default values and timestamps"
+      - "Check password stored hashed, never plain"
+      - "Use parameterized queries from test code"
+      - "Read-only DB user for verification"
+  - id: like-null-output
+    kind: output
+    difficulty: medium
+    prompt: "What does SELECT COUNT(*) FROM users WHERE middle_name != 'K'; return if some rows have NULL middle_name?"
+    key_points:
+      - "NULL rows are excluded since NULL != 'K' is unknown"
+      - "Count only non-null names not equal to K"
+      - "Use OR middle_name IS NULL to include them"
+      - "COUNT(*) vs COUNT(col) differ on NULLs"
+  - id: jdbc-hands-on
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a JDBC helper that runs a parameterized query and returns rows as List<Map<String,Object>>. Done when a test asserts an order status."
+    key_points:
+      - "DriverManager or connection pool with credentials from config"
+      - "PreparedStatement with ? parameters to avoid injection"
+      - "Iterate ResultSet with metadata column names"
+      - "try-with-resources to close connections"
+  - id: between-dates
+    kind: debugging
+    difficulty: medium
+    prompt: "Query WHERE created_at BETWEEN '2026-12-01' AND '2026-12-31' misses orders from Dec 31 afternoon. Why?"
+    key_points:
+      - "Date literal means midnight; BETWEEN is inclusive of 00:00:00 only"
+      - "Use created_at >= '2026-12-01' AND created_at < '2027-01-01'"
+      - "Watch timezones between app and DB"
+      - "Test boundaries explicitly"
+  - id: test-data-sql
+    kind: design
+    difficulty: hard
+    prompt: "Should tests seed data directly with SQL inserts or via the API? Discuss trade-offs."
+    key_points:
+      - "SQL is fast but bypasses business logic and validation"
+      - "Can create invalid states the app never would"
+      - "API seeding respects rules, more realistic"
+      - "SQL useful for bulk or hard-to-reach states"
+      - "Schema changes break SQL seeds; keep them centralized"
+  - id: transactions-isolation
+    kind: scenario
+    difficulty: hard
+    prompt: "Your test inserts a row via JDBC but the app under test cannot see it. What could be wrong?"
+    key_points:
+      - "Transaction not committed (autoCommit false)"
+      - "Different database, schema or environment"
+      - "Isolation level or replica lag on read replica"
+      - "Application cache serving stale data"

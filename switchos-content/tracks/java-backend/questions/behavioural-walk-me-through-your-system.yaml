@@ -1,0 +1,82 @@
+topic: behavioural-walk-me-through-your-system
+questions:
+  - id: elevator-pitch
+    kind: concept
+    difficulty: easy
+    prompt: "Walk me through your current system in 2 minutes before we go deep."
+    key_points:
+      - "What the product does and who uses it"
+      - "Scale numbers: users, RPS, data volume"
+      - "Main components and how data flows"
+      - "Your ownership area clearly stated"
+      - "Invite the interviewer to pick a deep dive"
+  - id: draw-it
+    kind: hands_on
+    difficulty: easy
+    prompt: "Draw the architecture of your current system on a whiteboard in 5 minutes: services, datastores, queues, external integrations."
+    key_points:
+      - "Boxes for services, cylinders for datastores, queues/topics labelled"
+      - "Arrows with sync vs async distinguished"
+      - "Mark your owned components"
+      - "Annotate key numbers (QPS, data size)"
+      - "Keep confidential details abstract"
+  - id: why-this-design
+    kind: concept
+    difficulty: medium
+    prompt: "Why was your system designed this way? What alternatives were considered?"
+    key_points:
+      - "Original constraints: team size, timeline, scale"
+      - "Alternatives considered and why rejected"
+      - "Trade-offs accepted knowingly"
+      - "What changed since and what you would redesign"
+      - "Shows design reasoning, not just description"
+  - id: bottleneck
+    kind: scenario
+    difficulty: medium
+    prompt: "What is the biggest bottleneck or weakness in your system today, and what would you do about it?"
+    key_points:
+      - "Honest identification with evidence (metrics, incidents)"
+      - "Root cause analysis"
+      - "Proposed fix and trade-offs"
+      - "Cost/effort vs impact prioritisation"
+      - "Shows ownership beyond assigned tickets"
+  - id: incident
+    kind: debugging
+    difficulty: medium
+    prompt: "Tell me about a production incident in your system. How was it detected, debugged and fixed?"
+    key_points:
+      - "Detection: alert, dashboard or customer report; time to detect"
+      - "Debugging steps: logs, traces, metrics, hypotheses"
+      - "Mitigation first (rollback, feature flag) then fix"
+      - "Postmortem with action items"
+      - "Specific numbers: duration, impact"
+  - id: scale-10x
+    kind: design
+    difficulty: medium
+    prompt: "If traffic to your system grew 10x next quarter, what would break first and how would you prepare?"
+    key_points:
+      - "Identify the first bottleneck (DB writes, connection pool, a downstream API)"
+      - "Back up with current utilisation numbers"
+      - "Plan: caching, read replicas, sharding, async processing"
+      - "Load testing to validate"
+      - "Cost implications"
+  - id: cross-question
+    kind: scenario
+    difficulty: hard
+    prompt: "The interviewer drills into a detail you did not own: 'How does your Kafka cluster handle broker failure?' How do you respond?"
+    key_points:
+      - "Be honest about ownership boundaries"
+      - "Explain what you know: replication factor, min.insync.replicas, leader election"
+      - "Reason about how it should work and what you would verify"
+      - "Do not bluff; interviewers detect it"
+      - "Show curiosity and how you would find out"
+  - id: data-flow-deep
+    kind: design
+    difficulty: hard
+    prompt: "Trace one request end to end through your system, including failure handling at each hop."
+    key_points:
+      - "Entry: gateway/LB, auth"
+      - "Service calls with timeouts, retries and circuit breakers"
+      - "Data writes: transactions, idempotency"
+      - "Async steps: events, consumers, DLQs"
+      - "Observability: trace id propagation and what you monitor"

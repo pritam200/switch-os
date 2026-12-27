@@ -1,0 +1,80 @@
+topic: qa-playwright-network-mocking
+questions:
+  - id: route-basics
+    kind: concept
+    difficulty: easy
+    prompt: "What does page.route do? Name the three main ways to resolve an intercepted request."
+    key_points:
+      - "Intercepts requests matching a URL glob, regex or predicate"
+      - "route.fulfill returns a mocked response"
+      - "route.continue sends it on, optionally with modified headers or body"
+      - "route.abort fails the request (e.g. block images or analytics)"
+      - "route.fallback passes to the next matching handler"
+  - id: mock-empty-state
+    kind: hands_on
+    difficulty: easy
+    prompt: "Mock GET **/api/orders to return an empty array and assert the UI shows the No orders yet message. Done when the test passes without the backend returning data."
+    key_points:
+      - "Register page.route before page.goto"
+      - "route.fulfill({ status: 200, json: [] })"
+      - "Assert with expect(page.getByText('No orders yet')).toBeVisible()"
+      - "Scope pattern narrowly so other API calls are untouched"
+  - id: modify-response
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a test that lets the real /api/profile response through but changes the plan field to 'expired', to verify the upgrade banner."
+    key_points:
+      - "Use route.fetch() to get the real response"
+      - "Parse json, modify the field"
+      - "route.fulfill({ response, json: modified }) keeps status and headers"
+      - "Assert banner visible"
+      - "Useful when building full fake payloads is brittle"
+  - id: error-states
+    kind: scenario
+    difficulty: medium
+    prompt: "Product wants coverage of 500 errors, slow responses and network failure on the checkout API. How do you test these with mocking?"
+    key_points:
+      - "fulfill with status 500 and error body, assert user-facing message"
+      - "Delay before fulfilling to test spinners and timeouts"
+      - "route.abort('failed') or similar to simulate network failure"
+      - "Assert retries or no duplicate submissions"
+      - "These are hard to reproduce on a real backend, which is why mocking fits"
+  - id: route-not-matching
+    kind: debugging
+    difficulty: medium
+    prompt: "Your page.route('/api/users', ...) mock never fires; the real data shows up. List the likely causes."
+    key_points:
+      - "Glob needs full URL match, use '**/api/users' or include query with '**/api/users*'"
+      - "Route registered after the request was already sent"
+      - "Request comes from a service worker; set serviceWorkers: 'block'"
+      - "Request made on a different page or context than the routed one"
+      - "Verify with page.on('request') logging or trace network tab"
+  - id: har-replay
+    kind: concept
+    difficulty: medium
+    prompt: "What is HAR recording and replay in Playwright, and when would you use routeFromHAR over hand-written mocks?"
+    key_points:
+      - "HAR captures real request/response pairs to a file"
+      - "page.routeFromHAR(path, { update: true }) records, then replays without update"
+      - "Good for complex pages with many calls and stable fixtures"
+      - "Risk: stale HAR drifts from real API; refresh periodically"
+      - "Use url filter to limit which calls are served from HAR"
+  - id: wait-for-response
+    kind: output
+    difficulty: hard
+    prompt: "Predict the issue: await page.click('#save'); const r = await page.waitForResponse('**/api/save'); expect(r.status()).toBe(200);"
+    key_points:
+      - "Race condition: response can arrive before waitForResponse starts listening"
+      - "Test may hang until timeout intermittently"
+      - "Fix: create the promise first, then click, then await it"
+      - "const p = page.waitForResponse(...); await click; const r = await p;"
+  - id: mocking-strategy
+    kind: design
+    difficulty: hard
+    prompt: "How much should your UI suite mock? Design a policy balancing speed, determinism and confidence that integration really works."
+    key_points:
+      - "Mock third parties (payments, maps, analytics) almost always"
+      - "Mock own backend for UI edge cases and error states"
+      - "Keep a smaller set of full end-to-end tests against real services"
+      - "Contract tests or schema checks keep mocks honest against the real API"
+      - "Store mock payloads as typed fixtures, review them with API changes"

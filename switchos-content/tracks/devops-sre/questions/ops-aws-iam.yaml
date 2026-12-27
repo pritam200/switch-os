@@ -1,0 +1,76 @@
+topic: ops-aws-iam
+questions:
+  - id: users-vs-roles
+    kind: concept
+    difficulty: easy
+    prompt: "Explain IAM users, groups, roles and policies. Why are roles preferred for workloads and humans alike?"
+    key_points:
+      - "Users have long-term credentials; groups attach policies to many users"
+      - "Roles are assumed and give temporary credentials via STS"
+      - "Workloads use instance profiles, task roles or OIDC"
+      - "Humans should use SSO/Identity Center with role assumption"
+  - id: policy-eval
+    kind: output
+    difficulty: easy
+    prompt: "A user has an identity policy allowing s3:* on all buckets, and a bucket policy explicitly denying s3:DeleteObject for that user. Can they delete objects? Explain evaluation order."
+    key_points:
+      - "Explicit deny always wins"
+      - "Default is implicit deny"
+      - "Allow needed from identity or resource policy within the same account"
+      - "SCPs and permission boundaries can further limit"
+  - id: least-priv-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Create an IAM role that an EC2 instance can use to read only one S3 prefix. Prove from the instance that reads work, writes fail, and other prefixes are denied."
+    key_points:
+      - "Trust policy for the EC2 service"
+      - "Permissions policy scoped to the bucket and prefix"
+      - "Attach via instance profile; no access keys on the box"
+      - "Done when CLI read succeeds and write and other-prefix reads return AccessDenied"
+  - id: assume-role-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Create a role in your account that your IAM user can assume with MFA required. Configure a CLI profile that assumes it and verify identity with get-caller-identity."
+    key_points:
+      - "Trust policy names your user with an MFA condition"
+      - "CLI profile with role ARN, source profile and MFA serial"
+      - "get-caller-identity shows the assumed-role ARN"
+      - "Done when calls without MFA fail and with MFA succeed"
+  - id: access-denied-debug
+    kind: debugging
+    difficulty: medium
+    prompt: "A Lambda or EC2 workload gets AccessDenied calling KMS Decrypt even though its role policy allows kms:Decrypt on the key. What else could block it?"
+    key_points:
+      - "KMS key policy must also allow the principal or the account"
+      - "SCP or permission boundary denying"
+      - "Condition keys like encryption context or source VPC"
+      - "Wrong key ARN or region"
+      - "Use CloudTrail error details and the policy simulator"
+  - id: oidc-ci
+    kind: scenario
+    difficulty: medium
+    prompt: "Your GitHub Actions workflows use long-lived AWS access keys stored as secrets. Security wants them gone. How do you migrate?"
+    key_points:
+      - "Set up GitHub OIDC identity provider in IAM"
+      - "Role trust policy restricted to repo and branch claims"
+      - "Workflow requests short-lived credentials"
+      - "Remove old keys after migration and audit usage"
+  - id: cross-account
+    kind: design
+    difficulty: hard
+    prompt: "Design IAM for an org with dev, staging and prod accounts, 40 engineers, and CI pipelines. Cover human access, CI access and break-glass."
+    key_points:
+      - "Organizations with SCP guardrails"
+      - "Identity Center permission sets per role and account"
+      - "CI roles via OIDC per account with least privilege"
+      - "Prod access read-only by default with elevated time-bound access"
+      - "Break-glass role with alerting and audit"
+  - id: privilege-escalation
+    kind: scenario
+    difficulty: hard
+    prompt: "A developer role has iam:PassRole on all roles and ec2:RunInstances. Why is that a privilege escalation risk, and how do you fix it?"
+    key_points:
+      - "They can launch an instance with an admin role and use its credentials"
+      - "Restrict PassRole to specific role ARNs"
+      - "Use permission boundaries for roles devs create"
+      - "Audit with access analyzer and policy linting"

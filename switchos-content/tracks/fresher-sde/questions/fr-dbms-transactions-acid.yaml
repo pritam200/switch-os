@@ -1,0 +1,79 @@
+topic: fr-dbms-transactions-acid
+questions:
+  - id: acid
+    kind: concept
+    difficulty: easy
+    prompt: "Explain ACID with a bank transfer example. Which DBMS component ensures each property?"
+    key_points:
+      - "Atomicity: debit and credit both happen or neither (undo log)"
+      - "Consistency: constraints hold before and after"
+      - "Isolation: concurrent transfers do not see partial state (concurrency control)"
+      - "Durability: committed data survives crash (redo log/WAL)"
+  - id: txn-states
+    kind: concept
+    difficulty: easy
+    prompt: "List the states of a transaction and the transitions between them."
+    key_points:
+      - "Active"
+      - "Partially committed after the last statement"
+      - "Committed after log is flushed"
+      - "Failed then aborted (rolled back)"
+      - "Aborted transaction may be restarted or killed"
+  - id: dirty-read
+    kind: scenario
+    difficulty: easy
+    prompt: "T1 updates a balance from 1000 to 500 but has not committed. T2 reads 500 and approves a loan. T1 rolls back. Name the problem and the lowest isolation level that prevents it."
+    key_points:
+      - "Dirty read: reading uncommitted data"
+      - "T2 acted on a value that never existed"
+      - "Read Committed prevents it"
+      - "Read Uncommitted allows it"
+  - id: lost-update
+    kind: scenario
+    difficulty: medium
+    prompt: "Two clerks read stock = 10. One sells 3 and writes 7, the other sells 2 and writes 8. Final stock is 8. Name the anomaly and two ways to prevent it."
+    key_points:
+      - "Lost update: one write overwrites another"
+      - "Correct value is 5"
+      - "Atomic update: SET stock = stock - 3"
+      - "Pessimistic lock: SELECT ... FOR UPDATE"
+      - "Optimistic lock: version column checked on write"
+  - id: isolation-levels
+    kind: design
+    difficulty: medium
+    prompt: "Map the four SQL isolation levels to dirty read, non-repeatable read and phantom read. Why not always use Serializable?"
+    key_points:
+      - "Read Uncommitted: all three possible"
+      - "Read Committed: no dirty reads"
+      - "Repeatable Read: also no non-repeatable reads"
+      - "Serializable: none of them"
+      - "Serializable costs throughput: more locking or aborts"
+  - id: transfer-sql
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a SQL transaction that moves 500 from account 1 to account 2 and aborts if account 1 would go negative. Done when a failed check leaves both balances unchanged."
+    key_points:
+      - "BEGIN / START TRANSACTION"
+      - "Lock source row: SELECT balance ... FOR UPDATE"
+      - "If balance < 500 then ROLLBACK"
+      - "Two UPDATEs then COMMIT"
+      - "Alternatively a CHECK (balance >= 0) constraint aborts the update"
+  - id: serializability
+    kind: output
+    difficulty: hard
+    prompt: "Schedule: R1(X), R2(X), W1(X), W2(X). Draw the precedence graph. Is it conflict serializable?"
+    key_points:
+      - "R1(X) before W2(X): edge T1 -> T2"
+      - "R2(X) before W1(X): edge T2 -> T1"
+      - "Cycle, so not conflict serializable"
+      - "This is the lost update pattern"
+  - id: two-phase-locking
+    kind: concept
+    difficulty: hard
+    prompt: "Explain two-phase locking. What does it guarantee, what does it not, and why do databases use strict 2PL?"
+    key_points:
+      - "Growing phase acquires locks, shrinking phase releases; no acquire after first release"
+      - "Guarantees conflict serializability"
+      - "Does not prevent deadlocks"
+      - "Basic 2PL allows cascading aborts"
+      - "Strict 2PL holds write locks until commit, avoiding cascading aborts"

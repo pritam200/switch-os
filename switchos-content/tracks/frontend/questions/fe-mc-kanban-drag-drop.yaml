@@ -1,0 +1,82 @@
+topic: fe-mc-kanban-drag-drop
+questions:
+  - id: todo-crud
+    kind: hands_on
+    difficulty: easy
+    prompt: "Build a todo list with add, toggle complete, delete and filter (all, active, done)."
+    key_points:
+      - "Stable unique ids, not array indexes"
+      - "Immutable state updates"
+      - "Filter as derived state"
+      - "Ignore empty or whitespace input; submit via form"
+      - "Accessible checkbox labels"
+  - id: persist-localstorage
+    kind: hands_on
+    difficulty: easy
+    prompt: "Persist the todo list to localStorage so it survives reloads."
+    key_points:
+      - "Lazy initial state: useState(() => read from storage)"
+      - "Write in an effect when state changes"
+      - "Wrap JSON.parse in try/catch; fall back to defaults"
+      - "Version the stored schema for future changes"
+      - "Guard for SSR where window is not available"
+  - id: html5-dnd
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement moving cards between kanban columns using the native HTML5 drag and drop API."
+    key_points:
+      - "draggable on cards; dragstart sets card id via dataTransfer.setData"
+      - "dragover on columns must call preventDefault to allow drop"
+      - "drop reads id and moves the card immutably"
+      - "Visual feedback for dragging and drop target"
+      - "Clean up drag state on dragend"
+  - id: reorder-within
+    kind: hands_on
+    difficulty: medium
+    prompt: "Support reordering cards within a column by dropping between cards."
+    key_points:
+      - "Compute insertion index from pointer Y vs card midpoints"
+      - "Write a pure move(list, from, to) helper"
+      - "Adjust index when moving down in the same list"
+      - "Show a placeholder at the drop position"
+      - "Unit test the move helper"
+  - id: mobile-dnd
+    kind: debugging
+    difficulty: medium
+    prompt: "Drag and drop works on desktop but not on phones. Why, and how do you fix it?"
+    key_points:
+      - "HTML5 drag and drop has poor touch support"
+      - "Use Pointer Events with setPointerCapture"
+      - "touch-action: none on drag handles to stop scrolling interference"
+      - "Long-press to start drag so scrolling still works"
+      - "Or use a library like dnd-kit"
+  - id: dnd-a11y
+    kind: scenario
+    difficulty: medium
+    prompt: "How do you make the kanban board usable for keyboard and screen reader users?"
+    key_points:
+      - "Keyboard mode: Space to pick up, arrows to move, Space to drop, Escape to cancel"
+      - "aria-live announcements of pickup, position and drop"
+      - "Alternative 'Move to' menu on each card"
+      - "Visible focus styles"
+      - "Do not rely on drag as the only way to change state"
+  - id: kanban-data-model
+    kind: design
+    difficulty: hard
+    prompt: "Design the data model for a multi-user kanban board persisted on a server."
+    key_points:
+      - "Normalised: cards by id, columns with ordered cardIds, column order array"
+      - "Fractional indexing or rank keys so a move updates one record"
+      - "Optimistic move with rollback on server failure"
+      - "Real-time updates from other users; conflict resolution (last write wins or server rank)"
+      - "Undo support via inverse operations"
+  - id: multi-tab-storage
+    kind: debugging
+    difficulty: hard
+    prompt: "Users with two tabs open lose changes: each tab overwrites the other's localStorage data. Fix it."
+    key_points:
+      - "Each tab holds stale in-memory state and writes the whole list"
+      - "Listen to the storage event to receive changes from other tabs"
+      - "Subscribe via useSyncExternalStore so state reflects storage"
+      - "Write granular updates or merge instead of overwriting"
+      - "BroadcastChannel for richer cross-tab messaging"

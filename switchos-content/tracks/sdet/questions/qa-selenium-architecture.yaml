@@ -1,0 +1,81 @@
+topic: qa-selenium-architecture
+questions:
+  - id: w3c-protocol
+    kind: concept
+    difficulty: easy
+    prompt: "Describe how a Selenium 4 command like `driver.findElement(...)` reaches the browser."
+    key_points:
+      - "Client library sends a W3C WebDriver HTTP request (JSON)"
+      - "Browser driver (chromedriver, geckodriver) receives it"
+      - "Driver controls the browser through its native automation interface"
+      - "Response is returned to the client as JSON"
+      - "Selenium 4 uses the W3C standard end to end, not the old JSON Wire Protocol"
+  - id: selenium-manager
+    kind: concept
+    difficulty: easy
+    prompt: "What is Selenium Manager and how did it change project setup compared to the WebDriverManager or System.setProperty approach?"
+    key_points:
+      - "Bundled with Selenium since 4.6"
+      - "Automatically discovers or downloads matching drivers (and browsers if needed)"
+      - "No more hard-coded chromedriver paths"
+      - "Can be configured or disabled for locked-down environments"
+  - id: grid-standalone-handson
+    kind: hands_on
+    difficulty: medium
+    prompt: "Start Selenium Grid 4 locally (standalone jar or the selenium/standalone-chrome Docker image) and run one existing test against it using RemoteWebDriver. Done when the session shows in the Grid UI at localhost:4444 and the test passes."
+    key_points:
+      - "Starts grid with java -jar selenium-server.jar standalone or docker run with port 4444 and adequate shm-size"
+      - "Creates new RemoteWebDriver(new URL(gridUrl), new ChromeOptions())"
+      - "Grid URL comes from config so local and CI can differ"
+      - "Explains router, distributor, session map, new session queue and nodes at a high level"
+      - "Quits the session so the slot is freed"
+  - id: bidi-overview
+    kind: concept
+    difficulty: medium
+    prompt: "What is WebDriver BiDi and what testing problems does it solve that classic WebDriver could not?"
+    key_points:
+      - "Bidirectional protocol over WebSocket; browser pushes events"
+      - "Listen to console logs and JavaScript errors"
+      - "Network interception and basic auth handling"
+      - "Cross-browser standard, replacing Chrome-only CDP usage over time"
+      - "Selenium is progressively exposing BiDi APIs"
+  - id: grid-session-debug
+    kind: debugging
+    difficulty: medium
+    prompt: "Tests against your Grid fail with `SessionNotCreatedException: Could not start a new session` only when 30 tests run in parallel. With 5 they pass. Diagnose."
+    key_points:
+      - "Grid has fewer slots than requested parallel sessions"
+      - "Requests time out in the new session queue"
+      - "Check node max-sessions and queue timeout settings"
+      - "Match test thread count to grid capacity or scale nodes"
+      - "Check node resource limits (CPU, memory, shm size in Docker)"
+  - id: driver-version-scenario
+    kind: scenario
+    difficulty: medium
+    prompt: "Monday morning every CI job fails with `This version of ChromeDriver only supports Chrome version X`. Nothing changed in the repo. What happened and how do you prevent it?"
+    key_points:
+      - "Chrome auto-updated on agents while a pinned driver stayed old"
+      - "Let Selenium Manager resolve the matching driver"
+      - "Or pin browser version via Chrome for Testing in CI images"
+      - "Use containerised browsers for reproducible versions"
+      - "Update Selenium regularly to support new browsers"
+  - id: cdp-vs-bidi-design
+    kind: design
+    difficulty: hard
+    prompt: "Your framework uses Chrome DevTools Protocol for network mocking. The team now needs Firefox support. How do you approach this?"
+    key_points:
+      - "CDP is Chromium-only and tied to specific browser versions"
+      - "Prefer Selenium's BiDi-based network APIs where available"
+      - "Wrap network features behind your own interface to isolate implementation"
+      - "For heavy mocking, consider a proxy or mocking at the API layer instead"
+      - "Check current Selenium docs for which BiDi features are stable"
+  - id: headless-diff-debug
+    kind: debugging
+    difficulty: hard
+    prompt: "A test passes in headed Chrome but fails in headless on CI because an element is 'not interactable'. What would you check?"
+    key_points:
+      - "Default headless window size is small; responsive layout hides elements"
+      - "Set an explicit window size (e.g., --window-size=1920,1080)"
+      - "Modern Chrome headless (--headless=new) behaves closer to headed"
+      - "Capture a screenshot on failure to see the actual layout"
+      - "Fonts, locale or GPU differences on Linux agents"

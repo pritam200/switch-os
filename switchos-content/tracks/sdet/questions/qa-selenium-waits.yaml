@@ -1,0 +1,79 @@
+topic: qa-selenium-waits
+questions:
+  - id: three-waits
+    kind: concept
+    difficulty: easy
+    prompt: "Explain implicit, explicit and fluent waits in Selenium and when each is used."
+    key_points:
+      - "Implicit: global timeout for findElement polling for presence"
+      - "Explicit: WebDriverWait until a specific condition, per call"
+      - "Fluent: explicit wait with custom polling interval and ignored exceptions"
+      - "Explicit waits handle visibility, clickability and custom states"
+  - id: thread-sleep-wrong
+    kind: concept
+    difficulty: easy
+    prompt: "Why is Thread.sleep considered bad practice in UI automation?"
+    key_points:
+      - "Waits a fixed time regardless of readiness"
+      - "Too short causes flakiness; too long wastes time across thousands of steps"
+      - "Does not adapt to slow CI environments"
+      - "Explicit waits return as soon as the condition is true"
+  - id: mixed-waits-debug
+    kind: debugging
+    difficulty: medium
+    prompt: "With implicitlyWait(10s) and an explicit wait of 15s for invisibility of a spinner, some waits take far longer than expected. Explain."
+    key_points:
+      - "Mixing implicit and explicit waits gives unpredictable timeouts"
+      - "Each findElement inside the explicit poll may wait up to the implicit timeout"
+      - "Selenium docs advise not to mix them"
+      - "Set implicit wait to 0 and use explicit waits only"
+  - id: custom-condition-handson
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write an explicit wait that waits until a table shows at least 10 rows and no row contains the text 'Loading'. Done when it returns the row list and times out with a meaningful message."
+    key_points:
+      - "WebDriverWait with a lambda returning the list or null/false"
+      - "Re-find rows inside the lambda each poll"
+      - "Ignore StaleElementReferenceException during polling"
+      - "withMessage gives context on timeout"
+      - "Timeout value comes from configuration"
+  - id: fluent-wait
+    kind: concept
+    difficulty: medium
+    prompt: "When would you choose FluentWait over a plain WebDriverWait? Show its configuration."
+    key_points:
+      - "Need custom polling interval (e.g., every 200 ms or every 2 s)"
+      - "Need to ignore specific exceptions like NoSuchElement or StaleElement"
+      - "Can wait on objects other than WebDriver"
+      - "new FluentWait<>(driver).withTimeout(...).pollingEvery(...).ignoring(...)"
+      - "WebDriverWait is itself a FluentWait subclass"
+  - id: spinner-scenario
+    kind: scenario
+    difficulty: medium
+    prompt: "After clicking Submit, a spinner appears briefly and sometimes not at all. Your wait for spinner visibility then invisibility times out on fast runs. How do you wait correctly?"
+    key_points:
+      - "Waiting for appearance fails when the spinner is too fast to catch"
+      - "Wait for the end state instead: result visible or URL change"
+      - "Or wait only for invisibility, which passes if never shown"
+      - "Optionally wait for the specific network call to finish (BiDi)"
+      - "Avoid fixed sleeps to 'let the spinner appear'"
+  - id: stale-element-debug
+    kind: debugging
+    difficulty: hard
+    prompt: "A test that loops over product cards and reads prices throws StaleElementReferenceException after a filter is applied. Explain the root cause and a robust fix."
+    key_points:
+      - "Filtering re-renders the DOM; old references point to detached nodes"
+      - "Wait for the refresh to complete (e.g., staleness of an old element)"
+      - "Re-locate elements after the change instead of reusing references"
+      - "Read data into plain values immediately"
+      - "Retrying blindly can hide real issues"
+  - id: wait-strategy-design
+    kind: design
+    difficulty: hard
+    prompt: "Your framework has waits sprinkled everywhere with timeouts from 2 to 60 seconds. Design a consistent waiting strategy."
+    key_points:
+      - "Central wait helper with named conditions (visible, clickable, gone)"
+      - "Default timeout from config, overridable for known slow operations"
+      - "Page objects wait for their own readiness on load"
+      - "Zero implicit wait; no Thread.sleep allowed via review rule"
+      - "Log wait durations to spot slow areas of the app"

@@ -1,0 +1,75 @@
+topic: fr-cn-osi-tcpip
+questions:
+  - id: seven-layers
+    kind: concept
+    difficulty: easy
+    prompt: "Name the 7 OSI layers from bottom to top with one protocol or device for each."
+    key_points:
+      - "Physical: cables, hubs"
+      - "Data link: Ethernet, MAC, switches"
+      - "Network: IP, routers"
+      - "Transport: TCP, UDP"
+      - "Session, Presentation (TLS/encoding), Application (HTTP, DNS)"
+  - id: osi-vs-tcpip
+    kind: concept
+    difficulty: easy
+    prompt: "How do the TCP/IP layers map to OSI layers? Which one is actually used on the internet?"
+    key_points:
+      - "TCP/IP: Link, Internet, Transport, Application (4 layers)"
+      - "Application merges OSI session, presentation, application"
+      - "Link covers OSI physical and data link"
+      - "TCP/IP is the deployed stack; OSI is a reference model"
+  - id: pdu-names
+    kind: concept
+    difficulty: easy
+    prompt: "What is the data unit called at the physical, data link, network and transport layers? Which addresses are used at L2 and L3?"
+    key_points:
+      - "Physical: bits"
+      - "Data link: frames, MAC addresses"
+      - "Network: packets, IP addresses"
+      - "Transport: segments (TCP) or datagrams (UDP), ports"
+  - id: devices
+    kind: concept
+    difficulty: medium
+    prompt: "At which layer do a hub, a switch and a router work, and how does each forward data?"
+    key_points:
+      - "Hub: L1, repeats bits to all ports, one collision domain"
+      - "Switch: L2, forwards by MAC table, each port its own collision domain"
+      - "Router: L3, forwards by IP routing table, separates broadcast domains"
+      - "L3 switches combine both"
+  - id: ping-ok-web-down
+    kind: scenario
+    difficulty: medium
+    prompt: "You can ping 8.8.8.8 but no website opens in the browser. Which layers are working, and what would you check next?"
+    key_points:
+      - "L1-L3 are fine since ICMP reaches the internet"
+      - "Check DNS: does nslookup resolve names?"
+      - "Check transport/app: firewall or proxy blocking 80/443"
+      - "Try curl to an IP over HTTPS to isolate DNS vs HTTP"
+  - id: encapsulation-size
+    kind: output
+    difficulty: medium
+    prompt: "An HTTP payload of 1000 bytes is sent over TCP/IPv4/Ethernet. TCP header 20 B, IP 20 B, Ethernet header 14 B plus 4 B FCS. What is the frame size?"
+    key_points:
+      - "Segment = 1000 + 20 = 1020"
+      - "Packet = 1020 + 20 = 1040"
+      - "Frame = 1040 + 14 + 4"
+      - "Answer: 1058 bytes (no TCP/IP options)"
+  - id: tls-arp-placement
+    kind: concept
+    difficulty: hard
+    prompt: "Where do TLS and ARP fit in the OSI model? Why is the answer debated?"
+    key_points:
+      - "TLS sits between transport and application; often called presentation/session"
+      - "ARP maps IP to MAC; works between L2 and L3"
+      - "Real protocols were not designed for OSI's strict layering"
+      - "Interviewers want the reasoning, not one fixed label"
+  - id: why-tcpip-won
+    kind: design
+    difficulty: hard
+    prompt: "Why did TCP/IP win over the OSI protocol suite? What design lessons does that teach?"
+    key_points:
+      - "TCP/IP had working implementations first (BSD Unix)"
+      - "Simpler, fewer layers, rough consensus and running code"
+      - "OSI was specified by committee before implementation"
+      - "Lesson: ship iteratively; keep the core simple (end-to-end principle)"

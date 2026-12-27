@@ -102,6 +102,60 @@ public class ContentRepository {
                 .params(release, topic).query(Problem.class).list();
     }
 
+    public record BankQuestion(String topicSlug, String questionId, int position, String kind, String difficulty, String prompt,
+                               List<String> keyPoints) {
+    }
+
+    public record LearnGuide(String focus, Integer minutes) {
+    }
+
+    public record TopicProblem(String topicSlug, String platform, String problemId, String title, String url, String difficulty,
+                               boolean premium, String role, int position) {
+    }
+
+    public List<BankQuestion> questions(long release, java.util.Collection<String> topics) {
+        if (topics.isEmpty()) {
+            return List.of();
+        }
+        return jdbc.sql("""
+                        select topic_slug, question_id, position, kind, difficulty, prompt, key_points::text from topic_question
+                        where release_id = :release and topic_slug in (:topics) order by topic_slug, position
+                        """)
+                .param("release", release).param("topics", topics)
+                .query((rs, n) -> new BankQuestion(rs.getString(1), rs.getString(2), rs.getInt(3), rs.getString(4), rs.getString(5),
+                        rs.getString(6), json.readValue(rs.getString(7), new TypeReference<List<String>>() { })))
+                .list();
+    }
+
+    public List<TopicProblem> topicProblems(long release, java.util.Collection<String> topics) {
+        if (topics.isEmpty()) {
+            return List.of();
+        }
+        return jdbc.sql("""
+                        select tp.topic_slug, p.platform, p.problem_id, p.title, p.url, p.difficulty, p.premium, tp.role, tp.position
+                        from topic_problem tp
+                        join problem p on p.release_id = tp.release_id and p.platform = tp.platform and p.problem_id = tp.problem_id
+                        where tp.release_id = :release and tp.topic_slug in (:topics) order by tp.topic_slug, tp.position
+                        """)
+                .param("release", release).param("topics", topics)
+                .query(TopicProblem.class).list();
+    }
+
+    public Map<String, LearnGuide> learnGuides(long release) {
+        Map<String, LearnGuide> out = new HashMap<>();
+        jdbc.sql("select topic_slug, focus, minutes from topic_learn_guide where release_id = ?").param(release)
+                .query((rs, n) -> {
+                    out.put(rs.getString(1), new LearnGuide(rs.getString(2), (Integer) rs.getObject(3)));
+                    return null;
+                }).list();
+        return out;
+    }
+
+    public Optional<LearnGuide> learnGuide(long release, String topic) {
+        return jdbc.sql("select focus, minutes from topic_learn_guide where release_id = ? and topic_slug = ?")
+                .params(release, topic).query(LearnGuide.class).optional();
+    }
+
     public Optional<List<Question>> checkpoint(long release, String topic) {
         return jdbc.sql("select questions::text from checkpoint where release_id = ? and topic_slug = ?").params(release, topic)
                 .query(String.class).optional()

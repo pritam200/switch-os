@@ -1,0 +1,77 @@
+topic: qa-reporting-logging
+questions:
+  - id: allure-basics
+    kind: concept
+    difficulty: easy
+    prompt: "What does Allure provide over default TestNG or Playwright reports?"
+    key_points:
+      - "Rich HTML with steps, attachments, history and trends"
+      - "Categories for failures and severity labels"
+      - "Integrations: allure-testng, allure-playwright"
+      - "Generate with allure generate or allure serve"
+  - id: log-levels
+    kind: concept
+    difficulty: easy
+    prompt: "Explain Log4j2 log levels and what you log in a test framework."
+    key_points:
+      - "TRACE, DEBUG, INFO, WARN, ERROR, FATAL"
+      - "INFO for steps, DEBUG for request/response details"
+      - "Never log secrets or PII"
+      - "Configure via log4j2.xml with appenders"
+  - id: allure-steps-hands-on
+    kind: hands_on
+    difficulty: medium
+    prompt: "Add Allure steps and a screenshot attachment on failure to a TestNG Selenium suite. Done when a failed test shows steps and screenshot in the report."
+    key_points:
+      - "@Step annotations on page methods or Allure.step lambdas"
+      - "ITestListener onTestFailure takes screenshot"
+      - "Allure.addAttachment or @Attachment returning byte[]"
+      - "AspectJ weaver configured for annotations"
+  - id: playwright-reporters
+    kind: concept
+    difficulty: medium
+    prompt: "Which reporters does Playwright offer and how do you combine them for local and CI?"
+    key_points:
+      - "list, line, dot, html, json, junit, github, blob"
+      - "Multiple via array in config"
+      - "blob reports merged after sharded runs with merge-reports"
+      - "allure-playwright as third-party reporter"
+  - id: parallel-logs
+    kind: debugging
+    difficulty: medium
+    prompt: "In parallel runs, log lines from different tests interleave and are unreadable. How do you fix it?"
+    key_points:
+      - "Add thread or test id to pattern via ThreadContext (MDC)"
+      - "Routing appender per test file"
+      - "Attach per-test logs to report"
+      - "Playwright: use testInfo.attach per test"
+  - id: extent-vs-allure
+    kind: scenario
+    difficulty: medium
+    prompt: "Your team uses ExtentReports and wants to move to Allure. What do you evaluate?"
+    key_points:
+      - "History/trends and CI plugins"
+      - "Effort to migrate listeners and step logging"
+      - "Multi-framework support"
+      - "Hosting and sharing reports"
+      - "Stakeholder needs: summary vs debugging detail"
+  - id: report-for-stakeholders
+    kind: design
+    difficulty: hard
+    prompt: "Managers want a daily view of automation health. What would you show and how?"
+    key_points:
+      - "Pass rate trend, flaky count, duration trend"
+      - "Failures grouped by product bugs vs test issues vs environment"
+      - "Coverage against critical journeys"
+      - "Publish to dashboard or chat channel from CI"
+      - "Keep it actionable with owners"
+  - id: missing-attachments
+    kind: debugging
+    difficulty: hard
+    prompt: "Allure report on CI shows tests but no history or screenshots, while locally all looks fine. What do you check?"
+    key_points:
+      - "allure-results directory not archived or path differs"
+      - "History requires copying previous report's history folder into results"
+      - "Screenshots taken after driver quit"
+      - "Results cleared by parallel jobs overwriting"
+      - "Plugin versions mismatch"

@@ -1,0 +1,77 @@
+topic: dsa-dp-2d-strings-knapsack
+questions:
+  - id: unique-paths
+    kind: concept
+    difficulty: easy
+    prompt: "Count unique paths in an m x n grid moving right or down. Give DP and a space-optimised version."
+    key_points:
+      - "dp[r][c] = dp[r-1][c] + dp[r][c-1]"
+      - "First row and column are 1"
+      - "1D array rolling: dp[c] += dp[c-1]"
+      - "Combinatorial closed form C(m+n-2, m-1)"
+  - id: lcs
+    kind: hands_on
+    difficulty: easy
+    prompt: "Code the longest common subsequence of two strings and explain the table."
+    key_points:
+      - "dp[i][j] for prefixes of length i and j"
+      - "Match: dp[i-1][j-1] + 1; else max(dp[i-1][j], dp[i][j-1])"
+      - "O(m*n) time; O(min(m,n)) space with two rows"
+      - "Backtrack the table to reconstruct the string"
+  - id: edit-distance
+    kind: concept
+    difficulty: medium
+    prompt: "Explain edit distance (Levenshtein) and where you might use it in a backend."
+    key_points:
+      - "dp[i][j] = dp[i-1][j-1] if equal else 1 + min(insert, delete, replace)"
+      - "Base cases: dp[i][0] = i, dp[0][j] = j"
+      - "O(m*n)"
+      - "Uses: fuzzy search, typo tolerance, dedupe of names"
+      - "PostgreSQL fuzzystrmatch levenshtein or pg_trgm at scale"
+  - id: knapsack-01
+    kind: hands_on
+    difficulty: medium
+    prompt: "0/1 knapsack: code the 1D DP and explain why the capacity loop must run backwards."
+    key_points:
+      - "dp[w] = max(dp[w], dp[w - wt] + val)"
+      - "Backward loop ensures each item used at most once"
+      - "Forward loop gives unbounded knapsack"
+      - "O(n * W) pseudo-polynomial"
+  - id: partition-equal
+    kind: concept
+    difficulty: medium
+    prompt: "Can an array be partitioned into two subsets of equal sum? Map it to a known DP."
+    key_points:
+      - "Odd total sum -> false"
+      - "Subset sum to total/2 using boolean 0/1 knapsack"
+      - "BitSet shifting trick: bits |= bits << x"
+      - "O(n * sum/2)"
+  - id: lps-debug
+    kind: debugging
+    difficulty: medium
+    prompt: "A longest palindromic substring DP fills dp[i][j] with i from 0 up and j from i up, and gives wrong answers. Why?"
+    key_points:
+      - "dp[i][j] depends on dp[i+1][j-1], which is not yet computed"
+      - "Iterate by length or i from n-1 down to 0"
+      - "Expand-around-centre gives O(n^2) time O(1) space"
+      - "Manacher's algorithm is O(n) if asked"
+  - id: regex-match
+    kind: concept
+    difficulty: hard
+    prompt: "Implement regex matching with '.' and '*'. Explain the DP transitions for '*'."
+    key_points:
+      - "dp[i][j]: s[0..i) matches p[0..j)"
+      - "'*' zero occurrences: dp[i][j-2]"
+      - "One or more: dp[i-1][j] if p[j-2] matches s[i-1]"
+      - "Initialise dp[0][j] for patterns like a*b*"
+      - "O(m*n)"
+  - id: budget-scenario
+    kind: scenario
+    difficulty: hard
+    prompt: "Marketing has a budget of 10 lakh rupees and 200 campaigns, each with cost and expected conversions; pick a set to maximise conversions. Costs are in rupees. What problems do you foresee with straight knapsack and how do you solve them?"
+    key_points:
+      - "0/1 knapsack with W = 10^6 and n = 200 is 2*10^8 ops: feasible but memory heavy with 2D"
+      - "Use 1D array or scale costs to thousands to shrink W, accepting approximation"
+      - "Alternative: DP over value (min cost per conversion total) if values are small"
+      - "Track choices for reconstruction with a bitset per item"
+      - "Mention greedy by ratio is not optimal for 0/1"

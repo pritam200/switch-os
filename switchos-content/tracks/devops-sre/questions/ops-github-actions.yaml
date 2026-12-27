@@ -1,0 +1,75 @@
+topic: ops-github-actions
+questions:
+  - id: structure
+    kind: concept
+    difficulty: easy
+    prompt: "Explain workflow, job, step, runner and action in GitHub Actions. How do jobs share data?"
+    key_points:
+      - "Workflow triggered by events; contains jobs"
+      - "Jobs run on separate runners in parallel unless needs set"
+      - "Steps run commands or actions"
+      - "Share via artifacts, caches or job outputs"
+  - id: secrets-fork
+    kind: concept
+    difficulty: medium
+    prompt: "Why are secrets not available to workflows triggered by pull requests from forks, and what is risky about pull_request_target?"
+    key_points:
+      - "Forked code could exfiltrate secrets"
+      - "pull_request runs with read-only token and no secrets for forks"
+      - "pull_request_target runs in base context with secrets"
+      - "Checking out PR code under pull_request_target enables secret theft"
+  - id: oidc-cloud
+    kind: design
+    difficulty: medium
+    prompt: "How would you let GitHub Actions deploy to AWS without storing long-lived access keys?"
+    key_points:
+      - "Use OIDC: workflow requests ID token"
+      - "IAM role trust policy restricted to repo, branch or environment"
+      - "Grant id-token: write permission"
+      - "Short-lived credentials per run; least privilege role"
+  - id: lab-matrix
+    kind: hands_on
+    difficulty: easy
+    prompt: "Lab: in a free public repo, create a workflow that tests on a matrix of 3 language versions and 2 OSes, with dependency caching."
+    key_points:
+      - "strategy.matrix with versions and os"
+      - "setup action with cache enabled or actions/cache"
+      - "fail-fast behaviour understood"
+      - "Done when 6 jobs appear in the run and the second run shows a cache hit"
+  - id: lab-build-push
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: create a workflow that builds a Docker image and pushes to GHCR on push to main, tagged with SHA, using GITHUB_TOKEN."
+    key_points:
+      - "permissions packages: write"
+      - "docker login with GITHUB_TOKEN; build-push action"
+      - "Tag with github.sha"
+      - "Done when image appears in repo packages with the SHA tag"
+  - id: cache-miss
+    kind: debugging
+    difficulty: medium
+    prompt: "Every workflow run reports 'Cache not found' even though the cache step exists. What should you check?"
+    key_points:
+      - "Cache key changes every run (includes timestamp or hash of changing file)"
+      - "Use restore-keys for partial matches"
+      - "Caches are scoped by branch; PRs can read base branch caches"
+      - "Caches are evicted by size limits or inactivity"
+  - id: compromised-action
+    kind: scenario
+    difficulty: hard
+    prompt: "A popular third-party action you use was compromised and published a malicious tag. What is the impact and how do you protect workflows?"
+    key_points:
+      - "Tags can be moved; malicious code ran with your token and secrets"
+      - "Pin actions to full commit SHA"
+      - "Minimal permissions on GITHUB_TOKEN"
+      - "Rotate exposed secrets, review logs"
+      - "Use Dependabot for action updates and allowlists"
+  - id: self-hosted
+    kind: design
+    difficulty: hard
+    prompt: "When would you use self-hosted runners and what security risks come with them?"
+    key_points:
+      - "Needed for private network access, special hardware or cost"
+      - "Never on public repos: fork PRs can run code"
+      - "Ephemeral runners (Actions Runner Controller on k8s) to avoid persistence"
+      - "Network segmentation, no long-lived creds on host"

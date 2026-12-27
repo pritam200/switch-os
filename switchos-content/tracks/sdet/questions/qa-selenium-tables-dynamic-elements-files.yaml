@@ -1,0 +1,79 @@
+topic: qa-selenium-tables-dynamic-elements-files
+questions:
+  - id: table-read
+    kind: concept
+    difficulty: easy
+    prompt: "How do you read all values from a specific column in an HTML table with Selenium?"
+    key_points:
+      - "Find the header index by text, not fixed position"
+      - "Locate tbody rows, then the nth td in each"
+      - "Collect getText() into a list"
+      - "Handle pagination if the table spans pages"
+  - id: screenshot-basics
+    kind: concept
+    difficulty: easy
+    prompt: "How do you take a full-page screenshot and an element screenshot in Selenium 4?"
+    key_points:
+      - "((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE) for viewport"
+      - "WebElement.getScreenshotAs for a single element"
+      - "Full-page: FirefoxDriver.getFullPageScreenshotAs, or CDP in Chrome"
+      - "Attach to reports on failure via a listener"
+  - id: file-upload-handson
+    kind: hands_on
+    difficulty: medium
+    prompt: "Automate uploading a resume PDF through a styled 'Upload' button that wraps a hidden <input type=file>. Done when the uploaded file name appears in the UI and the test also works on Selenium Grid."
+    key_points:
+      - "sendKeys the absolute file path into the input element, not the visible button"
+      - "Make the input interactable if hidden only by CSS, or target it directly"
+      - "On Grid, set LocalFileDetector so the file is transferred to the node"
+      - "Use a test resource path, not a developer's local path"
+      - "Avoid OS dialogs and Robot class"
+  - id: dynamic-table-scenario
+    kind: scenario
+    difficulty: medium
+    prompt: "A table has 500 rows with infinite scroll and you need to verify a record exists. How do you approach it?"
+    key_points:
+      - "Prefer filtering via the UI search or verifying via API"
+      - "If scrolling is needed, scroll until the element appears or no new rows load"
+      - "Guard with a maximum scroll count and timeout"
+      - "Virtualised lists remove off-screen rows from the DOM"
+      - "Do not count rows in DOM as the total"
+  - id: download-chrome-handson
+    kind: hands_on
+    difficulty: medium
+    prompt: "Configure ChromeOptions so a downloaded file goes to a test-specific folder without a prompt, then verify the file. Done when it works headless and the file is cleaned up after."
+    key_points:
+      - "Set prefs: download.default_directory and download.prompt_for_download false"
+      - "Create a unique folder per test"
+      - "Wait until the file exists and no .crdownload remains"
+      - "Assert name and size/content"
+      - "On Grid, use the managed downloads feature instead of local paths"
+  - id: pagination-debug
+    kind: debugging
+    difficulty: medium
+    prompt: "Your code clicks 'Next' to read all pages but sometimes reads the same page twice. Why?"
+    key_points:
+      - "The read happens before the new page renders"
+      - "Wait for an old row to go stale or the page indicator to change"
+      - "Then read the new rows"
+      - "Stop condition: Next disabled, not a fixed page count"
+  - id: table-component-design
+    kind: design
+    difficulty: hard
+    prompt: "Several pages use the same data-grid component with sorting, filtering and pagination. Design a reusable TableComponent API."
+    key_points:
+      - "Constructed with a root locator so it works on any page"
+      - "Methods: getColumn(name), getRowWhere(column, value), sortBy, nextPage"
+      - "Returns plain data (List<Map<String,String>>) not WebElements"
+      - "Handles its own waits for refresh"
+      - "Unit-test the parsing logic against a static HTML fixture"
+  - id: screenshot-blank-debug
+    kind: debugging
+    difficulty: hard
+    prompt: "Failure screenshots in your report are blank or show the wrong page in parallel runs. What are the likely causes?"
+    key_points:
+      - "Listener uses a shared/static driver and captures another thread's browser"
+      - "Screenshot taken after the driver was quit in teardown"
+      - "Fix ordering: capture in onTestFailure before quit"
+      - "Use ThreadLocal driver lookup in the listener"
+      - "Headless window size too small can also yield misleading screenshots"

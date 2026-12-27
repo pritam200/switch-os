@@ -1,0 +1,79 @@
+topic: qa-playwright-trace-debugging-codegen
+questions:
+  - id: trace-viewer
+    kind: concept
+    difficulty: easy
+    prompt: "What does a Playwright trace contain and how do you open one from a CI run?"
+    key_points:
+      - "Action timeline, DOM snapshots before/after, screenshots, console, network, source"
+      - "Enabled via trace: 'on-first-retry' or 'retain-on-failure'"
+      - "Open with npx playwright show-trace trace.zip or trace.playwright.dev"
+      - "Download from CI artifacts or HTML report"
+  - id: codegen-use
+    kind: concept
+    difficulty: easy
+    prompt: "What is codegen, and why should you not commit its output as-is?"
+    key_points:
+      - "npx playwright codegen url records actions into test code"
+      - "Good for discovering locators and quick drafts"
+      - "Output lacks assertions, structure and page objects"
+      - "May pick brittle locators; prefer role, label, test id"
+      - "Refactor into reusable steps before committing"
+  - id: ui-mode
+    kind: concept
+    difficulty: medium
+    prompt: "Compare UI mode (--ui), --debug and the VS Code extension for debugging. When do you pick each?"
+    key_points:
+      - "UI mode: watch mode, time-travel through actions, pick locators, filter tests"
+      - "--debug opens the Inspector and pauses at each action"
+      - "page.pause() sets a breakpoint inside a test"
+      - "VS Code extension: run/debug from editor with breakpoints and live locator highlighting"
+      - "Use trace viewer for CI failures you cannot reproduce locally"
+  - id: debug-ci-only-failure
+    kind: debugging
+    difficulty: medium
+    prompt: "A test fails only on CI with Timeout 30000ms exceeded waiting for getByRole('button', { name: 'Pay' }). Walk through how you use the trace to find the cause."
+    key_points:
+      - "Open trace at the failing action and inspect DOM snapshot"
+      - "Check if button exists with different name, is hidden, disabled or under an overlay"
+      - "Check network tab for a failed or slow API call that renders the button"
+      - "Check console errors and viewport size differences on CI"
+      - "Fix the root cause rather than raising timeout"
+  - id: trace-config-hands-on
+    kind: hands_on
+    difficulty: medium
+    prompt: "Configure the suite so traces, screenshots and videos are kept only for failed tests, and the HTML report is uploaded on CI. Done when a forced failure produces all three in the report."
+    key_points:
+      - "use: { trace: 'retain-on-failure', screenshot: 'only-on-failure', video: 'retain-on-failure' }"
+      - "reporter: [['html', { open: 'never' }]] plus list or github on CI"
+      - "Upload playwright-report and test-results as CI artifacts with if: always()"
+      - "Force a failure to verify attachments appear"
+  - id: strict-mode-error
+    kind: output
+    difficulty: medium
+    prompt: "What happens: await page.getByRole('button', { name: 'Delete' }).click(); when the page has two Delete buttons?"
+    key_points:
+      - "Strict mode violation error: locator resolved to 2 elements"
+      - "Playwright does not silently click the first"
+      - "Fix by scoping, e.g. row locator then button, or filter({ hasText })"
+      - "first()/nth() works but is brittle; prefer meaningful scoping"
+  - id: locator-hardening
+    kind: scenario
+    difficulty: hard
+    prompt: "Codegen produced locators like page.locator('div:nth-child(3) > span.btn-x12'). The team asks you to make the suite robust. What is your plan?"
+    key_points:
+      - "Prefer getByRole, getByLabel, getByText, then getByTestId"
+      - "Agree a data-testid convention with developers"
+      - "Configure testIdAttribute if the app uses a custom attribute"
+      - "Chain and filter locators to scope within components"
+      - "Add lint or review rule rejecting CSS nth-child locators"
+  - id: intermittent-trace-analysis
+    kind: debugging
+    difficulty: hard
+    prompt: "A test fails 1 in 20 runs. The trace shows the click on Submit happened but no request was sent. What could cause this and how do you confirm?"
+    key_points:
+      - "Click landed before the handler was attached (hydration not finished)"
+      - "Button re-rendered and click hit a detached element"
+      - "Confirm by comparing timestamps of action vs network and console in trace"
+      - "Wait for an app-ready signal or assert enabled/state before clicking"
+      - "Report to developers if the UI accepts clicks before being interactive"

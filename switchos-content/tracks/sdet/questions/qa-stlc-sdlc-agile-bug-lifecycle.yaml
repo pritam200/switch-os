@@ -1,0 +1,81 @@
+topic: qa-stlc-sdlc-agile-bug-lifecycle
+questions:
+  - id: stlc-phases
+    kind: concept
+    difficulty: easy
+    prompt: "Walk through the phases of STLC and the main output of each."
+    key_points:
+      - "Requirement analysis: testable requirements, questions, RTM start"
+      - "Test planning: scope, approach, estimates, risks"
+      - "Test case design and test data preparation"
+      - "Environment setup, then execution with defect logging"
+      - "Closure: summary report, metrics, lessons learned"
+  - id: severity-priority
+    kind: concept
+    difficulty: easy
+    prompt: "Differentiate severity and priority with one example of high severity/low priority and one of low severity/high priority."
+    key_points:
+      - "Severity = impact on the system; priority = urgency to fix"
+      - "High sev/low pri: crash in a rarely used legacy admin report"
+      - "Low sev/high pri: brand name misspelt on the home page before launch"
+      - "Severity usually set by QA; priority decided with product/business"
+  - id: bug-lifecycle
+    kind: concept
+    difficulty: medium
+    prompt: "Describe a typical bug life cycle including the Rejected, Duplicate, Deferred and Reopened paths."
+    key_points:
+      - "New -> Assigned -> Open/In progress -> Fixed -> Retest -> Verified -> Closed"
+      - "Rejected when not a bug or works as designed"
+      - "Duplicate links to an existing report"
+      - "Deferred when fix is postponed to a later release"
+      - "Reopened when retest fails"
+  - id: good-bug-report
+    kind: hands_on
+    difficulty: medium
+    prompt: "You found that applying coupon SAVE10 twice doubles the discount. Write the bug report as you would file it in Jira. Done when a developer could reproduce it without asking you anything."
+    key_points:
+      - "Clear title stating the behaviour and where"
+      - "Environment, build, browser and test user"
+      - "Numbered steps, expected vs actual result"
+      - "Evidence: screenshot/video, request/response or logs"
+      - "Severity/priority with a short justification"
+  - id: agile-tester-role
+    kind: scenario
+    difficulty: medium
+    prompt: "In a two-week sprint, stories reach QA on day 9. What would you change in the team's process so testing is not squeezed at the end?"
+    key_points:
+      - "Join refinement to clarify acceptance criteria early"
+      - "Write test cases and automation in parallel with development"
+      - "Split stories smaller so they finish earlier in the sprint"
+      - "Shift-left: dev unit tests, API tests before UI exists"
+      - "Make testing part of the definition of done and limit WIP"
+  - id: cannot-reproduce
+    kind: debugging
+    difficulty: medium
+    prompt: "A developer closes your bug as 'Cannot reproduce'. You saw it twice on staging. How do you respond?"
+    key_points:
+      - "Re-check environment, data, user role and build version differences"
+      - "Capture evidence: HAR/network log, console errors, video, timestamps"
+      - "Share exact test data and server logs/correlation IDs"
+      - "Look for intermittency patterns: timing, caching, feature flags"
+      - "Reproduce together; reopen with new evidence, not argument"
+  - id: release-readiness-design
+    kind: design
+    difficulty: hard
+    prompt: "Your manager asks for exit criteria for a release. What would you include and how do you handle a release with 2 open high-severity bugs?"
+    key_points:
+      - "Planned test coverage executed, critical paths passed"
+      - "No open critical bugs; open high bugs reviewed with workaround or explicit sign-off"
+      - "Automation suite green or failures triaged"
+      - "Risk-based call documented with product owner, not decided by QA alone"
+      - "Release notes list known issues"
+  - id: escaped-defect-scenario
+    kind: scenario
+    difficulty: hard
+    prompt: "A payment bug reached production and customers were charged twice. In the retro, people ask why QA missed it. How do you run the analysis without blame?"
+    key_points:
+      - "Build a timeline and identify why the defect was not detected at each layer"
+      - "Check whether the scenario was in scope, in test data, or environment-specific"
+      - "Classify root cause: requirement gap, missing test, env difference, process"
+      - "Add regression tests at the cheapest effective level (unit/API)"
+      - "Track actions with owners; quality is a team responsibility"

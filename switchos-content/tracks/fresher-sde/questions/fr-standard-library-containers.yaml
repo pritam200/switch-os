@@ -1,0 +1,82 @@
+topic: fr-standard-library-containers
+questions:
+  - id: ordered-vs-hash-map
+    kind: concept
+    difficulty: easy
+    prompt: "Compare std::map vs std::unordered_map (or TreeMap vs HashMap, or dict vs sortedcontainers). What are the time complexities, ordering guarantees, and when would you pick the ordered one?"
+    key_points:
+      - "Ordered map is a balanced BST (red-black tree): insert/find/erase O(log n)"
+      - "Hash map: average O(1), worst case O(n) with many collisions"
+      - "Ordered map iterates keys in sorted order and supports lower_bound / floorKey / ceilingKey"
+      - "Pick ordered when you need sorted traversal, range queries or predecessor/successor"
+      - "Python dict keeps insertion order, not sorted order"
+  - id: set-output
+    kind: output
+    difficulty: easy
+    prompt: "set<int> s = {5, 1, 3, 1};\ns.insert(2);\ns.insert(3);\nfor (int x : s) cout << x << ' ';\ncout << s.size();\nWhat is printed?"
+    key_points:
+      - "Output: 1 2 3 5 4"
+      - "std::set stores unique keys, so the duplicate 1 and the second 3 are ignored"
+      - "Iteration is in ascending order because set is a balanced BST"
+      - "Use multiset to keep duplicates; unordered_set gives no order guarantee"
+      - "Each insert is O(log n)"
+  - id: pick-container
+    kind: scenario
+    difficulty: easy
+    prompt: "Pick a container (and say why) for each: (a) repeatedly take out the smallest pending task while new tasks keep arriving, (b) check if a username is already taken among 10^6 names, (c) need the first booked time slot at or after time t."
+    key_points:
+      - "(a) priority_queue / PriorityQueue / heapq: push and pop-min in O(log n)"
+      - "(b) unordered_set / HashSet / set: average O(1) membership"
+      - "(c) ordered set: set::lower_bound / TreeSet.ceiling / bisect on a sorted list: O(log n)"
+      - "A plain sorted list gives O(log n) search but O(n) insert"
+      - "Justify by the operation that dominates, not by habit"
+  - id: vector-amortized
+    kind: concept
+    difficulty: medium
+    prompt: "push_back on a vector (or ArrayList.add, list.append) is called amortized O(1). Explain what happens when capacity runs out, why the average stays O(1), and one practical side effect of reallocation."
+    key_points:
+      - "When full, a larger buffer (typically 1.5x or 2x) is allocated and all elements are copied"
+      - "Geometric growth means total copy work over n pushes is O(n), so O(1) amortized per push"
+      - "A single push can still cost O(n) in the worst case"
+      - "Reallocation invalidates pointers, references and iterators into a C++ vector"
+      - "reserve(n) / initial capacity avoids repeated reallocations when size is known"
+  - id: erase-while-iterating
+    kind: debugging
+    difficulty: medium
+    prompt: "for (auto it = v.begin(); it != v.end(); ++it)\n  if (*it % 2 == 0) v.erase(it);\nThis is meant to remove all even numbers from vector v. What is wrong and how do you fix it? What is the Java equivalent problem?"
+    key_points:
+      - "erase invalidates it; incrementing an invalidated iterator is undefined behaviour"
+      - "Even if it worked, the element after an erased one would be skipped"
+      - "Fix: it = v.erase(it) when erasing, else ++it"
+      - "Better: erase-remove idiom v.erase(remove_if(...), v.end()) runs in O(n) instead of O(n^2)"
+      - "Java: removing from a list inside for-each throws ConcurrentModificationException; use Iterator.remove or removeIf"
+  - id: python-list-vs-deque
+    kind: design
+    difficulty: medium
+    prompt: "A Python BFS uses q = [] with q.append(x) and q.pop(0), and checks visited with 'if node in visited_list'. It is slow for 10^5 nodes. Explain the cost of each operation and what you would change."
+    key_points:
+      - "list.pop(0) shifts every element: O(n) per pop, O(n^2) overall"
+      - "collections.deque gives O(1) append and popleft"
+      - "'x in list' is O(n); use a set for O(1) average membership"
+      - "After the fix BFS is O(V + E)"
+      - "Same reasoning in Java: use ArrayDeque, not ArrayList.remove(0)"
+  - id: hash-worst-case
+    kind: concept
+    difficulty: hard
+    prompt: "Why can unordered_map get hacked on Codeforces-style judges, and how does Java 8+ HashMap limit the damage? What would you do to stay safe?"
+    key_points:
+      - "Adversarial inputs can make many keys land in one bucket, degrading operations to O(n) and the whole solution to O(n^2)"
+      - "std::hash of integers is often identity, so crafted keys are easy to collide"
+      - "Java 8 HashMap converts a long bucket (more than 8 entries) into a red-black tree, giving O(log n) worst case per bucket"
+      - "Defenses: custom randomized hash (e.g. splitmix64 with a time-based seed), or use an ordered map at O(log n)"
+      - "reserve() and a max_load_factor reduce rehash cost but do not stop collisions"
+  - id: multiset-ceiling-remove
+    kind: hands_on
+    difficulty: hard
+    prompt: "You get N numbers, then Q queries x. For each query print the smallest remaining number that is at least x and remove one copy of it, or print -1 if none exists. N, Q up to 2*10^5. Write it using standard library containers only."
+    key_points:
+      - "C++: multiset with lower_bound(x) then erase(iterator), erasing one copy not all"
+      - "Java: TreeMap<value, count> with ceilingKey(x), decrement count and remove key at zero"
+      - "Python: no built-in balanced tree; sortedcontainers.SortedList or a sorted list with bisect plus a removal strategy"
+      - "Pitfall: multiset.erase(value) removes all copies"
+      - "Time O((N + Q) log N), space O(N)"

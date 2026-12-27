@@ -1,0 +1,77 @@
+topic: fr-os-deadlock
+questions:
+  - id: coffman
+    kind: concept
+    difficulty: easy
+    prompt: "State the four necessary conditions for deadlock with a one-line example of each."
+    key_points:
+      - "Mutual exclusion: printer used by one process"
+      - "Hold and wait: holding A while requesting B"
+      - "No preemption: resources cannot be forcibly taken"
+      - "Circular wait: P1 waits on P2, which waits on P1"
+      - "All four must hold at the same time"
+  - id: handling-strategies
+    kind: concept
+    difficulty: easy
+    prompt: "Compare deadlock prevention, avoidance, detection and ignoring. Which do real operating systems mostly use?"
+    key_points:
+      - "Prevention: break one Coffman condition by design"
+      - "Avoidance: grant only if the state stays safe (Banker's)"
+      - "Detection and recovery: find cycles, kill or roll back"
+      - "Ostrich approach: ignore it; most general OSes do this"
+      - "Databases use detection with victim rollback"
+  - id: rag-cycle
+    kind: concept
+    difficulty: easy
+    prompt: "In a resource allocation graph, does a cycle always mean deadlock?"
+    key_points:
+      - "With single-instance resources, cycle means deadlock"
+      - "With multiple instances, cycle is necessary but not sufficient"
+      - "No cycle means no deadlock"
+      - "Wait-for graph is used for detection with single instances"
+  - id: min-resources
+    kind: output
+    difficulty: medium
+    prompt: "3 processes each need at most 4 units of a resource. What is the minimum number of units that guarantees no deadlock?"
+    key_points:
+      - "Worst case: each holds 3 and waits for 1 more = 9 units"
+      - "One extra unit lets one process finish and release"
+      - "Formula: n(k - 1) + 1"
+      - "Answer: 3*3 + 1 = 10"
+  - id: lock-ordering
+    kind: debugging
+    difficulty: medium
+    prompt: "Thread 1 locks accountA then accountB to transfer; Thread 2 locks accountB then accountA for the reverse transfer. The app freezes sometimes. Root cause and fix?"
+    key_points:
+      - "Circular wait between the two threads"
+      - "Fix: global lock order, e.g. always lock smaller account id first"
+      - "Alternative: tryLock with timeout and retry"
+      - "Thread dumps show both threads BLOCKED on each other's lock"
+  - id: bankers-safe
+    kind: output
+    difficulty: medium
+    prompt: "Total A=7, B=5. Alloc: P0(1,1) P1(2,0) P2(1,2) P3(1,1). Max: P0(4,3) P1(3,2) P2(2,2) P3(5,2). Is the state safe? Give a safe sequence."
+    key_points:
+      - "Available = (7,5) - (5,4) = (2,1)"
+      - "Need: P0(3,2) P1(1,2) P2(1,0) P3(4,1)"
+      - "P2 runs, available (3,3); then P0 -> (4,4); P1 -> (6,4); P3 -> (7,5)"
+      - "Safe; sequence P2, P0, P1, P3"
+  - id: bankers-request
+    kind: output
+    difficulty: hard
+    prompt: "Same state as before (available (2,1)). P0 requests (2,1). Should the Banker's algorithm grant it? Show the check."
+    key_points:
+      - "Request <= need (3,2) and <= available (2,1): passes first checks"
+      - "Pretend: available (0,0), P0 alloc (3,2), need (1,1)"
+      - "No process's need fits in (0,0)"
+      - "Unsafe state, so deny and P0 waits"
+  - id: dining-philosophers
+    kind: design
+    difficulty: hard
+    prompt: "Five philosophers, five forks, each picks left then right. Show how it deadlocks and compare two fixes."
+    key_points:
+      - "All pick left simultaneously, all wait for right: circular wait"
+      - "Asymmetric order: one philosopher picks right first"
+      - "Allow at most four to sit at a time (semaphore of 4)"
+      - "Pick both forks atomically under a monitor"
+      - "Watch for starvation in each fix"

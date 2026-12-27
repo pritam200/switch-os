@@ -1,0 +1,77 @@
+topic: ops-systemd-journalctl-boot
+questions:
+  - id: unit-types
+    kind: concept
+    difficulty: easy
+    prompt: "What are systemd units? Name the common unit types and what each is for."
+    key_points:
+      - "service: daemons and one-shot tasks"
+      - "timer: scheduled activation, an alternative to cron"
+      - "socket: socket activation"
+      - "target: grouping and synchronisation points like multi-user"
+      - "mount, path, slice also exist"
+  - id: restart-policy
+    kind: output
+    difficulty: easy
+    prompt: "A service unit has Restart=on-failure and the process exits with code 0. Does systemd restart it? What if it is killed by SIGKILL?"
+    key_points:
+      - "Exit code 0 counts as success, so no restart"
+      - "Killed by an unclean signal counts as failure, so it restarts"
+      - "Restart=always restarts in both cases"
+      - "StartLimitBurst and interval can stop repeated restarts"
+  - id: custom-service-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a systemd service for a simple HTTP app that runs as a non-root user, restarts on failure, reads env from a file, and starts on boot. Kill it and confirm it comes back."
+    key_points:
+      - "Unit in /etc/systemd/system with User, EnvironmentFile, Restart"
+      - "daemon-reload then enable --now"
+      - "Logs visible with journalctl -u"
+      - "Done when kill -9 on the process triggers an automatic restart seen in journal"
+  - id: timer-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Replace a cron job with a systemd timer that runs a backup script every 15 minutes and catches up after downtime. Show the next scheduled run."
+    key_points:
+      - "Create a oneshot service and a matching timer unit"
+      - "Use OnCalendar with Persistent=true"
+      - "Enable the timer, not the service"
+      - "Done when list-timers shows the next run and journal shows a completed run"
+  - id: service-fails-start
+    kind: debugging
+    difficulty: medium
+    prompt: "systemctl start myapp returns failure with 'code=exited, status=203/EXEC'. What does it mean and how do you fix it?"
+    key_points:
+      - "203/EXEC: systemd could not execute ExecStart"
+      - "Check path is absolute and exists"
+      - "Check execute permission and correct shebang"
+      - "Check user has access, and noexec mount options"
+      - "Read systemctl status and journalctl -u for details"
+  - id: journal-queries
+    kind: concept
+    difficulty: medium
+    prompt: "How would you use journalctl to see logs for one service since the last boot, only errors, from the last hour, and follow them live? How is journal disk usage controlled?"
+    key_points:
+      - "Filter by unit, by boot, by priority, and by time range"
+      - "Follow mode like tail -f"
+      - "Persistent journal requires a storage directory"
+      - "journald.conf limits size; vacuum by size or time"
+  - id: slow-boot
+    kind: scenario
+    difficulty: hard
+    prompt: "A VM takes 3 minutes to boot after a change. How do you find what is slowing it down?"
+    key_points:
+      - "systemd-analyze for total time and blame for slow units"
+      - "critical-chain shows the dependency path"
+      - "Common culprits: network-online waits, fstab mounts that are unavailable, DNS timeouts"
+      - "Fix with nofail on optional mounts and correct dependencies"
+  - id: boot-process-design
+    kind: design
+    difficulty: hard
+    prompt: "Walk through the Linux boot process from power on to a login prompt on a modern cloud VM, and point out where things can fail and how you would recover."
+    key_points:
+      - "Firmware (UEFI/BIOS), bootloader (GRUB), kernel and initramfs"
+      - "Root filesystem mount, then systemd as PID 1 reaching default target"
+      - "cloud-init configures users, keys, network on first boot"
+      - "Failures: bad fstab, kernel panic, full disk; recover via serial console or rescue instance"
+      - "On AWS: detach root volume, mount on another instance, fix, reattach"

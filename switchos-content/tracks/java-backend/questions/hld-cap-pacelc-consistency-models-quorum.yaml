@@ -1,0 +1,81 @@
+topic: hld-cap-pacelc-consistency-models-quorum
+questions:
+  - id: cap
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the CAP theorem precisely. What does it actually force you to choose?"
+    key_points:
+      - "During a network partition, choose consistency or availability"
+      - "Partition tolerance is not optional in distributed systems"
+      - "CP: refuse some requests to stay consistent (e.g. etcd, ZooKeeper)"
+      - "AP: serve possibly stale data (e.g. Cassandra with low consistency levels)"
+      - "CAP says nothing about normal operation; that is PACELC"
+  - id: pacelc
+    kind: concept
+    difficulty: easy
+    prompt: "What does PACELC add to CAP? Classify DynamoDB and PostgreSQL with synchronous replication."
+    key_points:
+      - "If Partition: A vs C; Else: Latency vs Consistency"
+      - "DynamoDB default: PA/EL (eventually consistent reads), strong reads optional"
+      - "Postgres sync replication: PC/EC, higher write latency"
+      - "Choices are often tunable per operation"
+  - id: quorum
+    kind: concept
+    difficulty: medium
+    prompt: "Explain quorum reads and writes with N, R, W. Why does R + W > N give strong consistency, and what caveats exist?"
+    key_points:
+      - "N replicas, W acks for write, R replicas read"
+      - "R + W > N guarantees read and write sets overlap"
+      - "Example N=3, W=2, R=2"
+      - "Caveats: sloppy quorum/hinted handoff, concurrent writes need versioning (LWW or vector clocks)"
+      - "Lower W improves write latency at cost of durability"
+  - id: consistency-models
+    kind: concept
+    difficulty: medium
+    prompt: "Order these from strongest to weakest and explain each: linearizable, sequential, causal, read-your-writes, eventual."
+    key_points:
+      - "Linearizable: real-time order, single-copy illusion"
+      - "Sequential: all see same order, not necessarily real-time"
+      - "Causal: causally related ops seen in order"
+      - "Read-your-writes: session guarantee for a client's own writes"
+      - "Eventual: replicas converge if writes stop"
+  - id: replica-lag
+    kind: scenario
+    difficulty: medium
+    prompt: "A user updates their address and the page reload shows the old one. Reads go to a PostgreSQL read replica. How do you fix it?"
+    key_points:
+      - "Replication lag causes stale reads"
+      - "Route the user's reads to primary for a short window after their write"
+      - "Or track LSN and wait for replica to catch up (pg_last_wal_replay_lsn)"
+      - "Spring: @Transactional(readOnly) routing with AbstractRoutingDataSource plus override"
+      - "Monitor replica lag"
+  - id: raft
+    kind: hands_on
+    difficulty: medium
+    prompt: "Run a 3-node etcd cluster with Docker Compose, kill the leader and observe Raft leader election. What do you check and what does it teach you?"
+    key_points:
+      - "etcdctl endpoint status shows leader, term and raft index"
+      - "Killing leader triggers election after randomised election timeout; term increments"
+      - "Writes succeed with 2 of 3 nodes (majority); fail with only 1"
+      - "Followers redirect or reject writes; only leader appends log entries"
+      - "Same mechanism underlies Kafka KRaft and Kubernetes control plane"
+  - id: split-brain
+    kind: debugging
+    difficulty: hard
+    prompt: "After a network partition, two nodes in your custom leader-elected job scheduler both think they are leader and run jobs twice. What went wrong and how do you fix it?"
+    key_points:
+      - "Election without majority quorum or relying on timeouts alone"
+      - "Old leader keeps acting after losing lease (GC pause or partition)"
+      - "Use a consensus store (etcd, ZooKeeper) for leases"
+      - "Fencing tokens: monotonically increasing token checked by downstream resource"
+      - "Make jobs idempotent as a second line of defence"
+  - id: choose-model
+    kind: design
+    difficulty: hard
+    prompt: "For an e-commerce platform, decide the consistency level for: inventory decrement, product reviews, shopping cart, and payment ledger. Justify."
+    key_points:
+      - "Payment ledger: strong, ACID transactions, no lost updates"
+      - "Inventory: strong at decrement (conditional update) to avoid oversell; display counts can be eventual"
+      - "Cart: high availability, eventual/session consistency, merge on conflict"
+      - "Reviews: eventual is fine"
+      - "Tie each choice to business cost of anomalies"

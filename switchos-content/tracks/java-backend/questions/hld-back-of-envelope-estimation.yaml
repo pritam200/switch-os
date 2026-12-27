@@ -1,0 +1,80 @@
+topic: hld-back-of-envelope-estimation
+questions:
+  - id: numbers
+    kind: concept
+    difficulty: easy
+    prompt: "What latency and size numbers should every backend engineer know for estimation?"
+    key_points:
+      - "L1 cache ~1 ns, main memory ~100 ns"
+      - "SSD random read ~100 microseconds, same-DC round trip ~0.5 ms"
+      - "Cross-region round trip ~50-150 ms"
+      - "1 day ~ 86,400 s, about 10^5 for quick math"
+      - "Powers of two: 2^10 ~ 10^3, 2^30 ~ 10^9"
+  - id: qps-calc
+    kind: hands_on
+    difficulty: easy
+    prompt: "Estimate average and peak write QPS for 50 million DAU, each posting 2 messages per day, with peak at 3x average."
+    key_points:
+      - "100M writes/day / 86,400 s ~ 1,160 QPS average"
+      - "Peak ~3,500 QPS"
+      - "State assumptions explicitly"
+      - "Round numbers aggressively"
+  - id: storage-calc
+    kind: hands_on
+    difficulty: medium
+    prompt: "Estimate 5-year storage for a URL shortener creating 100 million URLs per month, 500 bytes per record, with replication factor 3."
+    key_points:
+      - "100M * 12 * 5 = 6 billion records"
+      - "6e9 * 500 B = 3 TB raw"
+      - "x3 replication ~ 9 TB, plus indexes overhead"
+      - "Fits on a modest sharded DB cluster"
+      - "ID space: base62 with 7 chars ~ 3.5 trillion, enough"
+  - id: bandwidth
+    kind: concept
+    difficulty: medium
+    prompt: "Estimate egress bandwidth for a video platform serving 10 million concurrent viewers at an average 3 Mbps. What does it imply?"
+    key_points:
+      - "10M * 3 Mbps = 30 Tbps"
+      - "Impossible from origin; requires CDN and ISP caches"
+      - "Adaptive bitrate reduces average"
+      - "Cost dominated by egress; edge caching hit ratio critical"
+  - id: cache-size
+    kind: scenario
+    difficulty: medium
+    prompt: "Product wants to cache user profiles for 200 million users in Redis. Each profile is 1 KB. Is it worth caching all, and how much memory?"
+    key_points:
+      - "200M * 1 KB = 200 GB plus Redis overhead (often 1.5-2x)"
+      - "Requires a Redis cluster; costly"
+      - "Follow 80/20: cache hot set (e.g. 20% = 40 GB)"
+      - "Use LRU/LFU eviction and TTL"
+      - "Compare with DB read capacity"
+  - id: server-count
+    kind: concept
+    difficulty: medium
+    prompt: "How do you estimate the number of application servers needed for 20,000 peak RPS?"
+    key_points:
+      - "Measure or assume per-instance throughput (e.g. 1,000-2,000 RPS for simple Spring Boot endpoints)"
+      - "Little's law: concurrency = throughput * latency"
+      - "Add headroom for N+1/N+2 and 60-70% target CPU"
+      - "Example: 20k / 1k = 20 instances, ~30 with headroom"
+      - "Validate with load test"
+  - id: estimate-debug
+    kind: debugging
+    difficulty: hard
+    prompt: "A candidate estimated 1 PB for a chat app's yearly storage: 1 billion users * 100 messages/day * 100 bytes * 365. Check the math and assumptions."
+    key_points:
+      - "1e9 * 100 * 100 B = 1e13 B = 10 TB/day"
+      - "x365 = 3.65 PB/year: original 1 PB underestimated"
+      - "Question assumption: 1B DAU and 100 msgs/day is WhatsApp scale"
+      - "Media stored separately in object storage dominates"
+      - "Retention policy and compression change totals"
+  - id: cost-estimate
+    kind: design
+    difficulty: hard
+    prompt: "Estimate monthly infra cost drivers for a notification service sending 500 million push and 50 million SMS per month in India. Which dominates?"
+    key_points:
+      - "SMS is per-message billed (typically paise per SMS); 50M SMS dominates cost"
+      - "Push via FCM/APNs is free; compute and queue costs are small"
+      - "Kafka/queue throughput ~ 200 msg/s average, low infra"
+      - "Optimise: shift transactional messages to push/WhatsApp where allowed, dedupe"
+      - "DLT registration and template rules for Indian SMS"

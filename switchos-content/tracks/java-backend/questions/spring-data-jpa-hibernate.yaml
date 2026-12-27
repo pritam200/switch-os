@@ -1,0 +1,81 @@
+topic: spring-data-jpa-hibernate
+questions:
+  - id: entity-states
+    kind: concept
+    difficulty: easy
+    prompt: "What are the JPA entity states, and how do persist(), merge() and detach() move an entity between them?"
+    key_points:
+      - "Transient (new), Managed (in persistence context), Detached, Removed"
+      - "persist makes a new entity managed; insert happens at flush"
+      - "merge copies a detached entity's state onto a managed copy and returns that copy"
+      - "detach/clear/close end management; changes to detached entities are not tracked"
+      - "Spring Data save() calls persist if isNew() else merge"
+  - id: lazy-vs-eager
+    kind: concept
+    difficulty: easy
+    prompt: "What are the default fetch types for JPA associations, and why do most teams set everything to LAZY?"
+    key_points:
+      - "@ManyToOne and @OneToOne default EAGER; @OneToMany and @ManyToMany default LAZY"
+      - "EAGER loads associations on every query and causes extra selects or huge joins"
+      - "LAZY uses proxies or collection wrappers loaded on first access"
+      - "Decide fetching per use case with fetch joins or entity graphs"
+  - id: n-plus-one
+    kind: debugging
+    difficulty: medium
+    prompt: "An endpoint listing 100 orders with customer names runs 101 SQL queries. How do you detect and fix this N+1 problem?"
+    key_points:
+      - "Detect with SQL logging, hibernate.generate_statistics, or datasource-proxy assertions in tests"
+      - "One query for orders, then one per lazy customer accessed"
+      - "Fix: JOIN FETCH in JPQL or @EntityGraph(attributePaths = \"customer\")"
+      - "Or batch fetching: @BatchSize / hibernate.default_batch_fetch_size turns N into N/batch IN queries"
+      - "Or a DTO projection selecting only needed columns"
+  - id: lazy-init-exception
+    kind: debugging
+    difficulty: medium
+    prompt: "Accessing order.getItems() in a controller throws LazyInitializationException: could not initialize proxy - no Session. Explain and give the right fix, not just a workaround."
+    key_points:
+      - "Entity was loaded in a transaction that has ended; the lazy collection needs an open session"
+      - "Spring Boot's open-in-view is on by default and logs a warning; disabled, this surfaces"
+      - "Right fix: fetch what the use case needs in the service/repository (fetch join, entity graph, DTO)"
+      - "Avoid: switching to EAGER, enable_lazy_load_no_trans, or relying on OSIV holding connections during rendering"
+      - "Map to DTOs inside the transactional service layer"
+  - id: dirty-checking
+    kind: concept
+    difficulty: medium
+    prompt: "You load an entity, change a field, and never call save(), yet an UPDATE runs at commit. Explain the persistence context and dirty checking."
+    key_points:
+      - "Persistence context is a first-level cache with a snapshot per managed entity"
+      - "At flush Hibernate compares current state with snapshot and issues UPDATEs"
+      - "Flush happens at commit and, in AUTO mode, before queries touching affected tables"
+      - "Identity guarantee: same id returns the same instance within the context"
+      - "Bulk JPQL updates bypass the context; clear or refresh afterwards"
+  - id: projections
+    kind: hands_on
+    difficulty: medium
+    prompt: "A paginated list API currently loads full Order entities with 40 columns and two associations. Rewrite it to return only id, status, total and customer name efficiently."
+    key_points:
+      - "Use a DTO/record projection: select new com.x.OrderRow(o.id, o.status, o.total, c.name) from Order o join o.customer c"
+      - "Or an interface-based projection in Spring Data (closed projections are optimised)"
+      - "Pageable with a separate efficient countQuery, or Slice to skip the count"
+      - "Projections are not managed: no dirty-checking overhead"
+      - "Verify generated SQL and add a supporting index"
+  - id: fetch-join-pagination
+    kind: scenario
+    difficulty: hard
+    prompt: "A query uses JOIN FETCH o.items with Pageable. In production it is slow and memory spikes; the log warns about firstResult/maxResults with collection fetch. Explain and fix."
+    key_points:
+      - "Hibernate cannot apply LIMIT to rows of a collection join, so it fetches everything and paginates in memory (HHH90003004 warning)"
+      - "Two-step fix: page over order ids, then fetch orders with items WHERE id IN (:ids)"
+      - "Or drop the fetch join and use batch fetching for items"
+      - "hibernate.query.fail_on_pagination_over_collection_fetch=true makes it fail fast"
+      - "Fetching two bag collections at once throws MultipleBagFetchException; use Set or separate queries"
+  - id: bulk-insert
+    kind: scenario
+    difficulty: hard
+    prompt: "A nightly job saves 500,000 rows via repository.saveAll() and takes 40 minutes. How would you speed it up?"
+    key_points:
+      - "GenerationType.IDENTITY disables JDBC insert batching in Hibernate"
+      - "Use SEQUENCE with a pooled optimiser (allocationSize e.g. 50) so ids come without round trips"
+      - "Set hibernate.jdbc.batch_size and order_inserts; for MySQL rewriteBatchedStatements, PostgreSQL reWriteBatchedInserts"
+      - "Flush and clear the persistence context every N records to bound memory"
+      - "For pure loads use JdbcTemplate batchUpdate or PostgreSQL COPY"

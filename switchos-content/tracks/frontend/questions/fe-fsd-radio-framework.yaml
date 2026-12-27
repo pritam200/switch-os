@@ -1,0 +1,82 @@
+topic: fe-fsd-radio-framework
+questions:
+  - id: radio-overview
+    kind: concept
+    difficulty: easy
+    prompt: "What is the RADIO framework for frontend system design interviews? Explain each step briefly."
+    key_points:
+      - "Requirements: clarify functional and non-functional scope"
+      - "Architecture: components, client/server responsibilities, data flow"
+      - "Data model: client state, server entities, caching/normalisation"
+      - "Interface: API contracts and component props"
+      - "Optimisations: performance, accessibility, security, offline, observability"
+  - id: clarify-requirements
+    kind: concept
+    difficulty: easy
+    prompt: "In the first five minutes of a frontend design round, what questions do you ask?"
+    key_points:
+      - "Core user flows and which features are in or out of scope"
+      - "Target devices, browsers, network conditions"
+      - "Scale: data volume, update frequency, concurrent users"
+      - "Non-functional: performance targets, accessibility, i18n, offline, SEO"
+      - "Confirm assumptions out loud and write them down"
+  - id: client-state-model
+    kind: concept
+    difficulty: medium
+    prompt: "How do you categorise and model client-side state in a frontend design?"
+    key_points:
+      - "Server cache state (fetched data) vs UI state vs form state vs URL state"
+      - "Normalise entities by id to avoid duplication and inconsistent updates"
+      - "Decide what lives in the URL for shareability and back button"
+      - "Choose tools per category (query cache, local state, store)"
+      - "Define cache invalidation and staleness rules"
+  - id: interface-design
+    kind: concept
+    difficulty: medium
+    prompt: "In the Interface step, what do you define for the server API and for the main components?"
+    key_points:
+      - "Endpoints or queries with request/response shapes"
+      - "Pagination (cursor vs offset), error format, rate limits"
+      - "Real-time channel events if any"
+      - "Component props, events and controlled/uncontrolled behaviour"
+      - "Versioning and backward compatibility"
+  - id: time-allocation
+    kind: scenario
+    difficulty: medium
+    prompt: "You are asked to design a collaborative document editor in 45 minutes. How do you allocate time and keep the interviewer engaged?"
+    key_points:
+      - "About 5 to 8 minutes requirements, then architecture diagram"
+      - "Spend most time on the 1 or 2 hardest parts (sync/conflict resolution, rendering)"
+      - "Check in with the interviewer about where to go deeper"
+      - "Mention but do not deep dive every optimisation"
+      - "Leave time to summarise trade-offs"
+  - id: optimisation-checklist
+    kind: scenario
+    difficulty: medium
+    prompt: "The interviewer says: 'Your design works. What would you optimise before launch?' Give a structured answer."
+    key_points:
+      - "Performance: code splitting, caching, virtualisation, image strategy, Core Web Vitals targets"
+      - "Accessibility: keyboard, ARIA, focus management, colour contrast"
+      - "Resilience: offline/retry, error boundaries, graceful degradation"
+      - "Security: XSS, CSRF, auth token handling"
+      - "Observability: RUM, error tracking, analytics; i18n if relevant"
+  - id: radio-image-grid
+    kind: design
+    difficulty: hard
+    prompt: "Apply RADIO quickly to design a Pinterest-style masonry image feed."
+    key_points:
+      - "Requirements: infinite scroll, responsive columns, image detail view"
+      - "Architecture: feed container, masonry layout, image card, data layer with pagination"
+      - "Data model: pins by id with width/height so layout is computed before images load"
+      - "Interface: cursor-based API returning image dimensions and multiple sizes"
+      - "Optimisations: virtualisation, responsive images, placeholders to avoid CLS, prefetch next page"
+  - id: poll-widget-types
+    kind: hands_on
+    difficulty: hard
+    prompt: "Write the TypeScript types for the data model and API contract of an embeddable poll widget (single and multiple choice, live results)."
+    key_points:
+      - "Poll type with id, question, options, mode ('single' | 'multiple'), closesAt"
+      - "Option with id, label, voteCount; viewer's selected option ids"
+      - "Vote request/response types; error union type"
+      - "Real-time event type for result updates"
+      - "Widget props: pollId, onVote, theme; handle closed and already-voted states"

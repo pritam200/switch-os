@@ -8,6 +8,8 @@ topics:
     must: true
     learn:
       primary: dev-java-learn
+      focus: "In 'Getting to Know the Language' read 'Inheritance', 'Interfaces', 'Using Records to Model Immutable Data', 'Generics' and 'Exceptions'; skip Packages and Annotations. Afterwards explain the equals/hashCode contract, immutability and checked vs unchecked exceptions."
+      minutes: 120
   - slug: java-collections-internals
     title: "Collections internals: HashMap (buckets, treeify, resize), ConcurrentHashMap, ArrayList, LinkedHashMap, TreeMap"
     unit: Core Java
@@ -19,6 +21,8 @@ topics:
     learn:
       primary: baeldung-hashmap-advanced
       alternates: [baeldung-collections-interview, dev-java-learn]
+      focus: "Read 'The put() API' through 'Collisions in the HashMap'; skip 'Collection Views'. It does not cover ConcurrentHashMap, so use the alternates for that. Afterwards explain hashing to buckets, resize at 0.75 load, treeified buckets in Java 8+ and why keys must be immutable."
+      minutes: 45
     practice:
       core: ["leetcode:146", "leetcode:1", "leetcode:49"]
       stretch: ["leetcode:460"]
@@ -32,6 +36,8 @@ topics:
     requires: [java-oop-and-language-refresh]
     learn:
       primary: dev-java-learn
+      focus: "Read 'Lambda Expressions' and 'Refactoring from the Imperative to the Functional Style' (Generics, Lambda, and Pattern Matching), then 'The Stream API' (Collections and Streams). Afterwards write map/filter/collect/groupingBy pipelines and explain lazy evaluation."
+      minutes: 150
   - slug: java-concurrency-fundamentals
     title: "Concurrency fundamentals: threads, synchronized, volatile, Java Memory Model, happens-before"
     unit: Core Java
@@ -41,7 +47,9 @@ topics:
     must: true
     requires: [java-oop-and-language-refresh]
     learn:
-      primary: oracle-java-concurrency
+      primary: jb-oracle-concurrency-tutorial
+      focus: "Read 'Processes and Threads' through 'Immutable Objects', especially 'Memory Consistency Errors', 'Intrinsic Locks and Synchronization', 'Atomic Access' and 'Liveness'. Afterwards explain race conditions, synchronized vs volatile, happens-before and deadlock."
+      minutes: 120
     practice:
       core: ["leetcode:1114", "leetcode:1115", "leetcode:1116"]
   - slug: java-util-concurrent
@@ -53,7 +61,9 @@ topics:
     must: true
     requires: [java-concurrency-fundamentals]
     learn:
-      primary: oracle-java-concurrency
+      primary: jb-oracle-concurrency-tutorial
+      focus: "Read 'High Level Concurrency Objects': Lock Objects, Executors, Thread Pools, Fork/Join, Concurrent Collections, Atomic Variables. CompletableFuture, latches and semaphores are not covered, so use the javadoc for those. Afterwards size a thread pool and pick a BlockingQueue."
+      minutes: 90
     practice:
       core: ["leetcode:1188"]
       stretch: ["leetcode:1242"]
@@ -68,6 +78,8 @@ topics:
     learn:
       primary: dev-java-learn
       alternates: [jdk-25-release-notes]
+      focus: "Read the 'Virtual Threads' tutorial under 'Mastering the API'. Afterwards explain carrier threads, why they suit blocking I/O, why not to pool them, and pinning (JEP 491 removes synchronized pinning in JDK 24+). Use the alternate for structured concurrency and scoped values."
+      minutes: 75
   - slug: java-jvm
     title: "JVM: memory areas, class loading, GC (G1, ZGC), heap/thread dumps, JFR profiling"
     unit: Core Java
@@ -76,6 +88,10 @@ topics:
     importance: 4
     must: true
     requires: [java-oop-and-language-refresh]
+    learn:
+      primary: jb-oracle-gc-tuning-21
+      focus: "Read 'Generational Garbage Collection', 'Garbage-First (G1) Garbage Collector', 'The Z Garbage Collector' and 'Selecting a Collector'; skip Parallel Collector tuning. Afterwards explain generations, G1 regions and when to pick ZGC. Class loading, dumps and JFR are not covered."
+      minutes: 120
   - slug: java-17-25-features
     title: "Java 17–25 features: records, sealed types, pattern-matching switch, text blocks"
     unit: Core Java
@@ -87,6 +103,8 @@ topics:
     learn:
       primary: dev-java-learn
       alternates: [jdk-25-release-notes]
+      focus: "Read 'Using Records to Model Immutable Data' and 'Using Pattern Matching'. Afterwards write a record with a compact constructor and a pattern-matching switch over a sealed hierarchy with record patterns. Use the alternate for what changed up to JDK 25."
+      minutes: 75
   - slug: spring-core
     title: "Spring core: IoC, DI, bean lifecycle, scopes, proxies, AOP"
     unit: Spring
@@ -95,6 +113,10 @@ topics:
     importance: 5
     must: true
     requires: [java-oop-and-language-refresh]
+    learn:
+      primary: jb-spring-ioc-container
+      focus: "Read 'Introduction to the Spring IoC Container and Beans' through 'Customizing the Nature of a Bean', then 'Annotation-based Container Configuration' and 'Java-based Container Configuration'; skip XML. Afterwards explain DI styles, bean scopes and lifecycle callbacks."
+      minutes: 150
   - slug: spring-boot-internals
     title: "Spring Boot internals: auto-configuration, starters, profiles, @ConfigurationProperties, Actuator"
     unit: Spring
@@ -104,7 +126,9 @@ topics:
     must: true
     requires: [spring-core]
     learn:
-      primary: spring-boot-4-release-notes
+      primary: jb-spring-boot-own-autoconfig
+      focus: "Read 'Understanding Auto-configured Beans', 'Locating Auto-configuration Candidates', 'Condition Annotations' and 'Creating Your Own Starter'. Afterwards explain how @ConditionalOnMissingBean lets your bean override Boot's, and what the AutoConfiguration.imports file does."
+      minutes: 60
   - slug: spring-mvc-rest
     title: "Spring MVC REST: controllers, validation, @ControllerAdvice, ProblemDetail, API versioning"
     unit: Spring
@@ -113,6 +137,10 @@ topics:
     importance: 4
     must: true
     requires: [spring-boot-internals, api-http-and-rest-design]
+    learn:
+      primary: jb-baeldung-rest-error-handling
+      focus: "Read '@ExceptionHandler' (local and global handling with @ControllerAdvice), 'ResponseStatusException' and 'Spring Boot Support'; skim 'HandlerExceptionResolver'. Afterwards return a ProblemDetail from a global handler with correct status codes."
+      minutes: 45
   - slug: spring-data-jpa-hibernate
     title: "Spring Data JPA/Hibernate: persistence context, entity states, lazy/eager, N+1, fetch joins, projections"
     unit: Spring
@@ -123,6 +151,8 @@ topics:
     requires: [spring-core, db-sql-querying]
     learn:
       primary: vlad-n-plus-one
+      focus: "Read 'What is the N+1 query problem' through 'FetchType.LAZY'; skim 'Second-level cache'. Afterwards spot an N+1 in SQL logs, explain why FetchType.EAGER does not fix it, and fix it with JOIN FETCH or an entity graph."
+      minutes: 40
   - slug: spring-transactional
     title: "@Transactional: propagation, isolation, self-invocation pitfall, rollback rules, read-only"
     unit: Spring
@@ -132,7 +162,9 @@ topics:
     must: true
     requires: [spring-data-jpa-hibernate, db-transactions]
     learn:
-      primary: vlad-n-plus-one
+      primary: jb-spring-using-transactional
+      focus: "Read the whole 'Using @Transactional' page, especially 'Method visibility and @Transactional in proxy mode' and the '@Transactional Settings' table. Afterwards explain the self-invocation pitfall, rollbackFor vs default rollback on RuntimeException, and readOnly/isolation."
+      minutes: 50
   - slug: spring-security
     title: "Spring Security: filter chain, authN/authZ, JWT resource server, OAuth2/OIDC login"
     unit: Spring
@@ -143,6 +175,8 @@ topics:
     requires: [spring-mvc-rest, api-auth-concepts]
     learn:
       primary: spring-security-reference-jwt
+      focus: "Read 'Minimal Configuration for JWTs', 'How JWT Authentication Works' and 'Configuring Authorization'; skip the key-trust and claim-mapping sections. Afterwards configure a JWT SecurityFilterChain and explain how a bearer token becomes an Authentication."
+      minutes: 60
   - slug: spring-testing
     title: "Testing: JUnit 5, Mockito, test slices, Testcontainers"
     unit: Spring
@@ -151,6 +185,10 @@ topics:
     importance: 3
     must: true
     requires: [spring-boot-internals]
+    learn:
+      primary: jb-spring-boot-testing-apps
+      focus: "Read 'Testing With a Mock Environment', 'Testing With a Running Server', 'Mocking and Spying Beans', 'Auto-configured Tests' and 'Auto-configured Spring MVC Tests'; skip JMX/metrics/tracing. Afterwards choose between @SpringBootTest and @WebMvcTest and mock a bean."
+      minutes: 75
   - slug: spring-boot-4-framework-7-migration
     title: "Boot 4 / Framework 7 migration: Jakarta EE 11, Jackson 3, modular autoconfig, retry"
     unit: Spring
@@ -177,7 +215,9 @@ topics:
     importance: 5
     must: true
     learn:
-      primary: hello-interview-sd-in-a-hurry
+      primary: jb-hello-interview-api-design
+      focus: "Read 'REST' (Resource Modeling, HTTP Methods, Returning Data), then 'Pagination' and 'Versioning Strategies'; skip GraphQL and RPC. Afterwards say which methods are idempotent, pick status codes, and explain cursor vs offset pagination."
+      minutes: 40
   - slug: api-auth-concepts
     title: "Auth concepts: sessions vs JWT, OAuth2 flows, CORS, CSRF"
     unit: APIs
@@ -187,7 +227,9 @@ topics:
     must: true
     requires: [api-http-and-rest-design]
     learn:
-      primary: spring-security-reference-jwt
+      primary: bytebytego-system-design-101
+      focus: "Read the guides 'Session, Cookie, JWT, Token, SSO, and OAuth 2.0 Explained', 'Session-based Authentication vs. JWT' and 'OAuth 2.0 Flows' from the Security list. Afterwards compare sessions and JWTs and pick an OAuth flow. CORS and CSRF are not covered here."
+      minutes: 45
   - slug: api-grpc-and-graphql-vs-rest
     title: gRPC and GraphQL vs REST
     unit: APIs
@@ -205,7 +247,9 @@ topics:
     must: true
     requires: [api-http-and-rest-design]
     learn:
-      primary: hello-interview-sd-in-a-hurry
+      primary: jb-hello-interview-api-design
+      focus: "Read 'Idempotency Keys', 'Consistent Error Responses' and 'Rate Limiting and Throttling'. Afterwards design an idempotency-key flow for a payment POST and explain 429 responses. Retries with exponential backoff and jitter are not covered here, so add a short article on them."
+      minutes: 30
   - slug: db-sql-querying
     title: "SQL querying: joins, group by, subqueries, window functions"
     unit: Databases
@@ -216,6 +260,10 @@ topics:
     practice:
       core: ["leetcode:176", "leetcode:177", "leetcode:184", "leetcode:180"]
       stretch: ["leetcode:185", "leetcode:262"]
+    learn:
+      primary: jb-postgres-sql-tutorial
+      focus: "Do 2.5 'Querying a Table', 2.6 'Joins Between Tables' and 2.7 'Aggregate Functions' (includes a subquery), then 3.5 'Window Functions' from Chapter 3, running each query in psql. Afterwards write joins, GROUP BY/HAVING and ROW_NUMBER/RANK queries."
+      minutes: 120
   - slug: db-indexing
     title: "Indexing: B-tree, composite/covering indexes, selectivity, EXPLAIN"
     unit: Databases
@@ -226,6 +274,8 @@ topics:
     requires: [db-sql-querying]
     learn:
       primary: use-the-index-luke
+      focus: "Read chapter 'Anatomy of an Index', then 'The Where Clause' up to 'Searching for Ranges', 'Index-Only Scan' and your database's 'Execution Plans' page; skip the Oracle NULL sections. Afterwards design composite and covering indexes and read EXPLAIN output."
+      minutes: 180
   - slug: db-schema-design-and-normalisation
     title: Schema design and normalisation
     unit: Databases
@@ -234,6 +284,10 @@ topics:
     importance: 3
     must: true
     requires: [db-sql-querying]
+    learn:
+      primary: jb-ms-learn-normalization
+      focus: "Read 'First normal form' through 'Third normal form', then work through 'Normalizing an example table'. Afterwards normalise a table to 3NF, say which dependency each step removes, and explain when to deliberately denormalise."
+      minutes: 30
   - slug: db-transactions
     title: "Transactions: ACID, isolation levels, anomalies, MVCC, optimistic/pessimistic locking"
     unit: Databases
@@ -243,8 +297,10 @@ topics:
     must: true
     requires: [db-sql-querying]
     learn:
-      primary: vlad-n-plus-one
+      primary: jb-postgres-transaction-isolation
       alternates: [ddia-2e]
+      focus: "Read sections 13.2.1 to 13.2.3 (the Read Committed, Repeatable Read and Serializable levels), then skim 13.3 'Explicit Locking'. Afterwards map dirty reads, non-repeatable reads, phantoms and lost updates to levels, and compare SELECT FOR UPDATE with optimistic locking."
+      minutes: 75
   - slug: db-nosql-families-and-selection
     title: "NoSQL families and selection (document, KV, wide-column)"
     unit: Databases
@@ -254,8 +310,10 @@ topics:
     must: true
     requires: [db-transactions]
     learn:
-      primary: hello-interview-sd-in-a-hurry
+      primary: jb-hello-interview-data-modeling
       alternates: [ddia-2e]
+      focus: "Read 'Database Model Options' (Relational, Document, Key-Value, Wide-Column, Graph) and 'Normalization vs Denormalization'. Afterwards pick a store for a given access pattern and defend why relational is the default."
+      minutes: 30
   - slug: db-replication-and-partitioning-sharding
     title: Replication and partitioning/sharding
     unit: Databases
@@ -264,6 +322,10 @@ topics:
     importance: 5
     must: true
     requires: [db-transactions]
+    learn:
+      primary: system-design-primer
+      focus: "In the Database section read 'Master-slave replication', 'Master-master replication', 'Federation', 'Sharding' and 'Denormalization'; skip 'SQL tuning'. Afterwards explain replication lag, failover, choosing a shard key and why hot shards appear."
+      minutes: 45
   - slug: db-connection-pooling
     title: Connection pooling (HikariCP) and DB performance tuning
     unit: Databases
@@ -281,7 +343,9 @@ topics:
     must: true
     requires: [db-indexing]
     learn:
-      primary: hello-interview-sd-in-a-hurry
+      primary: jb-hello-interview-caching
+      focus: "Read 'Cache Architectures', 'Cache Eviction Policies' and 'Common Caching Problems'; skim 'Where to Cache'. Afterwards explain cache-aside vs write-through vs write-behind, TTL vs LRU, and how to stop a cache stampede. Redis types and Spring Cache are not covered here."
+      minutes: 40
     practice:
       core: ["leetcode:146"]
   - slug: msg-messaging-fundamentals
@@ -293,6 +357,8 @@ topics:
     must: true
     learn:
       primary: confluent-kafka-101
+      focus: "Watch 'Introduction', 'Topics', 'Partitions', 'Producers' and 'Consumers'; skip Schema Registry, Connect and stream processing. Afterwards explain how a log differs from a queue and how offset commits give at-most-once or at-least-once delivery."
+      minutes: 45
   - slug: msg-kafka-internals
     title: "Kafka internals: partitions, consumer groups, offsets, ordering, replication/ISR, idempotent producer, transactions"
     unit: Caching and messaging
@@ -303,6 +369,8 @@ topics:
     requires: [msg-messaging-fundamentals]
     learn:
       primary: confluent-kafka-101
+      focus: "Do 'Partitions', 'Brokers', 'Replication', 'Producers', 'Consumers' and the two producer/consumer hands-on exercises. Afterwards explain partition ordering, consumer groups and ISR. Idempotent producers and transactions are not covered here."
+      minutes: 90
   - slug: msg-spring-kafka-in-practice
     title: "Spring Kafka in practice: retries, DLT, idempotent consumers, rebalancing"
     unit: Caching and messaging
@@ -311,6 +379,10 @@ topics:
     importance: 4
     must: true
     requires: [msg-kafka-internals, spring-boot-internals]
+    learn:
+      primary: jb-spring-kafka-retry-topics
+      focus: "Read 'How the Pattern Works', 'Configuration', 'Combining Blocking and Non-Blocking Retries' and 'DLT Strategies'; skip the runtime-topic and logging pages. Afterwards configure @RetryableTopic with backoff and a DLT, and explain why consumers must be idempotent."
+      minutes: 60
   - slug: ms-monolith-vs-microservices-decomposition-ddd
     title: "Monolith vs microservices, decomposition, DDD bounded contexts"
     unit: Microservices
@@ -320,7 +392,9 @@ topics:
     must: true
     requires: [spring-boot-internals]
     learn:
-      primary: microservices-io-saga
+      primary: jb-microservices-io-patterns
+      focus: "Read the 'Monolithic architecture' and 'Microservice architecture' patterns, then 'Decompose by business capability' and 'Decompose by subdomain'. Afterwards argue when a monolith is the right call and split a domain into bounded contexts."
+      minutes: 60
   - slug: ms-inter-service-communication
     title: "Inter-service communication: sync vs async, discovery, API gateway"
     unit: Microservices
@@ -330,7 +404,9 @@ topics:
     must: true
     requires: [ms-monolith-vs-microservices-decomposition-ddd]
     learn:
-      primary: microservices-io-saga
+      primary: jb-microservices-io-patterns
+      focus: "Read the 'Remote Procedure Invocation' and 'Messaging' patterns, then 'API gateway', 'Client-side discovery', 'Server-side discovery' and 'Service registry'. Afterwards choose sync vs async for a call and explain what a gateway and registry do."
+      minutes: 60
   - slug: ms-resilience
     title: "Resilience: timeouts, retries, circuit breaker, bulkhead (Resilience4j)"
     unit: Microservices
@@ -339,6 +415,10 @@ topics:
     importance: 5
     must: true
     requires: [ms-inter-service-communication]
+    learn:
+      primary: jb-baeldung-resilience4j
+      focus: "Read 'Circuit Breaker' including its states and settings, then 'Bulkhead', 'Retry' and 'TimeLimiter'; skip 'Cache' and 'Add-on Modules'. Afterwards explain closed/open/half-open states and how to combine timeout, retry and circuit breaker without retry storms."
+      minutes: 45
   - slug: ms-distributed-transactions
     title: "Distributed transactions: 2PC, saga, transactional outbox, CDC"
     unit: Microservices
@@ -349,6 +429,8 @@ topics:
     requires: [ms-inter-service-communication, db-transactions, msg-kafka-internals]
     learn:
       primary: microservices-io-saga
+      focus: "Read 'Problem', 'Solution', both choreography and orchestration examples and 'Resulting context', then follow the Transactional Outbox link. Afterwards explain why 2PC is avoided, design compensating steps, and show how the outbox prevents lost events."
+      minutes: 45
   - slug: ms-observability
     title: "Observability: structured logs, Micrometer metrics, OpenTelemetry tracing"
     unit: Microservices
@@ -357,6 +439,10 @@ topics:
     importance: 3
     must: true
     requires: [ms-inter-service-communication]
+    learn:
+      primary: jb-spring-boot-observability
+      focus: "Read the intro (Observation API), 'Context Propagation', 'Common Tags', 'Micrometer Observation Annotations support' and 'Tracing' under OpenTelemetry Support; skip the environment-variable tables. Afterwards add an observation and explain low vs high cardinality tags."
+      minutes: 60
   - slug: ms-docker-kubernetes-basics-ci-cd
     title: "Docker, Kubernetes basics, CI/CD"
     unit: Microservices
@@ -374,6 +460,8 @@ topics:
     must: true
     learn:
       primary: neetcode-150
+      focus: "Solve every problem in the NeetCode 150 'Arrays & Hashing' section in Java, watching the linked solution video only after a 25-minute attempt. Afterwards you should use a HashMap/HashSet for O(1) lookups and build prefix sums."
+      minutes: 240
     practice:
       core: ["leetcode:1", "leetcode:49", "leetcode:347", "leetcode:238", "leetcode:128", "leetcode:560"]
       stretch: ["leetcode:41"]
@@ -387,6 +475,8 @@ topics:
     requires: [dsa-arrays-and-hashing]
     learn:
       primary: neetcode-150
+      focus: "Solve every problem in the NeetCode 150 'Two Pointers' section in Java, watching the linked solution video only after a 25-minute attempt. Afterwards you should spot sorted-input and opposite-ends patterns."
+      minutes: 150
     practice:
       core: ["leetcode:125", "leetcode:15", "leetcode:11", "leetcode:167"]
       stretch: ["leetcode:42"]
@@ -400,6 +490,8 @@ topics:
     requires: [dsa-two-pointers]
     learn:
       primary: neetcode-150
+      focus: "Solve every problem in the NeetCode 150 'Sliding Window' section in Java, watching the linked solution video only after a 25-minute attempt. Afterwards you should write fixed and variable windows with a frequency map."
+      minutes: 180
     practice:
       core: ["leetcode:3", "leetcode:424", "leetcode:567", "leetcode:438"]
       stretch: ["leetcode:76", "leetcode:239"]
@@ -413,6 +505,8 @@ topics:
     requires: [dsa-arrays-and-hashing]
     learn:
       primary: neetcode-150
+      focus: "Solve every problem in the NeetCode 150 'Stack' section in Java, watching the linked solution video only after a 25-minute attempt. Afterwards you should use a monotonic stack for next-greater problems."
+      minutes: 180
     practice:
       core: ["leetcode:20", "leetcode:155", "leetcode:739", "leetcode:150"]
       stretch: ["leetcode:84", "leetcode:853"]
@@ -426,6 +520,8 @@ topics:
     requires: [dsa-arrays-and-hashing]
     learn:
       primary: neetcode-150
+      focus: "Solve every problem in the NeetCode 150 'Binary Search' section in Java, watching the linked solution video only after a 25-minute attempt. Afterwards you should write a bug-free lo/hi template and binary search on the answer."
+      minutes: 180
     practice:
       core: ["leetcode:704", "leetcode:33", "leetcode:153", "leetcode:875", "leetcode:981"]
       stretch: ["leetcode:4", "leetcode:1011"]
@@ -439,6 +535,8 @@ topics:
     requires: [dsa-arrays-and-hashing]
     learn:
       primary: neetcode-150
+      focus: "Solve every problem in the NeetCode 150 'Linked List' section in Java, watching the linked solution video only after a 25-minute attempt. Afterwards you should reverse, merge and detect cycles with fast/slow pointers."
+      minutes: 240
     practice:
       core: ["leetcode:206", "leetcode:21", "leetcode:141", "leetcode:19", "leetcode:143"]
       stretch: ["leetcode:23", "leetcode:25"]
@@ -452,6 +550,8 @@ topics:
     requires: [dsa-linked-list]
     learn:
       primary: neetcode-150
+      focus: "Solve every problem in the NeetCode 150 'Trees' section in Java, watching the linked solution video only after a 25-minute attempt. Afterwards you should write recursive DFS and level-order BFS."
+      minutes: 360
     practice:
       core: ["leetcode:104", "leetcode:102", "leetcode:543", "leetcode:236", "leetcode:199"]
       stretch: ["leetcode:124", "leetcode:297"]
@@ -465,6 +565,8 @@ topics:
     requires: [dsa-trees]
     learn:
       primary: neetcode-150
+      focus: "In the NeetCode 150 'Trees' section, do the BST problems (validate BST, kth smallest, lowest common ancestor in a BST) in Java. Afterwards use the in-order sorted property and BST bounds to prune searches."
+      minutes: 120
     practice:
       core: ["leetcode:98", "leetcode:230", "leetcode:235", "leetcode:701"]
       stretch: ["leetcode:450"]
@@ -478,6 +580,8 @@ topics:
     requires: [dsa-trees]
     learn:
       primary: neetcode-150
+      focus: "Solve every problem in the NeetCode 150 'Heap / Priority Queue' section in Java, watching the linked solution video only after a 25-minute attempt. Afterwards you should solve top-K with a size-K heap and median with two heaps."
+      minutes: 180
     practice:
       core: ["leetcode:215", "leetcode:973", "leetcode:621", "leetcode:1046"]
       stretch: ["leetcode:295", "leetcode:355"]
@@ -491,6 +595,8 @@ topics:
     requires: [dsa-trees]
     learn:
       primary: neetcode-150
+      focus: "Solve every problem in the NeetCode 150 'Backtracking' section in Java, watching the linked solution video only after a 25-minute attempt. Afterwards you should write choose/explore/unchoose for subsets, permutations and combinations."
+      minutes: 240
     practice:
       core: ["leetcode:78", "leetcode:46", "leetcode:39", "leetcode:79", "leetcode:131"]
       stretch: ["leetcode:51"]
@@ -504,6 +610,8 @@ topics:
     requires: [dsa-trees]
     learn:
       primary: neetcode-150
+      focus: "Solve every problem in the NeetCode 150 'Graphs' section in Java, watching the linked solution video only after a 25-minute attempt. Afterwards you should run BFS/DFS on grids and adjacency lists and do topological sort."
+      minutes: 360
     practice:
       core: ["leetcode:200", "leetcode:133", "leetcode:994", "leetcode:207", "leetcode:210", "leetcode:417"]
       stretch: ["leetcode:127"]
@@ -517,6 +625,8 @@ topics:
     requires: [dsa-graphs, dsa-heaps-priority-queue-top-k]
     learn:
       primary: neetcode-150
+      focus: "Solve every problem in the NeetCode 150 'Advanced Graphs' section in Java, watching the linked solution video only after a 25-minute attempt. Afterwards you should implement Dijkstra with a PriorityQueue and union-find."
+      minutes: 240
     practice:
       core: ["leetcode:743", "leetcode:684", "leetcode:1584", "leetcode:787"]
       stretch: ["leetcode:778", "leetcode:332"]
@@ -530,6 +640,8 @@ topics:
     requires: [dsa-backtracking]
     learn:
       primary: neetcode-150
+      focus: "Solve every problem in the NeetCode 150 '1-D Dynamic Programming' section in Java, watching the linked solution video only after a 25-minute attempt. Afterwards you should define state and recurrence, then go from memoisation to tabulation."
+      minutes: 300
     practice:
       core: ["leetcode:70", "leetcode:198", "leetcode:322", "leetcode:139", "leetcode:300", "leetcode:152"]
       stretch: ["leetcode:91", "leetcode:416"]
@@ -543,6 +655,8 @@ topics:
     requires: [dsa-dynamic-programming-1d]
     learn:
       primary: neetcode-150
+      focus: "Solve every problem in the NeetCode 150 '2-D Dynamic Programming' section in Java, watching the linked solution video only after a 25-minute attempt. Afterwards you should build grid, LCS/edit-distance and knapsack tables."
+      minutes: 360
     practice:
       core: ["leetcode:62", "leetcode:1143", "leetcode:518", "leetcode:72"]
       stretch: ["leetcode:312", "leetcode:10"]
@@ -556,6 +670,8 @@ topics:
     requires: [dsa-arrays-and-hashing]
     learn:
       primary: neetcode-150
+      focus: "Solve the NeetCode 150 'Greedy' and 'Intervals' sections in Java, attempting each for 25 minutes before the video. Afterwards sort intervals by start or end to merge or schedule them, and justify a greedy choice."
+      minutes: 300
     practice:
       core: ["leetcode:53", "leetcode:55", "leetcode:56", "leetcode:435", "leetcode:57"]
       stretch: ["leetcode:763"]
@@ -569,6 +685,8 @@ topics:
     requires: [dsa-trees]
     learn:
       primary: neetcode-150
+      focus: "Solve every problem in the NeetCode 150 'Tries' section in Java, watching the linked solution video only after a 25-minute attempt. Afterwards you should implement insert/search/startsWith and use a trie for word search."
+      minutes: 120
     practice:
       core: ["leetcode:208", "leetcode:211"]
       stretch: ["leetcode:212"]
@@ -582,6 +700,8 @@ topics:
     requires: [dsa-arrays-and-hashing, dsa-two-pointers, dsa-sliding-window, dsa-stack-and-monotonic-stack, dsa-binary-search, dsa-linked-list, dsa-trees, dsa-binary-search-trees, dsa-heaps-priority-queue-top-k, dsa-backtracking, dsa-graphs, dsa-advanced-graphs, dsa-dynamic-programming-1d, dsa-dp-2d-strings-knapsack, dsa-greedy-and-intervals]
     learn:
       primary: neetcode-150
+      focus: "Pick 2 unseen NeetCode 150 problems (one Medium, one Medium/Hard) from mixed sections and solve them in 45 minutes total while talking aloud; repeat weekly. Afterwards you should finish a Medium in 20 minutes with tests and complexity stated."
+      minutes: 90
   - slug: lld-oop-principles-and-solid
     title: OOP principles and SOLID
     unit: Low-level design
@@ -592,6 +712,8 @@ topics:
     requires: [java-oop-and-language-refresh]
     learn:
       primary: hello-interview-lld-in-a-hurry
+      focus: "Read the In a Hurry pages 'Design Principles' and 'OOP Concepts'. Afterwards explain each SOLID principle with a Java example, and favour composition over inheritance with a reason."
+      minutes: 45
   - slug: lld-creational-patterns
     title: "Creational patterns: singleton (thread-safe), factory, abstract factory, builder"
     unit: Low-level design
@@ -602,6 +724,8 @@ topics:
     requires: [lld-oop-principles-and-solid]
     learn:
       primary: refactoring-guru-patterns-java
+      focus: "Read the Java pages for 'Singleton', 'Factory Method', 'Abstract Factory' and 'Builder'; skip 'Prototype'. Afterwards write a thread-safe lazy singleton (holder idiom or enum) and say when to use a builder rather than a factory."
+      minutes: 75
   - slug: lld-structural-patterns
     title: "Structural patterns: adapter, decorator, proxy, composite, facade"
     unit: Low-level design
@@ -612,6 +736,8 @@ topics:
     requires: [lld-oop-principles-and-solid]
     learn:
       primary: refactoring-guru-patterns-java
+      focus: "Read the Java pages for 'Adapter', 'Decorator', 'Proxy', 'Composite' and 'Facade'; skip Bridge and Flyweight. Afterwards tell decorator and proxy apart and point to where Spring uses proxies."
+      minutes: 75
   - slug: lld-behavioural-patterns
     title: "Behavioural patterns: strategy, observer, state, command, chain of responsibility, template method"
     unit: Low-level design
@@ -622,6 +748,8 @@ topics:
     requires: [lld-oop-principles-and-solid]
     learn:
       primary: refactoring-guru-patterns-java
+      focus: "Read the Java pages for 'Strategy', 'Observer', 'State', 'Command', 'Chain of Responsibility' and 'Template Method'; skip the rest. Afterwards pick the right pattern for a pricing rule, an event listener and a request pipeline."
+      minutes: 90
   - slug: lld-machine-coding-round-format-class
     title: "Machine-coding round format, class diagrams, requirement clarification"
     unit: Low-level design
@@ -633,6 +761,8 @@ topics:
     learn:
       primary: hello-interview-lld-in-a-hurry
       alternates: [algomaster-lld-course]
+      focus: "Read the In a Hurry 'Introduction' (interview format, India vs US differences) and 'Delivery Framework'. Afterwards run the round as clarify requirements, then entities and class diagram, then APIs, then code, then extensions, within 60-90 minutes."
+      minutes: 40
   - slug: lld-classic-lld-i
     title: "Classic LLD I: parking lot, LRU cache, vending machine, elevator"
     unit: Low-level design
@@ -643,6 +773,8 @@ topics:
     requires: [lld-creational-patterns, lld-structural-patterns, lld-behavioural-patterns, lld-machine-coding-round-format-class]
     learn:
       primary: awesome-low-level-design
+      focus: "Under 'Low Level Design Interview Problems' work through Parking Lot, Vending Machine, LRU Cache and Elevator System: design first, then compare with the repo's Java solution. Afterwards code each in 60 minutes with clean classes."
+      minutes: 360
   - slug: lld-classic-lld-ii
     title: "Classic LLD II: Splitwise, BookMyShow, rate limiter, logging framework, snake and ladder, tic-tac-toe"
     unit: Low-level design
@@ -654,6 +786,8 @@ topics:
     learn:
       primary: awesome-low-level-design
       alternates: [algomaster-lld-course]
+      focus: "Under 'Low Level Design Interview Problems' do Splitwise, Movie Ticket Booking System, Logging Framework, Snake and Ladder and Tic Tac Toe. Rate limiter is not in this list, so use the alternate. Afterwards handle seat locking and expense-splitting rules in code."
+      minutes: 420
   - slug: lld-concurrency-aware-lld
     title: "Concurrency-aware LLD: thread-safe cache, pub-sub queue, task scheduler"
     unit: Low-level design
@@ -664,6 +798,8 @@ topics:
     requires: [lld-classic-lld-i, java-util-concurrent]
     learn:
       primary: awesome-low-level-design
+      focus: "Read 'Concurrency and Multi-threading Concepts', then solve 'Design Thread-Safe Cache with TTL', 'Design Thread-Safe Blocking Queue' and 'Pub Sub System'. Afterwards choose locks vs concurrent collections and explain your thread-safety guarantees."
+      minutes: 240
     practice:
       stretch: ["leetcode:1279"]
   - slug: hld-interview-framework
@@ -674,7 +810,9 @@ topics:
     importance: 5
     must: true
     learn:
-      primary: hello-interview-sd-in-a-hurry
+      primary: jb-hello-interview-delivery-framework
+      focus: "Read the whole page: 'Requirements', 'Core Entities', 'API or System Interface', the optional 'Data Flow', 'High Level Design' and 'Deep Dives' with their time budgets. Afterwards run a 45-minute design using these steps without skipping non-functional requirements."
+      minutes: 40
   - slug: hld-back-of-envelope-estimation
     title: Back-of-envelope estimation
     unit: High-level design
@@ -684,7 +822,9 @@ topics:
     must: true
     requires: [hld-interview-framework]
     learn:
-      primary: hello-interview-sd-in-a-hurry
+      primary: system-design-primer
+      focus: "Read 'Back-of-the-envelope calculations', then the Appendix 'Powers of two table' and 'Latency numbers every programmer should know'. Afterwards estimate QPS, storage per year and bandwidth for a feed or URL shortener in under 5 minutes."
+      minutes: 45
   - slug: hld-networking
     title: "Networking: DNS, CDN, L4/L7 load balancers, reverse proxies"
     unit: High-level design
@@ -695,6 +835,8 @@ topics:
     requires: [api-http-and-rest-design]
     learn:
       primary: system-design-primer
+      focus: "Read 'Domain name system', 'Content delivery network' (push vs pull), 'Load balancer' (Layer 4 and Layer 7 load balancing) and 'Reverse proxy (web server)'. Afterwards trace a request from DNS to the app server and compare L4 with L7 balancing."
+      minutes: 60
   - slug: hld-scalability
     title: "Scalability: stateless services, horizontal scaling, consistent hashing"
     unit: High-level design
@@ -703,6 +845,10 @@ topics:
     importance: 5
     must: true
     requires: [hld-networking, db-replication-and-partitioning-sharding]
+    learn:
+      primary: system-design-primer
+      focus: "Read 'Performance vs scalability', then 'Load balancer' including 'Horizontal scaling', and the sharding notes on consistent hashing. Afterwards explain why services must be stateless to scale out and where session state goes."
+      minutes: 45
   - slug: hld-cap-pacelc-consistency-models-quorum
     title: "CAP/PACELC, consistency models, quorum, leader election/Raft (intro)"
     unit: High-level design
@@ -711,6 +857,10 @@ topics:
     importance: 4
     must: true
     requires: [db-replication-and-partitioning-sharding]
+    learn:
+      primary: jb-hello-interview-cap-theorem
+      focus: "Read 'What is CAP Theorem?' through 'Different Levels of Consistency', including the Ticketmaster and Tinder examples. Afterwards choose CP or AP per feature and name strong, causal, read-your-writes and eventual consistency. PACELC, quorum and Raft are not covered."
+      minutes: 35
   - slug: hld-storage-choice-and-data-modelling
     title: Storage choice and data modelling at scale
     unit: High-level design
@@ -720,8 +870,10 @@ topics:
     must: true
     requires: [db-nosql-families-and-selection, db-replication-and-partitioning-sharding]
     learn:
-      primary: hello-interview-sd-in-a-hurry
+      primary: jb-hello-interview-data-modeling
       alternates: [ddia-2e]
+      focus: "Read 'Database Model Options', then 'Schema Design Fundamentals' (requirements, keys, indexing for access patterns, normalization vs denormalization, scaling and sharding). Afterwards justify a database choice and draw a schema from access patterns."
+      minutes: 40
   - slug: hld-async-architectures
     title: "Async architectures: queues, event-driven, stream processing"
     unit: High-level design
@@ -733,6 +885,8 @@ topics:
     learn:
       primary: confluent-kafka-101
       alternates: [hello-interview-sd-in-a-hurry]
+      focus: "Watch 'Topics', 'Partitions', 'Consumers' and 'Stream Processing'; skip Schema Registry and Connect. Afterwards explain when to put a queue between services, how partitions give parallelism, and what stream processing adds over plain consumers."
+      minutes: 50
   - slug: hld-cases-a
     title: "Cases A: rate limiter, unique ID generator, URL shortener"
     unit: High-level design
@@ -743,6 +897,8 @@ topics:
     requires: [hld-interview-framework, hld-back-of-envelope-estimation, hld-networking, hld-scalability]
     learn:
       primary: hello-interview-sd-in-a-hurry
+      focus: "Under 'Question Breakdowns' study the free 'Bitly' and 'Rate Limiter' breakdowns: attempt each yourself for 40 minutes first. A unique ID generator is not covered here. Afterwards design key generation, redirect caching and token-bucket limiting."
+      minutes: 180
   - slug: hld-cases-b
     title: "Cases B: news feed/Twitter, chat (WhatsApp), notification system"
     unit: High-level design
@@ -753,6 +909,8 @@ topics:
     requires: [hld-cases-a, hld-async-architectures]
     learn:
       primary: hello-interview-sd-in-a-hurry
+      focus: "Under 'Question Breakdowns' study the free 'FB News Feed' and 'WhatsApp' breakdowns, attempting each for 40 minutes first. 'Notification System' is locked. Afterwards compare fan-out on write and fan-out on read, and design WebSocket delivery with offline queues."
+      minutes: 180
   - slug: hld-cases-c
     title: "Cases C: Ticketmaster/BookMyShow, Uber/ride-hailing, payment system"
     unit: High-level design
@@ -763,6 +921,8 @@ topics:
     requires: [hld-cases-b, ms-distributed-transactions]
     learn:
       primary: hello-interview-sd-in-a-hurry
+      focus: "Under 'Question Breakdowns' study the free 'Ticketmaster' and 'Uber' breakdowns, attempting each for 40 minutes first. 'Payment System' is locked. Afterwards design seat reservation with locks or holds and geospatial driver matching."
+      minutes: 180
   - slug: hld-cases-d
     title: "Cases D: typeahead/search, YouTube/video streaming, Dropbox/file storage"
     unit: High-level design
@@ -773,6 +933,8 @@ topics:
     requires: [hld-cases-b]
     learn:
       primary: hello-interview-sd-in-a-hurry
+      focus: "Under 'Question Breakdowns' study the free 'YouTube', 'Dropbox' and 'FB Post Search' breakdowns, attempting each for 40 minutes first. Afterwards design chunked upload, video transcoding with a CDN, and an inverted-index search path."
+      minutes: 240
   - slug: hld-india-flavoured-cases
     title: "India-flavoured cases: UPI-style payments, food delivery, flash sale"
     unit: High-level design
@@ -789,6 +951,10 @@ topics:
     importance: 5
     must: true
     requires: [hld-cases-a, hld-cases-b, hld-cases-c, hld-cases-d]
+    learn:
+      primary: jb-aced-peer-mocks
+      focus: "Book a free 'System Design' peer session (free users get monthly credits) and swap interviewer and candidate roles. Prepare the delivery framework beforehand. Afterwards you should finish a 45-minute design and write down two gaps to fix."
+      minutes: 60
   - slug: behavioural-story-bank
     title: Story bank (8–10 STAR stories mapped to common prompts)
     unit: Behavioural
@@ -797,7 +963,9 @@ topics:
     importance: 5
     must: true
     learn:
-      primary: hello-interview-sd-in-a-hurry
+      primary: fe-tih-behavioral
+      focus: "Read '1. Learn the STAR answer format' and '2. Organize your key stories', then the 'Common behavioral questions to practice' page. Afterwards you should have 8-10 STAR(R) stories in a table, each mapped to several prompts."
+      minutes: 60
   - slug: behavioural-walk-me-through-your-system
     title: "\"Walk me through your system\" project deep-dive narrative"
     unit: Behavioural
@@ -806,6 +974,10 @@ topics:
     importance: 5
     must: true
     requires: [behavioural-story-bank]
+    learn:
+      primary: fe-tih-behavioral
+      focus: "Read '3. Prepare answers to the Big Three Questions' (the favourite or most impactful project) and the 'Preparing a self introduction' page. Afterwards give a 3-minute walkthrough of your system: purpose, architecture, your part, trade-offs and metrics, ready for deep dives."
+      minutes: 45
   - slug: behavioural-conflict-failure-leadership-hm-rounds
     title: "Conflict, failure, leadership, HM rounds; Amazon-LP style prompts"
     unit: Behavioural
@@ -815,7 +987,9 @@ topics:
     must: true
     requires: [behavioural-story-bank]
     learn:
-      primary: hello-interview-sd-in-a-hurry
+      primary: fe-tih-behavioral
+      focus: "Read '3. Prepare answers to the Big Three Questions' (conflict), '5. Prepare experiences to showcase fit...' and the 'Behavioral interview rubrics' page. Afterwards answer conflict, failure and leadership prompts in STAR and map them to Amazon-style principles."
+      minutes: 60
   - slug: behavioural-offer-handling-in-india
     title: "Offer handling in India: notice period, buyouts, counter-offers, negotiation"
     unit: Behavioural
@@ -823,3 +997,7 @@ topics:
     hours: 2
     importance: 3
     must: true
+    learn:
+      primary: jb-jobrise-notice-period-india
+      focus: "Read 'How Notice Periods Work in India', '7 Proven Strategies to Reduce Your Notice Period' (especially the buyout one) and 'Common Mistakes'; ignore the tool promotions. Counter-offers are not covered. Afterwards negotiate a joining date and buyout in writing."
+      minutes: 30

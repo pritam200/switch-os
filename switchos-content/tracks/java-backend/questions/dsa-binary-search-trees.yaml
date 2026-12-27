@@ -1,0 +1,78 @@
+topic: dsa-binary-search-trees
+questions:
+  - id: validate-bst
+    kind: debugging
+    difficulty: easy
+    prompt: "A validator checks node.left.val < node.val < node.right.val at every node and accepts an invalid BST. Why, and how do you fix it?"
+    key_points:
+      - "Local check misses violations deeper, e.g. a right-subtree grandchild smaller than root"
+      - "Pass (min, max) bounds down; use Long or nullable bounds to handle Integer extremes"
+      - "Alternative: inorder traversal must be strictly increasing"
+      - "O(n) time, O(h) space"
+  - id: bst-ops
+    kind: concept
+    difficulty: easy
+    prompt: "What are the time complexities of search, insert and delete in a BST and why can they degrade?"
+    key_points:
+      - "O(h) for all operations"
+      - "Balanced h = O(log n); sorted inserts create a chain with h = O(n)"
+      - "Self-balancing trees (red-black, AVL) keep h = O(log n)"
+      - "Java TreeMap/TreeSet are red-black trees"
+  - id: delete-node
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement deleteNode(root, key) for a BST and cover all three cases."
+    key_points:
+      - "Leaf: return null"
+      - "One child: return that child"
+      - "Two children: replace value with inorder successor (min of right) and delete it from right"
+      - "Recursive returns new subtree root"
+      - "O(h) time"
+  - id: kth-smallest
+    kind: concept
+    difficulty: medium
+    prompt: "Find the kth smallest element in a BST. How would you support it efficiently if the tree is modified often and queried often?"
+    key_points:
+      - "Iterative inorder with a stack, stop at k: O(h + k)"
+      - "Augment nodes with subtree size for O(h) select"
+      - "Maintain sizes on insert/delete and rotations"
+      - "Java: TreeMap has no rank API; use order-statistic tree or Fenwick tree over compressed keys"
+  - id: treemap-scenario
+    kind: scenario
+    difficulty: medium
+    prompt: "A pricing service must answer 'nearest price tier at or below X' and 'all tiers between A and B' thousands of times per second. Which Java structure do you use and how?"
+    key_points:
+      - "TreeMap floorKey/floorEntry for nearest at or below, O(log n)"
+      - "subMap(A, true, B, true) for range views"
+      - "Read-mostly: build immutable TreeMap and swap reference atomically on change"
+      - "ConcurrentSkipListMap if concurrent writes are needed"
+      - "Sorted array plus binary search is cheaper if data rarely changes"
+  - id: sorted-to-bst
+    kind: hands_on
+    difficulty: medium
+    prompt: "Convert a sorted array to a height-balanced BST and explain why the result is balanced."
+    key_points:
+      - "Pick mid as root, recurse on left and right halves"
+      - "Sizes of halves differ by at most 1 so heights differ by at most 1"
+      - "O(n) time, O(log n) recursion"
+      - "Pass index bounds, not array copies"
+  - id: recover-bst
+    kind: debugging
+    difficulty: hard
+    prompt: "Two nodes of a BST were swapped by a bug. Recover the tree without changing structure. Can you do it in O(1) extra space?"
+    key_points:
+      - "Inorder traversal finds inversions where prev.val > curr.val"
+      - "First violation: first = prev; last violation: second = curr; swap values"
+      - "Adjacent swap gives one inversion; handle it"
+      - "Morris traversal gives O(1) space by threading right pointers temporarily"
+      - "Must restore threads to keep the tree intact"
+  - id: balanced-tree-design
+    kind: design
+    difficulty: hard
+    prompt: "Why do databases use B+ trees rather than red-black trees for indexes, while Java collections use red-black trees?"
+    key_points:
+      - "B+ tree nodes match page size (e.g. 8 KB in PostgreSQL), high fanout keeps height 3-4 for millions of rows"
+      - "Fewer disk/page reads per lookup vs binary tree height ~log2 n"
+      - "Leaf-level linked list gives efficient range scans"
+      - "Red-black trees suit in-memory with cheap pointer chasing and O(1) amortised rotations"
+      - "LSM trees used when write throughput dominates"

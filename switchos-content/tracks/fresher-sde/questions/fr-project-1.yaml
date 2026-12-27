@@ -1,0 +1,81 @@
+topic: fr-project-1
+questions:
+  - id: pitch-architecture
+    kind: scenario
+    difficulty: easy
+    prompt: "The interviewer says 'Walk me through your project in 2 minutes.' Structure your answer."
+    key_points:
+      - "Problem and who it is for, in one line"
+      - "Stack and architecture: frontend, API, database, auth"
+      - "Your specific contributions"
+      - "One technical challenge and how you solved it"
+      - "Result: users, live link or metric"
+  - id: password-storage
+    kind: concept
+    difficulty: easy
+    prompt: "How should your app store user passwords and why not encrypt them?"
+    key_points:
+      - "Store a slow salted hash: bcrypt, scrypt or Argon2"
+      - "Hashing is one-way; encryption can be reversed if the key leaks"
+      - "Salt defeats rainbow tables"
+      - "Never log passwords or return them in APIs"
+  - id: auth-endpoints
+    kind: hands_on
+    difficulty: easy
+    prompt: "Implement register and login endpoints. Done when passwords are hashed in the DB, duplicate emails are rejected, wrong passwords return 401 and a successful login returns a session or token."
+    key_points:
+      - "Validate email and password length"
+      - "UNIQUE constraint on email plus friendly error"
+      - "bcrypt hash on register, compare on login"
+      - "Same error message for unknown email and wrong password"
+      - "Protected route rejects requests without a valid token"
+  - id: idor
+    kind: debugging
+    difficulty: medium
+    prompt: "In your notes app, a logged-in user can edit someone else's note by changing the id in PUT /notes/17. What is the bug and the fix?"
+    key_points:
+      - "Insecure direct object reference: authentication without authorization"
+      - "Server trusts the id without checking ownership"
+      - "Query with both id and owner: WHERE id = ? AND user_id = ?"
+      - "Return 404 or 403 when not owned"
+      - "Add a test for cross-user access"
+  - id: list-pagination
+    kind: design
+    difficulty: medium
+    prompt: "Your GET /notes returns all notes. Design pagination, search and sorting. Offset or cursor?"
+    key_points:
+      - "Query params: page/limit or cursor, q, sort"
+      - "Cap limit on the server"
+      - "Offset is simple but slow and unstable on large or changing data"
+      - "Cursor (e.g. created_at, id) is stable and fast"
+      - "Index the columns used for filter and sort"
+  - id: deploy
+    kind: hands_on
+    difficulty: medium
+    prompt: "Deploy your project. Done when it has a public URL, secrets live in environment variables (not the repo), the DB is hosted, and the README has setup steps and a demo login."
+    key_points:
+      - "Frontend on Vercel/Netlify, backend on Render/Railway or similar"
+      - "Managed DB (Postgres/Mongo Atlas)"
+      - ".env in .gitignore; check git history for leaked keys"
+      - "Configure CORS for the deployed frontend origin"
+      - "README: features, stack, screenshots, how to run"
+  - id: scale-10k
+    kind: scenario
+    difficulty: hard
+    prompt: "Interviewer: 'Your app now has 10,000 active users and pages are slow. What would you check first and what would you change?'"
+    key_points:
+      - "Measure first: logs, slow query log, APM"
+      - "Fix N+1 queries and add missing indexes"
+      - "Paginate large lists; compress responses"
+      - "Cache hot reads; serve static assets via CDN"
+      - "Scale stateless app servers horizontally behind a load balancer"
+  - id: jwt-logout
+    kind: debugging
+    difficulty: hard
+    prompt: "After logout, a copied JWT still works for an hour. Explain why and design a fix."
+    key_points:
+      - "JWTs are valid until expiry; deleting it on the client does not revoke it"
+      - "Use short-lived access tokens (5-15 min)"
+      - "Refresh token stored server-side and revoked on logout"
+      - "Or a denylist of token ids until expiry"
+      - "Rotate refresh tokens on each use"

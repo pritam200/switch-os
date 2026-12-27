@@ -1,0 +1,81 @@
+topic: api-idempotency-keys-api-rate-limiting
+questions:
+  - id: why-idempotency-key
+    kind: concept
+    difficulty: easy
+    prompt: "What is an idempotency key and why do payment APIs require one on POST requests?"
+    key_points:
+      - "Client-generated unique key (UUID) sent in a header such as Idempotency-Key"
+      - "Lets clients safely retry after timeouts without double-charging"
+      - "Server stores the key with the result and replays the original response for repeats"
+      - "Scope keys per client/account and expire them (e.g. 24 hours)"
+  - id: backoff-jitter
+    kind: concept
+    difficulty: easy
+    prompt: "How should a client retry failed HTTP calls? Explain exponential backoff with jitter and which failures should never be retried."
+    key_points:
+      - "Retry only transient failures: timeouts, connection errors, 502/503/504, 429"
+      - "Do not retry 4xx client errors (except 408/429) or non-idempotent calls without a key"
+      - "Exponential backoff: base * 2^attempt with a cap and max attempts"
+      - "Full jitter (random between 0 and the backoff) avoids synchronised retry waves"
+      - "Honour Retry-After when present"
+  - id: idempotency-impl
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement Idempotency-Key support for POST /payments in Spring Boot with PostgreSQL. Cover concurrent duplicates and a reused key with a different body."
+    key_points:
+      - "Table: key (unique per client), request hash, status (IN_PROGRESS/COMPLETED), response code and body, created_at"
+      - "Insert key first in its own transaction; unique violation means a duplicate"
+      - "Duplicate while IN_PROGRESS: return 409 (or wait); COMPLETED: replay stored response"
+      - "Same key with different request hash: 422"
+      - "Expire keys with TTL cleanup; ensure downstream payment calls also use the key"
+  - id: rate-limit-algorithms
+    kind: concept
+    difficulty: medium
+    prompt: "Compare token bucket, leaky bucket, fixed window, sliding log and sliding window counter for API rate limiting."
+    key_points:
+      - "Fixed window: simple counter per minute but allows 2x burst at boundaries"
+      - "Sliding log: exact, stores every timestamp, memory heavy"
+      - "Sliding window counter: weighted current plus previous window, cheap approximation"
+      - "Token bucket: refill rate r, capacity b; allows controlled bursts"
+      - "Leaky bucket: smooths output to a constant rate, queueing or dropping excess"
+  - id: duplicate-charge
+    kind: debugging
+    difficulty: medium
+    prompt: "A customer was charged twice. Logs show two POST /payments with the same Idempotency-Key 40 ms apart, both processed. Your code checks whether the key exists before inserting. Root cause?"
+    key_points:
+      - "Check-then-act race: both requests saw no key and proceeded"
+      - "Fix with a unique constraint and insert-first (INSERT ... ON CONFLICT DO NOTHING) to claim the key"
+      - "Or acquire a lock (Redis SET NX with expiry) before processing"
+      - "Pass the key to the payment provider too"
+      - "Add a test that fires concurrent duplicates"
+  - id: partner-429
+    kind: scenario
+    difficulty: medium
+    prompt: "A nightly sync job calls a partner API limited to 100 requests per minute and is failing with 429s halfway through. How do you fix it?"
+    key_points:
+      - "Add client-side rate limiting (Resilience4j RateLimiter, Bucket4j) below the partner limit"
+      - "Respect Retry-After and back off with jitter on 429"
+      - "Spread work across the window; use bulk endpoints if available"
+      - "Make the job resumable with checkpoints so partial progress is not lost"
+      - "Coordinate the limit across instances if multiple pods share one API key"
+  - id: distributed-limiter
+    kind: design
+    difficulty: hard
+    prompt: "Design per-API-key rate limiting (1000 requests per minute) for a service running on 20 pods. Where does it live and how is it kept accurate?"
+    key_points:
+      - "Central counter store, typically Redis; local per-pod limits drift as pods scale"
+      - "Atomic token bucket or sliding window in a Lua script (or Redis INCR with EXPIRE)"
+      - "Enforce at the gateway (Spring Cloud Gateway RequestRateLimiter, Envoy) where possible"
+      - "Return 429 with Retry-After and RateLimit headers"
+      - "Decide fail-open vs fail-closed if Redis is down; use local fallback limits"
+  - id: retry-storm
+    kind: scenario
+    difficulty: hard
+    prompt: "A downstream slows slightly; within minutes its traffic is 5x normal and it falls over completely. Each of 4 service layers retries 3 times. Explain and fix."
+    key_points:
+      - "Retries multiply across layers: 4 layers with 3 attempts each can mean up to 81x calls"
+      - "Retry only at one layer (usually closest to the failure or the edge)"
+      - "Retry budgets (e.g. at most 10% extra traffic) and circuit breakers stop amplification"
+      - "Exponential backoff with jitter, plus timeouts shorter than callers' timeouts"
+      - "Load shedding on the struggling service to keep it alive"

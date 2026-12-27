@@ -1,0 +1,80 @@
+topic: ms-inter-service-communication
+questions:
+  - id: sync-vs-async
+    kind: concept
+    difficulty: easy
+    prompt: "Compare synchronous request/response with asynchronous messaging between microservices."
+    key_points:
+      - "Sync (REST/gRPC): simple, immediate result, but temporal coupling and cascading failures"
+      - "Async (events/queues): decoupled, buffers spikes, but eventual consistency and harder debugging"
+      - "Use sync for queries needing immediate answer; async for notifications and workflows"
+      - "Async requires idempotency, ordering decisions and DLQs"
+  - id: rest-vs-grpc
+    kind: concept
+    difficulty: easy
+    prompt: "When would you choose gRPC over REST for internal service calls?"
+    key_points:
+      - "gRPC: HTTP/2, protobuf binary encoding, generated clients, streaming"
+      - "Lower latency and payload size; strict contracts"
+      - "REST/JSON: universal tooling, browser and human friendly"
+      - "gRPC in browsers needs gRPC-Web; load balancing long-lived HTTP/2 connections needs L7 balancers"
+  - id: service-discovery
+    kind: concept
+    difficulty: medium
+    prompt: "How does service discovery work in Kubernetes versus Spring Cloud Eureka? Client-side vs server-side load balancing?"
+    key_points:
+      - "Kubernetes: Service with stable DNS name; kube-proxy/IPVS or mesh distributes to ready pods"
+      - "Eureka: services register; clients fetch registry and balance with Spring Cloud LoadBalancer"
+      - "Client-side LB gives smarter routing but logic in every client; server-side is transparent"
+      - "Health checks/readiness keep unhealthy instances out"
+      - "On Kubernetes Eureka is usually unnecessary"
+  - id: api-gateway
+    kind: design
+    difficulty: medium
+    prompt: "What should an API gateway do, and what should it not do? Where does a BFF fit?"
+    key_points:
+      - "Routing, TLS termination, authentication, rate limiting, request size limits, CORS"
+      - "Cross-cutting observability: access logs, trace ids"
+      - "Avoid business logic and orchestration in the gateway"
+      - "BFF per client type (mobile, web) for tailored aggregation"
+      - "Must be highly available; Spring Cloud Gateway, Kong, Envoy, cloud gateways"
+  - id: rest-client
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a client in Spring Boot 3 to call inventory-service with proper timeouts, error mapping and trace propagation."
+    key_points:
+      - "Use RestClient (Boot 3.2+) built from the auto-configured RestClient.Builder, or @HttpExchange interface"
+      - "Set connect timeout (~1s) and read timeout based on downstream SLO via request factory"
+      - "Map 4xx/5xx with defaultStatusHandler into domain exceptions"
+      - "Using the Boot builder enables Micrometer observation and trace header propagation"
+      - "Test with WireMock for slow responses and errors"
+  - id: no-timeouts
+    kind: debugging
+    difficulty: medium
+    prompt: "When a downstream service hangs, your service stops responding to all requests, even health checks. Thread dump shows 200 threads in socket read. Explain."
+    key_points:
+      - "Client has no read timeout, so threads wait indefinitely"
+      - "Tomcat's 200 max threads are all blocked; new requests queue"
+      - "Always set connect and read timeouts; Java HttpClient and older RestTemplate defaults are infinite"
+      - "Add circuit breaker and bulkhead to isolate the dependency"
+      - "Serve liveness from a separate path not blocked by the app pool"
+  - id: cascading-latency
+    kind: scenario
+    difficulty: hard
+    prompt: "A checkout request makes 6 sequential synchronous calls. p99 is 4 seconds even though each service's p99 is around 300 ms. Explain and redesign."
+    key_points:
+      - "Sequential latencies add; tail latency compounds across fan-out"
+      - "Parallelise independent calls; cache reference data"
+      - "Move non-critical steps (notifications, analytics) to async events"
+      - "Deadline propagation: pass remaining time budget, cut work when exceeded"
+      - "Consider hedged requests for idempotent reads"
+  - id: choreography-orchestration
+    kind: design
+    difficulty: hard
+    prompt: "For an order workflow spanning payment, inventory and shipping, compare event choreography with a central orchestrator."
+    key_points:
+      - "Choreography: services react to events; loosely coupled but flow is implicit"
+      - "Orchestration: a coordinator commands steps; flow explicit and easier to monitor"
+      - "Orchestrator risks becoming a god service"
+      - "Workflow engines (Temporal, Camunda) persist state, retries and timeouts"
+      - "Rule of thumb: choreography for simple flows, orchestration for long multi-step processes"

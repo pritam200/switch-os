@@ -1,0 +1,75 @@
+topic: ops-docker-compose
+questions:
+  - id: compose-vs-k8s
+    kind: concept
+    difficulty: easy
+    prompt: "What problem does Docker Compose solve, and where does it stop being the right tool compared with Kubernetes?"
+    key_points:
+      - "Declarative multi-container app on one host: services, networks, volumes in one file"
+      - "Great for local dev, CI integration tests, small single-host deploys"
+      - "No multi-node scheduling, self-healing across hosts or rolling updates at cluster level"
+      - "Mention Compose Spec and docker compose v2 plugin replacing docker-compose v1"
+  - id: depends-on-health
+    kind: debugging
+    difficulty: medium
+    prompt: "Your API container crashes on startup with 'connection refused' to Postgres, even though depends_on lists db. A restart a few seconds later works. Explain the root cause and fix."
+    key_points:
+      - "Plain depends_on only orders container start, not readiness"
+      - "Postgres takes seconds to accept connections after the process starts"
+      - "Add a healthcheck on db (pg_isready) and depends_on condition: service_healthy"
+      - "Also make the app retry connections with backoff; never rely only on ordering"
+  - id: service-dns
+    kind: output
+    difficulty: easy
+    prompt: "A compose file defines services web and redis with no custom networks. Inside web, what does 'redis:6379' resolve to, and would it work from your laptop shell?"
+    key_points:
+      - "Compose creates a default project network; service names resolve via embedded DNS"
+      - "redis resolves to the redis container IP on that network"
+      - "From the host it fails unless a port is published and you use localhost"
+      - "Container-to-container traffic uses the container port, not the published host port"
+  - id: lab-three-tier
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: write a compose.yaml for a web app, Postgres and Redis on your laptop. Data must survive 'docker compose down' and the app must wait for a healthy DB."
+    key_points:
+      - "Named volume for Postgres data; healthcheck plus depends_on service_healthy"
+      - "Secrets via .env file not committed; compose config shows resolved values"
+      - "Run up -d, insert a row, run down (without -v), up again, row still exists"
+      - "Done when docker compose ps shows all services healthy and data persists across down/up"
+  - id: lab-profiles-override
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: add a compose.override.yaml for dev (bind-mounted source, debug port) and a 'tools' profile with adminer that only starts when asked."
+    key_points:
+      - "Override file auto-merges with compose.yaml; verify with docker compose config"
+      - "Bind mount source for live reload only in override"
+      - "profiles: [tools] on adminer; plain up does not start it"
+      - "Done when 'docker compose --profile tools up' starts adminer and plain up does not"
+  - id: volume-permissions
+    kind: debugging
+    difficulty: medium
+    prompt: "After switching your app image to run as a non-root user, the container fails with 'permission denied' writing to /data, which is a bind mount from the host. What is happening and what are the options?"
+    key_points:
+      - "Bind mount keeps host UID/GID ownership; container user UID does not match"
+      - "Options: chown host dir to container UID, set user: to matching UID, or use a named volume"
+      - "Named volumes get initialised from image content and ownership on first use"
+      - "Avoid going back to root as the fix"
+  - id: compose-prod
+    kind: scenario
+    difficulty: hard
+    prompt: "A startup runs production on one VM with docker compose. Traffic is growing and an outage happened when the VM rebooted. What would you change first and what would you migrate to later?"
+    key_points:
+      - "Immediate: restart policies, healthchecks, log rotation, backups of volumes, monitoring"
+      - "Single host is a single point of failure; reboot handling via systemd or restart: unless-stopped"
+      - "Move stateful DB to a managed service first to reduce risk"
+      - "Later: ECS/Kubernetes or multiple hosts behind a load balancer; justify by cost and team size"
+  - id: build-cache
+    kind: design
+    difficulty: hard
+    prompt: "Your compose build for a Node service takes 6 minutes on every code change in CI. How would you redesign the Dockerfile and compose build settings to make it fast?"
+    key_points:
+      - "Order layers: copy lockfile and install deps before copying source"
+      - "Multi-stage build to keep runtime image small"
+      - "BuildKit cache mounts and cache_from/cache_to registry cache in CI"
+      - ".dockerignore to avoid sending node_modules and .git as context"
+      - "Measure with build timings before and after"

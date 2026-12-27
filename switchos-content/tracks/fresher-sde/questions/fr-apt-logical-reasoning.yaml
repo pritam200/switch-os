@@ -1,0 +1,72 @@
+topic: fr-apt-logical-reasoning
+questions:
+  - id: series-nn1
+    kind: output
+    difficulty: easy
+    prompt: "Find the next term: 2, 6, 12, 20, 30, ?"
+    key_points:
+      - "Differences: 4, 6, 8, 10, so next difference 12"
+      - "Pattern n(n + 1): 1x2, 2x3, 3x4 ..."
+      - "Answer: 42"
+  - id: coding-shift
+    kind: output
+    difficulty: easy
+    prompt: "If MANGO is coded as NBOHP, how is APPLE coded?"
+    key_points:
+      - "Each letter shifted forward by 1"
+      - "M->N, A->B, N->O, G->H, O->P"
+      - "APPLE -> BQQMF"
+  - id: directions
+    kind: output
+    difficulty: easy
+    prompt: "Ravi walks 5 km north, turns right and walks 3 km, turns right again and walks 5 km. How far and in which direction is he from the start?"
+    key_points:
+      - "North 5, right = east 3, right = south 5"
+      - "North and south cancel"
+      - "Answer: 3 km east of the start"
+      - "Draw the path; track facing direction after each turn"
+  - id: blood-relation
+    kind: output
+    difficulty: medium
+    prompt: "Pointing to a man, Riya says, 'He is the son of my grandfather's only son.' How is the man related to Riya?"
+    key_points:
+      - "Grandfather's only son is Riya's father"
+      - "Son of Riya's father"
+      - "Answer: Riya's brother"
+      - "Riya is not the man herself because she is pointing to him"
+  - id: syllogism
+    kind: output
+    difficulty: medium
+    prompt: "All coders are learners. Some learners are designers. Conclusions: I. Some coders are designers. II. Some learners are coders. Which follow?"
+    key_points:
+      - "Draw Venn diagrams with the weakest valid overlap"
+      - "Coders circle inside learners, designers may miss coders: I does not follow"
+      - "All coders are learners implies some learners are coders: II follows"
+      - "Answer: only II"
+  - id: seating-row
+    kind: output
+    difficulty: medium
+    prompt: "A, B, C, D, E sit in a row facing north. C is in the middle. A is immediately left of C. B is not at either end. D is somewhere left of A. Who sits at the right end and who is between C and E?"
+    key_points:
+      - "C at 3, A at 2"
+      - "B not at an end, so B at 4"
+      - "D left of A, so D at 1"
+      - "E at 5: right end is E, B sits between C and E"
+  - id: data-sufficiency
+    kind: output
+    difficulty: hard
+    prompt: "Is x > y? (1) x^2 > y^2. (2) x > 0. Which statements are sufficient?"
+    key_points:
+      - "(1) alone fails: x = -3, y = 1 gives no; x = 3, y = 1 gives yes"
+      - "(2) alone says nothing about y"
+      - "Together: x > 0 and |x| > |y| give x > |y| >= y"
+      - "Answer: both together are sufficient, neither alone"
+  - id: alt-series
+    kind: output
+    difficulty: hard
+    prompt: "Find the next term: 2, 3, 10, 15, 26, 35, ?"
+    key_points:
+      - "Compare with squares 1, 4, 9, 16, 25, 36"
+      - "Odd positions n^2 + 1, even positions n^2 - 1"
+      - "Next is position 7: 49 + 1"
+      - "Answer: 50"

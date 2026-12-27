@@ -1,0 +1,80 @@
+topic: java-collections-internals
+questions:
+  - id: hashmap-put-flow
+    kind: concept
+    difficulty: easy
+    prompt: "Walk me through what happens inside HashMap when you call put(key, value)."
+    key_points:
+      - "hash() spreads high bits: h ^ (h >>> 16); index = hash & (n - 1) since capacity is a power of two"
+      - "Table is lazily allocated on first put with default capacity 16"
+      - "Empty bin: insert node; otherwise walk the list/tree comparing hash then equals, replace value if key found"
+      - "After insert, if size exceeds capacity * loadFactor (0.75) the table doubles"
+      - "One null key allowed, stored in bucket 0"
+  - id: arraylist-growth
+    kind: concept
+    difficulty: easy
+    prompt: "How does ArrayList grow, and what is the cost of add, get, and remove(0)? When would you pre-size it?"
+    key_points:
+      - "Backed by Object[]; a no-arg list allocates capacity 10 lazily on first add"
+      - "Grows by about 1.5x (old + old >> 1) using Arrays.copyOf"
+      - "get O(1), add amortised O(1), remove(0) O(n) because elements shift via System.arraycopy"
+      - "Pre-size with new ArrayList<>(n) or ensureCapacity when the count is known, to avoid repeated copies"
+  - id: hashmap-treeify-resize
+    kind: concept
+    difficulty: medium
+    prompt: "What is treeification in HashMap, when does it happen and why? And how does resize avoid rehashing every key from scratch?"
+    key_points:
+      - "A bin becomes a red-black tree at 8 nodes, but only if table capacity >= 64; otherwise the table resizes instead"
+      - "Trees revert to lists at 6 nodes during resize split"
+      - "Bounds worst-case lookup to O(log n) under heavy collisions or hash-flooding attacks"
+      - "Resize doubles capacity; each node stays at index i or moves to i + oldCap based on (hash & oldCap)"
+      - "Tree ordering uses hash, then Comparable if keys implement it, then tie-break"
+  - id: cme-in-loop
+    kind: debugging
+    difficulty: medium
+    prompt: "This throws ConcurrentModificationException in a single-threaded job:\nfor (Order o : orders) {\n  if (o.isCancelled()) orders.remove(o);\n}\nWhy, and what are the correct fixes?"
+    key_points:
+      - "Enhanced for uses an Iterator; list.remove bumps modCount and next() detects expectedModCount mismatch"
+      - "Fail-fast is best-effort, not a concurrency guarantee"
+      - "Fix: orders.removeIf(Order::isCancelled), or explicit Iterator with it.remove()"
+      - "Or collect to a new list with streams; CopyOnWriteArrayList only if reads dominate"
+  - id: chm-internals
+    kind: concept
+    difficulty: medium
+    prompt: "How does ConcurrentHashMap in Java 8+ achieve thread safety without locking the whole map? What can go wrong with computeIfAbsent?"
+    key_points:
+      - "No segments since Java 8: CAS to insert into an empty bin, synchronized on the bin head node otherwise"
+      - "Reads are lock-free via volatile reads of the table and nodes"
+      - "Size tracked with LongAdder-style counter cells; size() is an estimate under concurrency"
+      - "Resize is cooperative: threads help transfer bins, ForwardingNode marks moved bins"
+      - "No null keys or values; iterators are weakly consistent and never throw CME"
+      - "computeIfAbsent holds the bin lock: slow or recursive mapping functions block other writers or throw IllegalStateException"
+  - id: lru-cache
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement an in-memory LRU cache with capacity N, O(1) get and put. Then make it safe for concurrent access."
+    key_points:
+      - "LinkedHashMap with accessOrder=true and override removeEldestEntry(size() > capacity)"
+      - "Or HashMap plus doubly linked list with move-to-front on access"
+      - "get in access-order mode mutates structure, so even reads need a lock"
+      - "Thread safety: synchronize/ReentrantLock around it; for production prefer Caffeine (W-TinyLFU, concurrent)"
+  - id: shared-hashmap-prod
+    kind: scenario
+    difficulty: hard
+    prompt: "A singleton Spring bean keeps a plain HashMap updated by request threads. In production you see missing entries and occasionally a thread pegged at 100% CPU inside HashMap. Diagnose and fix."
+    key_points:
+      - "HashMap is not thread-safe: concurrent puts lose updates and can corrupt size and bins"
+      - "Pre-Java 8 concurrent resize could form a cycle (infinite loop); Java 8+ avoids that but tree bins can still corrupt or spin"
+      - "Confirm with repeated thread dumps (jstack/jcmd Thread.print) showing the same frame in HashMap"
+      - "Fix: ConcurrentHashMap with atomic compute/merge, or immutable map swapped via volatile reference"
+      - "Question whether per-instance state in a singleton should live there at all (use a cache or DB)"
+  - id: leaderboard-structure
+    kind: design
+    difficulty: hard
+    prompt: "Design an in-process leaderboard: update a player's score often, fetch top 10, and get a player's rank. Compare TreeMap, PriorityQueue and ConcurrentSkipListMap."
+    key_points:
+      - "PriorityQueue gives top quickly but update/remove is O(n) and rank needs a full scan"
+      - "TreeMap/TreeSet keyed by (score desc, playerId) gives O(log n) update and ordered iteration; needs HashMap player -> current entry"
+      - "Rank is O(n) with TreeMap (headMap size is a view walk); an order-statistic tree or Fenwick tree over score buckets gives O(log n)"
+      - "ConcurrentSkipListMap for lock-free concurrent access with sorted iteration"
+      - "At scale use Redis sorted set (ZADD, ZREVRANGE, ZREVRANK, all O(log n))"

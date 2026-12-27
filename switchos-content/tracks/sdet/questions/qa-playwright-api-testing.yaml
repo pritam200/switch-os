@@ -1,0 +1,76 @@
+topic: qa-playwright-api-testing
+questions:
+  - id: request-fixture
+    kind: concept
+    difficulty: easy
+    prompt: "What is the request fixture in Playwright Test and how does it differ from page.request?"
+    key_points:
+      - "APIRequestContext for sending HTTP calls without a browser page"
+      - "request fixture is isolated, configured via baseURL and extraHTTPHeaders"
+      - "page.request shares cookies with the browser context"
+      - "Supports get, post, put, patch, delete, fetch"
+  - id: api-test-hands-on
+    kind: hands_on
+    difficulty: easy
+    prompt: "Write a Playwright API test that POSTs a new issue to /repos/x/issues and asserts it appears in the list. Done when it passes against a test repo."
+    key_points:
+      - "const res = await request.post(url, { data: {...} })"
+      - "expect(res.ok()).toBeTruthy() or toBe status 201"
+      - "Then GET list and expect(json).toContainEqual(expect.objectContaining({ title }))"
+      - "Token via extraHTTPHeaders in config from env"
+  - id: hybrid-test
+    kind: scenario
+    difficulty: medium
+    prompt: "Explain a hybrid test: create data via API, verify in UI, then verify the UI action via API. Give an example."
+    key_points:
+      - "API creates preconditions fast"
+      - "UI performs the user action under test"
+      - "API verifies backend state after UI action"
+      - "Reduces flakiness and runtime vs all-UI"
+      - "Example: create project via API, rename in UI, GET to assert name"
+  - id: shared-auth
+    kind: concept
+    difficulty: medium
+    prompt: "How do you share authentication between API requests and the browser in Playwright?"
+    key_points:
+      - "request.newContext({ storageState }) reuses browser cookies"
+      - "page.request automatically shares context cookies"
+      - "Login via API then save state for UI"
+      - "Or set Authorization header via extraHTTPHeaders"
+  - id: api-assert-output
+    kind: output
+    difficulty: medium
+    prompt: "What happens: const res = await request.get('/api/missing'); console.log(res.ok(), res.status()); No assertion follows."
+    key_points:
+      - "Prints false 404"
+      - "Playwright does not throw on non-2xx by default"
+      - "Test passes unless you assert"
+      - "Use expect(res).toBeOK() or set failOnStatusCode: true"
+  - id: dispose-contexts
+    kind: debugging
+    difficulty: medium
+    prompt: "Your suite creates request.newContext() in helpers and memory grows during long runs. What is wrong?"
+    key_points:
+      - "Manually created contexts must be disposed with dispose()"
+      - "Prefer fixtures with teardown"
+      - "Responses are buffered in memory until dispose"
+      - "Use the built-in request fixture where possible"
+  - id: framework-choice
+    kind: design
+    difficulty: hard
+    prompt: "Your team uses Playwright for UI. Should API tests also live in Playwright or in Rest Assured? Argue a recommendation."
+    key_points:
+      - "One language and runner reduces context switching"
+      - "Shared fixtures, reports and CI with UI tests"
+      - "Rest Assured fits Java backends and existing Java skill"
+      - "Consider team skills, contract-testing needs, reuse of POJOs"
+      - "Avoid duplicating the same checks in both"
+  - id: api-client-layer
+    kind: hands_on
+    difficulty: hard
+    prompt: "Build a typed UsersApi class wrapping APIRequestContext with create, get and delete, exposed as a fixture. Done when tests call usersApi.create() and cleanup is automatic."
+    key_points:
+      - "Class takes APIRequestContext in constructor"
+      - "Methods return typed objects and assert status"
+      - "Fixture tracks created ids and deletes after use"
+      - "TypeScript interfaces for payloads"

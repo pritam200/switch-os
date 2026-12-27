@@ -1,0 +1,78 @@
+topic: ops-aws-cloudwatch-cloudtrail-cost
+questions:
+  - id: cw-vs-ct
+    kind: concept
+    difficulty: easy
+    prompt: "What is the difference between CloudWatch and CloudTrail? Which would tell you who deleted a security group?"
+    key_points:
+      - "CloudWatch: metrics, logs, alarms, dashboards"
+      - "CloudTrail: API activity audit log"
+      - "CloudTrail shows who deleted the SG, when and from where"
+      - "Both can feed alerting"
+  - id: cost-tools
+    kind: concept
+    difficulty: easy
+    prompt: "Name AWS cost management tools and what each is for."
+    key_points:
+      - "Cost Explorer for analysis and grouping"
+      - "Budgets for thresholds and alerts"
+      - "Cost anomaly detection"
+      - "Cost allocation tags"
+      - "Compute Optimizer and Trusted Advisor recommendations"
+  - id: alarm-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Create a CloudWatch alarm on EC2 CPU above 70% for 5 minutes that notifies you via SNS email. Trigger it with a stress tool and confirm the email."
+    key_points:
+      - "SNS topic with a confirmed email subscription"
+      - "Alarm with threshold and evaluation periods"
+      - "Generate CPU load on the instance"
+      - "Done when alarm goes to ALARM state, email arrives, and returns to OK after load stops"
+  - id: logs-insights-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Ship application logs from an EC2 instance or Lambda to CloudWatch Logs, set a retention period, and write a Logs Insights query for error counts per 5 minutes."
+    key_points:
+      - "CloudWatch agent or Lambda logging configured"
+      - "Retention set (not never expire)"
+      - "Query filters on error and bins by time"
+      - "Done when the query returns a time series and retention shows on the log group"
+  - id: who-did-it
+    kind: scenario
+    difficulty: medium
+    prompt: "Production went down because an RDS instance was modified at 3 AM. How do you find who did it and what changed?"
+    key_points:
+      - "Search CloudTrail event history for the modify call"
+      - "Identify principal, source IP, user agent"
+      - "Check whether it was a person, role or automation"
+      - "Correlate with change records"
+      - "Add alerts on sensitive API calls"
+  - id: missing-metrics
+    kind: debugging
+    difficulty: medium
+    prompt: "You want to alarm on memory and disk usage of EC2 instances but cannot find those metrics in CloudWatch. Why, and what do you do?"
+    key_points:
+      - "Default EC2 metrics come from the hypervisor: no memory or disk usage"
+      - "Install and configure the CloudWatch agent"
+      - "Agent needs an IAM role to publish"
+      - "Custom metrics cost money; choose dimensions carefully"
+  - id: alert-fatigue
+    kind: design
+    difficulty: hard
+    prompt: "Your team gets 200 alerts a day and ignores most of them. Redesign alerting."
+    key_points:
+      - "Alert on symptoms tied to SLOs, not every cause"
+      - "Page only for urgent, actionable issues"
+      - "Route the rest to tickets or dashboards"
+      - "Every alert has a runbook and owner"
+      - "Review alerts regularly and delete noisy ones"
+  - id: log-cost
+    kind: scenario
+    difficulty: hard
+    prompt: "CloudWatch Logs cost exceeds your EC2 cost. How do you bring it down without losing what you need for debugging?"
+    key_points:
+      - "Find top log groups by ingestion"
+      - "Lower log level and drop noisy logs"
+      - "Set retention policies"
+      - "Export older logs to S3 with lifecycle"
+      - "Use cheaper log classes or sampling where appropriate"

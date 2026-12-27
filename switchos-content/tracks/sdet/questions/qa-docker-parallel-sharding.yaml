@@ -1,0 +1,78 @@
+topic: qa-docker-parallel-sharding
+questions:
+  - id: why-docker
+    kind: concept
+    difficulty: easy
+    prompt: "Why run tests in Docker containers?"
+    key_points:
+      - "Consistent environment across machines"
+      - "Pinned browser and dependency versions"
+      - "Easy scaling in CI"
+      - "Official Playwright image mcr.microsoft.com/playwright matches version"
+  - id: parallel-vs-shard
+    kind: concept
+    difficulty: easy
+    prompt: "Explain parallel workers versus sharding in Playwright."
+    key_points:
+      - "Workers parallelize on one machine"
+      - "Shards split the suite across machines: --shard=1/4"
+      - "Combine both for large suites"
+      - "Merge blob reports after sharded run"
+  - id: dockerfile-hands-on
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a Dockerfile to run a Playwright TypeScript suite. Done when docker run produces the HTML report on a mounted volume."
+    key_points:
+      - "FROM mcr.microsoft.com/playwright:vX matching package version"
+      - "COPY package files, npm ci, then COPY source"
+      - "CMD npx playwright test"
+      - "Mount -v $(pwd)/playwright-report:/app/playwright-report"
+      - "--ipc=host recommended for Chromium"
+  - id: selenium-grid-docker
+    kind: concept
+    difficulty: medium
+    prompt: "How do you run Selenium Grid with Docker Compose for parallel tests?"
+    key_points:
+      - "selenium/hub plus node-chrome and node-firefox services"
+      - "Or standalone images for simple runs"
+      - "Tests use RemoteWebDriver to hub URL"
+      - "Scale nodes with replicas"
+      - "Set shm_size to avoid browser crashes"
+  - id: shard-imbalance
+    kind: scenario
+    difficulty: medium
+    prompt: "Shard 3 takes 25 minutes while others take 8. Why and what do you do?"
+    key_points:
+      - "Playwright shards by test count, not duration"
+      - "One file may have long tests"
+      - "With fullyParallel, tests distribute more evenly"
+      - "Split heavy files; move slow flows to API"
+      - "Monitor per-shard duration"
+  - id: merge-reports-hands-on
+    kind: hands_on
+    difficulty: medium
+    prompt: "Configure a 4-shard CI run that produces one combined HTML report. Done when a single report shows all tests."
+    key_points:
+      - "reporter: blob on CI"
+      - "Each shard uploads blob-report artifact"
+      - "Final job downloads all into one folder"
+      - "npx playwright merge-reports --reporter html ./all-blob-reports"
+  - id: container-crash
+    kind: debugging
+    difficulty: hard
+    prompt: "Chromium crashes in Docker with 'Target closed' on heavy pages. What do you check?"
+    key_points:
+      - "Default /dev/shm 64MB too small: use --ipc=host or --shm-size"
+      - "Memory limits on container"
+      - "Too many workers for CPU/RAM"
+      - "Running as root needs sandbox flags; use image's pwuser"
+  - id: scale-design
+    kind: design
+    difficulty: hard
+    prompt: "Design an execution setup to run 3000 UI tests in under 20 minutes on every merge."
+    key_points:
+      - "Estimate: total duration divided by target gives needed concurrency"
+      - "Shards across machines times workers per machine"
+      - "Ephemeral test data and environments to avoid conflicts"
+      - "Cache images and dependencies"
+      - "Fast feedback: smoke first, fail early; track cost"

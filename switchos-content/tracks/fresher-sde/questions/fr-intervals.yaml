@@ -1,0 +1,78 @@
+topic: fr-intervals
+questions:
+  - id: why-sort-start
+    kind: concept
+    difficulty: easy
+    prompt: "Why do most interval-merging solutions sort by start time first? State the overlap condition for closed intervals [a, b] and [c, d], and how it changes for half-open intervals."
+    key_points:
+      - "After sorting by start, an interval can only overlap the last merged interval, so one pass suffices"
+      - "Closed intervals overlap iff a <= d and c <= b; after sorting (a <= c) just check c <= b"
+      - "Half-open [a, b) and [c, d) overlap iff c < b, so touching intervals do not overlap"
+      - "Sorting costs O(n log n), merging O(n)"
+      - "Clarify with the interviewer whether touching endpoints count as overlap"
+  - id: merge-trace
+    kind: output
+    difficulty: easy
+    prompt: "Merge these closed intervals (touching endpoints count as overlapping): [[1, 3], [8, 10], [2, 6], [10, 12]]. Give the sorted order and the merged result."
+    key_points:
+      - "Sorted: [1,3], [2,6], [8,10], [10,12]"
+      - "[1,3] and [2,6] merge into [1,6]"
+      - "[8,10] and [10,12] touch at 10 and merge into [8,12]"
+      - "Result: [[1, 6], [8, 12]], 2 intervals"
+  - id: attend-all
+    kind: scenario
+    difficulty: easy
+    prompt: "Given a person's meeting times as intervals, decide whether they can attend all meetings. What approach do you use and what is the complexity?"
+    key_points:
+      - "Sort by start time"
+      - "Check each adjacent pair: if next.start < prev.end there is a conflict"
+      - "O(n log n) time for sorting, O(1) extra for the scan"
+      - "Clarify whether a meeting ending at 10 and one starting at 10 conflict"
+  - id: merge-end-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "intervals.sort()\nres = [intervals[0]]\nfor s, e in intervals[1:]:\n    if s <= res[-1][1]:\n        res[-1][1] = e\n    else:\n        res.append([s, e])\nFind the bug and give a failing input."
+    key_points:
+      - "When merging, the end must be max(res[-1][1], e), not e"
+      - "Failing input: [[1, 10], [2, 3]] gives [[1, 3]] instead of [[1, 10]]"
+      - "A contained interval must not shrink the merged one"
+      - "Also guard against empty input before accessing intervals[0]"
+  - id: insert-interval
+    kind: hands_on
+    difficulty: medium
+    prompt: "You have a list of non-overlapping intervals sorted by start and one new interval. Insert it, merging where needed, and return the sorted non-overlapping result in O(n) without re-sorting. Write it."
+    key_points:
+      - "Copy all intervals that end before the new one starts"
+      - "Merge every interval that overlaps: new.start = min(...), new.end = max(...)"
+      - "Append the merged interval, then copy the remaining intervals"
+      - "Handle insertion at the very beginning or end"
+      - "O(n) time, O(n) output space"
+  - id: min-rooms
+    kind: scenario
+    difficulty: medium
+    prompt: "Given n meeting intervals (n up to 10^5), find the minimum number of rooms needed so no two overlapping meetings share a room. Describe two approaches."
+    key_points:
+      - "Sort by start; min-heap of end times; pop when the earliest end <= current start; heap size tracks rooms in use"
+      - "Sweep line: +1 at each start, -1 at each end; sort events (end before start at equal time if touching is allowed); max running sum"
+      - "Answer = maximum number of simultaneous meetings"
+      - "Both O(n log n) time, O(n) space"
+  - id: min-removals
+    kind: design
+    difficulty: hard
+    prompt: "Find the minimum number of intervals to remove so the rest do not overlap. Why does a greedy that sorts by end time work, and why is sorting by start time or by length risky?"
+    key_points:
+      - "Equivalent to keeping the maximum number of non-overlapping intervals"
+      - "Sort by end; keep an interval if it starts at or after the last kept end; removals = n - kept"
+      - "Exchange argument: the interval that ends earliest leaves the most room, so swapping it into any optimal solution keeps it optimal"
+      - "Sorting by start can keep one long early interval that blocks many short ones"
+      - "Sorting by length fails when a short interval overlaps two others that do not overlap each other; O(n log n) overall"
+  - id: interval-intersections
+    kind: hands_on
+    difficulty: hard
+    prompt: "Two lists of closed intervals are each sorted and internally non-overlapping. Return all their pairwise intersections in sorted order in O(m + n). Write it."
+    key_points:
+      - "Two pointers i, j over the two lists"
+      - "lo = max(A[i].start, B[j].start), hi = min(A[i].end, B[j].end); if lo <= hi record [lo, hi]"
+      - "Advance the pointer whose interval ends first"
+      - "Time O(m + n), output size at most m + n"
+      - "Touching endpoints produce single-point intervals like [5, 5]"

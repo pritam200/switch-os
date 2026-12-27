@@ -9,6 +9,8 @@ topics:
     learn:
       primary: ops-google-sre-book
       alternates: [ops-roadmap-devops]
+      focus: "SRE book Part I: Ch 1 Introduction and Ch 2 The Production Environment at Google. Skip Parts III-V for now. Afterwards: explain in 2 minutes how SRE differs from DevOps and ops, and what the 50% toil cap and error budgets mean."
+      minutes: 75
   - slug: ops-lab-setup
     title: "Lab setup: WSL2/VM, terminal, editor, SSH keys"
     unit: Foundations and orientation
@@ -18,6 +20,8 @@ topics:
     must: true
     learn:
       primary: ops-fcc-devops-prerequisites
+      focus: "Watch the lab-environment part (VirtualBox and Vagrant setup, troubleshooting) plus Linux basics. On Windows use WSL2 instead of Vagrant. Skip YAML/JSON for now. Afterwards: run an Ubuntu VM or WSL2, SSH in with a key, and edit files in vi."
+      minutes: 120
   - slug: ops-shell-files-pipes-text-tools
     title: "Shell navigation, files, pipes, redirection, text tools (grep/sed/awk)"
     unit: Linux
@@ -29,6 +33,8 @@ topics:
     learn:
       primary: ops-kodekloud-free-courses
       alternates: [ops-killercoda]
+      focus: "Take 'Crash Course: Linux For Absolute Beginners', then try 'Linux Challenges'. Skip the Docker and Kubernetes courses for now. Afterwards: navigate the filesystem, chain pipes and redirects, and pull fields from a log with grep, sed and awk."
+      minutes: 240
   - slug: ops-users-groups-permissions
     title: "Users, groups, permissions, sudo, umask, ACL basics"
     unit: Linux
@@ -40,6 +46,8 @@ topics:
     learn:
       primary: ops-linux-upskill-challenge
       alternates: [ops-kodekloud-free-courses]
+      focus: "Do Day 3 'Power trip!' (sudo), Day 13 'Users and Groups' and Day 14 'Who has permission?' on your own server. Skip the other days for now. Afterwards: create users and groups, set chmod/chown/umask, and explain rwx and setgid."
+      minutes: 150
   - slug: ops-processes-signals-proc
     title: "Processes, signals, job control, /proc"
     unit: Linux
@@ -51,6 +59,8 @@ topics:
     learn:
       primary: ops-iximiuz-labs
       alternates: [ops-linux-upskill-challenge]
+      focus: "Open the Linux category and use the Ubuntu playground plus the hands-on challenges on processes. Skip the container and Kubernetes content. Afterwards: use ps, top, kill -SIGTERM vs -9, jobs/bg/fg, and read /proc/<pid>/status for a process."
+      minutes: 120
   - slug: ops-systemd-journalctl-boot
     title: "systemd units, journalctl, boot process"
     unit: Linux
@@ -62,6 +72,8 @@ topics:
     learn:
       primary: ops-linux-upskill-challenge
       alternates: [ops-sadservers]
+      focus: "Do Day 7 'The server and its services' and Day 18 'Log rotation'. Skip the vim and build-from-source days. Afterwards: start, stop and enable a unit with systemctl, read its logs with journalctl -u, and describe the boot stages from firmware to systemd targets."
+      minutes: 120
   - slug: ops-filesystems-disks-lvm
     title: "Filesystems, disks, LVM, mounts, inodes, \"disk full\" debugging"
     unit: Linux
@@ -73,6 +85,8 @@ topics:
     learn:
       primary: ops-linux-upskill-challenge
       alternates: [ops-sadservers]
+      focus: "Do Day 19 'Inodes, symlinks and other shortcuts' and Day 11 'Finding things'. LVM is not covered here, so add a short LVM lab. Afterwards: debug 'disk full' with df -h, df -i and du, find large or deleted-but-open files, and explain mounts."
+      minutes: 150
   - slug: ops-packages-cron-log-rotation
     title: "Package management, cron, logs and log rotation"
     unit: Linux
@@ -84,6 +98,8 @@ topics:
     learn:
       primary: ops-linux-upskill-challenge
       alternates: [ops-killercoda]
+      focus: "Do Day 4 (installing software), Day 15 'Deeper into repositories', Day 10 'Scheduling tasks' and Day 18 'Log rotation'. Skip Day 17 (build from source). Afterwards: manage packages with apt, write cron entries, and configure logrotate."
+      minutes: 150
   - slug: ops-linux-performance-use-method
     title: "Performance: load average, CPU/memory/IO, USE method, the 60-second checklist"
     unit: Linux
@@ -95,6 +111,8 @@ topics:
     learn:
       primary: ops-brendan-gregg-use-method
       alternates: [ops-google-sre-book, ops-sadservers]
+      focus: "Read the Summary, Resource List, Metrics and Strategy sections, then open the linked Linux checklist. Skip Apollo and Cloud Computing. Afterwards: for each resource, check utilization, saturation and errors with uptime, vmstat, iostat and free."
+      minutes: 90
   - slug: ops-ssh-hardening-bastions
     title: "SSH hardening, keys, bastions, scp/rsync"
     unit: Linux
@@ -105,6 +123,8 @@ topics:
     requires: [ops-users-groups-permissions]
     learn:
       primary: ops-linux-upskill-challenge
+      focus: "Do Day 0 'Get Your Own Server' (keys) and Day 12 'Transferring files' (scp/rsync). Bastions are not covered here, so add a jump-host exercise with ssh -J. Afterwards: disable password login and root login, use key auth, and copy files with rsync."
+      minutes: 120
   - slug: ops-osi-tcp-udp-handshake
     title: "OSI/TCP-IP, TCP vs UDP, ports, the three-way handshake"
     unit: Networking
@@ -116,6 +136,8 @@ topics:
     learn:
       primary: ops-fcc-devops-prerequisites
       alternates: [ops-wizardzines-networking, ops-iximiuz-labs]
+      focus: "Watch the networking part of the video (interfaces, IP addresses, routing, DNS). It does not cover the handshake in depth, so pair it with an OSI explainer. Skip the Linux basics part. Afterwards: explain the TCP-IP layers, TCP vs UDP, common ports, and SYN/SYN-ACK/ACK."
+      minutes: 90
   - slug: ops-ip-subnets-cidr-routing-nat
     title: "IP addressing, subnets/CIDR, routing, NAT"
     unit: Networking
@@ -127,6 +149,8 @@ topics:
     learn:
       primary: ops-iximiuz-labs
       alternates: [ops-kodekloud-free-courses]
+      focus: "Open the Networking category and work through the hands-on networking challenges and tutorials. Skip the container and Kubernetes categories. Afterwards: compute subnets from CIDR, read ip route output, and explain how SNAT/DNAT lets a private host reach the internet."
+      minutes: 150
   - slug: ops-dns-in-depth
     title: "DNS in depth: records, resolution, TTL, dig"
     unit: Networking
@@ -138,6 +162,8 @@ topics:
     learn:
       primary: ops-mess-with-dns
       alternates: [ops-sadservers]
+      focus: "Read the 'tutorial' and 'weird' experiments sections, then run them at messwithdns.net. Skip the implementation sections (Go, websockets, databases). Afterwards: create A, CNAME and TXT records, explain TTL and negative caching, and trace a lookup with dig."
+      minutes: 90
   - slug: ops-http-tls-certificates
     title: "HTTP/HTTPS, TLS handshake, certificates"
     unit: Networking
@@ -149,6 +175,8 @@ topics:
     learn:
       primary: ops-fcc-devops-prerequisites
       alternates: [ops-wizardzines-networking]
+      focus: "Watch the networking and DNS part of the video for the basics. HTTPS and TLS get only light coverage, so add a TLS handshake explainer. Afterwards: read curl -v output, explain status codes, and describe the TLS handshake and certificate chain validation."
+      minutes: 90
   - slug: ops-load-balancers-reverse-proxy-nginx
     title: "Load balancers (L4/L7), reverse proxies, Nginx basics"
     unit: Networking
@@ -159,6 +187,8 @@ topics:
     requires: [ops-http-tls-certificates]
     learn:
       primary: ops-roadmap-devops-projects
+      focus: "Build the beginner 'Static Site Server' project, then the 'Nginx Log Analyser'. Advanced projects are optional. Afterwards: configure Nginx as a reverse proxy with an upstream of two backends, and explain L4 vs L7 load balancing and health checks."
+      minutes: 180
   - slug: ops-linux-network-tooling
     title: "Linux network tooling: ip, ss, curl, tcpdump, iptables/nftables"
     unit: Networking
@@ -169,6 +199,8 @@ topics:
     requires: [ops-ip-subnets-cidr-routing-nat, ops-processes-signals-proc]
     learn:
       primary: ops-iximiuz-labs
+      focus: "Use the Networking category's challenges and the Ubuntu playground, plus the tutorial 'A Practical Guide to SSH Tunnels'. Skip the AI and programming categories. Afterwards: inspect sockets with ss, interfaces with ip, capture with tcpdump, and read iptables rules."
+      minutes: 150
   - slug: ops-bash-scripting-fundamentals
     title: "Bash scripting: variables, conditionals, loops, functions, exit codes"
     unit: Scripting and Git
@@ -180,6 +212,8 @@ topics:
     learn:
       primary: ops-fcc-devops-prerequisites
       alternates: [ops-kodekloud-free-courses, ops-roadmap-devops-projects]
+      focus: "Use the Linux basics part of the video as a refresher only; it is light on scripting. Spend most of your time writing scripts. Afterwards: write a script with variables, if/case, for/while loops and functions that returns correct exit codes."
+      minutes: 150
   - slug: ops-bash-for-ops
     title: "Bash for ops: log parsing, set -euo pipefail, traps, cron scripts"
     unit: Scripting and Git
@@ -190,6 +224,8 @@ topics:
     requires: [ops-bash-scripting-fundamentals, ops-packages-cron-log-rotation]
     learn:
       primary: ops-roadmap-devops-projects
+      focus: "Build the beginner projects 'Server Performance Stats', 'Log Archive Tool' and 'Nginx Log Analyser' in Bash. Skip the intermediate projects. Afterwards: write a cron-safe script with set -euo pipefail and trap cleanup that parses logs and archives them."
+      minutes: 240
   - slug: ops-python-basics-for-ops
     title: "Python basics for ops (data types, files, exceptions, venv)"
     unit: Scripting and Git
@@ -201,6 +237,8 @@ topics:
     learn:
       primary: ops-veeramalla-python-for-devops
       alternates: [ops-kodekloud-free-courses]
+      focus: "Work through Days 1-12 of the README (datatypes, functions, env vars and CLI args, lists, dictionaries, file operations). Skip the interview days for now. Afterwards: write a Python script that reads a file, handles exceptions, and runs in a venv."
+      minutes: 240
   - slug: ops-python-automation-boto3
     title: "Python for automation: subprocess, requests, JSON/YAML, boto3"
     unit: Scripting and Git
@@ -211,6 +249,8 @@ topics:
     requires: [ops-python-basics-for-ops, ops-cloud-concepts-billing-safety]
     learn:
       primary: ops-veeramalla-python-for-devops
+      focus: "Do Day 12 and Day 13 'Python Tasks for DevOps' and the GitHub-JIRA integration project on Days 14-15. Skip the basics if you have done them. Afterwards: call a REST API with requests, parse JSON/YAML, run commands with subprocess, and list AWS resources with boto3."
+      minutes: 240
   - slug: ops-yaml-json-jq
     title: "YAML and JSON fluency, jq"
     unit: Scripting and Git
@@ -219,6 +259,10 @@ topics:
     importance: 3
     must: true
     requires: [ops-bash-scripting-fundamentals]
+    learn:
+      primary: ops-res-jq-manual
+      focus: "Read 'Invoking jq', 'Basic filters', and from 'Builtin operators and functions' the map, select, keys and sort_by entries. Skip Streaming, Modules and Math. Afterwards: extract and filter fields from kubectl -o json or AWS CLI output with jq."
+      minutes: 90
   - slug: ops-git-fundamentals
     title: "Git fundamentals: commit, branch, merge, rebase, conflicts"
     unit: Scripting and Git
@@ -230,6 +274,8 @@ topics:
     learn:
       primary: ops-learn-git-branching
       alternates: [ops-pro-git, ops-kodekloud-free-courses]
+      focus: "Open the hosted app (linked in the README) and finish the local levels, then the remote-repository levels. Skip the sandbox commands. Afterwards: branch, merge, rebase, cherry-pick and resolve conflicts without looking anything up."
+      minutes: 120
   - slug: ops-git-team-workflow
     title: "Team workflow: PRs, trunk-based vs GitFlow, tags, semver"
     unit: Scripting and Git
@@ -240,6 +286,8 @@ topics:
     requires: [ops-git-fundamentals]
     learn:
       primary: ops-pro-git
+      focus: "Read Ch 3.4 Branching Workflows, Ch 5.1 Distributed Workflows and 5.2 Contributing to a Project, and the tagging section of Ch 2. Skip Ch 9-10. Afterwards: compare trunk-based development with GitFlow, open a clean PR, and tag a semver release."
+      minutes: 120
   - slug: ops-cloud-concepts-billing-safety
     title: "Cloud concepts, regions and AZs, shared responsibility, billing safety"
     unit: Cloud (AWS)
@@ -251,6 +299,8 @@ topics:
     learn:
       primary: ops-aws-skill-builder
       alternates: [ops-aws-free-tier-terms]
+      focus: "In AWS Skill Builder, search for the free cloud-fundamentals digital courses on regions, AZs and shared responsibility. Skip the paid labs. Afterwards: explain region vs AZ and shared responsibility, and set a billing alarm and budget before using free tier."
+      minutes: 180
   - slug: ops-aws-iam
     title: "IAM: users, roles, policies, least privilege, STS"
     unit: Cloud (AWS)
@@ -262,6 +312,8 @@ topics:
     learn:
       primary: ops-aws-skill-builder
       alternates: [ops-maarek-saa-c03-udemy]
+      focus: "Search AWS Skill Builder for the free IAM digital courses: users, roles, policies and STS. Skip the paid Builder Labs. Afterwards: write a least-privilege JSON policy, assume a role, and explain why roles beat long-lived access keys."
+      minutes: 150
   - slug: ops-aws-vpc
     title: "VPC: subnets, route tables, IGW/NAT, SGs vs NACLs"
     unit: Cloud (AWS)
@@ -273,6 +325,8 @@ topics:
     learn:
       primary: ops-veeramalla-devops-zero-to-hero
       alternates: [ops-maarek-saa-c03-udemy]
+      focus: "Watch Day-4 (AWS and Azure VMs) and Day-5 (AWS CLI), and the 'Networking Concepts are Easy' video. The playlist has no deep VPC video, so add a VPC lab. Afterwards: design a VPC with public and private subnets, IGW and NAT, and contrast SGs with NACLs."
+      minutes: 180
   - slug: ops-aws-ec2-asg-elb
     title: "EC2, AMIs, EBS, user data, Auto Scaling, ELB"
     unit: Cloud (AWS)
@@ -284,6 +338,8 @@ topics:
     learn:
       primary: ops-kodekloud-free-courses
       alternates: [ops-maarek-saa-c03-udemy, ops-roadmap-devops-projects]
+      focus: "Take 'Crash Course: AWS Basics' and use the 'EC2 Instance' path from the free labs. Skip the ECS and AI courses. Afterwards: launch EC2 from an AMI with user data, attach EBS, and put instances behind an ALB in an Auto Scaling group."
+      minutes: 180
   - slug: ops-aws-s3
     title: "S3: storage classes, policies, versioning, lifecycle"
     unit: Cloud (AWS)
@@ -295,6 +351,8 @@ topics:
     learn:
       primary: ops-aws-skill-builder
       alternates: [ops-maarek-saa-c03-udemy]
+      focus: "Search AWS Skill Builder for the free S3 digital courses covering storage classes, bucket policies, versioning and lifecycle. Skip the paid labs. Afterwards: create a private versioned bucket, write a bucket policy, and add a lifecycle rule to Glacier."
+      minutes: 120
   - slug: ops-aws-rds-route53-cloudfront
     title: "RDS, Route 53, CloudFront (overview)"
     unit: Cloud (AWS)
@@ -306,6 +364,8 @@ topics:
     learn:
       primary: ops-aws-skill-builder
       alternates: [ops-maarek-saa-c03-udemy]
+      focus: "Search AWS Skill Builder for the free introductory courses on RDS, Route 53 and CloudFront. You only need an overview. Afterwards: explain Multi-AZ vs read replicas, Route 53 routing policies, and how CloudFront caches in front of S3 or an ALB."
+      minutes: 120
   - slug: ops-aws-cloudwatch-cloudtrail-cost
     title: "CloudWatch, CloudTrail, cost management"
     unit: Cloud (AWS)
@@ -317,6 +377,8 @@ topics:
     learn:
       primary: ops-aws-skill-builder
       alternates: [ops-maarek-saa-c03-udemy, ops-aws-free-tier-terms]
+      focus: "Search AWS Skill Builder for the free CloudWatch, CloudTrail and cost-management courses. Skip the paid labs. Afterwards: create a CloudWatch alarm, find who changed a resource in CloudTrail, and use Cost Explorer and Budgets."
+      minutes: 120
   - slug: ops-aws-ecr-ecs-eks
     title: "ECR, ECS/Fargate overview; EKS basics"
     unit: Cloud (AWS)
@@ -346,6 +408,8 @@ topics:
     learn:
       primary: ops-iximiuz-labs
       alternates: [ops-helsinki-devops-with-docker]
+      focus: "Open the Containers category and follow the 'Learn Docker the Hands-On Way' roadmap's early container-internals steps. Skip the Kubernetes category for now. Afterwards: explain namespaces and cgroups, and the difference between an image and a container."
+      minutes: 150
   - slug: ops-dockerfile-layers-multistage
     title: "Dockerfile, layers, caching, multi-stage builds, image size"
     unit: Containers
@@ -357,6 +421,8 @@ topics:
     learn:
       primary: ops-helsinki-devops-with-docker
       alternates: [ops-fcc-docker-kubernetes, ops-roadmap-devops-projects]
+      focus: "The course is now hosted on mooc.fi. Do the parts on building images and writing Dockerfiles, then the optimisation part on image size and multi-stage builds. Skip Compose for now. Afterwards: write a cached, multi-stage Dockerfile that produces a small image."
+      minutes: 240
   - slug: ops-docker-networking-volumes-registries
     title: "Docker networking, volumes, registries"
     unit: Containers
@@ -368,6 +434,8 @@ topics:
     learn:
       primary: ops-helsinki-devops-with-docker
       alternates: [ops-fcc-docker-kubernetes, ops-kodekloud-free-courses]
+      focus: "Do the course parts on volumes and bind mounts, port mapping and container networking, and pushing images to a registry. Skip the optimisation part. Afterwards: persist data with a volume, connect containers on a user-defined network, and push to Docker Hub."
+      minutes: 180
   - slug: ops-docker-compose
     title: "Docker Compose for multi-service apps"
     unit: Containers
@@ -379,6 +447,8 @@ topics:
     learn:
       primary: ops-helsinki-devops-with-docker
       alternates: [ops-roadmap-devops-projects]
+      focus: "Do the course part on Docker Compose: multi-container apps, networks and volumes in compose files. Skip the image-optimisation part. Afterwards: write a compose file for a web app plus a database with a healthcheck and a named volume."
+      minutes: 180
   - slug: ops-container-security-scanning
     title: "Container security: non-root, distroless, scanning (Trivy)"
     unit: Containers
@@ -389,6 +459,8 @@ topics:
     requires: [ops-dockerfile-layers-multistage]
     learn:
       primary: ops-helsinki-devops-with-docker
+      focus: "Do the course part on security and optimisation: non-root users and smaller base images. Trivy is not covered there, so scan one image with Trivy yourself. Afterwards: run a container as non-root on a minimal base and fix critical CVEs from a scan."
+      minutes: 120
   - slug: ops-k8s-architecture
     title: "Architecture: control plane, kubelet, etcd, API flow"
     unit: Kubernetes
@@ -400,6 +472,8 @@ topics:
     learn:
       primary: ops-helsinki-devops-with-kubernetes-2026
       alternates: [ops-fcc-docker-kubernetes, ops-killercoda]
+      focus: "Mooc.fi renders on the client, so chapter names are unconfirmed. Use the first part's early material on the cluster and how kubectl talks to it. Skip the GitOps and serverless parts for now. Afterwards: trace a kubectl apply through API server, etcd, scheduler and kubelet."
+      minutes: 180
   - slug: ops-k8s-pods-deployments-rollouts
     title: "Pods, ReplicaSets, Deployments, rollouts and rollbacks"
     unit: Kubernetes
@@ -411,6 +485,8 @@ topics:
     learn:
       primary: ops-kubernetes-tutorials
       alternates: [ops-helsinki-devops-with-kubernetes-2026, ops-killercoda]
+      focus: "Do 'Kubernetes Basics' (create a cluster, deploy an app, scale, update) and 'Hello Minikube'. Skip the Security and Cluster Management tutorials. Afterwards: create a Deployment, scale it, roll out a new image, and use kubectl rollout undo."
+      minutes: 150
   - slug: ops-k8s-services-ingress-gateway-api
     title: "Services, kube-proxy, DNS, Ingress and the Gateway API"
     unit: Kubernetes
@@ -422,6 +498,8 @@ topics:
     learn:
       primary: ops-kubernetes-tutorials
       alternates: [ops-helsinki-devops-with-kubernetes-2026, ops-cka-program-changes]
+      focus: "Do 'Connecting Applications with Services' and 'Exposing an External IP Address...' (Services, Stateless Applications). Ingress and the Gateway API are not tutorials here, so read their concept pages. Afterwards: expose a Deployment via ClusterIP and NodePort and debug DNS."
+      minutes: 180
   - slug: ops-k8s-config-secrets-probes-resources
     title: "ConfigMaps, Secrets, env, probes, resources and QoS"
     unit: Kubernetes
@@ -433,6 +511,8 @@ topics:
     learn:
       primary: ops-kubernetes-tutorials
       alternates: [ops-kodekloud-free-courses]
+      focus: "Do 'Configuring Redis Using a ConfigMap' under Configuration. Then read the concept pages on probes and on resource requests and limits. Skip StatefulSets. Afterwards: inject a ConfigMap and Secret, add liveness and readiness probes, and explain QoS classes."
+      minutes: 150
   - slug: ops-k8s-storage-statefulsets
     title: "Storage: PV, PVC, StorageClass, StatefulSets"
     unit: Kubernetes
@@ -444,6 +524,8 @@ topics:
     learn:
       primary: ops-kubernetes-tutorials
       alternates: [ops-helsinki-devops-with-kubernetes-2026, ops-killercoda]
+      focus: "Do 'StatefulSet Basics' and 'Example: WordPress and MySQL with Persistent Volumes' under Stateful Applications. Skip the Cassandra and ZooKeeper examples. Afterwards: bind a PVC through a StorageClass and explain stable pod identity in StatefulSets."
+      minutes: 180
   - slug: ops-k8s-scheduling
     title: "Scheduling: taints, tolerations, affinity, DaemonSets, Jobs"
     unit: Kubernetes
@@ -455,6 +537,8 @@ topics:
     learn:
       primary: ops-kubernetes-tutorials
       alternates: [ops-killercoda]
+      focus: "The tutorials page has no scheduling tutorial. Read the concept pages on taints and tolerations, node affinity, DaemonSets and Jobs, and drill them on Killercoda. Afterwards: pin pods to nodes with affinity, tolerate a taint, and run a CronJob."
+      minutes: 150
   - slug: ops-k8s-rbac-networkpolicy
     title: "RBAC, ServiceAccounts, NetworkPolicy"
     unit: Kubernetes
@@ -466,6 +550,8 @@ topics:
     learn:
       primary: ops-kubernetes-tutorials
       alternates: [ops-killercoda]
+      focus: "Do 'Apply Pod Security Standards at Namespace level' under Security, then the RBAC and NetworkPolicy concept pages. Skip AppArmor and Seccomp. Afterwards: bind a Role to a ServiceAccount, test it with kubectl auth can-i, and write a default-deny NetworkPolicy."
+      minutes: 150
   - slug: ops-k8s-helm-kustomize
     title: "Helm and Kustomize"
     unit: Kubernetes
@@ -476,6 +562,8 @@ topics:
     requires: [ops-k8s-config-secrets-probes-resources]
     learn:
       primary: ops-helsinki-devops-with-kubernetes-2026
+      focus: "Use the course material on packaging and templating manifests with Helm and Kustomize; chapter names are unconfirmed because mooc.fi renders on the client. Afterwards: install a chart with custom values, and create a Kustomize overlay for dev and prod."
+      minutes: 150
   - slug: ops-k8s-cluster-ops-etcd
     title: "Cluster ops: kubeadm, upgrades, etcd backup and restore"
     unit: Kubernetes
@@ -487,6 +575,8 @@ topics:
     learn:
       primary: ops-killercoda
       alternates: [ops-mumshad-cka-udemy, ops-kubernetes-the-hard-way, ops-cka-certification]
+      focus: "Open the CKA scenarios and do the ones on kubeadm cluster upgrades and etcd backup and restore. Skip CKS and CKAD. Afterwards: upgrade a control-plane node with kubeadm, take an etcdctl snapshot, and restore it under time pressure."
+      minutes: 180
   - slug: ops-k8s-troubleshooting
     title: "Kubernetes troubleshooting: CrashLoopBackOff, Pending, DNS, nodes"
     unit: Kubernetes
@@ -498,6 +588,8 @@ topics:
     learn:
       primary: ops-killercoda
       alternates: [ops-mumshad-cka-udemy, ops-sadservers, ops-kodekloud-free-courses]
+      focus: "In the CKA scenarios, do the troubleshooting ones: broken pods, Pending scheduling, DNS and node failures. Afterwards: diagnose CrashLoopBackOff, ImagePullBackOff and Pending with describe, logs and events, and fix a NotReady kubelet."
+      minutes: 180
   - slug: ops-k8s-autoscaling-operators
     title: "Autoscaling (HPA), metrics-server; operators and CRDs (intro)"
     unit: Kubernetes
@@ -519,6 +611,8 @@ topics:
     requires: [ops-git-team-workflow]
     learn:
       primary: ops-veeramalla-devops-zero-to-hero
+      focus: "Watch 'Day-18 | What is CICD ?' and 'Day-21 | CICD Interview Questions'. Skip the tool-specific projects for now. Afterwards: draw a pipeline from commit to build, test, scan, artifact and deploy, and explain environments and promotion."
+      minutes: 90
   - slug: ops-github-actions
     title: "GitHub Actions: workflows, runners, secrets, matrix"
     unit: CI/CD
@@ -530,6 +624,8 @@ topics:
     learn:
       primary: ops-veeramalla-devops-zero-to-hero
       alternates: [ops-roadmap-devops-projects]
+      focus: "Watch 'Day-20 | GitHub Actions' and the 'GITHUB ACTIONS SELF HOSTED RUNNERS' video. Skip the Jenkins videos. Afterwards: write a workflow with jobs, a matrix build, cached dependencies and repository secrets, and register a self-hosted runner."
+      minutes: 150
   - slug: ops-jenkins-pipelines
     title: "Jenkins: pipelines (Jenkinsfile), agents, shared libraries"
     unit: CI/CD
@@ -540,6 +636,8 @@ topics:
     requires: [ops-cicd-concepts]
     learn:
       primary: ops-veeramalla-devops-zero-to-hero
+      focus: "Watch 'Day-19 | Jenkins ZERO to HERO' and 'ULTIMATE CI/CD PIPELINE | JENKINS END TO END PROJECT'. Skip GitHub Actions. Afterwards: write a declarative Jenkinsfile with stages and a Docker agent, and explain what shared libraries are for."
+      minutes: 210
   - slug: ops-deployment-strategies
     title: "Deployment strategies: blue-green, canary, rolling, feature flags"
     unit: CI/CD
@@ -551,6 +649,8 @@ topics:
     learn:
       primary: ops-helsinki-devops-with-kubernetes-2026
       alternates: [ops-roadmap-devops-projects]
+      focus: "Use the course material on deployment strategies and update patterns (rolling and canary). Chapter names are unconfirmed because mooc.fi renders on the client. Afterwards: compare rolling, blue-green and canary on risk and cost, and explain the role of feature flags."
+      minutes: 120
   - slug: ops-gitops-argo-cd
     title: "GitOps with Argo CD"
     unit: CI/CD
@@ -562,6 +662,8 @@ topics:
     learn:
       primary: ops-helsinki-devops-with-kubernetes-2026
       alternates: [ops-killercoda, ops-trainwithshubham-90daysofdevops]
+      focus: "Use the course part on GitOps; chapter names are unconfirmed because mooc.fi renders on the client. Then do an Argo CD scenario on Killercoda. Afterwards: sync an app from Git with Argo CD, observe drift and self-heal, and explain push vs pull deployment."
+      minutes: 180
   - slug: ops-pipeline-security
     title: "Pipeline security: SAST, image scanning, OIDC to cloud, SBOM (intro)"
     unit: CI/CD
@@ -581,6 +683,8 @@ topics:
     learn:
       primary: ops-terraform-aws-get-started
       alternates: [ops-devops-directive-terraform, ops-kodekloud-free-courses]
+      focus: "Do all six tutorials: 'What is Infrastructure as Code with Terraform?' through 'Destroy infrastructure'. 'Collaborate using HCP Terraform' is optional. Afterwards: write providers, resources, variables and outputs, and run init, plan, apply and destroy on AWS."
+      minutes: 60
   - slug: ops-terraform-state
     title: "Terraform state: remote backends, locking, import, drift"
     unit: Infrastructure as Code
@@ -592,6 +696,8 @@ topics:
     learn:
       primary: ops-terraform-associate-004-study
       alternates: [ops-devops-directive-terraform]
+      focus: "Read 'Learn about Terraform state management' (remote backends, drift) and the import material under 'Maintain infrastructure with Terraform'. Skip 'Use HCP Terraform'. Afterwards: move state to an S3 backend with locking, import a resource, and fix drift."
+      minutes: 150
   - slug: ops-terraform-modules-environments
     title: "Terraform modules, workspaces and environments; OpenTofu awareness"
     unit: Infrastructure as Code
@@ -603,6 +709,8 @@ topics:
     learn:
       primary: ops-devops-directive-terraform
       alternates: [ops-devops-directive-terraform-repo, ops-terraform-associate-004-study]
+      focus: "Watch Part 6: Project Organization + Modules and Part 7: Managing Multiple Environments, with their demos. Skip Parts 1-2 if you have done the basics. Afterwards: build a reusable module and compare workspaces with directory-per-environment. Know that OpenTofu is a fork."
+      minutes: 90
   - slug: ops-ansible
     title: "Ansible: inventory, playbooks, roles, idempotency"
     unit: Infrastructure as Code
@@ -614,6 +722,8 @@ topics:
     learn:
       primary: ops-geerling-ansible-101
       alternates: [ops-kodekloud-free-courses, ops-killercoda]
+      focus: "Watch episodes 1-6: Introduction to Ansible through 'Ansible Vault and Roles'. Skip Tower/AWX and Windows. Afterwards: write an inventory and an idempotent playbook with handlers and variables, and refactor it into a role."
+      minutes: 360
   - slug: ops-monitoring-vs-observability
     title: "Monitoring vs observability; metrics, logs, traces; RED and USE"
     unit: Observability
@@ -625,6 +735,8 @@ topics:
     learn:
       primary: ops-google-sre-book
       alternates: [ops-grafana-play]
+      focus: "Read Ch 6 Monitoring Distributed Systems (four golden signals, symptoms vs causes). Skip the rest of Part III for now. Afterwards: contrast monitoring with observability, define metrics, logs and traces, and map RED and USE to a service."
+      minutes: 60
   - slug: ops-prometheus-promql
     title: "Prometheus: exporters, scraping, PromQL basics"
     unit: Observability
@@ -636,6 +748,8 @@ topics:
     learn:
       primary: ops-prometheus-first-steps
       alternates: [ops-roadmap-devops-projects]
+      focus: "Do every section from 'Downloading Prometheus' through 'Monitoring other targets'. Then practise rate() and sum by() in 'Using the expression browser'. Afterwards: scrape node_exporter, and write PromQL for request rate, error ratio and CPU usage."
+      minutes: 90
   - slug: ops-grafana-alertmanager-alert-design
     title: "Grafana dashboards; Alertmanager and alert design"
     unit: Observability
@@ -647,6 +761,8 @@ topics:
     learn:
       primary: ops-grafana-prometheus-get-started
       alternates: [ops-google-sre-book]
+      focus: "Do the steps from 'Download Prometheus and Node exporter' through 'Start building dashboards'. The guide does not cover Alertmanager, so read SRE book Ch 10 Practical Alerting. Afterwards: build a dashboard and alert on symptoms, not causes."
+      minutes: 120
   - slug: ops-logging-pipelines
     title: "Logging pipelines (Loki or ELK/EFK overview)"
     unit: Observability
@@ -657,6 +773,8 @@ topics:
     requires: [ops-monitoring-vs-observability]
     learn:
       primary: ops-grafana-otel-lgtm
+      focus: "Read 'A quick overview of the Docker image' through 'Query OpenTelemetry logs with LogQL', running the container yourself. Skip the integration-tests section. Afterwards: ship logs to Loki, query them with LogQL, and compare Loki with ELK/EFK."
+      minutes: 90
   - slug: ops-tracing-opentelemetry
     title: "Tracing and OpenTelemetry basics"
     unit: Observability
@@ -679,6 +797,8 @@ topics:
     learn:
       primary: ops-sre-workbook-implementing-slos
       alternates: [ops-google-sre-book]
+      focus: "Read 'Why SREs Need SLOs', 'Getting Started', 'A Worked Example' and 'Decision Making Using SLOs and Error Budgets'. Skip Advanced Topics. Afterwards: pick SLIs for an API, set an SLO, and calculate the error budget for a 30-day window."
+      minutes: 90
   - slug: ops-slo-burn-rate-alerting
     title: "Alerting on SLOs (burn rate)"
     unit: Reliability and incidents
@@ -699,6 +819,8 @@ topics:
     requires: [ops-sli-slo-error-budgets]
     learn:
       primary: ops-google-sre-book
+      focus: "Read Ch 5 Eliminating Toil, Ch 7 The Evolution of Automation at Google, and Ch 21 Handling Overload for capacity thinking. Skip Ch 23-26. Afterwards: identify toil in your current job, justify automating it, and do basic headroom maths for capacity."
+      minutes: 120
   - slug: ops-incident-response
     title: "Incident response: roles, communication, severity"
     unit: Reliability and incidents
@@ -710,6 +832,8 @@ topics:
     learn:
       primary: ops-pagerduty-incident-response
       alternates: [ops-pagerduty-incident-response-training, ops-google-sre-book]
+      focus: "Read 'Severity Levels', 'Different Roles for Incidents', 'Incident Call Etiquette' and 'During an Incident'. The site moved to docs.pagerduty.com. Skip Crisis Response. Afterwards: run an incident as Incident Commander, set severity, and send clear status updates."
+      minutes: 90
   - slug: ops-blameless-postmortems
     title: "Blameless postmortems and RCA writing"
     unit: Reliability and incidents
@@ -721,6 +845,8 @@ topics:
     learn:
       primary: ops-google-sre-book
       alternates: [ops-pagerduty-incident-response]
+      focus: "Read Ch 15 Postmortem Culture: Learning from Failure and the example postmortem in the appendix. Skip Ch 16. Afterwards: write a blameless postmortem with timeline, impact, root cause, contributing factors and owned action items."
+      minutes: 75
   - slug: ops-secrets-management
     title: "Secrets management (AWS Secrets Manager, Vault, Sealed Secrets)"
     unit: Security, interview and career
@@ -729,6 +855,10 @@ topics:
     importance: 3
     must: true
     requires: [ops-k8s-config-secrets-probes-resources, ops-aws-iam]
+    learn:
+      primary: ops-res-k8s-secrets-good-practices
+      focus: "Read 'Cluster administrators' (encryption at rest, least-privilege access, external Secrets) and 'Developers'. Skip the swap section. Afterwards: explain why base64 Secrets are not encrypted, and compare Vault, AWS Secrets Manager and Sealed Secrets."
+      minutes: 60
   - slug: ops-troubleshooting-method-drills
     title: "Troubleshooting method and timed scenario drills"
     unit: Security, interview and career
@@ -740,6 +870,8 @@ topics:
     learn:
       primary: ops-sadservers-realistic-interviews
       alternates: [ops-google-sre-book, ops-brendan-gregg-use-method, ops-iximiuz-labs]
+      focus: "Do the timed Easy scenarios such as 'Saskatoon', 'Bergen' and 'Bilbao', then Medium ones such as 'Cordoba', 'Cape Town' and 'Aswan'. Skip Hard for now. Afterwards: narrate a hypothesis-driven fix out loud within the time limit."
+      minutes: 300
   - slug: ops-system-design-devops-sre
     title: "System design for DevOps/SRE (HA web app on AWS, k8s platform)"
     unit: Security, interview and career
@@ -748,6 +880,10 @@ topics:
     importance: 4
     must: true
     requires: [ops-aws-ec2-asg-elb, ops-k8s-services-ingress-gateway-api]
+    learn:
+      primary: ops-res-aws-well-architected-reliability
+      focus: "Read the four areas: Foundations, Workload architecture, Change management and Failure management (especially Back up data and Plan for DR). Skip the deep best-practice pages at first. Afterwards: design an HA multi-AZ web app on AWS with scaling and DR."
+      minutes: 180
   - slug: ops-behavioural-switch-narrative
     title: "Behavioural: STAR stories, the switch narrative, ops wins rewritten as DevOps wins"
     unit: Security, interview and career
@@ -755,3 +891,7 @@ topics:
     hours: 3
     importance: 4
     must: true
+    learn:
+      primary: fe-tih-behavioral
+      focus: "Read 'Learn the STAR answer format', 'Organize your key stories' and 'Prepare answers to the Big Three Questions'. Skip newsletters and books. Afterwards: tell 5 STAR stories and recast ops wins as DevOps wins with metrics."
+      minutes: 90

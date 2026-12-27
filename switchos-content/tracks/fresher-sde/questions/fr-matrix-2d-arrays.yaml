@@ -1,0 +1,81 @@
+topic: fr-matrix-2d-arrays
+questions:
+  - id: row-major
+    kind: concept
+    difficulty: easy
+    prompt: "How is a 2-D array stored in memory in C/C++ and Java? Why can iterating column by column be much slower than row by row on a large matrix?"
+    key_points:
+      - "C/C++ arrays are row-major and contiguous: element (i, j) is at i * cols + j"
+      - "Java 2-D arrays are arrays of row arrays; each row is contiguous but rows may be scattered"
+      - "Row-wise traversal uses consecutive memory and is cache-friendly"
+      - "Column-wise traversal jumps by a full row each step, causing cache misses"
+      - "Same Big-O, but very different constant factors"
+  - id: spiral-trace
+    kind: output
+    difficulty: easy
+    prompt: "Give the spiral order (clockwise, starting top-left) of this 3x4 matrix:\n1 2 3 4\n5 6 7 8\n9 10 11 12"
+    key_points:
+      - "Output: 1 2 3 4 8 12 11 10 9 5 6 7"
+      - "Layer 1: top row, right column, bottom row reversed, left column upward"
+      - "Inner part: the remaining row 6 7"
+      - "Track top, bottom, left, right bounds and check them before the bottom and left passes to avoid duplicates"
+  - id: rotate-90
+    kind: hands_on
+    difficulty: easy
+    prompt: "Rotate an n x n matrix 90 degrees clockwise in place. Write the code and explain why it works."
+    key_points:
+      - "Transpose in place: swap a[i][j] with a[j][i] for j > i"
+      - "Then reverse each row"
+      - "Counter-clockwise: transpose then reverse each column (or reverse rows first)"
+      - "O(n^2) time, O(1) extra space"
+      - "Only square matrices can be rotated in place this way"
+  - id: transpose-twice
+    kind: debugging
+    difficulty: medium
+    prompt: "for (int i = 0; i < n; i++)\n  for (int j = 0; j < n; j++)\n    swap(a[i][j], a[j][i]);\nThis 'in-place transpose' leaves the matrix unchanged. Why? Fix it."
+    key_points:
+      - "Every off-diagonal pair is swapped twice: once at (i, j) and again at (j, i)"
+      - "Two swaps cancel out, so the matrix is unchanged"
+      - "Fix: inner loop j from i + 1 (upper triangle only)"
+      - "Diagonal elements need no swap"
+      - "O(n^2) time, O(1) space"
+  - id: staircase-search
+    kind: scenario
+    difficulty: medium
+    prompt: "Each row and each column of an m x n matrix is sorted ascending. How do you check whether a value x exists faster than O(m * n)? Compare with binary searching every row."
+    key_points:
+      - "Start at the top-right corner"
+      - "If the value > x move left; if < x move down; if equal, found"
+      - "Each step removes a row or a column: O(m + n)"
+      - "Binary search on each row is O(m log n), better only when m is much smaller than n"
+      - "Bottom-left start works symmetrically"
+  - id: zero-rows-cols
+    kind: concept
+    difficulty: medium
+    prompt: "If a cell is 0, its whole row and column must become 0. How do you do this in place using O(1) extra space, and what extra care is needed?"
+    key_points:
+      - "Use the first row and first column as marker arrays"
+      - "Remember separately whether the first row and first column originally had a zero"
+      - "Pass 1: for each zero at (i, j) set a[i][0] = 0 and a[0][j] = 0"
+      - "Pass 2: zero cells (i >= 1, j >= 1) whose row or column marker is 0; then handle first row and column last"
+      - "O(m * n) time, O(1) extra space"
+  - id: rect-sum-queries
+    kind: hands_on
+    difficulty: hard
+    prompt: "Given an m x n grid of integers and Q queries (r1, c1, r2, c2), return the sum of each sub-rectangle. m, n up to 1000, Q up to 10^5. Write the preprocessing and query code."
+    key_points:
+      - "Build P of size (m+1) x (n+1) with P[i+1][j+1] = a[i][j] + P[i][j+1] + P[i+1][j] - P[i][j]"
+      - "Query = P[r2+1][c2+1] - P[r1][c2+1] - P[r2+1][c1] + P[r1][c1]"
+      - "The added corner fixes the double subtraction (inclusion-exclusion)"
+      - "Preprocessing O(m * n), each query O(1)"
+      - "Use 64-bit sums"
+  - id: kth-in-sorted-matrix
+    kind: scenario
+    difficulty: hard
+    prompt: "In an n x n matrix with sorted rows and columns, find the kth smallest element. Compare a min-heap approach with binary search on the value range."
+    key_points:
+      - "Heap: push the first column, pop k times, pushing the right neighbour each time: O(k log n)"
+      - "Binary search on value between a[0][0] and a[n-1][n-1]"
+      - "Count elements <= mid using the staircase walk in O(n)"
+      - "Find the smallest value whose count >= k: O(n log(range)) time, O(1) space"
+      - "The value found always exists in the matrix due to the minimality"

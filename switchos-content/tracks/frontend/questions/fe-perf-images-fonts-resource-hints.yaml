@@ -1,0 +1,82 @@
+topic: fe-perf-images-fonts-resource-hints
+questions:
+  - id: resource-hints
+    kind: concept
+    difficulty: easy
+    prompt: "Explain preload, prefetch, preconnect, dns-prefetch and modulepreload. When do you use each?"
+    key_points:
+      - "preload: fetch a resource needed for the current page early, high priority, needs as attribute"
+      - "prefetch: low-priority fetch for a likely next navigation"
+      - "preconnect: open DNS+TCP+TLS to an origin early"
+      - "dns-prefetch: DNS only, cheap fallback"
+      - "modulepreload: fetch and parse an ES module and its dependencies"
+  - id: responsive-images
+    kind: concept
+    difficulty: easy
+    prompt: "How do srcset, sizes and picture work, and why set width and height on images?"
+    key_points:
+      - "srcset with w descriptors lists candidates; sizes tells the browser the display width"
+      - "Browser picks the best candidate for viewport and device pixel ratio"
+      - "picture with source type for AVIF/WebP fallbacks or art direction"
+      - "width/height let the browser reserve space via aspect ratio, preventing CLS"
+      - "loading=lazy for below-fold images, never the LCP image"
+  - id: webfont-shifts
+    kind: scenario
+    difficulty: medium
+    prompt: "Web fonts cause invisible text on slow networks and a visible layout jump when they load. Fix both."
+    key_points:
+      - "font-display: swap (or optional to avoid late swaps)"
+      - "Preload the critical woff2 with crossorigin"
+      - "Subset fonts and use unicode-range; self-host to avoid extra connections"
+      - "Fallback font metric overrides (size-adjust, ascent-override) to reduce shift"
+      - "Use fewer weights or a variable font"
+  - id: preload-double-fetch
+    kind: debugging
+    difficulty: medium
+    prompt: "DevTools shows your preloaded font downloaded twice and a warning that a preload was not used. What went wrong?"
+    key_points:
+      - "Font preload missing crossorigin, so it does not match the CORS font request"
+      - "as attribute missing or wrong, so the preload is not reused"
+      - "URL mismatch (query string, different host)"
+      - "Preloading resources not used soon wastes bandwidth and competes with LCP"
+      - "Preload only late-discovered critical resources"
+  - id: hero-image-markup
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write the markup for a responsive hero image that is the LCP element, with AVIF and WebP and a JPEG fallback."
+    key_points:
+      - "picture with source type image/avif and image/webp, img fallback"
+      - "srcset with width descriptors and an accurate sizes attribute"
+      - "width and height (or aspect-ratio) to reserve space"
+      - "fetchpriority=high, no loading=lazy, meaningful alt"
+      - "If injected late, preload with imagesrcset/imagesizes"
+  - id: image-formats
+    kind: concept
+    difficulty: medium
+    prompt: "Compare JPEG, PNG, WebP, AVIF and SVG. How does an image CDN pick the format?"
+    key_points:
+      - "AVIF usually smallest for photos, slower to encode; WebP widely supported and good"
+      - "PNG for lossless with transparency; SVG for icons and vector art"
+      - "Image CDNs negotiate format via the Accept header and must send Vary: Accept"
+      - "Resize on the fly to requested widths; strip metadata"
+      - "Do not upscale; compress with sensible quality settings"
+  - id: speculation-rules
+    kind: design
+    difficulty: hard
+    prompt: "You want near-instant navigation from a listing page to product pages. Compare link prefetch, prerender and the Speculation Rules API, and the risks."
+    key_points:
+      - "Speculation Rules (script type=speculationrules) support prefetch and prerender with eagerness levels"
+      - "Prerender runs page JS: guard analytics/side effects with document.prerendering and prerenderingchange"
+      - "Costs data and CPU; use moderate/conservative eagerness and respect Save-Data"
+      - "Chromium-only today; link rel=prefetch as a cross-browser fallback"
+      - "Pages with no-store or personalised state may not be prerendered safely"
+  - id: early-hints-preconnect
+    kind: scenario
+    difficulty: hard
+    prompt: "Your server takes 600ms to render HTML and the page depends on fonts from one CDN and an API on another origin. How do you use that idle time?"
+    key_points:
+      - "103 Early Hints sends Link preconnect/preload headers before the final response"
+      - "Preconnect only to 2 to 4 critical origins; each costs CPU and sockets"
+      - "crossorigin attribute on preconnect must match how the resource is requested"
+      - "dns-prefetch as a cheap fallback for less critical origins"
+      - "Verify in the network panel that the connections are actually reused"

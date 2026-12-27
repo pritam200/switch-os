@@ -1,0 +1,81 @@
+topic: msg-caching
+questions:
+  - id: cache-aside
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the cache-aside pattern for reads and writes. Why do most teams delete the cache entry on update rather than writing the new value?"
+    key_points:
+      - "Read: check cache; on miss load from DB, populate cache with TTL"
+      - "Write: update DB, then delete (invalidate) the cache key"
+      - "Deleting avoids concurrent writers leaving an older value in cache and avoids computing unused values"
+      - "Cache is not the source of truth; system must work (slower) if cache is down"
+  - id: eviction-ttl
+    kind: concept
+    difficulty: easy
+    prompt: "What eviction policies does Redis offer when maxmemory is reached, and how do TTLs interact with them?"
+    key_points:
+      - "noeviction (default) returns errors on writes when full"
+      - "allkeys-lru / allkeys-lfu evict any key; volatile-* evict only keys with TTL"
+      - "Redis LRU/LFU are approximated by sampling"
+      - "TTL expiry is lazy on access plus periodic active sampling"
+      - "Set TTLs on cache keys; keep cache and durable data in separate instances"
+  - id: write-strategies
+    kind: design
+    difficulty: medium
+    prompt: "Compare write-through, write-behind and write-around caching. Which would you choose for product prices and which for view counters?"
+    key_points:
+      - "Write-through: write cache and DB synchronously; consistent, slower writes"
+      - "Write-behind: write cache, flush DB asynchronously; fast but risk losing data on crash"
+      - "Write-around: write DB only, cache filled on read; avoids caching rarely read data"
+      - "Prices: correctness matters, cache-aside invalidation or write-through"
+      - "View counters: write-behind with periodic batched flush is acceptable"
+  - id: redis-data-types
+    kind: concept
+    difficulty: medium
+    prompt: "Which Redis data structures would you use for: a leaderboard, unique daily visitors, a per-user session object, a recent-activity feed, and a rate-limit counter?"
+    key_points:
+      - "Leaderboard: sorted set (ZADD, ZREVRANGE, ZREVRANK)"
+      - "Unique visitors: HyperLogLog (PFADD/PFCOUNT, ~0.81% error, 12 KB) or set if exact"
+      - "Session: hash with TTL on the key"
+      - "Feed: list with LPUSH + LTRIM, or Streams for consumer groups"
+      - "Rate limit: INCR with EXPIRE or Lua token bucket"
+  - id: spring-cache-redis
+    kind: hands_on
+    difficulty: medium
+    prompt: "Add Redis caching to ProductService.getProduct(id) with a 10-minute TTL, evict on update, and JSON serialisation. Show the config and annotations."
+    key_points:
+      - "@EnableCaching; spring-boot-starter-data-redis and spring.cache.type=redis"
+      - "@Cacheable(cacheNames = \"products\", key = \"#id\") on read; @CacheEvict on update (or @CachePut)"
+      - "RedisCacheManager/RedisCacheConfiguration with entryTtl(Duration.ofMinutes(10)) and GenericJackson2JsonRedisSerializer"
+      - "Decide on caching nulls (disableCachingNullValues) and use unless conditions"
+      - "Annotations do not work on self-invocation; verify hits with metrics"
+  - id: stale-after-update
+    kind: debugging
+    difficulty: medium
+    prompt: "Users see old prices for up to the TTL after an admin update, even though the code deletes the cache key after updating the DB. How can that happen?"
+    key_points:
+      - "Race: reader misses, reads old value from DB; writer updates DB and deletes key; reader then writes old value"
+      - "Deleting inside the DB transaction before commit lets readers repopulate old data"
+      - "Delete after commit (TransactionSynchronization or @TransactionalEventListener)"
+      - "Delayed double-delete, short TTLs, or versioned values reduce the window"
+      - "CDC-driven invalidation (Debezium) for strong ordering"
+  - id: stampede
+    kind: scenario
+    difficulty: hard
+    prompt: "A homepage key expires at midnight and 8,000 requests per second miss at once, overloading the database. How do you prevent cache stampedes?"
+    key_points:
+      - "Single-flight: only one request recomputes (Redis SET NX PX lock or in-process futures); others wait or get stale data"
+      - "Serve stale while revalidating in background"
+      - "Probabilistic early refresh before expiry"
+      - "Add TTL jitter so many keys do not expire together"
+      - "Pre-warm critical keys and keep a local L1 cache (Caffeine) for hot items"
+  - id: hot-big-key
+    kind: scenario
+    difficulty: hard
+    prompt: "One Redis node in a cluster is at 100% CPU while others idle; latency spikes for everyone. How do you find the cause and fix it?"
+    key_points:
+      - "Likely a hot key (all traffic to one slot) or a big key (huge hash/list with O(n) commands)"
+      - "Find with redis-cli --hotkeys (needs LFU policy), --bigkeys / --memkeys, SLOWLOG, MONITOR briefly"
+      - "Hot key: local in-process cache, replicate key with suffixes, read from replicas"
+      - "Big key: split into smaller keys, use HSCAN/SSCAN not HGETALL, UNLINK instead of DEL"
+      - "Never run KEYS in production; use SCAN"

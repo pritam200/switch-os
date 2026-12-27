@@ -1,0 +1,76 @@
+topic: ops-docker-networking-volumes-registries
+questions:
+  - id: network-drivers
+    kind: concept
+    difficulty: easy
+    prompt: "Explain bridge, host and none network modes in Docker. Why can containers on a user-defined bridge resolve each other by name but not on the default bridge?"
+    key_points:
+      - "Bridge: private network with NAT to host"
+      - "Host: shares host network stack, no isolation"
+      - "None: no networking"
+      - "User-defined bridges have embedded DNS for container names"
+  - id: volume-types
+    kind: concept
+    difficulty: easy
+    prompt: "Compare named volumes, bind mounts and tmpfs mounts. When would you use each?"
+    key_points:
+      - "Named volumes managed by Docker, good for data persistence"
+      - "Bind mounts map a host path, good for dev"
+      - "tmpfs in memory for sensitive temp data"
+      - "Container writable layer is lost on removal"
+  - id: compose-stack-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a docker-compose file with an app, Postgres with a named volume, and Redis on a private network, exposing only the app port. Recreate containers and prove data persists."
+    key_points:
+      - "Define networks and volumes"
+      - "Only app publishes a port"
+      - "Healthcheck and depends_on condition for DB"
+      - "Done when data inserted survives docker compose down and up without removing volumes"
+  - id: local-registry-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Run a local registry container, tag and push an image to it, delete the local copy, and pull it back. Then push the same image to a free registry such as GHCR from GitHub Actions."
+    key_points:
+      - "Run registry image on a local port"
+      - "Tag with registry host prefix and push"
+      - "Remove local image and pull"
+      - "Done when the image is pulled from local registry and appears in GHCR from a workflow run"
+  - id: port-not-reachable
+    kind: debugging
+    difficulty: medium
+    prompt: "A container runs and logs 'listening on 127.0.0.1:3000', and docker run used -p 3000:3000, but the host gets connection reset. Why?"
+    key_points:
+      - "App binds to loopback inside the container namespace"
+      - "Published port forwards to container interface, not its loopback"
+      - "Bind to 0.0.0.0 instead"
+      - "Check with ss inside the container"
+  - id: bind-mount-perms
+    kind: debugging
+    difficulty: medium
+    prompt: "A container running as UID 1000 gets permission denied writing to a bind-mounted host directory owned by root. What are your options?"
+    key_points:
+      - "UIDs are shared between host and container"
+      - "chown the host directory or match user IDs"
+      - "Use named volumes initialized with correct ownership"
+      - "User namespace remapping or rootless Docker"
+  - id: tag-mutability
+    kind: scenario
+    difficulty: hard
+    prompt: "Production pulled myapp:latest and suddenly runs a different build than staging. How did this happen and what practices prevent it?"
+    key_points:
+      - "Mutable tags can point to new images"
+      - "Deploy by immutable digest or unique version tags"
+      - "Enable tag immutability in the registry"
+      - "Promote the same artifact through environments"
+      - "Sign images and verify"
+  - id: registry-design
+    kind: design
+    difficulty: hard
+    prompt: "Design a container registry strategy for 30 services: storage, access, scanning, retention, and protection against Docker Hub rate limits."
+    key_points:
+      - "Private registry such as ECR or GHCR"
+      - "Pull-through cache for public images"
+      - "Vulnerability scanning on push and periodic rescans"
+      - "Lifecycle rules to delete untagged and old images"
+      - "Least privilege push/pull per CI pipeline"

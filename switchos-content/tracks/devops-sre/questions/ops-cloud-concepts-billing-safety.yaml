@@ -1,0 +1,80 @@
+topic: ops-cloud-concepts-billing-safety
+questions:
+  - id: regions-azs
+    kind: concept
+    difficulty: easy
+    prompt: "What is the difference between a region, an availability zone and an edge location? Why deploy across multiple AZs?"
+    key_points:
+      - "Region: geographic area with multiple isolated AZs"
+      - "AZ: one or more data centres with independent power and network"
+      - "Edge locations serve CDN and DNS"
+      - "Multi-AZ protects against a data centre failure"
+      - "Mention data residency, e.g. ap-south-1 Mumbai"
+  - id: shared-responsibility
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the shared responsibility model with examples for EC2, RDS and S3."
+    key_points:
+      - "Provider secures the underlying infrastructure"
+      - "Customer secures what they configure"
+      - "EC2: customer patches OS and manages SGs"
+      - "RDS: provider patches engine; customer manages access and data"
+      - "S3: customer controls bucket policies and encryption choices"
+  - id: budget-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "On a free-tier AWS account, enable root MFA, create an admin IAM identity for daily use, set a monthly budget with alerts, and enable free-tier usage alerts."
+    key_points:
+      - "Root MFA enabled and root keys absent"
+      - "Admin user or IAM Identity Center user created"
+      - "Budget with email alert at a low amount"
+      - "Done when the budget appears in the console and a test alert email or notification is configured"
+  - id: cleanup-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Launch an EC2 instance, an EBS volume and an S3 bucket, then write a checklist or script to find and remove everything you created, verifying with resource listing that nothing billable remains."
+    key_points:
+      - "Tag all resources at creation"
+      - "Use tag-based listing to find them"
+      - "Terminate instances, delete volumes, empty and delete buckets"
+      - "Done when listing by tag across regions returns nothing"
+  - id: surprise-bill
+    kind: scenario
+    difficulty: medium
+    prompt: "Your team's AWS bill jumped 3x this month. How do you find the cause in a day?"
+    key_points:
+      - "Cost Explorer grouped by service, region, usage type"
+      - "Check data transfer and NAT gateway charges"
+      - "Look for forgotten resources or runaway autoscaling"
+      - "Use tags to attribute to teams"
+      - "Set anomaly detection going forward"
+  - id: hidden-costs
+    kind: concept
+    difficulty: medium
+    prompt: "Which AWS costs commonly surprise teams that only budget for compute? Give at least four."
+    key_points:
+      - "NAT gateway hourly and per-GB processing"
+      - "Inter-AZ and internet data transfer"
+      - "Public IPv4 address charges"
+      - "CloudWatch logs ingestion and retention"
+      - "EBS snapshots and idle load balancers"
+  - id: ha-design
+    kind: design
+    difficulty: hard
+    prompt: "Design a cost-aware high availability setup for a small SaaS in ap-south-1. What would you make multi-AZ vs multi-region and why?"
+    key_points:
+      - "Multi-AZ for app tier and database by default"
+      - "Multi-region only if RTO/RPO or business needs justify cost"
+      - "Backups copied to another region"
+      - "Estimate cost of standby vs pilot light"
+      - "Define RTO and RPO first"
+  - id: account-compromise
+    kind: scenario
+    difficulty: hard
+    prompt: "You see expensive GPU instances launched in regions you never use. What happened and what is your response?"
+    key_points:
+      - "Likely leaked credentials"
+      - "Deactivate compromised keys, terminate rogue resources"
+      - "Use CloudTrail to find the principal and actions"
+      - "Check for persistence: new users, roles, keys"
+      - "Contact AWS support; add SCPs to restrict regions"

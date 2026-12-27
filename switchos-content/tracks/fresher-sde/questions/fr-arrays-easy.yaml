@@ -1,0 +1,80 @@
+topic: fr-arrays-easy
+questions:
+  - id: prefix-sum-idea
+    kind: concept
+    difficulty: easy
+    prompt: "What is a prefix sum array and how does it answer range-sum queries? Give the build cost, query cost, and the indexing convention you prefer."
+    key_points:
+      - "p[0] = 0 and p[i+1] = p[i] + a[i]"
+      - "sum(l..r) inclusive = p[r+1] - p[l]"
+      - "Build O(n), each query O(1), extra space O(n)"
+      - "The leading 0 avoids special-casing l = 0"
+      - "Only works directly for static arrays; updates need a Fenwick or segment tree"
+  - id: prefix-trace
+    kind: output
+    difficulty: easy
+    prompt: "a = [3, 1, 4, 1, 5]\np = [0]\nfor x in a: p.append(p[-1] + x)\nprint(p, p[4] - p[1])\nWhat is printed, and which subarray does the second number represent?"
+    key_points:
+      - "Output: [0, 3, 4, 8, 9, 14] 6"
+      - "p[4] - p[1] = 9 - 3 = 6"
+      - "It is the sum of a[1..3] inclusive = 1 + 4 + 1"
+      - "p has n + 1 entries"
+  - id: second-largest
+    kind: hands_on
+    difficulty: easy
+    prompt: "Write a function that returns the second largest distinct value in an integer array in a single pass, or -1 if it does not exist (all values equal or fewer than 2 elements). Values may be negative."
+    key_points:
+      - "Track first and second, initialized to a sentinel (e.g. None or LONG_MIN)"
+      - "If x > first: second = first, first = x; else if x < first and x > second: second = x"
+      - "Skip x == first so duplicates of the max do not become second"
+      - "Return -1 if second is still the sentinel (be careful if -1 can be a real value; clarify)"
+      - "Time O(n), space O(1)"
+  - id: rotate-reversal
+    kind: concept
+    difficulty: medium
+    prompt: "Explain how to rotate an array right by k positions in place using reversals. Why does it work, and what do you do when k is larger than n?"
+    key_points:
+      - "Reverse the whole array, then reverse the first k elements, then reverse the remaining n - k"
+      - "Reversing the whole array moves the last k elements to the front, in reverse order; the partial reversals fix the order"
+      - "Set k = k % n first (and handle n = 0)"
+      - "Left rotation by k is right rotation by n - k"
+      - "Time O(n), extra space O(1)"
+  - id: prefix-off-by-one
+    kind: debugging
+    difficulty: medium
+    prompt: "p = [0] * n\np[0] = a[0]\nfor i in range(1, n): p[i] = p[i-1] + a[i]\ndef range_sum(l, r): return p[r] - p[l]\nrange_sum(l, r) is meant to return a[l] + ... + a[r]. What is wrong? Fix it."
+    key_points:
+      - "p[r] - p[l] excludes a[l], so the result is a[l+1..r]"
+      - "Example: a = [2, 3, 4], range_sum(0, 2) returns 7 instead of 9"
+      - "Fix: p[r] - (p[l-1] if l > 0 else 0)"
+      - "Cleaner: use a size n+1 prefix with p[0] = 0 and return p[r+1] - p[l]"
+  - id: difference-array
+    kind: scenario
+    difficulty: medium
+    prompt: "You have an array of n zeros and Q updates 'add v to every index from l to r', n and Q up to 10^5. You only need the final array. Which technique fits, and why not apply each update directly?"
+    key_points:
+      - "Direct updates cost O(n) each, up to 10^10 total"
+      - "Difference array: d[l] += v and d[r+1] -= v per update in O(1)"
+      - "Final array = prefix sum of d, computed once in O(n)"
+      - "Total O(n + Q) time, O(n) space"
+      - "Allocate n + 1 slots so d[r+1] is safe when r = n - 1"
+  - id: juggling-rotation
+    kind: hands_on
+    difficulty: hard
+    prompt: "Rotate an array left by k positions in place with O(1) extra space, without using the reversal trick. Handle k >= n. Explain how many cycles your method follows."
+    key_points:
+      - "Juggling method: reduce k = k % n; there are g = gcd(n, k) independent cycles"
+      - "For each start s in 0..g-1: save a[s], repeatedly move a[(j + k) % n] into a[j] until returning to s, then place the saved value"
+      - "Each element moves exactly once, so time O(n)"
+      - "Extra space O(1)"
+      - "Edge cases: n = 0 or k % n = 0 means no change"
+  - id: prefix-xor
+    kind: concept
+    difficulty: hard
+    prompt: "How do prefix XORs answer 'XOR of a[l..r]' queries in O(1)? Why does the same trick work for XOR and sums but not directly for max or min? Use it to count subarrays whose XOR equals a target t."
+    key_points:
+      - "px[i+1] = px[i] ^ a[i]; xor(l..r) = px[r+1] ^ px[l] because x ^ x = 0 cancels the shared prefix"
+      - "It works because XOR and + are invertible; max and min have no inverse operation"
+      - "Range max/min needs a sparse table or segment tree"
+      - "Subarrays with XOR t: for each prefix value v, add count of earlier prefix values equal to v ^ t (hash map, start with {0: 1})"
+      - "Counting is O(n) time and O(n) space"

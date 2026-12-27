@@ -1,0 +1,70 @@
+topic: fr-apt-time-work-speed-distance
+questions:
+  - id: together-work
+    kind: output
+    difficulty: easy
+    prompt: "A finishes a job in 10 days, B in 15 days. How long together?"
+    key_points:
+      - "Rates 1/10 + 1/15 = 5/30 = 1/6"
+      - "Answer: 6 days"
+      - "LCM method: 30 units, A 3/day, B 2/day"
+  - id: train-pole
+    kind: output
+    difficulty: easy
+    prompt: "A 150 m train runs at 54 km/h. How long to cross a pole?"
+    key_points:
+      - "54 km/h = 54 x 5/18 = 15 m/s"
+      - "Distance = train length = 150 m"
+      - "Time = 10 s"
+  - id: average-speed-trap
+    kind: debugging
+    difficulty: easy
+    prompt: "A student says a trip at 60 km/h going and 40 km/h returning has average speed 50 km/h. Correct them."
+    key_points:
+      - "Equal distances, not equal times"
+      - "Average = 2xy / (x + y)"
+      - "2 x 60 x 40 / 100 = 48 km/h"
+      - "More time is spent at the slower speed"
+  - id: pipes
+    kind: output
+    difficulty: medium
+    prompt: "Pipe A fills a tank in 12 h, B in 15 h, and C empties it in 20 h. All open together: time to fill?"
+    key_points:
+      - "1/12 + 1/15 - 1/20"
+      - "= 5/60 + 4/60 - 3/60 = 6/60"
+      - "Answer: 10 hours"
+  - id: trains-opposite
+    kind: output
+    difficulty: medium
+    prompt: "Trains of 120 m and 180 m run in opposite directions at 50 km/h and 40 km/h. Time to cross each other?"
+    key_points:
+      - "Relative speed = 90 km/h = 25 m/s"
+      - "Distance = 120 + 180 = 300 m"
+      - "Time = 12 s"
+      - "Same direction would use 10 km/h relative"
+  - id: boat-stream
+    kind: output
+    difficulty: medium
+    prompt: "A boat goes 24 km downstream in 2 h and returns upstream in 3 h. Find the boat's speed in still water and the stream speed."
+    key_points:
+      - "Downstream = 12 km/h, upstream = 8 km/h"
+      - "Boat = (12 + 8)/2 = 10 km/h"
+      - "Stream = (12 - 8)/2 = 2 km/h"
+  - id: pairs-work
+    kind: output
+    difficulty: hard
+    prompt: "A and B finish a job in 12 days, B and C in 15 days, A and C in 20 days. How long for all three together, and for A alone?"
+    key_points:
+      - "Add pairs: 1/12 + 1/15 + 1/20 = 12/60 = 1/5 = 2(A + B + C)"
+      - "A + B + C = 1/10: 10 days together"
+      - "A = 1/10 - 1/15 = 1/30"
+      - "A alone: 30 days"
+  - id: leaves-early
+    kind: output
+    difficulty: hard
+    prompt: "A does a job in 20 days and B in 30 days. They start together, but A leaves 5 days before the job is finished. Total time?"
+    key_points:
+      - "Let total time t; B works t days, A works t - 5"
+      - "(t - 5)/20 + t/30 = 1"
+      - "3(t - 5) + 2t = 60, so 5t = 75"
+      - "Answer: 15 days"

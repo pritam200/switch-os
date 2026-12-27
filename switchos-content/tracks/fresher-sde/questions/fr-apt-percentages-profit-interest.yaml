@@ -1,0 +1,74 @@
+topic: fr-apt-percentages-profit-interest
+questions:
+  - id: up-down-20
+    kind: output
+    difficulty: easy
+    prompt: "A price rises 20% and then falls 20%. What is the net change?"
+    key_points:
+      - "100 -> 120 -> 96"
+      - "Net change -4%"
+      - "Formula: a + b + ab/100 = 20 - 20 - 4"
+      - "Percentage changes are not additive"
+  - id: simple-interest
+    kind: output
+    difficulty: easy
+    prompt: "Simple interest on Rs 5000 at 8% per annum for 3 years? What is the amount?"
+    key_points:
+      - "SI = P x R x T / 100"
+      - "5000 x 8 x 3 / 100 = 1200"
+      - "Amount = 6200"
+  - id: consumption-cut
+    kind: output
+    difficulty: easy
+    prompt: "Petrol price rises 25%. By what percent must consumption fall to keep spending the same?"
+    key_points:
+      - "Reduction = r / (100 + r) x 100"
+      - "25 / 125 x 100"
+      - "Answer: 20%"
+      - "Check: 1.25 x 0.8 = 1"
+  - id: markup-discount
+    kind: output
+    difficulty: medium
+    prompt: "A shopkeeper marks goods 40% above cost and gives a 25% discount. Profit percent? If the cost is Rs 600, what is the selling price?"
+    key_points:
+      - "SP/CP = 1.40 x 0.75 = 1.05"
+      - "Profit = 5%"
+      - "SP = 600 x 1.05 = Rs 630"
+      - "Marked price = 840, discount 210"
+  - id: ci-vs-si
+    kind: output
+    difficulty: medium
+    prompt: "Rs 10000 at 10% per annum for 2 years. Find CI, SI and the difference."
+    key_points:
+      - "CI = 10000 x 1.1^2 - 10000 = 2100"
+      - "SI = 2000"
+      - "Difference = 100"
+      - "Shortcut for 2 years: P(R/100)^2 = 100"
+  - id: false-weight
+    kind: output
+    difficulty: medium
+    prompt: "A trader sells at cost price but uses a 900 g weight instead of 1 kg. Gain percent?"
+    key_points:
+      - "He gives 900 g but charges for 1000 g"
+      - "Gain = 100 / 900 x 100"
+      - "Answer: 11.11% (100/9 %)"
+      - "Base is what he actually gives, not 1000"
+  - id: two-items
+    kind: output
+    difficulty: hard
+    prompt: "Two phones are sold for Rs 990 each, one at 10% profit and one at 10% loss. Overall profit or loss, in rupees and percent?"
+    key_points:
+      - "CP1 = 990 / 1.1 = 900"
+      - "CP2 = 990 / 0.9 = 1100"
+      - "Total CP 2000, total SP 1980"
+      - "Loss Rs 20 = 1%"
+      - "Shortcut: equal SP with x% gain and loss gives loss x^2/100 %"
+  - id: ci-multiples
+    kind: output
+    difficulty: hard
+    prompt: "A sum doubles in 5 years at compound interest. In how many years does it become 8 times?"
+    key_points:
+      - "Doubling time is constant under CI"
+      - "8 = 2^3, so three doublings"
+      - "Answer: 15 years"
+      - "Under SI it would take 35 years (7 x 5)"

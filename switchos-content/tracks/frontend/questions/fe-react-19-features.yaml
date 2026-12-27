@@ -1,0 +1,81 @@
+topic: fe-react-19-features
+questions:
+  - id: actions-intro
+    kind: concept
+    difficulty: easy
+    prompt: "What are Actions in React 19, and what boilerplate do they remove compared with handling a form submit manually in React 18?"
+    key_points:
+      - "An Action is an async function run inside a transition (startTransition or a form action)"
+      - "React tracks pending state automatically instead of manual isLoading flags"
+      - "Errors can surface to error boundaries; optimistic updates via useOptimistic"
+      - "<form action={fn}> passes FormData to fn and resets uncontrolled fields on success"
+      - "Replaces hand-written loading/error/try-finally state per submit"
+  - id: ref-as-prop
+    kind: concept
+    difficulty: easy
+    prompt: "What changed about refs and context providers in React 19?"
+    key_points:
+      - "Function components receive ref as a normal prop; forwardRef is no longer needed"
+      - "Ref callbacks may return a cleanup function, called on detach"
+      - "<Context value={...}> can be used directly instead of <Context.Provider>"
+      - "forwardRef still works but is slated for deprecation"
+  - id: use-action-state
+    kind: hands_on
+    difficulty: medium
+    prompt: "Build an 'Update display name' form with useActionState that shows a pending label on the button and a server validation error under the field."
+    key_points:
+      - "const [state, formAction, isPending] = useActionState(updateName, { error: null })"
+      - "Action receives (prevState, formData) and returns the next state"
+      - "Return an error object instead of throwing for expected validation failures"
+      - "Bind <form action={formAction}> and disable the button when isPending"
+      - "Link error text to the input with aria-describedby"
+  - id: use-optimistic
+    kind: hands_on
+    difficulty: medium
+    prompt: "Use useOptimistic to show a chat message instantly with a 'sending' label, and make it disappear or show failed if the server call errors."
+    key_points:
+      - "const [optimistic, addOptimistic] = useOptimistic(messages, (cur, msg) => [...cur, msg])"
+      - "Call addOptimistic inside an Action or startTransition before awaiting the request"
+      - "Optimistic state reverts to the real state when the transition finishes"
+      - "On success update the real messages state; on failure keep a failed entry with retry"
+      - "Mark optimistic items with a pending flag for styling"
+  - id: use-hook
+    kind: concept
+    difficulty: medium
+    prompt: "Explain use(promise) in React 19. Why is creating the promise inside the same client component a bug?"
+    key_points:
+      - "use suspends rendering until the promise resolves and returns its value"
+      - "Rejections propagate to the nearest error boundary"
+      - "Unlike other hooks, use may be called inside conditions and loops"
+      - "A promise created during render is new each render, causing endless suspense"
+      - "Create promises in a Server Component, loader or cache, and pass them down"
+  - id: activity
+    kind: concept
+    difficulty: medium
+    prompt: "What does the <Activity> component (stable in React 19.2) do, and how is it different from conditionally rendering a tab panel?"
+    key_points:
+      - "<Activity mode='hidden'> hides children while preserving their state and DOM"
+      - "Effects of hidden content are cleaned up and re-run when visible again"
+      - "Hidden trees render at lower priority, useful to pre-render likely next screens"
+      - "Conditional rendering unmounts and loses state such as form drafts and scroll"
+      - "Watch for media or subscriptions that should pause when hidden"
+  - id: view-transition
+    kind: design
+    difficulty: hard
+    prompt: "Product wants an animated transition from a product grid to its detail page. How would you approach it with the View Transition API and React's <ViewTransition> component, and what would you check first?"
+    key_points:
+      - "React's <ViewTransition> wraps elements and animates them using document.startViewTransition"
+      - "Animations fire for updates inside transitions: startTransition, navigation, Suspense reveals"
+      - "Shared-element morphs use a matching name on grid and detail elements"
+      - "Verify the component is in the stable channel for your React version; it shipped after Activity"
+      - "Honour prefers-reduced-motion and keep a no-animation fallback for unsupported browsers"
+  - id: upgrade-19
+    kind: scenario
+    difficulty: hard
+    prompt: "You own the upgrade of a large React 18 app to React 19. What breaking changes would you plan for, and in what order would you migrate?"
+    key_points:
+      - "Upgrade to 18.3 first; it warns about APIs removed in 19"
+      - "Removed: ReactDOM.render/hydrate, string refs, legacy context, propTypes checks, defaultProps on function components"
+      - "TypeScript: useRef requires an argument, ref callbacks cannot implicitly return values, JSX namespace moved"
+      - "Run the official codemods, then fix third-party libraries lagging on peer deps"
+      - "Roll out behind canary deploys and watch error monitoring"

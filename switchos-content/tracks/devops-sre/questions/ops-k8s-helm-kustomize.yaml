@@ -1,0 +1,75 @@
+topic: ops-k8s-helm-kustomize
+questions:
+  - id: helm-vs-kustomize
+    kind: concept
+    difficulty: easy
+    prompt: "Compare Helm and Kustomize. When would you choose each, and can they be combined?"
+    key_points:
+      - "Helm: templating, packaging, release history, dependencies"
+      - "Kustomize: template-free overlays and patches built into kubectl"
+      - "Helm for distributing apps; Kustomize for environment variations"
+      - "Combine: helm template then kustomize, or Kustomize helmCharts"
+  - id: helm-release
+    kind: concept
+    difficulty: medium
+    prompt: "What is a Helm release, where is its state stored, and what does 'helm rollback' actually do?"
+    key_points:
+      - "Release is an installed instance of a chart with a name"
+      - "State stored as Secrets in the release namespace"
+      - "Rollback applies the manifests of an earlier revision as a new revision"
+      - "Does not roll back data or CRDs"
+  - id: lab-helm-chart
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: create a Helm chart for a simple web app with values for replicas, image tag and an optional Ingress. Install two releases with different values on kind."
+    key_points:
+      - "helm create, then trim templates"
+      - "Use if blocks for optional Ingress"
+      - "helm lint and helm template to inspect output"
+      - "Done when helm list shows two releases and pods reflect different replica counts"
+  - id: lab-kustomize-overlays
+    kind: hands_on
+    difficulty: easy
+    prompt: "Lab: build a Kustomize base and dev/prod overlays: prod has 3 replicas, different image tag and a resource limit patch."
+    key_points:
+      - "base/kustomization.yaml with deployment and service"
+      - "Overlays use replicas, images and patches fields"
+      - "kubectl kustomize overlays/prod shows rendered differences"
+      - "Done when kubectl apply -k for both overlays yields different replicas in two namespaces"
+  - id: failed-upgrade
+    kind: debugging
+    difficulty: medium
+    prompt: "helm upgrade fails with 'another operation (install/upgrade/rollback) is in progress'. What caused this and how do you recover safely?"
+    key_points:
+      - "A previous upgrade was interrupted leaving status pending-upgrade"
+      - "Check helm history for the stuck revision"
+      - "Roll back to last deployed revision"
+      - "Use --atomic or --wait with timeouts in CI to avoid this"
+  - id: output-nindent
+    kind: output
+    difficulty: medium
+    prompt: "In a Helm template, labels are rendered with '{{ toYaml .Values.labels | indent 4 }}' on the same line as 'labels:'. What is likely wrong with the output?"
+    key_points:
+      - "indent does not add a newline, so first label sits on the labels line"
+      - "YAML becomes invalid or nested wrongly"
+      - "Use nindent which prepends a newline"
+      - "Check with helm template before installing"
+  - id: immutable-selector
+    kind: scenario
+    difficulty: hard
+    prompt: "A chart upgrade changes the Deployment's selector labels and helm upgrade fails with 'field is immutable'. How do you roll this out in production with no downtime?"
+    key_points:
+      - "spec.selector is immutable on Deployments"
+      - "Create a new Deployment name with new labels alongside the old"
+      - "Point Service at labels shared by both, then remove old"
+      - "Or keep old selector and only add labels to template"
+  - id: chart-governance
+    kind: design
+    difficulty: hard
+    prompt: "50 microservices each maintain their own copy-pasted Helm chart. Design a better approach."
+    key_points:
+      - "Shared library or umbrella chart with sane defaults"
+      - "Versioned charts in an OCI registry"
+      - "Values schema (values.schema.json) to validate inputs"
+      - "CI with helm lint, unit tests and policy checks"
+      - "GitOps tool deploying per-environment values"

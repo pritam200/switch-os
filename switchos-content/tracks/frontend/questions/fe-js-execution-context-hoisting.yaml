@@ -1,0 +1,78 @@
+topic: fe-js-execution-context-hoisting
+questions:
+  - id: hoisting-basics
+    kind: concept
+    difficulty: easy
+    prompt: "What is hoisting in JavaScript? Explain how var, let, const, function declarations and function expressions behave differently when used before their declaration line."
+    key_points:
+      - "Creation phase registers declarations before code runs; nothing is physically moved"
+      - "var is hoisted and initialised to undefined"
+      - "let/const/class are hoisted but uninitialised until the declaration runs (TDZ), access throws ReferenceError"
+      - "Function declarations are hoisted with their body, so they are callable early"
+      - "Function expressions/arrow functions follow the rules of the variable that holds them"
+  - id: tdz-output
+    kind: output
+    difficulty: easy
+    prompt: "Predict the output:\nconsole.log(a);\nconsole.log(typeof b);\nconsole.log(c);\nvar a = 1;\nlet c = 3;"
+    key_points:
+      - "First line logs undefined because var a is initialised to undefined"
+      - "typeof b logs 'undefined' since b is never declared anywhere"
+      - "console.log(c) throws ReferenceError: Cannot access 'c' before initialization"
+      - "Execution stops at the throw; typeof does not protect TDZ variables, only undeclared ones"
+  - id: execution-context-phases
+    kind: concept
+    difficulty: medium
+    prompt: "Walk me through what the engine does when a function is invoked: creation of the execution context, the call stack, and what a lexical environment contains."
+    key_points:
+      - "A new function execution context is pushed onto the call stack"
+      - "Creation phase: environment record built with params, var, function and let/const bindings"
+      - "this binding and outer environment reference (lexical parent) are set"
+      - "Execution phase assigns values line by line; context popped when function returns"
+      - "Global execution context is created first and stays at the bottom of the stack"
+  - id: function-vs-var-same-name
+    kind: output
+    difficulty: medium
+    prompt: "What does this log and why?\nconsole.log(typeof foo);\nvar foo = 'x';\nfunction foo() {}\nconsole.log(typeof foo);"
+    key_points:
+      - "First log is 'function': function declarations win over var during creation phase"
+      - "var foo does not overwrite the binding at creation time since it only declares"
+      - "Assignment foo = 'x' runs at execution time"
+      - "Second log is 'string'"
+  - id: tdz-default-params
+    kind: debugging
+    difficulty: medium
+    prompt: "A teammate wrote function init(a = b, b = 2) { return a + b } and init() throws ReferenceError. Explain the root cause and the fix."
+    key_points:
+      - "Default parameters are evaluated left to right in their own scope"
+      - "b is in its TDZ when a's default is evaluated"
+      - "Fix by reordering params (b first) or not referencing later params"
+      - "Same TDZ rule applies to let/const and class declarations"
+  - id: block-scope-loop
+    kind: scenario
+    difficulty: medium
+    prompt: "A legacy dashboard attaches click handlers in for (var i = 0; i < tabs.length; i++) and every tab opens the last panel. Why, and give two fixes."
+    key_points:
+      - "var is function-scoped so all closures share one i, which equals tabs.length after the loop"
+      - "let creates a fresh binding per iteration, fixing it directly"
+      - "Alternative: IIFE or bind/forEach to capture the index"
+      - "Better still: event delegation with data-index on a parent element"
+  - id: class-hoisting-trap
+    kind: debugging
+    difficulty: hard
+    prompt: "In a module, a helper at the top calls new Logger() and the module crashes on import with 'Cannot access Logger before initialization', though class Logger is defined lower in the same file. Explain, and how circular imports make this worse."
+    key_points:
+      - "Class declarations are hoisted into the TDZ like let, unlike function declarations"
+      - "Top-level code runs in order, so instantiation before the class line throws"
+      - "With circular ES module imports, a module may evaluate before its dependency finished, leaving live bindings in TDZ"
+      - "Fix: move usage after declaration, defer to a function call, or break the import cycle"
+      - "Bundlers preserve this behaviour; it is not a transpiler quirk"
+  - id: strict-mode-globals
+    kind: design
+    difficulty: hard
+    prompt: "Explain how strict mode and ES modules change global scope behaviour: implicit globals, top-level this, and var at top level. Why does this matter for a shared script tag widget?"
+    key_points:
+      - "Strict mode makes assignment to undeclared variables throw instead of creating globals"
+      - "Modules are always strict; top-level this is undefined"
+      - "Top-level var/function in a module does not become a window property"
+      - "Classic scripts share one global scope so top-level names can collide with host page"
+      - "Widgets should ship as modules or wrap in an IIFE and expose one namespaced global deliberately"

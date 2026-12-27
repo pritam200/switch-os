@@ -49,11 +49,22 @@ class SchedulerTest {
         assertThat(perDay.values()).allMatch(m -> m <= 90 * 1.15);
         assertThat(tasks).noneMatch(t -> t.topicSlug().equals("cut"));
 
-        int lastLearn = lastIndex(tasks, "arrays", Slot.LEARN);
+        int firstLearn = firstIndex(tasks, "arrays", Slot.LEARN);
         int firstPractice = firstIndex(tasks, "arrays", Slot.PRACTICE);
         int check = firstIndex(tasks, "arrays", Slot.CHECK);
-        assertThat(lastLearn).isLessThan(firstPractice);
+        assertThat(firstLearn).isLessThan(firstPractice);
+        assertThat(firstPractice).isLessThan(lastIndex(tasks, "arrays", Slot.LEARN));
         assertThat(lastIndex(tasks, "arrays", Slot.PRACTICE)).isLessThan(check);
+    }
+
+    @Test
+    void newUsersFirstDayIsShort() {
+        List<Task> tasks = Scheduler.schedule(Scheduler.workFor(TOPICS, Map.of()), List.of(), Map.of(), weekdayEvenings(180), MONDAY, 3);
+        int dayOne = tasks.stream().filter(t -> t.date().equals(MONDAY)).mapToInt(Task::minutes).sum();
+        int dayTwo = tasks.stream().filter(t -> t.date().equals(MONDAY.plusDays(1))).mapToInt(Task::minutes).sum();
+        assertThat(dayOne).isBetween(1, 60);
+        assertThat(dayTwo).isGreaterThan(60);
+        assertThat(tasks.stream().filter(t -> t.date().equals(MONDAY)).findFirst().orElseThrow().slot()).isEqualTo(Slot.LEARN);
     }
 
     @Test

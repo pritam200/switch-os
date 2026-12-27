@@ -1,0 +1,76 @@
+topic: fe-js-higher-order-functions-currying
+questions:
+  - id: hof-definition
+    kind: concept
+    difficulty: easy
+    prompt: "What is a higher-order function? Give examples from the language and from React."
+    key_points:
+      - "Takes a function as an argument or returns a function"
+      - "Array map/filter/reduce, setTimeout, addEventListener"
+      - "React: higher-order components, hooks returning callbacks"
+      - "Enables abstraction and reuse of behaviour"
+  - id: curry-sum-output
+    kind: output
+    difficulty: easy
+    prompt: "Predict the output:\nconst add = a => b => c => a + b + c;\nconst add5 = add(2)(3);\nconsole.log(add5(4), add(1)(1)(1));"
+    key_points:
+      - "Logs 9 3"
+      - "Each arrow returns a function capturing earlier args via closure"
+      - "add5 is c => 2 + 3 + c"
+  - id: generic-curry
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement curry(fn) so curry(f)(1)(2)(3), curry(f)(1, 2)(3) and curry(f)(1)(2, 3) all work for a 3-arity function."
+    key_points:
+      - "Use fn.length to know required arity"
+      - "Accumulate args across calls"
+      - "Invoke fn when collected args >= arity"
+      - "Otherwise return a function that collects more"
+      - "Preserve this with apply"
+  - id: infinite-sum
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement sum so that sum(1)(2)(3)() returns 6 and sum(5)() returns 5."
+    key_points:
+      - "Return a function that accumulates total via closure"
+      - "Calling with no argument returns the total"
+      - "Each call with an argument returns a new function"
+      - "Discuss valueOf/toString alternative and why explicit call is clearer"
+  - id: compose-pipe
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement compose and pipe. Where would you use them in a frontend codebase?"
+    key_points:
+      - "compose applies right to left using reduceRight"
+      - "pipe applies left to right using reduce"
+      - "Each function takes one input and returns output for the next"
+      - "Uses: data transforms, middleware chains, normalising API responses"
+  - id: memoize-impl
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement memoize(fn) with a custom key resolver. What are the risks of memoizing in long-running apps?"
+    key_points:
+      - "Use a Map keyed by resolver(...args) or JSON-serialised args"
+      - "Return cached value on hit, else compute and store"
+      - "Unbounded cache leaks memory; use LRU or WeakMap for object keys"
+      - "Only pure functions are safe to memoize"
+      - "JSON.stringify keys break for functions, cycles and key order"
+  - id: memoize-async-bug
+    kind: debugging
+    difficulty: hard
+    prompt: "A memoized fetchPrice(sku) caches the promise. After one network failure, that SKU shows an error until page reload. Explain and fix."
+    key_points:
+      - "Rejected promise was cached and returned on every later call"
+      - "Evict the cache entry in a catch handler"
+      - "Consider TTL so prices refresh"
+      - "Ensure the error still propagates to the original caller"
+  - id: hoc-vs-hooks
+    kind: design
+    difficulty: hard
+    prompt: "Your team has withAuth, withTracking and withTheme HOCs wrapping many pages. Discuss problems with HOC stacking and how you would migrate."
+    key_points:
+      - "Wrapper hell in devtools and hard-to-trace prop origins"
+      - "Prop name collisions and need to forward refs/statics"
+      - "Custom hooks give the same reuse with explicit data flow"
+      - "Migrate incrementally: expose a hook and keep HOC as thin adapter"
+      - "HOCs still fine for route guards or cross-cutting rendering wrappers"

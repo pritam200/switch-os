@@ -1,0 +1,81 @@
+topic: db-schema-design-and-normalisation
+questions:
+  - id: normal-forms
+    kind: concept
+    difficulty: easy
+    prompt: "Explain 1NF, 2NF and 3NF with a simple example of a table that violates 3NF."
+    key_points:
+      - "1NF: atomic values, no repeating groups"
+      - "2NF: no non-key attribute depends on part of a composite key"
+      - "3NF: no transitive dependencies; non-key columns depend only on the key"
+      - "Example: orders storing customer_city alongside customer_id violates 3NF"
+      - "Normalisation prevents update, insert and delete anomalies"
+  - id: relationships
+    kind: concept
+    difficulty: easy
+    prompt: "How do you model one-to-one, one-to-many and many-to-many relationships in a relational schema?"
+    key_points:
+      - "One-to-many: foreign key on the many side"
+      - "Many-to-many: junction table with composite PK or surrogate plus unique constraint"
+      - "One-to-one: FK with unique constraint or shared primary key"
+      - "Index foreign key columns (PostgreSQL does not do it automatically)"
+      - "Junction tables often gain attributes (enrolled_at, role)"
+  - id: denormalise
+    kind: design
+    difficulty: medium
+    prompt: "When would you deliberately denormalise, and how do you keep denormalised data consistent?"
+    key_points:
+      - "Read-heavy paths where joins or aggregates are too slow (order count on customer, feed tables)"
+      - "Snapshot data that must not change, like price at order time, is correct modelling, not a hack"
+      - "Keep consistent with triggers, same-transaction updates, or async events with reconciliation"
+      - "Materialized views for reporting with REFRESH ... CONCURRENTLY"
+      - "Measure before denormalising; it adds write complexity"
+  - id: ecommerce-schema
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write the DDL for users, products, orders and order_items for an Indian e-commerce app. Include constraints and indexes you would ship on day one."
+    key_points:
+      - "order_items stores quantity and unit price snapshot at purchase time"
+      - "Money as NUMERIC(12,2) or BIGINT paise; never float; include currency if multi-currency"
+      - "NOT NULL, CHECK (quantity > 0), FKs, unique email (case-insensitive)"
+      - "Indexes on orders(user_id, created_at DESC) and FK columns"
+      - "Order status as constrained text/enum; created_at timestamptz"
+  - id: pk-choice
+    kind: design
+    difficulty: medium
+    prompt: "BIGINT identity, UUIDv4 or UUIDv7 for primary keys of a new multi-region service? Justify."
+    key_points:
+      - "BIGINT identity: compact and fast but requires central generation and leaks counts"
+      - "UUIDv4: generate anywhere, but random inserts fragment B-tree indexes and hurt cache locality"
+      - "UUIDv7: time-ordered, so index-friendly; PostgreSQL 18 has built-in uuidv7()"
+      - "UUID is 16 bytes vs 8; affects every FK and index"
+      - "Natural keys rarely stay stable; use surrogates plus unique constraints on natural ones"
+  - id: soft-delete-unique
+    kind: debugging
+    difficulty: medium
+    prompt: "Users are soft-deleted with deleted_at. A user who deleted their account cannot re-register: duplicate key on users_email_key. How do you fix the schema?"
+    key_points:
+      - "Unique constraint covers soft-deleted rows too"
+      - "Replace with a partial unique index: UNIQUE (lower(email)) WHERE deleted_at IS NULL"
+      - "Ensure all queries filter deleted rows (Hibernate @SQLRestriction / @SoftDelete in 6.4+)"
+      - "Consider archiving deleted rows instead, plus GDPR erasure needs"
+  - id: zero-downtime-migration
+    kind: scenario
+    difficulty: hard
+    prompt: "You need to rename a column and make a new column NOT NULL on a 200-million-row PostgreSQL table with live traffic and rolling deployments. Plan the migration."
+    key_points:
+      - "Expand-contract: add new column, dual-write from app, backfill in batches, switch reads, drop old later"
+      - "ADD COLUMN with a constant default is metadata-only since PostgreSQL 11"
+      - "NOT NULL safely: add CHECK (col IS NOT NULL) NOT VALID, VALIDATE CONSTRAINT, then SET NOT NULL"
+      - "Set lock_timeout so DDL does not queue behind long transactions and block everyone"
+      - "Each step backward compatible with old and new app versions during rollout"
+  - id: multi-tenant
+    kind: design
+    difficulty: hard
+    prompt: "Design the data model for a B2B SaaS with 2,000 tenants ranging from tiny to very large. Shared schema, schema per tenant, or database per tenant?"
+    key_points:
+      - "Shared tables with tenant_id: cheapest, simplest migrations; risk of leaks and noisy neighbours"
+      - "Leading tenant_id in indexes and enforce isolation with PostgreSQL row-level security"
+      - "Schema per tenant: better isolation, but thousands of schemas slow migrations and catalog"
+      - "Database per tenant: strongest isolation and per-tenant restore; operationally heavy"
+      - "Hybrid: shared for small tenants, dedicated for large or regulated ones"

@@ -1,0 +1,82 @@
+topic: fe-perf-react-profiling-virtualisation
+questions:
+  - id: why-rerender
+    kind: concept
+    difficulty: easy
+    prompt: "What causes a React component to re-render, and what tools exist to skip unnecessary re-renders?"
+    key_points:
+      - "Own state change, parent re-render, or a consumed context value change"
+      - "Props changing is not required: children re-render with the parent by default"
+      - "memo skips re-render when props are shallowly equal"
+      - "useMemo/useCallback keep identities stable; React Compiler automates this"
+      - "Re-render is not a DOM update; only diffs are committed"
+  - id: devtools-profiler
+    kind: concept
+    difficulty: easy
+    prompt: "How do you use the React DevTools Profiler to find a slow component?"
+    key_points:
+      - "Record an interaction, then inspect commits in flamegraph and ranked views"
+      - "Enable 'record why each component rendered'"
+      - "Highlight updates to see what re-renders while interacting"
+      - "The <Profiler> component's onRender gives timings programmatically"
+      - "Profile a production-profiling build for realistic numbers"
+  - id: react-compiler
+    kind: concept
+    difficulty: medium
+    prompt: "What does the React Compiler do, what does it require from your code, and does it make useMemo/useCallback obsolete?"
+    key_points:
+      - "Build-time compiler that automatically memoises components and values"
+      - "Requires code that follows the Rules of React (pure render, no mutation of props/state)"
+      - "Skips or bails out of components that break the rules; use the ESLint plugin to catch them"
+      - "Manual memo still useful as an escape hatch or for effect dependency control"
+      - "Does not fix expensive work itself or oversized lists"
+  - id: context-rerender
+    kind: debugging
+    difficulty: medium
+    prompt: "Typing in a form input re-renders the entire app. The app has one context holding form state, user and theme. Diagnose and fix."
+    key_points:
+      - "Every context consumer re-renders when the value changes"
+      - "Value object created inline each render changes identity every time"
+      - "Split contexts by update frequency (form state vs theme/user)"
+      - "Colocate fast-changing state near where it is used"
+      - "Use a store with selectors (useSyncExternalStore based) for fine-grained subscriptions"
+  - id: windowing-concept
+    kind: concept
+    difficulty: medium
+    prompt: "What is list virtualisation (windowing), when do you need it, and what are its costs?"
+    key_points:
+      - "Render only visible rows plus an overscan buffer"
+      - "Needed when thousands of rows make DOM size and render time explode"
+      - "Fixed heights are simple; variable heights need measurement and caching"
+      - "Libraries: TanStack Virtual, react-window"
+      - "content-visibility: auto is a lighter CSS option for moderate lists"
+  - id: memo-inline-callback
+    kind: output
+    difficulty: medium
+    prompt: "const Child = memo(({ onClick }) => { console.log('child'); return <button onClick={onClick}>x</button>; });\nfunction Parent() { const [n, setN] = useState(0); return <><p onClick={() => setN(n + 1)}>{n}</p><Child onClick={() => {}} /></>; }\nWhat logs on each click of p (no compiler)?"
+    key_points:
+      - "'child' logs on every Parent re-render"
+      - "Inline arrow creates a new function each render, so memo's shallow compare fails"
+      - "useCallback with stable deps would let memo skip"
+      - "With the React Compiler enabled, the callback would be memoised automatically"
+      - "memo compares each prop with Object.is"
+  - id: fixed-virtual-list
+    kind: hands_on
+    difficulty: hard
+    prompt: "Implement a fixed-row-height virtual list component: props items, rowHeight, height, renderRow."
+    key_points:
+      - "Scroll container with fixed height and overflow auto; inner spacer of items.length * rowHeight"
+      - "start = floor(scrollTop / rowHeight), end = start + ceil(height / rowHeight) + overscan, clamped"
+      - "Position rows with absolute top or translateY offset"
+      - "Stable keys based on item id, not visible index"
+      - "Update on scroll efficiently (passive listener, state only when start changes)"
+  - id: virtual-a11y
+    kind: scenario
+    difficulty: hard
+    prompt: "After virtualising a 5,000-row table, QA reports that browser find, screen readers and returning from a detail page all broke. How do you address each?"
+    key_points:
+      - "Unrendered rows are not findable: provide in-app search or filter"
+      - "Use aria-rowcount and aria-rowindex so screen readers know total size and position"
+      - "Manage focus when the focused row unmounts (keep it rendered or restore by index)"
+      - "Save scroll offset or anchor index and restore after data loads"
+      - "Question whether pagination or content-visibility is a better fit"

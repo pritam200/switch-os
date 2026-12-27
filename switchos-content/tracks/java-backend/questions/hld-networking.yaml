@@ -1,0 +1,79 @@
+topic: hld-networking
+questions:
+  - id: dns
+    kind: concept
+    difficulty: easy
+    prompt: "What happens during DNS resolution when a user opens api.example.com, and how does TTL affect deployments?"
+    key_points:
+      - "Browser/OS cache, then recursive resolver, root, TLD, authoritative servers"
+      - "A/AAAA or CNAME records returned with TTL"
+      - "Long TTL delays failover/migration; lower TTL before planned changes"
+      - "DNS-based load balancing and geo-routing (Route 53 latency routing)"
+  - id: l4-l7
+    kind: concept
+    difficulty: easy
+    prompt: "Compare L4 and L7 load balancers. Give AWS examples."
+    key_points:
+      - "L4 works on TCP/UDP, forwards connections without inspecting HTTP: AWS NLB"
+      - "L7 understands HTTP: path/host routing, header rules, TLS termination: AWS ALB"
+      - "L4 is faster with lower latency and preserves client IP"
+      - "L7 enables canary, auth, WAF integration"
+  - id: cdn
+    kind: concept
+    difficulty: medium
+    prompt: "How does a CDN improve performance, and what content can you cache? How do you invalidate?"
+    key_points:
+      - "Edge PoPs serve cached content close to users, reducing RTT and origin load"
+      - "Static assets, images, video segments; some API responses with Cache-Control"
+      - "Cache key design: path, query, headers"
+      - "Invalidate by versioned URLs (preferred) or purge API"
+      - "Origin shield to reduce origin hits"
+  - id: reverse-proxy
+    kind: hands_on
+    difficulty: medium
+    prompt: "Put Nginx in front of two local Spring Boot instances: TLS termination, round-robin, health-based failover. Then confirm the app sees the real client IP and scheme."
+    key_points:
+      - "upstream block with two servers, max_fails and fail_timeout for passive health checks"
+      - "ssl_certificate for TLS termination; proxy_pass over HTTP to upstream"
+      - "Set X-Forwarded-For, X-Forwarded-Proto, Host headers"
+      - "Spring: server.forward-headers-strategy=framework so redirects and request.getScheme() are correct"
+      - "Stop one instance and verify traffic fails over"
+  - id: sticky-scenario
+    kind: scenario
+    difficulty: medium
+    prompt: "After moving to 6 instances behind a load balancer, users randomly get logged out. What is happening and what do you do?"
+    key_points:
+      - "Sessions stored in memory per instance; requests land on different instances"
+      - "Sticky sessions are a quick fix but hurt balancing and failover"
+      - "Proper fix: stateless JWT or externalised session (Spring Session with Redis)"
+      - "Check cookie domain/path and LB configuration"
+  - id: latency-debug
+    kind: debugging
+    difficulty: medium
+    prompt: "Users in Chennai report 2-second API latency while server-side metrics show 50 ms. How do you investigate?"
+    key_points:
+      - "Gap is in network/client: DNS, TLS handshake, routing, payload size"
+      - "Check where servers are hosted vs users (e.g. us-east vs ap-south-1)"
+      - "Use synthetic monitoring/RUM, curl -w timing breakdown"
+      - "Fixes: regional deployment, CDN/edge, keep-alive, HTTP/2, compression"
+      - "Check LB and proxy logs for queueing"
+  - id: http-versions
+    kind: concept
+    difficulty: hard
+    prompt: "Compare HTTP/1.1, HTTP/2 and HTTP/3 for API traffic. When does HTTP/3 help?"
+    key_points:
+      - "HTTP/1.1: one request per connection at a time; head-of-line blocking"
+      - "HTTP/2: multiplexing streams over one TCP connection, header compression; TCP HOL remains"
+      - "HTTP/3 over QUIC/UDP: no TCP HOL, faster handshakes (0-RTT), connection migration"
+      - "Helps lossy mobile networks most"
+      - "gRPC uses HTTP/2"
+  - id: multi-region
+    kind: design
+    difficulty: hard
+    prompt: "Design traffic routing for an app serving India and Southeast Asia from two regions with failover."
+    key_points:
+      - "Geo/latency-based DNS or anycast global LB"
+      - "Health checks to fail traffic to the other region"
+      - "Data replication strategy: active-passive vs active-active"
+      - "Session and cache considerations across regions"
+      - "Data residency: Indian user payment data must stay in India (RBI)"

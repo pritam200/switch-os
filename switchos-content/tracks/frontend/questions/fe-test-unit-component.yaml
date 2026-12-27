@@ -1,0 +1,82 @@
+topic: fe-test-unit-component
+questions:
+  - id: rtl-philosophy
+    kind: concept
+    difficulty: easy
+    prompt: "What is the guiding principle of React Testing Library, and what query priority does it recommend?"
+    key_points:
+      - "Test behaviour the user sees, not implementation details"
+      - "Prefer getByRole (with name), then getByLabelText, getByPlaceholderText, getByText"
+      - "getByTestId is a last resort"
+      - "Role queries double as accessibility checks"
+      - "Avoid testing internal state or component instances"
+  - id: query-variants
+    kind: concept
+    difficulty: easy
+    prompt: "Explain getBy, queryBy and findBy queries and when to use each."
+    key_points:
+      - "getBy throws if not found (or multiple found): use for elements that must exist"
+      - "queryBy returns null: use to assert absence"
+      - "findBy returns a promise and retries: use for async appearance"
+      - "*AllBy variants return arrays"
+      - "Do not wrap findBy in waitFor"
+  - id: msw-fetch-test
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a component test for a UserCard that fetches /api/user and shows the name, including the error state. Mock the network with MSW."
+    key_points:
+      - "setupServer with handlers; listen before all, resetHandlers after each, close after all"
+      - "render then await screen.findByText('Asha') or findByRole"
+      - "Override with server.use returning a 500 for the error test"
+      - "Assert loading state if it is part of the behaviour"
+      - "No mocking of fetch internals or component hooks"
+  - id: act-warning
+    kind: debugging
+    difficulty: medium
+    prompt: "Tests pass but log 'An update to X inside a test was not wrapped in act(...)'. What does it mean and how do you fix it?"
+    key_points:
+      - "A state update happened after the test stopped awaiting (async effect, timer)"
+      - "Await the resulting UI with findBy or waitFor"
+      - "await user-event calls (v14 APIs are async)"
+      - "Flush or clear fake timers; clean up subscriptions"
+      - "In React 19, act is imported from 'react' if needed directly"
+  - id: user-event-vs-fireevent
+    kind: concept
+    difficulty: medium
+    prompt: "Why prefer user-event over fireEvent, and how do you set it up correctly?"
+    key_points:
+      - "user-event simulates full interactions (focus, keydown, input, keyup, click)"
+      - "fireEvent dispatches one DOM event only"
+      - "const user = userEvent.setup() before render; await user.type/click"
+      - "With fake timers pass advanceTimers to setup"
+      - "Catches bugs like disabled buttons or pointer-events: none"
+  - id: debounce-fake-timers
+    kind: hands_on
+    difficulty: medium
+    prompt: "Test a search box that calls onSearch 300ms after the user stops typing, using Vitest fake timers."
+    key_points:
+      - "vi.useFakeTimers() and userEvent.setup({ advanceTimers: vi.advanceTimersByTime })"
+      - "Type the query, assert onSearch not called yet"
+      - "Advance by 300ms and assert a single call with the final value"
+      - "Restore real timers in afterEach"
+      - "Avoid real sleeps in tests"
+  - id: flaky-ci
+    kind: scenario
+    difficulty: hard
+    prompt: "Your component test suite passes locally but fails randomly in CI. How do you track down and fix flakiness?"
+    key_points:
+      - "Shared state leaking between tests: module mocks, MSW handlers, localStorage, singletons"
+      - "Order dependence: run with shuffled order to reproduce"
+      - "Timing: real timers, waitFor with side effects, missing awaits"
+      - "Environment differences: timezone, locale, CPU speed, real network calls"
+      - "Fix root causes; automatic retries only hide problems"
+  - id: test-strategy
+    kind: design
+    difficulty: hard
+    prompt: "Propose a testing strategy for a mid-size React app: what to test at each level and what tools to use."
+    key_points:
+      - "Static checks: TypeScript and ESLint catch a whole class of bugs"
+      - "Unit tests for pure logic and hooks; component integration tests for most UI behaviour"
+      - "A few end-to-end tests (Playwright) for critical user journeys"
+      - "Mock at the network boundary (MSW) rather than internal modules"
+      - "Add accessibility checks (axe) and treat coverage as a signal, not a target"

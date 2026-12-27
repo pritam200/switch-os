@@ -1,0 +1,80 @@
+topic: fr-resume-linkedin-naukri
+questions:
+  - id: rewrite-bullet
+    kind: hands_on
+    difficulty: easy
+    prompt: "Rewrite this resume bullet: 'Worked on a web app using React and Node.' Done when it starts with a strong verb, names your part and has a number."
+    key_points:
+      - "Start with an action verb: Built, Designed, Reduced"
+      - "State what you built and for whom"
+      - "Add a metric: users, latency, time saved, test coverage"
+      - "Example: Built a React + Node expense tracker used by 120 hostel students; cut API response time 40% with indexing"
+  - id: ats-basics
+    kind: concept
+    difficulty: easy
+    prompt: "What does an ATS do with your resume and what formatting breaks it?"
+    key_points:
+      - "Parses text into fields and matches keywords to the job"
+      - "Tables, text boxes, images and multi-column layouts can scramble parsing"
+      - "Use standard headings: Education, Skills, Projects, Experience"
+      - "Submit PDF or DOCX as asked; avoid headers/footers for key info"
+  - id: fresher-layout
+    kind: concept
+    difficulty: easy
+    prompt: "What sections should a fresher's one-page resume have and in what order?"
+    key_points:
+      - "Name, contact, LinkedIn and GitHub"
+      - "Education with CGPA (if decent) and graduation year"
+      - "Skills grouped: languages, frameworks, tools"
+      - "Projects with links and metrics before extracurriculars"
+      - "Internships, achievements (coding ratings, hackathons), certifications"
+  - id: tailor-to-jd
+    kind: hands_on
+    difficulty: medium
+    prompt: "Take one real job description and tailor your resume to it. Done when the top 8 JD keywords you genuinely have appear in your skills or bullets and irrelevant items are cut."
+    key_points:
+      - "Highlight required skills and repeated terms in the JD"
+      - "Mirror exact wording where truthful (e.g. 'REST APIs')"
+      - "Reorder projects so the most relevant is first"
+      - "Never add skills you cannot discuss"
+      - "Keep one page"
+  - id: no-internship
+    kind: scenario
+    difficulty: medium
+    prompt: "You have no internship. How do you make your resume competitive?"
+    key_points:
+      - "Lead with 2-3 strong projects with live links and metrics"
+      - "Open source contributions or freelance work"
+      - "Competitive programming ratings and hackathon results"
+      - "Relevant coursework or certifications only if they add signal"
+      - "Clean, active GitHub"
+  - id: linkedin-naukri
+    kind: hands_on
+    difficulty: medium
+    prompt: "Update your LinkedIn and Naukri profiles. Done when the headline names your target role and stack, the About section is 3-5 lines with a project highlight, and Naukri key skills match your resume."
+    key_points:
+      - "Headline: e.g. Final-year CSE | Java, Spring Boot, React | Seeking SDE roles"
+      - "Professional photo and custom URL"
+      - "About: who you are, what you build, one result"
+      - "Naukri: complete profile, key skills, resume headline"
+      - "Refresh profile regularly; recruiters filter by recent activity"
+  - id: defend-metric
+    kind: scenario
+    difficulty: hard
+    prompt: "Your resume says 'Improved performance by 80%.' The interviewer asks how you measured it and you are unsure. How should you have prepared, and what do you say now? Use STAR."
+    key_points:
+      - "Situation/task: describe the slow page or query honestly"
+      - "Action: what you changed (index, caching, query fix)"
+      - "Result: give the real measurement and method, even if rough"
+      - "If unsure, say so and correct the number; honesty beats bluffing"
+      - "Lesson: only put numbers you can explain"
+  - id: low-cgpa-gap
+    kind: scenario
+    difficulty: hard
+    prompt: "Your CGPA is 6.8 and you have a one-year gap. How do you present this on the resume and in the interview?"
+    key_points:
+      - "Check eligibility cutoffs; apply where you qualify"
+      - "Put projects and skills above education if they are stronger"
+      - "Explain the gap briefly and factually (health, exam prep, family)"
+      - "Show what you did in the gap: courses, projects"
+      - "Do not lie about dates; background checks catch it"

@@ -1,0 +1,82 @@
+topic: fe-net-fetch-abort-retries
+questions:
+  - id: fetch-rejection
+    kind: concept
+    difficulty: easy
+    prompt: "When does a fetch promise reject and when does it resolve? What does that mean for error handling?"
+    key_points:
+      - "Rejects only on network failure, CORS failure or abort"
+      - "Resolves for any HTTP status, including 404 and 500"
+      - "Check response.ok or status explicitly"
+      - "Body can be read only once; clone() if needed twice"
+      - "Wrap fetch in a helper that normalises errors"
+  - id: abort-controller
+    kind: concept
+    difficulty: easy
+    prompt: "How do AbortController, AbortSignal.timeout and AbortSignal.any work with fetch?"
+    key_points:
+      - "controller.abort(reason) rejects the pending fetch with signal.reason"
+      - "Default reason is a DOMException named AbortError"
+      - "AbortSignal.timeout(ms) aborts with a TimeoutError DOMException"
+      - "AbortSignal.any([...]) combines signals, e.g. user cancel plus timeout"
+      - "Aborting also stops body streaming and can be used for event listeners"
+  - id: stale-search-results
+    kind: debugging
+    difficulty: medium
+    prompt: "Typing 'react' quickly in a search box sometimes shows results for 'rea'. Why, and how do you fix it in React?"
+    key_points:
+      - "Responses arrive out of order; the slower earlier request resolves last"
+      - "Abort the previous request when a new query starts"
+      - "In useEffect, abort or set an ignore flag in cleanup"
+      - "Alternatively track the latest request id and drop stale results"
+      - "Data libraries keyed by query (TanStack Query, SWR) handle this for you"
+  - id: fetch-with-retry
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement fetchWithRetry(url, options, {retries, baseDelay}) with exponential backoff and jitter."
+    key_points:
+      - "Retry only network errors and 408/429/5xx, never other 4xx"
+      - "Honour Retry-After when present"
+      - "Delay = min(cap, base * 2^attempt) with random jitter"
+      - "Respect options.signal: stop waiting and abort if cancelled"
+      - "Only retry idempotent requests unless an idempotency key is sent"
+  - id: request-dedup
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement dedupedFetch(key, fn) so concurrent calls with the same key share one in-flight request."
+    key_points:
+      - "Map of key to in-flight promise; return existing promise if present"
+      - "Delete the entry in finally so later calls fetch fresh data"
+      - "Share parsed data, not the Response (body can be consumed once)"
+      - "Key must include method, URL and relevant body/params"
+      - "Do not cache rejected promises permanently"
+  - id: strict-mode-double-fetch
+    kind: scenario
+    difficulty: medium
+    prompt: "In development with React 19 StrictMode, your useEffect fetch fires twice. A teammate wants to remove StrictMode. What do you say?"
+    key_points:
+      - "StrictMode mounts, unmounts and remounts components in development to expose missing cleanup"
+      - "Does not happen in production builds"
+      - "Fix: abort in effect cleanup or ignore stale results"
+      - "Better: use a data library, framework loader, or use() with a cached promise"
+      - "Removing StrictMode hides real bugs"
+  - id: abort-reason-output
+    kind: output
+    difficulty: hard
+    prompt: "What logs?\nconst c1 = new AbortController();\nfetch('/x', {signal: c1.signal}).catch(e => console.log('1', e.name));\nc1.abort();\nconst c2 = new AbortController();\nfetch('/y', {signal: c2.signal}).catch(e => console.log('2', e, e.name));\nc2.abort('stop');"
+    key_points:
+      - "fetch rejects with signal.reason"
+      - "First logs: 1 AbortError (default reason is DOMException AbortError)"
+      - "Second logs: 2 stop undefined, because the reason is the string 'stop'"
+      - "Code that checks e.name === 'AbortError' misses custom reasons"
+      - "AbortSignal.timeout gives name TimeoutError"
+  - id: idempotent-payment
+    kind: design
+    difficulty: hard
+    prompt: "Design the client-side submit flow for a payment button on flaky mobile networks so retries never double-charge."
+    key_points:
+      - "Generate an idempotency key per user intent and reuse it across retries"
+      - "Disable the button and show pending state to prevent double submits"
+      - "Auto-retry only on network error or 5xx, with backoff"
+      - "On timeout the outcome is unknown: poll a status endpoint before retrying"
+      - "Server must store results by idempotency key and return the same response"

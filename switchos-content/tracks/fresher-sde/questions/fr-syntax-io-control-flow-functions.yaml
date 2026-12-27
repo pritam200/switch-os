@@ -1,0 +1,81 @@
+topic: fr-syntax-io-control-flow-functions
+questions:
+  - id: fast-input
+    kind: concept
+    difficulty: easy
+    prompt: "Reading 10^6 integers with cin (C++), Scanner (Java) or input() (Python) can time out on judges. Why, and how do you speed up input and output in each language?"
+    key_points:
+      - "C++: ios::sync_with_stdio(false) and cin.tie(nullptr); prefer '\\n' over endl because endl flushes"
+      - "Java: BufferedReader with StringTokenizer or StreamTokenizer instead of Scanner (regex-based, slow)"
+      - "Python: sys.stdin.readline or sys.stdin.buffer.read().split() instead of input()"
+      - "Batch output: build one string / StringBuilder / PrintWriter and write once"
+      - "Root cause is per-call overhead and flushing, not the algorithm"
+  - id: division-modulo-output
+    kind: output
+    difficulty: easy
+    prompt: "What does this Python line print?\nprint(7 // 2, -7 // 2, int(-7 / 2), 7 % -3)\nHow would -7 / 2 and -7 % 2 behave in C++ or Java?"
+    key_points:
+      - "Output: 3 -4 -3 -2"
+      - "Python // floors toward negative infinity, so -7 // 2 is -4"
+      - "int() truncates toward zero, so int(-3.5) is -3"
+      - "Python % takes the sign of the divisor: 7 % -3 is -2"
+      - "C++/Java integer division truncates toward zero: -7 / 2 is -3 and -7 % 2 is -1"
+  - id: loop-continue-break
+    kind: output
+    difficulty: easy
+    prompt: "Trace and give the printed value:\nint sum = 0;\nfor (int i = 0; i < 10; i++) {\n  if (i % 3 == 0) continue;\n  if (i == 8) break;\n  sum += i;\n}\nprintf(\"%d\", sum);"
+    key_points:
+      - "Output: 19"
+      - "i = 0, 3, 6 are skipped by continue"
+      - "i = 1, 2, 4, 5, 7 are added: 1+2+4+5+7 = 19"
+      - "At i = 8 the loop breaks before adding, so 9 is never reached"
+      - "continue jumps to the increment step; break exits the loop entirely"
+  - id: mutable-default-arg
+    kind: debugging
+    difficulty: medium
+    prompt: "def add_item(x, bucket=[]):\n    bucket.append(x)\n    return bucket\nprint(add_item(1))\nprint(add_item(2))\nWhat prints, why is it surprising, and how do you fix it?"
+    key_points:
+      - "Prints [1] then [1, 2]"
+      - "Default values are evaluated once when the def runs, so the same list is shared across calls"
+      - "Fix: use bucket=None and create a new list inside when bucket is None"
+      - "Same trap applies to dict and set defaults; immutable defaults like 0 or None are safe"
+  - id: int-overflow-multiply
+    kind: debugging
+    difficulty: medium
+    prompt: "int a = 100000, b = 100000;\nlong long c = a * b;\nprintf(\"%lld\", c);\nWhy is c wrong even though it is a long long? Does Java have the same issue with long c = a * b?"
+    key_points:
+      - "a * b is computed in 32-bit int first and overflows before being widened"
+      - "10^10 exceeds int max (about 2.147 * 10^9); signed overflow is undefined behaviour in C++"
+      - "Fix: 1LL * a * b or (long long)a * b so the multiply happens in 64-bit"
+      - "Java has the same issue (wraps silently); fix with (long) a * b"
+      - "Python ints are arbitrary precision, so no overflow there"
+  - id: short-circuit-trace
+    kind: output
+    difficulty: medium
+    prompt: "int i = 0, j = 0;\nbool a = (i++ > 0) && (i++ > 0);\nbool b = (j++ == 0) || (++j > 5);\ncout << i << a << j << b;\nWhat is printed? Explain each step."
+    key_points:
+      - "Output: 1011"
+      - "i++ > 0 compares 0 > 0 (false) then i becomes 1; && short-circuits so the second i++ never runs"
+      - "j++ == 0 compares 0 == 0 (true) then j becomes 1; || short-circuits so ++j never runs"
+      - "bool prints as 0 or 1 with cout by default"
+      - "Short-circuit is commonly used for guards like (idx < n && a[idx] > 0)"
+  - id: closure-late-binding
+    kind: output
+    difficulty: hard
+    prompt: "fs = [lambda: i * 10 for i in range(3)]\nprint([f() for f in fs])\nWhat prints, why, and give two ways to get [0, 10, 20]."
+    key_points:
+      - "Prints [20, 20, 20]"
+      - "Lambdas capture the variable i, not its value; i is looked up when called, after the loop ends at 2"
+      - "Fix 1: default argument lambda i=i: i * 10 binds the current value"
+      - "Fix 2: functools.partial or a factory function that takes i as a parameter"
+      - "Java avoids this by requiring captured locals to be effectively final"
+  - id: command-processor
+    kind: hands_on
+    difficulty: hard
+    prompt: "Write a program that reads Q (up to 10^5) lines like 'add 3 5', 'mul 2 7', 'neg 4' and prints one result per line; values fit in 64-bit. Unknown commands or wrong argument counts print ERR. Use fast I/O and a function per command."
+    key_points:
+      - "Read all lines in bulk; split each line into tokens"
+      - "Dispatch with a map from command name to function, or a switch/if chain"
+      - "Validate token count before converting; catch bad numbers and print ERR"
+      - "Use 64-bit types (long long / long) so mul does not overflow for given limits"
+      - "Collect output in a buffer and print once; overall O(Q) time"

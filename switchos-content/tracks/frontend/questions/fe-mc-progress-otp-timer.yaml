@@ -1,0 +1,82 @@
+topic: fe-mc-progress-otp-timer
+questions:
+  - id: progress-bar
+    kind: hands_on
+    difficulty: easy
+    prompt: "Build a ProgressBar component that takes a value from 0 to 100 and animates changes."
+    key_points:
+      - "Clamp value to 0 to 100"
+      - "Animate with transform: scaleX or width transition"
+      - "role=progressbar with aria-valuenow, aria-valuemin, aria-valuemax"
+      - "Optional label text"
+      - "Indeterminate mode when value is unknown"
+  - id: traffic-light
+    kind: hands_on
+    difficulty: easy
+    prompt: "Build a traffic light cycling red, green, yellow with configurable durations per light."
+    key_points:
+      - "Config object of light to duration and next light"
+      - "setTimeout per state change, not setInterval"
+      - "Clear the timeout on unmount"
+      - "Render all three lights with only the active one lit"
+      - "Accessible text for the current state"
+  - id: otp-input
+    kind: hands_on
+    difficulty: medium
+    prompt: "Build a 6-digit OTP input made of separate boxes."
+    key_points:
+      - "Auto-advance focus on digit entry; Backspace on empty moves to previous"
+      - "Paste of the full code fills all boxes"
+      - "Digits only; inputMode='numeric'"
+      - "autocomplete='one-time-code' for SMS autofill"
+      - "onComplete fires when all digits are filled"
+  - id: countdown
+    kind: hands_on
+    difficulty: medium
+    prompt: "Build a countdown timer with start, pause and reset that stays accurate."
+    key_points:
+      - "Store end timestamp; compute remaining from Date.now() each tick"
+      - "Do not decrement a counter per tick (drift)"
+      - "Pause stores remaining ms; resume sets a new end time"
+      - "Clear interval on unmount and at zero"
+      - "Format mm:ss"
+  - id: timer-drift
+    kind: debugging
+    difficulty: medium
+    prompt: "A 60-second timer built with setInterval(() => setSeconds(s => s - 1), 1000) runs slow, especially in background tabs. Why?"
+    key_points:
+      - "Timers are not precise; delays accumulate"
+      - "Background tabs throttle timers (1s or more, intensive throttling later)"
+      - "Main thread work delays callbacks"
+      - "Compute from a fixed end timestamp each tick"
+      - "Recalculate on visibilitychange when the tab returns"
+  - id: stale-interval
+    kind: output
+    difficulty: medium
+    prompt: "What does the UI show after 5 seconds?\nconst [count, setCount] = useState(0);\nuseEffect(() => {\n  const id = setInterval(() => setCount(count + 1), 1000);\n  return () => clearInterval(id);\n}, []);"
+    key_points:
+      - "It shows 1 and stays there"
+      - "The interval closure captured count = 0 forever"
+      - "Each tick sets 0 + 1"
+      - "Fix with setCount(c => c + 1)"
+      - "Or include count in deps (recreates the interval each change)"
+  - id: progress-queue
+    kind: hands_on
+    difficulty: hard
+    prompt: "Build a UI where each click on 'Add' adds a progress bar that fills over 2 seconds, but at most 3 bars fill at once; the rest wait in a queue."
+    key_points:
+      - "State: list of bars with status queued, running, done"
+      - "Start next queued bar when a running one completes"
+      - "Concurrency limit as a parameter"
+      - "Use transitionend or timers per bar; clean up on unmount"
+      - "Avoid starting extra bars due to stale state (use functional updates)"
+  - id: otp-ux-a11y
+    kind: scenario
+    difficulty: hard
+    prompt: "Product asks for an OTP screen that works with SMS autofill on iOS and Android and with screen readers. Multiple boxes or a single input? Discuss."
+    key_points:
+      - "Single input with letter-spacing styling is simplest for autofill and paste"
+      - "autocomplete='one-time-code' enables iOS/Safari suggestions"
+      - "WebOTP API (navigator.credentials.get with otp) on Android Chrome"
+      - "Multiple boxes need labels like 'Digit 1 of 6' and careful focus handling"
+      - "Resend timer, error messaging and rate limits"

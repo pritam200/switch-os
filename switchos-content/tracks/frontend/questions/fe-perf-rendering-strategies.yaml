@@ -1,0 +1,82 @@
+topic: fe-perf-rendering-strategies
+questions:
+  - id: strategies-defs
+    kind: concept
+    difficulty: easy
+    prompt: "Explain CSR, SSR, SSG and ISR. What does each do to TTFB, LCP and server cost?"
+    key_points:
+      - "CSR: empty HTML, JS renders on client; slow LCP on weak devices, cheap servers"
+      - "SSR: HTML per request; better LCP/SEO, higher TTFB and server cost"
+      - "SSG: HTML at build time; fastest from CDN, stale until rebuilt"
+      - "ISR: static pages regenerated in the background after a revalidate period"
+      - "Mix per route based on freshness and personalisation needs"
+  - id: hydration
+    kind: concept
+    difficulty: easy
+    prompt: "What is hydration and why can SSR pages still feel slow to interact with?"
+    key_points:
+      - "Client React attaches event handlers to server-rendered HTML"
+      - "Requires downloading and running the component JS for the page"
+      - "Page is visible but unresponsive until hydration finishes"
+      - "Hydration mismatches force client re-render of parts of the tree"
+      - "Selective hydration and server components reduce the cost"
+  - id: ecommerce-mix
+    kind: scenario
+    difficulty: medium
+    prompt: "For an e-commerce site choose rendering strategies for: home, category listing, product page, cart, and an internal admin dashboard."
+    key_points:
+      - "Home/category: SSG or ISR with short revalidation, cached at CDN"
+      - "Product page: ISR or SSR with cached shell; live price/stock fetched separately"
+      - "Cart: personalised, client-rendered or dynamic SSR, never publicly cached"
+      - "Admin: CSR is fine, SEO irrelevant"
+      - "Justify with freshness, SEO and personalisation"
+  - id: hydration-mismatch
+    kind: debugging
+    difficulty: medium
+    prompt: "You see 'Hydration failed because the server rendered text didn't match the client'. List likely causes and fixes."
+    key_points:
+      - "Dates/times, locale formatting or timezone differences between server and client"
+      - "Math.random or Date.now in render; typeof window branches"
+      - "Invalid HTML nesting (div inside p) that the parser rewrites"
+      - "Browser extensions modifying the DOM"
+      - "Fix: render client-only values in useEffect, use useId, suppressHydrationWarning only for unavoidable text"
+  - id: streaming-ssr
+    kind: concept
+    difficulty: medium
+    prompt: "How does streaming SSR with Suspense work in React, and what does it improve?"
+    key_points:
+      - "renderToPipeableStream / renderToReadableStream send the shell immediately"
+      - "Suspense boundaries stream their content later with inline scripts to swap it in"
+      - "Improves TTFB and FCP; slow data does not block the whole page"
+      - "Selective hydration prioritises boundaries the user interacts with"
+      - "Status code and headers are fixed once the shell is sent"
+  - id: minimal-ssr
+    kind: hands_on
+    difficulty: medium
+    prompt: "Sketch a minimal SSR setup: an Express route that renders <App data={...}/> to HTML and a client entry that hydrates it."
+    key_points:
+      - "Server: renderToPipeableStream (or renderToString) and send HTML with the client bundle script"
+      - "Serialise initial data into the page safely (escape < to avoid script breakout)"
+      - "Client: hydrateRoot(container, <App data={same data} />)"
+      - "Server and client must render the identical tree"
+      - "Handle errors (onShellError) and set correct status codes"
+  - id: rsc-vs-ssr
+    kind: concept
+    difficulty: hard
+    prompt: "Explain React Server Components and how they differ from SSR. Can you use both together?"
+    key_points:
+      - "Server components run only on the server and ship no component JS to the client"
+      - "SSR renders client components to HTML too, but their JS still ships and hydrates"
+      - "'use client' marks the boundary; props crossing it must be serialisable"
+      - "Server components can fetch data directly; 'use server' functions (server actions) handle mutations"
+      - "Usually combined: RSC payload plus SSR HTML for the first load"
+  - id: isr-stale-price
+    kind: scenario
+    difficulty: hard
+    prompt: "An ISR product page with revalidate of 60 seconds still shows an old price several minutes after an admin update. Why, and how do you fix it?"
+    key_points:
+      - "Revalidation is stale-while-revalidate: the first request after expiry triggers regen but gets stale HTML"
+      - "Low-traffic pages may not be regenerated until someone visits"
+      - "A CDN in front may cache the page longer than the framework expects"
+      - "Use on-demand revalidation (revalidatePath/revalidateTag) from an admin webhook"
+      - "Fetch critical volatile data like price on the client or dynamically"

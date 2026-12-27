@@ -1,0 +1,78 @@
+topic: db-sql-querying
+questions:
+  - id: join-types
+    kind: concept
+    difficulty: easy
+    prompt: "Explain INNER, LEFT, RIGHT, FULL OUTER and CROSS joins, with an example of when you would use a LEFT join."
+    key_points:
+      - "INNER returns only matching rows"
+      - "LEFT keeps all left rows with NULLs for unmatched right columns (customers with no orders)"
+      - "FULL OUTER keeps unmatched rows from both sides"
+      - "CROSS is the Cartesian product; self-joins compare rows in the same table"
+      - "Anti-join pattern: LEFT JOIN ... WHERE right.id IS NULL or NOT EXISTS"
+  - id: where-vs-having
+    kind: concept
+    difficulty: easy
+    prompt: "What is the difference between WHERE and HAVING, and in what logical order does SQL evaluate a SELECT?"
+    key_points:
+      - "Logical order: FROM/JOIN, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT"
+      - "WHERE filters rows before grouping; HAVING filters groups after aggregation"
+      - "That is why column aliases from SELECT are not visible in WHERE"
+      - "Filter in WHERE when possible so fewer rows are aggregated"
+  - id: nth-salary
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a query returning the employees with the second highest salary in each department, including ties."
+    key_points:
+      - "DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) in a CTE or subquery"
+      - "Filter where rank = 2"
+      - "DENSE_RANK keeps ties without gaps; RANK would skip; ROW_NUMBER picks one arbitrarily"
+      - "Departments with one distinct salary return nothing; discuss expected behaviour"
+  - id: window-functions
+    kind: concept
+    difficulty: medium
+    prompt: "Explain window functions. How do ROW_NUMBER, RANK, DENSE_RANK, LAG and running SUM differ from GROUP BY?"
+    key_points:
+      - "Window functions compute over a set of rows related to the current row without collapsing rows"
+      - "PARTITION BY defines groups; ORDER BY defines ordering within the window"
+      - "ROW_NUMBER unique, RANK gaps after ties, DENSE_RANK no gaps"
+      - "LAG/LEAD access previous/next rows (day-over-day change)"
+      - "With ORDER BY the default frame is RANGE UNBOUNDED PRECEDING to CURRENT ROW, so peers with equal values are included; use ROWS for strict running totals"
+  - id: not-in-null
+    kind: output
+    difficulty: medium
+    prompt: "Table b has a_id values (1, 2, NULL). Table a has ids 1 to 5. How many rows does this return?\nSELECT * FROM a WHERE id NOT IN (SELECT a_id FROM b);"
+    key_points:
+      - "Zero rows"
+      - "x NOT IN (1, 2, NULL) evaluates to UNKNOWN when x is not 1 or 2, never TRUE"
+      - "Three-valued logic: comparisons with NULL are UNKNOWN"
+      - "Use NOT EXISTS or filter WHERE a_id IS NOT NULL in the subquery"
+  - id: left-join-filter
+    kind: debugging
+    difficulty: medium
+    prompt: "This should list all customers with their 2025 order count, but customers without 2025 orders disappear:\nSELECT c.id, COUNT(o.id) FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.created_at >= '2025-01-01' GROUP BY c.id;"
+    key_points:
+      - "WHERE on the right table removes NULL-extended rows, turning it into an inner join"
+      - "Move the condition into the ON clause"
+      - "COUNT(o.id) then returns 0 for customers without matches; COUNT(*) would return 1"
+      - "Also bound the range (< '2026-01-01') to cover only 2025"
+  - id: dedupe-large-table
+    kind: scenario
+    difficulty: hard
+    prompt: "A users table in PostgreSQL has 50 million rows and duplicate emails caused by a past bug. Remove duplicates keeping the oldest row, then prevent recurrence, without a long outage."
+    key_points:
+      - "Identify with ROW_NUMBER() OVER (PARTITION BY lower(email) ORDER BY created_at, id)"
+      - "Re-point foreign keys from duplicates to the survivor first"
+      - "Delete in batches (e.g. 10k ids per transaction) to avoid long locks and WAL spikes"
+      - "CREATE UNIQUE INDEX CONCURRENTLY on lower(email); fix the application race"
+      - "Back up or archive deleted rows; vacuum/analyze afterwards"
+  - id: latest-per-group
+    kind: design
+    difficulty: hard
+    prompt: "Return the latest order for each of 2 million customers in PostgreSQL. Compare approaches and the index that makes them fast."
+    key_points:
+      - "ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY created_at DESC) = 1: general but sorts everything"
+      - "PostgreSQL DISTINCT ON (customer_id) ... ORDER BY customer_id, created_at DESC: concise"
+      - "LATERAL join per customer with LIMIT 1: fast when customers table drives and index exists"
+      - "Index on (customer_id, created_at DESC) enables index scans for all approaches"
+      - "For hot paths, maintain a last_order_id column or summary table"

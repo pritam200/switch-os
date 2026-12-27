@@ -1,0 +1,79 @@
+topic: fe-react-forms
+questions:
+  - id: controlled-vs-uncontrolled
+    kind: concept
+    difficulty: easy
+    prompt: "Explain controlled vs uncontrolled inputs. When would you choose each?"
+    key_points:
+      - "Controlled: value from state, onChange updates state"
+      - "Uncontrolled: DOM holds value; read via ref or FormData"
+      - "Controlled enables instant validation and formatting"
+      - "Uncontrolled is simpler and faster for large forms; React 19 form actions read FormData"
+  - id: controlled-warning
+    kind: debugging
+    difficulty: easy
+    prompt: "Console warns 'A component is changing an uncontrolled input to be controlled'. What causes it?"
+    key_points:
+      - "value starts undefined then becomes defined"
+      - "Initialise with empty string instead of undefined"
+      - "Or use defaultValue consistently for uncontrolled"
+      - "Same for checked on checkboxes"
+  - id: validation-library
+    kind: design
+    difficulty: medium
+    prompt: "Compare hand-rolled validation, React Hook Form with Zod, and native constraint validation for a large checkout form."
+    key_points:
+      - "Hand-rolled gets messy with many fields and async rules"
+      - "React Hook Form uses uncontrolled inputs, fewer re-renders"
+      - "Zod schema shared with server; types inferred"
+      - "Native constraints are free but limited styling/messages"
+      - "Always validate on the server too"
+  - id: signup-form
+    kind: hands_on
+    difficulty: medium
+    prompt: "Build a signup form with email, password, confirm password; show errors on blur and on submit; disable submit while submitting."
+    key_points:
+      - "Track values, touched and errors"
+      - "Validate field on blur, all on submit"
+      - "Cross-field check for confirm password"
+      - "aria-invalid and aria-describedby for errors"
+      - "Disable button and prevent double submit"
+  - id: form-perf
+    kind: scenario
+    difficulty: medium
+    prompt: "A 60-field insurance form lags on every keystroke. Each field is controlled through one big useState object. How do you fix it?"
+    key_points:
+      - "Every keystroke re-renders the whole form"
+      - "Move to uncontrolled inputs (React Hook Form) or field-level state"
+      - "Memoise field components"
+      - "Split into sections/steps"
+      - "Debounce expensive validation"
+  - id: async-validation
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement username availability checking that debounces calls and ignores stale responses."
+    key_points:
+      - "Debounce input value"
+      - "Abort previous request or track latest request id"
+      - "Show checking/available/taken states"
+      - "Server still enforces uniqueness on submit"
+  - id: form-actions-19
+    kind: concept
+    difficulty: hard
+    prompt: "How do React 19 form actions change form handling? What do useFormStatus and useActionState provide?"
+    key_points:
+      - "<form action={fn}> calls fn with FormData, wraps in a transition"
+      - "useActionState returns [state, formAction, isPending]"
+      - "useFormStatus reads pending state of parent form from a child"
+      - "Works with Server Functions for progressive enhancement"
+      - "Uncontrolled fields reset automatically after a successful action"
+  - id: double-submit
+    kind: scenario
+    difficulty: hard
+    prompt: "Users report duplicate orders when they click Place Order twice on slow networks. How do you prevent this end to end?"
+    key_points:
+      - "Disable button while pending"
+      - "Guard handler against re-entry"
+      - "Idempotency key sent with request"
+      - "Server dedupes by key"
+      - "Show clear pending feedback"

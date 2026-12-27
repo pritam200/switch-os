@@ -1,0 +1,74 @@
+topic: ops-k8s-scheduling
+questions:
+  - id: taints-vs-affinity
+    kind: concept
+    difficulty: easy
+    prompt: "Taints/tolerations versus node affinity: which one repels pods and which one attracts them? How do you dedicate GPU nodes to GPU workloads?"
+    key_points:
+      - "Taints repel pods without matching toleration"
+      - "Node affinity attracts pods to labelled nodes"
+      - "Dedicated nodes need both: taint the nodes and add affinity on workload"
+      - "Toleration alone does not force placement"
+  - id: pending-insufficient
+    kind: debugging
+    difficulty: medium
+    prompt: "A pod is Pending with event '0/6 nodes are available: 3 Insufficient cpu, 3 node(s) had untolerated taint'. What do you check and how do you fix it?"
+    key_points:
+      - "Requests too high for free allocatable capacity"
+      - "Taints on 3 nodes, maybe control plane or dedicated pool"
+      - "kubectl describe nodes for allocated resources"
+      - "Lower requests, add capacity, or add toleration; cluster autoscaler behaviour"
+  - id: daemonset-job
+    kind: concept
+    difficulty: easy
+    prompt: "When would you use a DaemonSet, a Job and a CronJob? Give one real example each."
+    key_points:
+      - "DaemonSet: one pod per node, e.g. log shipper or node exporter"
+      - "Job: run to completion with retries, e.g. DB migration"
+      - "CronJob: scheduled Job, e.g. nightly backup"
+      - "Mention concurrencyPolicy and backoffLimit"
+  - id: lab-taint-affinity
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: on a 3-node kind cluster, taint one worker as dedicated=batch:NoSchedule and make a Deployment land only there."
+    key_points:
+      - "kubectl taint and label the node"
+      - "Deployment without toleration never lands there"
+      - "Add toleration plus nodeAffinity required rule"
+      - "Done when all replicas show that node in kubectl get pods -o wide"
+  - id: lab-cronjob
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: create a CronJob running every minute that fails randomly. Observe retries, history limits and concurrencyPolicy Forbid."
+    key_points:
+      - "Script exits 1 half the time"
+      - "backoffLimit triggers pod retries; check Job status"
+      - "successfulJobsHistoryLimit and failedJobsHistoryLimit prune Jobs"
+      - "Done when you can show Forbid skipping overlapping runs with a long-running job"
+  - id: spread-zones
+    kind: design
+    difficulty: medium
+    prompt: "Design scheduling rules so a 6-replica API survives a zone outage and does not put two replicas on the same node."
+    key_points:
+      - "topologySpreadConstraints on zone with maxSkew 1"
+      - "Pod anti-affinity or spread on hostname"
+      - "PodDisruptionBudget for voluntary disruptions"
+      - "Enough headroom in remaining zones to absorb load"
+  - id: priority-preemption
+    kind: scenario
+    difficulty: hard
+    prompt: "During a traffic spike, critical payment pods stay Pending while batch jobs occupy the cluster. How do you prevent this in future?"
+    key_points:
+      - "PriorityClasses with higher priority for critical services"
+      - "Preemption evicts lower-priority pods"
+      - "ResourceQuota for batch namespaces"
+      - "Cluster autoscaler and overprovisioning placeholder pods"
+  - id: job-stuck
+    kind: debugging
+    difficulty: hard
+    prompt: "A Job meant to run once has created 7 pods, all Error, and the DB migration ran partially multiple times. What went wrong and how do you design it safely?"
+    key_points:
+      - "backoffLimit default 6 retries failing pods"
+      - "Migration was not idempotent"
+      - "Use restartPolicy Never vs OnFailure deliberately; activeDeadlineSeconds"
+      - "Make migrations idempotent and transactional; use locks"

@@ -1,0 +1,74 @@
+topic: ops-system-design-devops-sre
+questions:
+  - id: ha-web-aws
+    kind: design
+    difficulty: medium
+    prompt: "Design a highly available web application on AWS for 1 million daily users."
+    key_points:
+      - "Multi-AZ: ALB, autoscaling compute (ECS/EKS/ASG)"
+      - "Managed DB with Multi-AZ, read replicas, caching"
+      - "CDN and WAF"
+      - "Observability, backups, IaC, CI/CD"
+  - id: k8s-platform
+    kind: design
+    difficulty: hard
+    prompt: "Design an internal Kubernetes platform for 20 product teams."
+    key_points:
+      - "Cluster strategy: per env, shared with namespaces"
+      - "GitOps delivery, golden paths and templates"
+      - "Observability, policy, secrets, ingress standard"
+      - "Self-service with guardrails; platform SLOs"
+  - id: dr-plan
+    kind: design
+    difficulty: hard
+    prompt: "Your company needs an RPO of 5 minutes and RTO of 1 hour for its main app. Design disaster recovery."
+    key_points:
+      - "Define RPO/RTO meaning"
+      - "Cross-region replication of DB and storage"
+      - "IaC to rebuild compute; pilot light or warm standby"
+      - "Regular DR drills with measured results"
+  - id: multi-az-vs-region
+    kind: concept
+    difficulty: easy
+    prompt: "What does multi-AZ protect against versus multi-region, and what does each cost?"
+    key_points:
+      - "Multi-AZ: data centre failures, low latency sync replication"
+      - "Multi-region: regional outage, more complexity and data consistency issues"
+      - "Cost: data transfer and duplicate infra"
+      - "Choose based on business requirements"
+  - id: lab-ha-local
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: on kind with 3 workers labelled as zones, deploy an app with spread constraints and a PDB, then delete a whole 'zone' node and verify availability."
+    key_points:
+      - "Label nodes topology.kubernetes.io/zone"
+      - "Spread constraints across zones"
+      - "Curl loop while deleting a node container"
+      - "Done when service keeps serving and pods reschedule"
+  - id: lab-diagram
+    kind: hands_on
+    difficulty: easy
+    prompt: "Lab: draw the architecture of a 3-tier app on AWS using a free diagram tool, then write it as Terraform module skeletons (no apply needed)."
+    key_points:
+      - "Diagram VPC, subnets, ALB, compute, DB, cache"
+      - "Module folders matching components"
+      - "Variables and outputs defined"
+      - "Done when terraform validate passes on the skeleton"
+  - id: region-outage
+    kind: scenario
+    difficulty: medium
+    prompt: "Your primary cloud region has a major outage. What decisions do you face and what should have been prepared?"
+    key_points:
+      - "Failover decision criteria and authority"
+      - "Data consistency vs availability trade-off"
+      - "DNS and traffic shifting"
+      - "Communication; practiced runbooks"
+  - id: design-bottleneck
+    kind: debugging
+    difficulty: medium
+    prompt: "In a design interview, your proposed system slows as traffic grows even though app servers autoscale. Where is the hidden bottleneck likely to be?"
+    key_points:
+      - "Database writes or connection limits"
+      - "Shared cache hot keys"
+      - "NAT gateway or third-party rate limits"
+      - "Mitigate: pooling, sharding, queues, caching"

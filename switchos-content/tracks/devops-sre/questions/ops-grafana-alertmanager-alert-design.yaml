@@ -1,0 +1,74 @@
+topic: ops-grafana-alertmanager-alert-design
+questions:
+  - id: symptom-alerts
+    kind: concept
+    difficulty: easy
+    prompt: "Why should you alert on symptoms rather than causes? Give examples."
+    key_points:
+      - "Users feel symptoms: errors, latency"
+      - "Cause alerts (CPU high) are noisy and often not actionable"
+      - "Page on SLO burn, ticket on causes"
+      - "Every page must need human action"
+  - id: alertmanager-routing
+    kind: concept
+    difficulty: medium
+    prompt: "Explain Alertmanager grouping, inhibition, silences and routing."
+    key_points:
+      - "Routing tree by labels to receivers"
+      - "Grouping batches related alerts into one notification"
+      - "Inhibition suppresses dependent alerts when a bigger one fires"
+      - "Silences mute during maintenance"
+  - id: for-clause
+    kind: output
+    difficulty: medium
+    prompt: "An alert rule has 'for: 10m' and evaluation every 1m. The condition is true for 8 minutes, false for 1, then true again. When does it fire?"
+    key_points:
+      - "Pending resets when condition goes false"
+      - "Fires only after 10 continuous minutes true"
+      - "So it fires 10 minutes after the second true period starts"
+      - "Use keep_firing_for to avoid flapping on resolve"
+  - id: lab-alert
+    kind: hands_on
+    difficulty: medium
+    prompt: "Lab: create a Prometheus alert for high error ratio and route it via Alertmanager to a local webhook receiver; trigger it."
+    key_points:
+      - "Rule using ratio of 5xx rate to total rate"
+      - "Alertmanager config routing to a webhook container"
+      - "Generate errors to trigger"
+      - "Done when webhook logs show the firing and resolved notifications"
+  - id: lab-dashboard
+    kind: hands_on
+    difficulty: easy
+    prompt: "Lab: build a Grafana dashboard with a variable for namespace and panels for pod restarts and memory, and export it as JSON."
+    key_points:
+      - "Add Prometheus data source"
+      - "Template variable using label_values"
+      - "Panels filtered by $namespace"
+      - "Done when switching variable changes panels and JSON is saved in Git"
+  - id: alert-fatigue
+    kind: scenario
+    difficulty: medium
+    prompt: "On-call gets 200 alerts a week and ignores most. How do you fix this?"
+    key_points:
+      - "Audit alerts: actionable, urgent, owned?"
+      - "Delete or downgrade non-actionable to tickets"
+      - "Group and inhibit duplicates"
+      - "Move to SLO-based alerting; track pages per shift"
+  - id: missing-alert
+    kind: debugging
+    difficulty: hard
+    prompt: "A service was down for 40 minutes and no alert fired, even though an 'error rate > 5%' rule existed. Why?"
+    key_points:
+      - "No traffic or no metrics means rate expression returns empty, not high"
+      - "Target down makes series absent"
+      - "Add up==0 and absent() alerts"
+      - "Check Alertmanager routing and receiver failures"
+  - id: burn-rate
+    kind: design
+    difficulty: hard
+    prompt: "Design multi-window, multi-burn-rate alerts for a 99.9% availability SLO."
+    key_points:
+      - "Fast burn: e.g. 14.4x over 1h and 5m windows for paging"
+      - "Slow burn: e.g. 6x over 6h and 30m"
+      - "Short window confirms still happening"
+      - "Ticket for slower burns; recording rules for ratios"

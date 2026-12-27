@@ -1,0 +1,82 @@
+topic: qa-http-rest-fundamentals
+questions:
+  - id: status-codes
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the difference between 400, 401, 403, 404, 409 and 422. Which would you expect for a valid token without permission?"
+    key_points:
+      - "400 malformed request; 422 well-formed but fails validation"
+      - "401 not authenticated or bad credentials"
+      - "403 authenticated but not allowed"
+      - "404 resource not found (sometimes used to hide existence)"
+      - "409 conflict such as duplicate or version clash"
+  - id: idempotency
+    kind: concept
+    difficulty: easy
+    prompt: "Which HTTP methods are idempotent and which are safe? Why does it matter for testing retries?"
+    key_points:
+      - "Safe: GET, HEAD, OPTIONS do not change state"
+      - "Idempotent: GET, PUT, DELETE, HEAD, OPTIONS; POST is not"
+      - "PATCH not guaranteed idempotent"
+      - "Retrying a non-idempotent call can create duplicates"
+      - "Test idempotency keys where APIs support them"
+  - id: put-vs-patch
+    kind: concept
+    difficulty: medium
+    prompt: "Explain PUT vs PATCH vs POST for updating a user. What tests would you write to verify the API respects the semantics?"
+    key_points:
+      - "PUT replaces the full resource; omitted fields may be cleared"
+      - "PATCH partially updates provided fields"
+      - "POST creates or triggers actions"
+      - "Test omitted field behaviour on PUT vs PATCH"
+      - "Repeat PUT twice and assert same final state"
+  - id: headers
+    kind: concept
+    difficulty: medium
+    prompt: "Which request and response headers do you routinely assert on in API tests, and why?"
+    key_points:
+      - "Content-Type and Accept for JSON negotiation"
+      - "Authorization on requests"
+      - "Cache-Control, ETag for caching behaviour"
+      - "Location on 201 Created"
+      - "CORS headers and security headers like Strict-Transport-Security"
+  - id: wrong-status-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "The create-order API returns 200 with body {\"error\": \"invalid quantity\"} for bad input. Is this a bug? How do you argue it?"
+    key_points:
+      - "Errors should use 4xx so clients and monitoring can detect failure"
+      - "Clients checking status will treat failure as success"
+      - "Propose 400 or 422 with a structured error body"
+      - "Raise as API contract defect, reference agreed spec or OpenAPI"
+      - "Add a negative test asserting status and error schema"
+  - id: test-matrix-endpoint
+    kind: scenario
+    difficulty: medium
+    prompt: "You get a new endpoint GET /users/{id}. List the test cases you would write before automating."
+    key_points:
+      - "Happy path with schema and field value checks"
+      - "Non-existent id 404, invalid id format 400"
+      - "No token 401, other tenant's user 403 or 404"
+      - "Response time threshold and headers"
+      - "Boundary ids, special characters, deleted user"
+  - id: hands-on-curl
+    kind: hands_on
+    difficulty: hard
+    prompt: "Using curl, send a POST with a JSON body and bearer token to create a resource, print only the status code, and fail the script if it is not 201."
+    key_points:
+      - "curl -s -o /dev/null -w '%{http_code}' -X POST"
+      - "-H 'Content-Type: application/json' -H 'Authorization: Bearer $TOKEN'"
+      - "-d with JSON body or @file.json"
+      - "Compare in shell: if [ \"$code\" != 201 ]; then exit 1; fi"
+      - "Token comes from an environment variable, not hardcoded"
+  - id: pagination-design
+    kind: design
+    difficulty: hard
+    prompt: "Design API tests for a paginated list endpoint (cursor based). What can go wrong and how do you catch it?"
+    key_points:
+      - "Iterate all pages and assert no duplicates and no missing items"
+      - "Verify next cursor absent on last page"
+      - "Insert or delete during iteration to test consistency"
+      - "Invalid or tampered cursor returns 400"
+      - "Page size limits and default page size enforced"

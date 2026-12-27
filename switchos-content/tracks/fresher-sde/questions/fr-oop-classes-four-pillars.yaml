@@ -1,0 +1,78 @@
+topic: fr-oop-classes-four-pillars
+questions:
+  - id: four-pillars
+    kind: concept
+    difficulty: easy
+    prompt: "Name the four pillars of OOP and give a one-line real code example of each."
+    key_points:
+      - "Encapsulation: private fields with getters/setters"
+      - "Abstraction: interface Payment with pay() hides details"
+      - "Inheritance: class Car extends Vehicle"
+      - "Polymorphism: Shape s = new Circle(); s.area()"
+  - id: class-vs-object
+    kind: concept
+    difficulty: easy
+    prompt: "Explain class vs object. Where is each stored in memory in Java?"
+    key_points:
+      - "Class is a blueprint; object is an instance"
+      - "Class metadata lives in the method area/metaspace"
+      - "Objects live on the heap"
+      - "References to objects live on the stack (locals) or inside other objects"
+  - id: bank-account
+    kind: hands_on
+    difficulty: easy
+    prompt: "Write a BankAccount class with private balance, deposit and withdraw. Done when negative deposits and overdrafts are rejected and balance cannot be set from outside."
+    key_points:
+      - "balance is private with only a getter"
+      - "deposit rejects amount <= 0"
+      - "withdraw rejects amount > balance"
+      - "Throw an exception or return false on invalid input"
+      - "Shows encapsulation protecting invariants"
+  - id: abstraction-vs-encapsulation
+    kind: concept
+    difficulty: medium
+    prompt: "Abstraction and encapsulation are often confused. Explain the difference with one example."
+    key_points:
+      - "Abstraction: what an object does, hide complexity behind an interface"
+      - "Encapsulation: how state is protected, bundle data and restrict access"
+      - "Example: car.start() is abstraction; private fuelLevel is encapsulation"
+      - "Abstraction is design-level; encapsulation is implementation-level"
+  - id: diamond-problem
+    kind: concept
+    difficulty: medium
+    prompt: "What is the diamond problem? How do C++ and Java each handle it?"
+    key_points:
+      - "Class D inherits from B and C, both derived from A"
+      - "Ambiguity: which copy of A's members does D get?"
+      - "C++: virtual inheritance shares one A subobject"
+      - "Java: no multiple class inheritance; interfaces allowed"
+      - "Java default methods conflict must be overridden explicitly"
+  - id: composition-over-inheritance
+    kind: design
+    difficulty: medium
+    prompt: "Should a Stack class extend ArrayList or contain one? Explain 'favor composition over inheritance'."
+    key_points:
+      - "Extending exposes unwanted methods like add(index), breaking stack rules"
+      - "Inheritance is an is-a relation; Stack is not a list"
+      - "Composition: private list field, expose only push/pop/peek"
+      - "Composition is looser coupling and easier to change"
+      - "java.util.Stack extending Vector is a known design mistake"
+  - id: init-order
+    kind: output
+    difficulty: hard
+    prompt: "Java. What prints?\nclass A { static { p(\"SA\"); } { p(\"IA\"); } A() { p(\"CA\"); } }\nclass B extends A { static { p(\"SB\"); } { p(\"IB\"); } B() { p(\"CB\"); } }\nnew B(); new B();"
+    key_points:
+      - "SA SB IA CA IB CB IA CA IB CB"
+      - "Static blocks run once when classes load, parent first"
+      - "Per object: parent instance block, parent constructor, then child"
+      - "Second new B() skips static blocks"
+  - id: parking-lot
+    kind: design
+    difficulty: hard
+    prompt: "Design classes for a small parking lot with bike, car and truck spots and hourly billing. Show where each OOP pillar appears."
+    key_points:
+      - "Classes: ParkingLot, Level, Spot, Vehicle, Ticket, PricingStrategy"
+      - "Vehicle abstract with Bike, Car, Truck subclasses"
+      - "Spot.canFit(vehicle) uses polymorphism"
+      - "PricingStrategy interface allows changing tariffs"
+      - "Encapsulate spot availability behind park()/leave() methods"

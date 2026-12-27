@@ -1,0 +1,78 @@
+topic: ops-packages-cron-log-rotation
+questions:
+  - id: apt-vs-dnf
+    kind: concept
+    difficulty: easy
+    prompt: "Compare package management on Debian/Ubuntu and RHEL-family systems. How do you find which package owns a file?"
+    key_points:
+      - "apt/dpkg vs dnf/rpm"
+      - "Repos, signing keys and update metadata"
+      - "Query owner with dpkg -S or rpm -qf"
+      - "Pin versions or hold packages to avoid surprise upgrades"
+  - id: cron-syntax
+    kind: output
+    difficulty: easy
+    prompt: "What schedule does '*/15 9-18 * * 1-5' describe? What is a common reason a command works in the terminal but not in cron?"
+    key_points:
+      - "Every 15 minutes between 09:00 and 18:45, Monday to Friday"
+      - "Cron has a minimal environment and PATH"
+      - "Use absolute paths and set needed env vars"
+      - "Redirect output to a log; % must be escaped in crontab"
+  - id: cron-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Create a cron job that writes disk usage every 5 minutes to a log, with proper PATH, locking so runs never overlap, and output captured. Show it running for 3 cycles."
+    key_points:
+      - "Use crontab -e with absolute paths"
+      - "Use flock to prevent overlaps"
+      - "Redirect stdout and stderr to a log file"
+      - "Done when the log shows three timestamped entries and syslog/journal shows cron runs"
+  - id: logrotate-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a logrotate config for /var/log/myapp/*.log: daily, keep 7, compress, and make the app reopen its log. Force a rotation and confirm."
+    key_points:
+      - "Config under /etc/logrotate.d with daily, rotate 7, compress"
+      - "Use postrotate signal or copytruncate and know the trade-off"
+      - "Test with debug mode then force"
+      - "Done when rotated compressed files exist and the app keeps writing to the new file"
+  - id: cron-not-running
+    kind: debugging
+    difficulty: medium
+    prompt: "A nightly cron backup has not run for a week but crontab -l shows it. How do you debug?"
+    key_points:
+      - "Check cron daemon is running and its logs"
+      - "Verify timezone of the server vs expected"
+      - "Check environment, permissions and script exit status"
+      - "Look for mail or redirect output to see errors"
+      - "Check whether a lock file left behind blocks runs"
+  - id: broken-upgrade
+    kind: scenario
+    difficulty: medium
+    prompt: "An unattended upgrade updated a library and your service crashes on start in production. What do you do now and to prevent it next time?"
+    key_points:
+      - "Roll back package version or restore from image"
+      - "Check package history logs to see what changed"
+      - "Pin or hold critical packages"
+      - "Test updates in staging and roll out gradually"
+      - "Prefer immutable images built and tested in CI"
+  - id: log-retention-design
+    kind: design
+    difficulty: hard
+    prompt: "Design log management for 40 servers: rotation, retention, central shipping and cost. What would you keep locally vs centrally?"
+    key_points:
+      - "Local rotation for short-term buffer"
+      - "Ship with an agent to a central store"
+      - "Retention tiers by log type and compliance"
+      - "Structured logging and dropping noisy debug logs to cut cost"
+      - "Alert on shipping failures"
+  - id: supply-chain-packages
+    kind: scenario
+    difficulty: hard
+    prompt: "A third-party apt repo you depend on has its signing key rotated and installs start failing in CI. Also, security asks how you ensure packages are not tampered with. Answer both."
+    key_points:
+      - "Failure: signature verification errors due to unknown key"
+      - "Fix by fetching new key from a trusted source and scoping it to that repo"
+      - "Avoid disabling signature checks"
+      - "Mirror or cache packages internally and pin versions"
+      - "Use checksums and SBOMs; build images in CI"

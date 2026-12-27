@@ -1,0 +1,76 @@
+topic: fe-css-flexbox-grid
+questions:
+  - id: flex-vs-grid
+    kind: concept
+    difficulty: easy
+    prompt: "When do you reach for Flexbox versus CSS Grid?"
+    key_points:
+      - "Flexbox is one-dimensional, content-driven"
+      - "Grid is two-dimensional, layout-driven with rows and columns"
+      - "Navbars and toolbars suit flex; page layouts and card grids suit grid"
+      - "They combine well: grid for page, flex inside components"
+  - id: flex-shorthand
+    kind: concept
+    difficulty: easy
+    prompt: "What do flex: 1, flex: auto and flex: none mean in terms of grow, shrink and basis?"
+    key_points:
+      - "flex: 1 = 1 1 0%: share space equally ignoring content size"
+      - "flex: auto = 1 1 auto: grow from content size"
+      - "flex: none = 0 0 auto: rigid"
+      - "Default is 0 1 auto"
+  - id: flex-overflow-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "In a flex row, a product title with a long unbroken string pushes the price off-screen even though the title has flex: 1 and text-overflow: ellipsis. Why?"
+    key_points:
+      - "Flex items default to min-width: auto, so they won't shrink below content size"
+      - "Set min-width: 0 (or overflow: hidden) on the flex item"
+      - "Ellipsis also needs white-space: nowrap and overflow: hidden"
+      - "Same issue in grid with 1fr; use minmax(0, 1fr)"
+  - id: responsive-grid
+    kind: hands_on
+    difficulty: medium
+    prompt: "Build a responsive product card grid that fits as many 220px-minimum cards per row as possible without media queries."
+    key_points:
+      - "grid-template-columns: repeat(auto-fill, minmax(220px, 1fr))"
+      - "auto-fit collapses empty tracks; auto-fill keeps them"
+      - "gap for spacing"
+      - "Use min(220px, 100%) inside minmax to avoid overflow on tiny screens"
+  - id: holy-grail
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement a page layout with header, footer, left sidebar, main content and right ads column using grid-template-areas, collapsing to one column on mobile."
+    key_points:
+      - "Define grid-template-areas strings for desktop"
+      - "Assign grid-area to each region"
+      - "Media or container query switches to stacked areas"
+      - "min-height: 100dvh with auto 1fr auto rows keeps footer at bottom"
+  - id: subgrid
+    kind: concept
+    difficulty: medium
+    prompt: "What problem does subgrid solve? Give a card example."
+    key_points:
+      - "Nested grid inherits track sizing from its parent"
+      - "Aligns card titles, bodies and buttons across sibling cards"
+      - "Use grid-template-rows: subgrid on the card spanning parent rows"
+      - "Supported in all modern browsers"
+  - id: layout-design-choice
+    kind: design
+    difficulty: hard
+    prompt: "Design the layout for a food-delivery restaurant menu page: sticky category sidebar, scrollable items list, sticky cart on desktop; single column with a bottom cart bar on mobile. Which CSS features would you use?"
+    key_points:
+      - "Grid for top-level columns with grid-template-areas"
+      - "position: sticky for sidebar and cart within scroll container"
+      - "Fixed bottom bar on mobile accounting for safe-area-inset"
+      - "Media or container queries for breakpoints"
+      - "Avoid layout shift when cart content changes size"
+  - id: order-a11y
+    kind: scenario
+    difficulty: hard
+    prompt: "A designer wants the 'Buy now' button to appear before product details on mobile, so a dev used order: -1. What accessibility issue does this create and what are better options?"
+    key_points:
+      - "Visual order no longer matches DOM/tab order and reading order"
+      - "Keyboard and screen reader users experience a confusing sequence"
+      - "Prefer changing source order or rendering differently per breakpoint"
+      - "reading-flow CSS property is emerging but not baseline yet"
+      - "Test with keyboard and screen reader after reordering"

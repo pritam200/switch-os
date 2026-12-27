@@ -1,0 +1,81 @@
+topic: qa-selenium-element-actions
+questions:
+  - id: basic-actions
+    kind: concept
+    difficulty: easy
+    prompt: "What are the common WebElement methods and what does each return?"
+    key_points:
+      - "click, sendKeys, clear, submit: void"
+      - "getText, getAttribute/getDomAttribute/getDomProperty, getCssValue: String"
+      - "isDisplayed, isEnabled, isSelected: boolean"
+      - "getRect, getLocation, getSize for geometry"
+      - "getText returns only visible text"
+  - id: select-class
+    kind: concept
+    difficulty: easy
+    prompt: "How do you handle a standard HTML <select> dropdown in Selenium, and what changes for a custom React dropdown?"
+    key_points:
+      - "Use the Select class: selectByVisibleText, selectByValue, selectByIndex"
+      - "getFirstSelectedOption to verify"
+      - "Select only works on native select elements"
+      - "Custom dropdowns: click to open, then click the option element"
+      - "Wait for options to render before choosing"
+  - id: checkbox-handson
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a reusable method `setCheckbox(By locator, boolean checked)` that leaves the checkbox in the desired state regardless of its starting state. Done when calling it twice with true keeps it checked."
+    key_points:
+      - "Read isSelected() first"
+      - "Click only if current state differs from desired"
+      - "Wait for element to be clickable"
+      - "Verify the final state and fail with a clear message otherwise"
+      - "Handle custom checkboxes where the input is hidden (click label)"
+  - id: gettext-empty
+    kind: debugging
+    difficulty: medium
+    prompt: "getText() returns an empty string for an input field that clearly shows 'Bengaluru' on screen. Why, and what do you use instead?"
+    key_points:
+      - "getText returns rendered text content, not an input's value"
+      - "Use getDomProperty(\"value\") (or getAttribute(\"value\"))"
+      - "getText also returns empty for hidden elements"
+      - "Know the difference between attribute (initial) and property (current) values"
+  - id: intercepted-click
+    kind: debugging
+    difficulty: medium
+    prompt: "click() fails with ElementClickInterceptedException: Other element would receive the click: <div class=\"overlay\">. How do you handle it properly?"
+    key_points:
+      - "Something (spinner, overlay, sticky header, cookie banner) covers the element"
+      - "Wait for the overlay to become invisible before clicking"
+      - "Scroll element into view if a sticky header covers it"
+      - "Dismiss cookie banners in setup"
+      - "JS click is a last resort since it bypasses what a real user experiences"
+  - id: sendkeys-scenario
+    kind: scenario
+    difficulty: medium
+    prompt: "On a search box with autocomplete, sendKeys(\"Mumbai\") sometimes results in 'Mumbi' or a different suggestion selected. How would you make this stable?"
+    key_points:
+      - "Typing races with the app's debounce and re-rendering"
+      - "Clear the field and verify value after typing"
+      - "Wait for the suggestion list to contain the expected option, then click it"
+      - "Avoid pressing Enter blindly on the first suggestion"
+      - "Report it if real users can hit the same race"
+  - id: clear-not-working
+    kind: debugging
+    difficulty: hard
+    prompt: "clear() on a React-controlled input appears to work, but on submit the old value comes back. What is happening and how do you fix it?"
+    key_points:
+      - "clear() may not fire the input events React listens for, so state is not updated"
+      - "Select all and delete with keys (Ctrl/Cmd+A then Backspace)"
+      - "Then sendKeys the new value and verify the DOM value"
+      - "Confirm via the submitted payload or resulting UI"
+      - "JS value setting without dispatching events has the same problem"
+  - id: form-helper-design
+    kind: design
+    difficulty: hard
+    prompt: "You have 40 forms with text inputs, selects, radios, date pickers and checkboxes. Design a generic way to fill forms from test data without duplicating code in every page object."
+    key_points:
+      - "Field components per control type with a common fill(value) interface"
+      - "Map field names to locators and component types per form"
+      - "Test data as a Map or POJO keyed by field name"
+      - "Components own their waits and verification"
+      - "Keep it simple; avoid reflection-heavy magic that hides failures"

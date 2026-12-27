@@ -1,0 +1,78 @@
+topic: fe-react-memoization-compiler
+questions:
+  - id: useref-uses
+    kind: concept
+    difficulty: easy
+    prompt: "What is useRef used for besides DOM access? Why shouldn't you read ref.current during render?"
+    key_points:
+      - "Holds mutable values persisting across renders without re-rendering"
+      - "Examples: timer ids, previous values, latest callback"
+      - "Reading/writing during render makes output impure and unpredictable"
+      - "Access refs in effects and event handlers"
+  - id: usememo-vs-usecallback
+    kind: concept
+    difficulty: easy
+    prompt: "Difference between useMemo and useCallback? When are they actually useful?"
+    key_points:
+      - "useMemo caches a computed value; useCallback caches a function"
+      - "useCallback(fn, deps) equals useMemo(() => fn, deps)"
+      - "Useful for expensive computations or stable references to memoised children/effect deps"
+      - "Without a consumer that cares about reference equality, they add overhead"
+  - id: memo-broken
+    kind: debugging
+    difficulty: medium
+    prompt: "<ProductRow> is wrapped in React.memo but still re-renders on every parent render. Parent passes style={{ margin: 8 }} and onSelect={() => select(id)}. Why?"
+    key_points:
+      - "Inline objects and functions create new references each render"
+      - "memo's shallow comparison sees props as changed"
+      - "Hoist constants, useMemo for objects, useCallback for handlers"
+      - "Or let React Compiler auto-memoise"
+      - "Profile first to confirm it matters"
+  - id: react-compiler
+    kind: concept
+    difficulty: medium
+    prompt: "What is React Compiler, what does it do, and what are its requirements?"
+    key_points:
+      - "Build-time Babel/SWC plugin that auto-memoises components and hooks (1.0 stable since late 2025)"
+      - "Reduces need for manual useMemo/useCallback/memo"
+      - "Requires code to follow Rules of React (pure render, no mutation of props/state)"
+      - "Skips components it cannot safely optimise"
+      - "ESLint react-hooks plugin surfaces compiler-incompatible patterns"
+  - id: previous-value-hook
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement usePrevious(value) and explain why the naive version is not concurrent-safe, with an alternative."
+    key_points:
+      - "Naive: ref updated in useEffect, return ref.current"
+      - "Returns value from previous commit, not previous render"
+      - "Alternative: store prev in state and compare during render"
+      - "Often you need derived state rather than previous value"
+  - id: profiling-scenario
+    kind: scenario
+    difficulty: medium
+    prompt: "A product listing page with filters feels sluggish when toggling a filter. How do you identify and fix unnecessary re-renders?"
+    key_points:
+      - "Use React DevTools Profiler to record and find expensive commits"
+      - "Check why each component rendered"
+      - "Move state down or lift content up to narrow re-render scope"
+      - "Memoise expensive children; virtualise long lists"
+      - "Use startTransition for non-urgent filter updates"
+  - id: memo-everything
+    kind: design
+    difficulty: hard
+    prompt: "A teammate proposes wrapping every component in React.memo and every function in useCallback. Argue for or against, considering React Compiler."
+    key_points:
+      - "Memoisation has memory and comparison cost"
+      - "Breaks easily with unstable props, giving false confidence"
+      - "Compiler handles fine-grained memoisation automatically when enabled"
+      - "Prefer structural fixes: colocate state, pass children"
+      - "Measure before and after"
+  - id: latest-ref-pattern
+    kind: hands_on
+    difficulty: hard
+    prompt: "Implement useInterval(callback, delay) so the interval always calls the latest callback without restarting when callback changes, and pauses when delay is null."
+    key_points:
+      - "Store callback in a ref updated in an effect (or useEffectEvent)"
+      - "Interval effect depends only on delay"
+      - "Tick calls savedCallback.current()"
+      - "Clear interval in cleanup; skip setup when delay is null"

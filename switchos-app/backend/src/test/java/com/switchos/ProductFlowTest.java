@@ -168,6 +168,60 @@ class ProductFlowTest {
     }
 
     @Test
+    void questionWiseTrackingScheduleAndTracker() throws Exception {
+        Browser me = signIn("ravi@example.com", null);
+        assertThat(me.putJson("/api/v1/onboarding", ONBOARDING).getStatus()).isEqualTo(200);
+
+        JsonNode topic = read(me.get("/api/v1/topics/arrays/practice"));
+        assertThat(topic.path("focus").asString()).contains("Arrays and Hashing");
+        assertThat(topic.path("minutes").asInt()).isEqualTo(90);
+        assertThat(topic.path("items").size()).isEqualTo(4);
+        assertThat(topic.path("items").get(0).path("item").path("key").asString()).isEqualTo("p:leetcode:1");
+        assertThat(topic.path("items").get(1).path("item").path("keyPoints").size()).isEqualTo(2);
+
+        String key = "q:arrays:two-sum-hashmap";
+        JsonNode solved = read(me.putJson("/api/v1/practice", "{\"key\":\"" + key + "\",\"topic\":\"arrays\",\"status\":\"solved\",\"minutes\":12,\"note\":\"use map\"}"));
+        assertThat(solved.path("xpAwarded").asInt()).isEqualTo(10);
+        assertThat(solved.path("progress").path("nextReviewOn").asString()).isEqualTo("2027-01-07");
+        assertThat(read(me.putJson("/api/v1/practice", "{\"key\":\"" + key + "\",\"topic\":\"arrays\",\"status\":\"solved\"}"))
+                .path("xpAwarded").asInt()).isZero();
+        assertThat(me.putJson("/api/v1/practice", "{\"key\":\"q:arrays:nope\",\"topic\":\"arrays\",\"status\":\"solved\"}").getStatus())
+                .isEqualTo(404);
+        assertThat(me.putJson("/api/v1/practice", "{\"key\":\"" + key + "\",\"topic\":\"arrays\",\"status\":\"done\"}").getStatus())
+                .isEqualTo(400);
+        me.putJson("/api/v1/practice", "{\"key\":\"q:arrays:duplicate-window\",\"topic\":\"arrays\",\"status\":\"revise\"}");
+
+        clock.advance(Duration.ofDays(1));
+        JsonNode due = read(me.get("/api/v1/practice/due"));
+        assertThat(due.size()).isEqualTo(1);
+        assertThat(due.get(0).path("item").path("key").asString()).isEqualTo("q:arrays:duplicate-window");
+
+        JsonNode tracker = read(me.get("/api/v1/tracker"));
+        assertThat(tracker.path("total").asInt()).isGreaterThanOrEqualTo(4);
+        assertThat(tracker.path("solved").asInt()).isEqualTo(1);
+        assertThat(tracker.path("revise").asInt()).isEqualTo(1);
+        assertThat(tracker.path("minutesSpent").asInt()).isEqualTo(12);
+        assertThat(tracker.path("heatmap").size()).isEqualTo(1);
+        assertThat(tracker.path("topics").get(0).path("slug").asString()).isEqualTo("arrays");
+
+        JsonNode schedule = read(me.get("/api/v1/plan/schedule"));
+        assertThat(schedule.path("weeks").size()).isPositive();
+        JsonNode firstDay = schedule.path("weeks").get(0).path("days").get(0);
+        assertThat(firstDay.path("dayNo").asInt()).isEqualTo(1);
+        assertThat(firstDay.path("minutes").asInt()).isLessThanOrEqualTo(60);
+        assertThat(firstDay.path("tasks").get(0).path("slot").asString()).isEqualTo("learn");
+        assertThat(firstDay.path("tasks").get(0).path("focus").asString()).contains("Arrays and Hashing");
+        assertThat(schedule.toString()).contains("\"items\":[{\"item\"");
+
+        JsonNode todayPractice = read(me.get("/api/v1/today/practice"));
+        assertThat(todayPractice.path("due").size()).isEqualTo(1);
+
+        assertThat(read(me.putJson("/api/v1/resources/neetcode-150/progress", "{\"done\":true,\"helpful\":1}")).path("done").asBoolean()).isTrue();
+        assertThat(me.putJson("/api/v1/resources/unknown/progress", "{\"done\":true}").getStatus()).isEqualTo(404);
+        assertThat(read(me.get("/api/v1/topics/arrays/practice")).path("resources").path("neetcode-150").path("helpful").asInt()).isEqualTo(1);
+    }
+
+    @Test
     void trialEndsAfterThreeDaysAndWebhookActivates() throws Exception {
         Browser me = signIn("ravi@example.com", null);
         assertThat(me.putJson("/api/v1/onboarding", ONBOARDING).getStatus()).isEqualTo(200);

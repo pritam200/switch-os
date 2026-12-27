@@ -1,0 +1,82 @@
+topic: fe-sec-csrf-cookies
+questions:
+  - id: csrf-basics
+    kind: concept
+    difficulty: easy
+    prompt: "What is CSRF and why does it work against cookie-based sessions?"
+    key_points:
+      - "Attacker site makes the victim's browser send a request to your site"
+      - "Browser attaches cookies automatically, so the request is authenticated"
+      - "Attacker cannot read the response, but state-changing actions succeed"
+      - "Bearer tokens in headers are not sent automatically, so are not CSRF-prone"
+      - "GET requests must never change state"
+  - id: samesite-values
+    kind: concept
+    difficulty: easy
+    prompt: "Explain SameSite=Strict, Lax and None. What is the default if you set nothing?"
+    key_points:
+      - "Strict: never sent on cross-site requests, even link clicks"
+      - "Lax: sent on top-level GET navigations, not on cross-site POSTs or subresources"
+      - "None: always sent; requires Secure"
+      - "Chromium treats cookies without SameSite as Lax"
+      - "Same-site means same registrable domain (and scheme), not same origin"
+  - id: cookie-vs-token
+    kind: scenario
+    difficulty: medium
+    prompt: "For a new React SPA with its own API, a teammate wants JWTs in localStorage; you prefer an HttpOnly session cookie. Compare."
+    key_points:
+      - "Cookie: not readable by JS (HttpOnly), sent automatically, needs CSRF protection"
+      - "localStorage token: readable by any XSS, no CSRF but manual header handling"
+      - "Cookies work naturally with SSR; tokens suit cross-domain APIs and mobile"
+      - "Revocation is easier with server sessions than long-lived JWTs"
+      - "Hybrid: short-lived access token in memory, refresh token in HttpOnly cookie"
+  - id: csrf-defences
+    kind: design
+    difficulty: medium
+    prompt: "Design CSRF protection for a cookie-authenticated API used by your SPA."
+    key_points:
+      - "SameSite=Lax or Strict cookies as a baseline"
+      - "Synchronizer token or signed double-submit cookie verified on state-changing requests"
+      - "Verify Origin header or Sec-Fetch-Site on the server"
+      - "Requiring a custom header or JSON content type forces a CORS preflight"
+      - "No state changes on GET; strict CORS allowlist"
+  - id: set-cookie-header
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write the Set-Cookie header for a session cookie on your main app domain and justify each attribute."
+    key_points:
+      - "__Host- prefix: requires Secure, Path=/ and no Domain, preventing subdomain overrides"
+      - "Secure: HTTPS only; HttpOnly: not readable by JS"
+      - "SameSite=Lax (or Strict) for CSRF defence"
+      - "Max-Age or Expires for lifetime; omit for a session cookie"
+      - "Do not set Domain unless subdomains truly need the cookie"
+  - id: payment-redirect-logout
+    kind: debugging
+    difficulty: medium
+    prompt: "After returning from a payment gateway via a cross-site form POST, users appear logged out on your site. Explain and fix."
+    key_points:
+      - "The gateway's POST back is a cross-site request"
+      - "SameSite=Lax cookies are not sent on cross-site POST navigations"
+      - "Option: gateway returns via GET redirect, then fetch status from your API"
+      - "Option: a dedicated callback cookie with SameSite=None; Secure plus CSRF/state verification"
+      - "Never weaken the main session cookie to None just for this"
+  - id: embedded-widget-auth
+    kind: scenario
+    difficulty: hard
+    prompt: "You ship an embeddable widget (iframe) on customer sites that needs the user logged into your service. Third-party cookies are blocked in many browsers. What are your options?"
+    key_points:
+      - "Safari and Firefox block third-party cookies by default; Chrome users can block them too"
+      - "CHIPS: Partitioned cookies scoped per top-level site"
+      - "Storage Access API: requestStorageAccess after a user gesture"
+      - "Token handoff via postMessage with strict origin checks"
+      - "FedCM for federated identity flows"
+  - id: login-csrf-fixation
+    kind: concept
+    difficulty: hard
+    prompt: "Explain login CSRF, session fixation and cookie tossing from a subdomain. How do you mitigate each?"
+    key_points:
+      - "Login CSRF: attacker logs the victim into the attacker's account to capture their activity"
+      - "Mitigate with a CSRF token on the login form and Origin checks"
+      - "Session fixation: rotate the session id after login"
+      - "Cookie tossing: a compromised subdomain sets cookies for the parent domain"
+      - "__Host- prefix cookies cannot be overridden from subdomains"

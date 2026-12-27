@@ -1,0 +1,81 @@
+topic: fr-linked-list-basics
+questions:
+  - id: array-vs-list
+    kind: concept
+    difficulty: easy
+    prompt: "Compare arrays (or dynamic arrays) and singly linked lists for access by index, insertion at the front, insertion in the middle, memory usage and cache behaviour."
+    key_points:
+      - "Index access: array O(1), list O(n)"
+      - "Insert at front: array O(n) shift, list O(1)"
+      - "Insert after a known node: list O(1); finding the node is still O(n)"
+      - "Lists use extra memory per node for pointers"
+      - "Arrays are contiguous and cache-friendly; list nodes are scattered"
+  - id: list-ops-output
+    kind: output
+    difficulty: easy
+    prompt: "Start with the singly linked list 1 -> 2 -> 3. Insert 0 at the head, then insert 9 right after the node holding 2, then print the list from head. What is printed and what is the cost of each insertion?"
+    key_points:
+      - "Output: 0 1 2 9 3"
+      - "Head insert: new.next = head; head = new: O(1)"
+      - "Insert after the 2 node: O(n) to find it, O(1) to link: new.next = node.next; node.next = new"
+      - "Order of the two link updates matters; reversing them loses the rest of the list"
+  - id: why-doubly
+    kind: concept
+    difficulty: easy
+    prompt: "What does a doubly linked list give you over a singly linked list, and what does it cost? Name a real use case."
+    key_points:
+      - "Each node has prev and next pointers"
+      - "Delete a given node in O(1) without searching for its predecessor"
+      - "Traverse in both directions; O(1) operations at both ends with a tail pointer"
+      - "Cost: extra pointer per node and more pointer updates (more bug risk)"
+      - "Use cases: LRU cache, browser history, deque implementations"
+  - id: delete-head-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "Node remove(Node head, int x) {\n  Node prev = null, cur = head;\n  while (cur != null && cur.val != x) { prev = cur; cur = cur.next; }\n  prev.next = cur.next;\n  return head;\n}\nList the bugs and fix them."
+    key_points:
+      - "If x is at the head, prev is null and prev.next throws NullPointerException"
+      - "If x is not found, cur is null and cur.next throws"
+      - "Fix: if cur == null return head; if prev == null return head.next"
+      - "Cleaner: use a dummy node pointing to head and return dummy.next"
+      - "O(n) time, O(1) space"
+  - id: dll-remove-all
+    kind: hands_on
+    difficulty: medium
+    prompt: "Delete every node with value x from a doubly linked list given its head, returning the new head. Keep all prev and next pointers consistent. Write it."
+    key_points:
+      - "Walk the list saving next before unlinking"
+      - "If node.prev exists set node.prev.next = node.next, else the head moves to node.next"
+      - "If node.next exists set node.next.prev = node.prev"
+      - "Handle consecutive matches and a list where every node matches"
+      - "O(n) time, O(1) space"
+  - id: lru-why-dll
+    kind: design
+    difficulty: medium
+    prompt: "An LRU cache needs O(1) get and put. Why is it usually built with a hash map plus a doubly linked list rather than a singly linked list or an array?"
+    key_points:
+      - "Hash map gives O(1) lookup from key to its list node"
+      - "Doubly linked list lets you unlink any node in O(1) and move it to the front"
+      - "A singly linked list would need the predecessor, which costs O(n) to find"
+      - "An array would need O(n) shifting to reorder"
+      - "Evict from the tail; sentinel head and tail nodes remove edge cases"
+  - id: dll-insert-order
+    kind: debugging
+    difficulty: hard
+    prompt: "Insert node n after node p in a doubly linked list:\np.next = n;\nn.prev = p;\nn.next = p.next;\nif (n.next != null) n.next.prev = n;\nWhat goes wrong, and what is the correct order?"
+    key_points:
+      - "After p.next = n, the line n.next = p.next sets n.next to n itself, creating a self-loop"
+      - "The original successor of p is lost"
+      - "Correct: n.next = p.next; n.prev = p; if (p.next != null) p.next.prev = n; p.next = n"
+      - "Rule: link the new node first, then redirect existing pointers"
+      - "Draw the four pointers before writing the code"
+  - id: flatten-multilevel
+    kind: hands_on
+    difficulty: hard
+    prompt: "Nodes of a doubly linked list may also have a 'down' pointer to another doubly linked list, which can nest further. Flatten it into one level so each down list appears right after its parent node, depth-first, and set all down pointers to null. Write it."
+    key_points:
+      - "Walk the list; when a node has a down list, splice it between the node and its next"
+      - "Find the tail of the down list (recursively flattened, or by walking) and connect it to the saved next"
+      - "Fix prev pointers at both splice points and null the down pointer"
+      - "Iterative version with a stack of saved next nodes avoids deep recursion"
+      - "O(total nodes) time; O(depth) stack if recursive"

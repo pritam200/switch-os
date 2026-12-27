@@ -1,0 +1,76 @@
+topic: fr-cn-tcp-udp
+questions:
+  - id: tcp-vs-udp
+    kind: concept
+    difficulty: easy
+    prompt: "Compare TCP and UDP on connection, reliability, ordering, header size and typical use."
+    key_points:
+      - "TCP: connection-oriented, reliable, ordered, 20+ byte header"
+      - "UDP: connectionless, best effort, 8 byte header"
+      - "TCP has flow and congestion control"
+      - "TCP: web, email, file transfer; UDP: DNS, streaming, games, VoIP"
+  - id: three-way-handshake
+    kind: concept
+    difficulty: easy
+    prompt: "Describe the TCP 3-way handshake and what each step establishes."
+    key_points:
+      - "Client sends SYN with its initial sequence number"
+      - "Server replies SYN-ACK with its ISN and ack = client ISN + 1"
+      - "Client sends ACK = server ISN + 1"
+      - "Both sides agree on sequence numbers and the connection is open"
+  - id: pick-protocol
+    kind: scenario
+    difficulty: easy
+    prompt: "Pick TCP or UDP for: (a) a video call, (b) downloading an installer, (c) DNS lookup, (d) online multiplayer position updates. Justify."
+    key_points:
+      - "Video call: UDP, late packets are useless; tolerate loss"
+      - "Download: TCP, every byte must arrive in order"
+      - "DNS: UDP for small queries, TCP for large responses/zone transfers"
+      - "Game updates: UDP, latest state matters more than retransmits"
+  - id: seq-ack-trace
+    kind: output
+    difficulty: medium
+    prompt: "Client ISN 1000, server ISN 5000. Give seq/ack in all three handshake segments. The client then sends 200 bytes: what seq does it use and what ack does the server send?"
+    key_points:
+      - "SYN: seq 1000"
+      - "SYN-ACK: seq 5000, ack 1001"
+      - "ACK: seq 1001, ack 5001"
+      - "Data: seq 1001; server ack 1201"
+  - id: why-not-two-way
+    kind: concept
+    difficulty: medium
+    prompt: "Why does TCP need three messages instead of two to set up a connection?"
+    key_points:
+      - "Both sides must confirm the other's ISN"
+      - "Two messages would not prove the client got the server's ISN"
+      - "Prevents old duplicate SYNs from opening stale connections"
+      - "SYN-ACK combines two steps, so 3 instead of 4"
+  - id: time-wait
+    kind: concept
+    difficulty: medium
+    prompt: "Explain the 4-way connection termination and why TIME_WAIT lasts 2*MSL."
+    key_points:
+      - "FIN, ACK from each side: close is half-duplex"
+      - "Active closer enters TIME_WAIT after final ACK"
+      - "Allows resending the last ACK if it is lost"
+      - "Lets delayed segments die so they do not hit a new connection on the same ports"
+  - id: flow-vs-congestion
+    kind: concept
+    difficulty: hard
+    prompt: "Distinguish flow control from congestion control in TCP and name the mechanism for each."
+    key_points:
+      - "Flow control protects the receiver: advertised receive window"
+      - "Congestion control protects the network: congestion window (cwnd)"
+      - "Send limit = min(rwnd, cwnd)"
+      - "Slow start, congestion avoidance (AIMD), fast retransmit and recovery"
+      - "Loss or duplicate ACKs signal congestion"
+  - id: syn-flood
+    kind: scenario
+    difficulty: hard
+    prompt: "Your server stops accepting new connections; netstat shows thousands of SYN_RECV entries from random IPs. What is happening and how do you mitigate it?"
+    key_points:
+      - "SYN flood: attacker sends SYNs and never completes the handshake"
+      - "Half-open connections fill the backlog queue"
+      - "SYN cookies encode state in the ISN, so no memory per SYN"
+      - "Increase backlog, reduce SYN-ACK retries"
+      - "Rate limiting, firewalls or DDoS protection upstream"

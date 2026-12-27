@@ -1,0 +1,76 @@
+topic: ops-python-basics-for-ops
+questions:
+  - id: data-types
+    kind: concept
+    difficulty: easy
+    prompt: "Which Python data structure would you use for: a list of hosts, a host-to-IP mapping, a unique set of error codes, and a fixed record? Why?"
+    key_points:
+      - "list for ordered collections"
+      - "dict for key-value lookups"
+      - "set for uniqueness and fast membership"
+      - "tuple or dataclass/namedtuple for fixed records"
+  - id: venv
+    kind: concept
+    difficulty: easy
+    prompt: "Why use virtual environments for ops scripts? How do you pin dependencies so a script behaves the same on another machine?"
+    key_points:
+      - "Isolates dependencies from system Python"
+      - "Avoids breaking OS tools that rely on system packages"
+      - "Pin with a requirements file or lock file"
+      - "Recreate env from the pinned file in CI"
+  - id: log-parser-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a Python script that reads a log file, counts status codes and slowest endpoints, handles missing files with a clear error, and writes a JSON summary. Run it in a venv."
+    key_points:
+      - "Use argparse for input path"
+      - "Open files with a context manager"
+      - "Catch FileNotFoundError and exit non-zero"
+      - "Done when JSON output is produced and validated with jq, and a missing file gives a clean error"
+  - id: disk-check-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a Python CLI that checks disk usage for given mount points and exits 1 if any exceeds a threshold. Add a unit test for the threshold logic."
+    key_points:
+      - "Use shutil.disk_usage"
+      - "argparse for mounts and threshold"
+      - "Separate logic into a testable function"
+      - "Done when pytest passes and the CLI exit code is correct"
+  - id: exception-handling
+    kind: debugging
+    difficulty: medium
+    prompt: "An ops script wraps everything in 'try: ... except: pass' and silently produces empty reports. What is wrong and how should it be written?"
+    key_points:
+      - "Bare except hides all errors including KeyboardInterrupt"
+      - "Catch specific exceptions"
+      - "Log errors with context"
+      - "Fail loudly with non-zero exit for automation"
+  - id: mutable-default
+    kind: output
+    difficulty: medium
+    prompt: "What does this print on the third call: def add(h, hosts=[]): hosts.append(h); return hosts — called as add('a'), add('b'), add('c')?"
+    key_points:
+      - "Prints ['a', 'b', 'c']"
+      - "Default list is created once at definition time"
+      - "Use None as the default and create a new list inside"
+      - "Same issue applies to dicts"
+  - id: large-file
+    kind: scenario
+    difficulty: hard
+    prompt: "Your Python script reads a 10 GB log with f.read() and the server OOMs. How do you rewrite it and what else would you check?"
+    key_points:
+      - "Iterate line by line with a file iterator"
+      - "Use generators for streaming processing"
+      - "Handle gzip with the gzip module streaming"
+      - "Avoid building large in-memory lists"
+      - "Profile memory with tracemalloc"
+  - id: python-vs-bash
+    kind: design
+    difficulty: hard
+    prompt: "When should an ops task be written in Bash vs Python? Give a concrete example of a script that should move from Bash to Python and why."
+    key_points:
+      - "Bash for gluing commands and short scripts"
+      - "Python for data structures, JSON/APIs, error handling, tests"
+      - "Example: parsing API responses and retries"
+      - "Consider maintainability and team skills"
+      - "Packaging and dependency trade-offs"

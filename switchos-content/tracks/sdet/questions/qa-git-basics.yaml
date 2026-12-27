@@ -1,0 +1,80 @@
+topic: qa-git-basics
+questions:
+  - id: clone-branch-commit
+    kind: concept
+    difficulty: easy
+    prompt: "Explain the basic flow from cloning a repo to raising a pull request for a new test."
+    key_points:
+      - "git clone the repository"
+      - "git switch -c (or checkout -b) a feature branch"
+      - "Make changes, git add, git commit with a clear message"
+      - "git push -u origin branch and open a PR for review"
+      - "Address review comments and merge after checks pass"
+  - id: staging-area
+    kind: concept
+    difficulty: easy
+    prompt: "What is the staging area and why does Git have it?"
+    key_points:
+      - "Index between working directory and commits"
+      - "Lets you choose exactly what goes into a commit"
+      - "git add stages; git diff --staged shows staged changes"
+      - "Helps make small focused commits"
+  - id: merge-conflict-handson
+    kind: hands_on
+    difficulty: medium
+    prompt: "You and a colleague both edited the same locator in LoginPage.java. Your PR shows a merge conflict. Resolve it locally. Done when the branch builds, tests pass and the PR shows no conflicts."
+    key_points:
+      - "Fetch and merge or rebase the latest main into your branch"
+      - "Open the conflicted file and read the conflict markers"
+      - "Decide the correct combined code, not just pick one side blindly"
+      - "Remove markers, git add, then commit (or rebase --continue)"
+      - "Run the tests before pushing"
+  - id: merge-vs-rebase
+    kind: concept
+    difficulty: medium
+    prompt: "Compare merge and rebase for updating a feature branch. When should you avoid rebasing?"
+    key_points:
+      - "Merge creates a merge commit and preserves history as it happened"
+      - "Rebase replays your commits on top for a linear history"
+      - "Rebase rewrites commit hashes"
+      - "Avoid rebasing branches others have pulled; requires force push"
+      - "Use --force-with-lease rather than --force"
+  - id: committed-secret
+    kind: scenario
+    difficulty: medium
+    prompt: "You accidentally committed config.properties with a real staging password and pushed it. What do you do?"
+    key_points:
+      - "Treat it as leaked: rotate the credential immediately"
+      - "Remove the file from tracking and add it to .gitignore"
+      - "History rewrite (git filter-repo) is optional and does not undo exposure"
+      - "Load secrets from environment variables or a secret manager in CI"
+      - "Inform the team/security per policy"
+  - id: detached-head
+    kind: debugging
+    difficulty: medium
+    prompt: "After checking out a tag to rerun an old test, you made commits and then switched to main. Your commits seem gone. Explain and recover."
+    key_points:
+      - "Checking out a tag/commit puts you in detached HEAD"
+      - "Commits made there are not on any branch"
+      - "Use git reflog to find the commit hashes"
+      - "Create a branch at that commit: git branch rescue <hash>"
+  - id: branching-design
+    kind: design
+    difficulty: hard
+    prompt: "Your automation repo lives separately from the app repo and tests often break because they run against an app version they were not written for. How would you structure branching or repo layout?"
+    key_points:
+      - "Option: keep tests in the app repo so code and tests change together"
+      - "Or version tests to match app releases (release branches/tags)"
+      - "CI runs the matching test version against each app build"
+      - "Trunk-based with short-lived branches reduces drift"
+      - "Feature flags let tests target new behaviour explicitly"
+  - id: bad-commit-bisect
+    kind: debugging
+    difficulty: hard
+    prompt: "A UI test that passed two weeks ago now fails, and there are 120 commits in between. How can Git help find the breaking commit?"
+    key_points:
+      - "git bisect start, mark a bad and a good commit"
+      - "Git checks out midpoints; mark each good or bad"
+      - "Finds the culprit in about log2(120) = 7 steps"
+      - "git bisect run automates it with a test script"
+      - "Check whether the break is in app code or test code"

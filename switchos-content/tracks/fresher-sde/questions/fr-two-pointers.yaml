@@ -1,0 +1,80 @@
+topic: fr-two-pointers
+questions:
+  - id: when-two-pointers
+    kind: concept
+    difficulty: easy
+    prompt: "In a sorted array, how do two pointers find a pair with a given sum in O(n)? Why is it safe to move the left pointer right when the sum is too small?"
+    key_points:
+      - "Start l = 0, r = n - 1; compare a[l] + a[r] with target"
+      - "If the sum is too small, a[l] paired with any element at or left of r is also too small, so a[l] can be discarded"
+      - "Symmetric argument for moving r left when the sum is too large"
+      - "Each step discards one element: O(n) time, O(1) space"
+      - "Requires sorted input (or sorting first at O(n log n))"
+  - id: dedupe-trace
+    kind: output
+    difficulty: easy
+    prompt: "a = [1, 1, 2, 3, 3, 3, 4]\nk = 1\nfor i in range(1, len(a)):\n    if a[i] != a[k-1]:\n        a[k] = a[i]; k += 1\nprint(k, a[:k])\nWhat is printed?"
+    key_points:
+      - "Output: 4 [1, 2, 3, 4]"
+      - "k is the write position; a[0..k-1] holds unique values seen so far"
+      - "A value is written only when it differs from the last written value"
+      - "O(n) time, O(1) extra space; works because the array is sorted"
+  - id: palindrome-check
+    kind: scenario
+    difficulty: easy
+    prompt: "Check whether a sentence is a palindrome considering only letters and digits and ignoring case, e.g. 'Was it a car or a cat I saw?'. Which technique and why? What is the complexity?"
+    key_points:
+      - "Two pointers from both ends moving inward"
+      - "Skip characters that are not alphanumeric on each side"
+      - "Compare lowercase versions; mismatch means false"
+      - "O(n) time, O(1) extra space; avoids building a filtered copy"
+      - "Handle empty or all-symbol strings as palindromes"
+  - id: twosum-hash-vs-sort
+    kind: design
+    difficulty: medium
+    prompt: "For finding two numbers summing to a target, compare a hash map approach with sort plus two pointers. Consider unsorted input, needing original indices, memory, and finding all pairs."
+    key_points:
+      - "Hash map: one pass, O(n) average time, O(n) space, keeps original indices"
+      - "Sort + two pointers: O(n log n) time, O(1) extra if in-place, but loses original indices unless you sort (value, index) pairs"
+      - "If input is already sorted, two pointers is O(n) with O(1) space: best choice"
+      - "For all unique pairs, two pointers handles duplicates by skipping equal values"
+      - "Hash map has worst-case collision risks"
+  - id: same-element-twice
+    kind: debugging
+    difficulty: medium
+    prompt: "def has_pair(a, t):  # a sorted\n    l, r = 0, len(a) - 1\n    while l <= r:\n        s = a[l] + a[r]\n        if s == t: return True\n        if s < t: l += 1\n        else: r -= 1\n    return False\nWhat is wrong? Give a failing input."
+    key_points:
+      - "l <= r allows l == r, using the same element twice"
+      - "Failing input: a = [3, 4], t = 6 returns True (3 + 3)"
+      - "Fix: while l < r"
+      - "Correct version is O(n) time, O(1) space"
+  - id: pairs-less-than
+    kind: hands_on
+    difficulty: medium
+    prompt: "Given a sorted array of n integers (n up to 10^5) and a value x, count the pairs (i < j) with a[i] + a[j] < x in O(n) time."
+    key_points:
+      - "l = 0, r = n - 1"
+      - "If a[l] + a[r] < x, then all pairs (l, l+1..r) qualify: add r - l and move l right"
+      - "Otherwise move r left"
+      - "Use 64-bit for the count (up to about 5*10^9)"
+      - "Time O(n), space O(1)"
+  - id: three-sum-unique
+    kind: scenario
+    difficulty: hard
+    prompt: "Find all unique triplets in an array (n up to 3000) that sum to zero. Explain the approach, how duplicates are avoided, and the complexity."
+    key_points:
+      - "Sort the array"
+      - "Fix index i, then run two pointers on i+1..n-1 for target -a[i]"
+      - "Skip a[i] equal to a[i-1]; after a match, move both pointers past equal values"
+      - "Break early if a[i] > 0"
+      - "Time O(n^2), extra space O(1) beyond output (sorting aside)"
+  - id: water-container-proof
+    kind: concept
+    difficulty: hard
+    prompt: "For choosing two vertical lines that hold the most water (area = min height * distance), two pointers start at both ends and always move the shorter line inward. Prove why discarding the shorter line never loses the optimum."
+    key_points:
+      - "Area is limited by the shorter line times width"
+      - "Pairing the shorter line with any line further inward gives smaller width and height still capped by the shorter line"
+      - "So every remaining pair involving the shorter line is no better than the current one; it can be discarded"
+      - "Each step removes one line, giving O(n) time and O(1) space"
+      - "Moving the taller line could skip the optimum, so that choice would be wrong"

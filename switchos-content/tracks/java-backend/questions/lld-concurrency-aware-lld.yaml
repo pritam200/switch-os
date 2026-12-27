@@ -1,0 +1,81 @@
+topic: lld-concurrency-aware-lld
+questions:
+  - id: thread-safe-cache
+    kind: concept
+    difficulty: easy
+    prompt: "Why is wrapping a HashMap with synchronized methods a poor cache under high concurrency, and what is better?"
+    key_points:
+      - "Single lock serialises all reads and writes"
+      - "ConcurrentHashMap uses CAS and per-bin locking, lock-free reads"
+      - "computeIfAbsent gives atomic load-once semantics"
+      - "Caffeine adds eviction, expiry and stats"
+  - id: executor-basics
+    kind: concept
+    difficulty: easy
+    prompt: "Explain ThreadPoolExecutor's core size, max size, queue and rejection policy interplay."
+    key_points:
+      - "Threads up to core size created first"
+      - "Then tasks go to the queue"
+      - "Only when the queue is full are threads added up to max"
+      - "Unbounded queue means max size never used"
+      - "Rejection policies: Abort, CallerRuns, Discard, DiscardOldest"
+  - id: pubsub-queue
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement an in-memory pub-sub with topics, multiple subscribers per topic and asynchronous delivery. Keep slow subscribers from blocking others."
+    key_points:
+      - "Map<topic, List<Subscriber>> using ConcurrentHashMap and CopyOnWriteArrayList"
+      - "Per-subscriber bounded BlockingQueue and dedicated consumer thread or virtual thread"
+      - "Publish enqueues to each subscriber queue"
+      - "Overflow policy: drop, block, or dead letter"
+      - "Offset-based design if replay needed"
+  - id: task-scheduler
+    kind: design
+    difficulty: medium
+    prompt: "Design a task scheduler that runs tasks at a future time or at fixed intervals with a worker pool."
+    key_points:
+      - "DelayQueue or PriorityQueue ordered by next run time"
+      - "Dispatcher thread waits until earliest task due, hands to worker pool"
+      - "Recurring tasks re-enqueued with next time"
+      - "ScheduledThreadPoolExecutor already does this; justify custom only if needed"
+      - "Handle cancellation and task exceptions without killing the scheduler"
+  - id: cache-stampede
+    kind: scenario
+    difficulty: medium
+    prompt: "When a popular cache key expires, hundreds of threads hit the database simultaneously. How do you prevent this in your cache design?"
+    key_points:
+      - "Single-flight: computeIfAbsent or a per-key future so only one loader runs"
+      - "Others wait on the CompletableFuture"
+      - "Refresh-ahead before expiry (Caffeine refreshAfterWrite)"
+      - "Jitter TTLs to avoid synchronized expiry"
+      - "Serve stale while revalidating"
+  - id: virtual-threads
+    kind: concept
+    difficulty: medium
+    prompt: "How do Java 21 virtual threads change the design of a concurrent task executor for I/O-heavy work? What are the pitfalls?"
+    key_points:
+      - "Cheap threads; Executors.newVirtualThreadPerTaskExecutor for blocking I/O"
+      - "No need to pool virtual threads; limit concurrency with Semaphore instead"
+      - "Pinning under synchronized in Java 21 blocks carriers; fixed in Java 24 (JEP 491)"
+      - "ThreadLocal heavy use multiplies memory; consider ScopedValue"
+      - "CPU-bound work still needs a bounded platform pool"
+  - id: deadlock-debug
+    kind: debugging
+    difficulty: hard
+    prompt: "Your transfer service locks account A then B; occasionally the app hangs. How do you confirm and fix the deadlock?"
+    key_points:
+      - "Take thread dump (jstack or jcmd Thread.print); JVM reports found deadlocks"
+      - "Cause: two threads lock in opposite orders"
+      - "Fix: lock ordering by account id"
+      - "Or tryLock with timeout and retry"
+      - "Better: push to DB with row locks in consistent order"
+  - id: bounded-blocking-queue
+    kind: hands_on
+    difficulty: hard
+    prompt: "Implement a bounded blocking queue with put and take using ReentrantLock and Conditions. Explain why you use while instead of if."
+    key_points:
+      - "Array buffer with head, tail, count"
+      - "Conditions notFull and notEmpty"
+      - "put waits while count == capacity; take waits while count == 0"
+      - "while guards spurious wakeups and competing consumers"
+      - "signal the opposite condition after each operation; unlock in finally"

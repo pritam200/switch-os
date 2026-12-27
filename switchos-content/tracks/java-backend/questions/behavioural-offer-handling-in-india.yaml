@@ -1,0 +1,82 @@
+topic: behavioural-offer-handling-in-india
+questions:
+  - id: notice-period
+    kind: concept
+    difficulty: easy
+    prompt: "How should you handle a 90-day notice period when interviewing, and what options exist to shorten it?"
+    key_points:
+      - "Disclose notice period upfront; many companies prefer 30-60 days"
+      - "Options: negotiate early release, use leave balance, buyout"
+      - "Buyout typically paid by the new employer or reimbursed via joining bonus"
+      - "Get the relieving date in writing from current employer"
+      - "Read your employment contract terms"
+  - id: ctc-components
+    kind: concept
+    difficulty: easy
+    prompt: "Break down a typical Indian tech CTC. Which parts should you compare across offers?"
+    key_points:
+      - "Fixed base, variable/bonus, ESOPs/RSUs, joining bonus, retention bonus"
+      - "PF employer contribution, gratuity, insurance often included in CTC"
+      - "Compare fixed and in-hand monthly; variable payout history"
+      - "RSU vesting schedule (cliff, quarterly) and valuation of private company ESOPs"
+      - "Joining bonus clawback clauses"
+  - id: counter-offer
+    kind: scenario
+    difficulty: medium
+    prompt: "Your current company makes a counter-offer after you resign. How do you evaluate it?"
+    key_points:
+      - "Revisit original reasons for leaving; money rarely fixes them"
+      - "Risk of being seen as a flight risk afterwards"
+      - "Compare full packages and growth, not just CTC"
+      - "Honour commitments; be professional with both sides"
+      - "Decide quickly and communicate clearly"
+  - id: negotiate
+    kind: scenario
+    difficulty: medium
+    prompt: "HR asks for your expected CTC early in the process. How do you respond, and how do you negotiate once the offer arrives?"
+    key_points:
+      - "Defer specifics until role level is clear or give a researched range"
+      - "Base on market data (levels.fyi, peers) and current compensation"
+      - "After offer: negotiate with a competing offer or clear rationale"
+      - "Negotiate components: base, joining bonus, RSUs, level"
+      - "Stay polite and specific"
+  - id: multiple-offers
+    kind: design
+    difficulty: medium
+    prompt: "You have offers from a startup (higher ESOPs), a GCC (stable, higher base) and a product unicorn. Build a framework to choose."
+    key_points:
+      - "Weighted criteria: role scope, learning, manager, compensation, stability, brand"
+      - "Risk-adjust ESOP value (liquidity, dilution, exit probability)"
+      - "Talk to future teammates; check Glassdoor/Blind signals"
+      - "Consider location, WFH policy, notice/buyout support"
+      - "Decide with a deadline"
+  - id: offer-letter-check
+    kind: hands_on
+    difficulty: medium
+    prompt: "You receive an offer letter. List what you verify before accepting and draft the email asking for clarifications."
+    key_points:
+      - "Designation/level, CTC breakup, fixed vs variable"
+      - "Joining date, location, notice period in new role"
+      - "Clawback clauses on joining bonus, bond terms"
+      - "ESOP/RSU grant details and vesting"
+      - "Polite written clarification request before signing"
+  - id: offer-shopping
+    kind: scenario
+    difficulty: hard
+    prompt: "You accepted an offer but a better one arrives two weeks before joining. What are the professional and practical considerations?"
+    key_points:
+      - "Reneging hurts reputation; small industry networks"
+      - "Some companies blacklist reneging candidates"
+      - "Be honest early with both companies if switching"
+      - "Avoid using offers purely to bargain without intent"
+      - "Consider long-term fit over short-term gain"
+  - id: lowball
+    kind: scenario
+    difficulty: hard
+    prompt: "A company offers 15% hike when market for your level is 40-50%, citing 'internal parity'. How do you handle it?"
+    key_points:
+      - "Ask for the compensation band for the level"
+      - "Share market data and competing offers respectfully"
+      - "Explore level change if scope justifies it"
+      - "Negotiate other components (joining bonus, RSUs)"
+      - "Be ready to walk away; decide your floor beforehand"

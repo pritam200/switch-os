@@ -1,0 +1,79 @@
+topic: fr-linked-list-patterns
+questions:
+  - id: find-middle
+    kind: concept
+    difficulty: easy
+    prompt: "How do fast and slow pointers find the middle of a linked list in one pass? For an even-length list, which middle do you get, and how do you choose the other one?"
+    key_points:
+      - "Slow moves 1 step, fast moves 2; when fast reaches the end, slow is at the middle"
+      - "With while (fast && fast.next) on an even list, slow stops at the second middle"
+      - "With while (fast.next && fast.next.next), slow stops at the first middle (useful for splitting)"
+      - "O(n) time, O(1) space"
+  - id: middle-output
+    kind: output
+    difficulty: easy
+    prompt: "List: 1 -> 2 -> 3 -> 4 -> 5 -> 6, slow = fast = head.\nLoop A: while fast and fast.next: slow = slow.next; fast = fast.next.next\nLoop B: while fast.next and fast.next.next: (same body)\nWhich value is slow at after each loop?"
+    key_points:
+      - "Loop A ends with slow at 4"
+      - "Loop B ends with slow at 3"
+      - "Loop A takes 3 iterations, loop B takes 2"
+      - "Choose the variant based on whether you need the first or second middle"
+  - id: reverse-iterative
+    kind: hands_on
+    difficulty: easy
+    prompt: "Reverse a singly linked list iteratively and return the new head. Write it and state its complexity."
+    key_points:
+      - "Keep prev = null, cur = head"
+      - "Loop: nxt = cur.next; cur.next = prev; prev = cur; cur = nxt"
+      - "Return prev"
+      - "Works for empty and single-node lists"
+      - "O(n) time, O(1) space; recursive version uses O(n) stack"
+  - id: floyd-cycle
+    kind: concept
+    difficulty: medium
+    prompt: "Explain Floyd's cycle detection. Why must fast and slow meet if a cycle exists, and how do you then find the node where the cycle starts?"
+    key_points:
+      - "Inside the cycle, fast gains 1 node per step on slow, so the gap closes and they meet"
+      - "Meeting happens within one loop of the cycle after slow enters it"
+      - "To find the start: reset one pointer to head, move both 1 step at a time; they meet at the cycle entry"
+      - "Reason: distance from head to entry equals distance from meeting point to entry (mod cycle length)"
+      - "O(n) time, O(1) space vs O(n) space with a visited set"
+  - id: reverse-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "def reverse(head):\n    prev, cur = None, head\n    while cur:\n        cur.next = prev\n        prev = cur\n        cur = cur.next\n    return prev\nWhat does this return for 1 -> 2 -> 3, and how do you fix it?"
+    key_points:
+      - "After cur.next = prev, cur = cur.next follows the new pointer (back to prev), not the old next"
+      - "First iteration sets 1.next = None, then cur becomes None and the loop ends"
+      - "Returns just the node 1; nodes 2 and 3 are lost"
+      - "Fix: save nxt = cur.next before rewiring, then cur = nxt"
+  - id: merge-sorted-lists
+    kind: scenario
+    difficulty: medium
+    prompt: "Merge two sorted linked lists into one sorted list by relinking nodes. Describe the approach, why a dummy node helps, and compare iterative vs recursive complexity."
+    key_points:
+      - "Dummy head node plus a tail pointer avoids special-casing the first node"
+      - "Repeatedly attach the smaller head and advance that list"
+      - "Attach whichever list remains at the end"
+      - "Iterative: O(m + n) time, O(1) space"
+      - "Recursive: O(m + n) time but O(m + n) stack, risky for long lists"
+  - id: palindrome-list
+    kind: hands_on
+    difficulty: hard
+    prompt: "Check whether a singly linked list's values read the same forwards and backwards using O(1) extra space, and leave the list in its original form afterwards. Write it."
+    key_points:
+      - "Find the middle with fast/slow pointers"
+      - "Reverse the second half in place"
+      - "Compare the first half with the reversed second half node by node"
+      - "Reverse the second half again and reconnect it to restore the list"
+      - "O(n) time, O(1) space"
+  - id: intersection-node
+    kind: scenario
+    difficulty: hard
+    prompt: "Two singly linked lists may merge at some node and share the rest. Find the first shared node in O(m + n) time and O(1) space. Explain why the pointer-switching trick works."
+    key_points:
+      - "Pointer a walks list A then list B; pointer b walks B then A"
+      - "Both travel lenA + lenB at most; with shared tail c, a covers a1 + c + b1 and b covers b1 + c + a1 to reach the same node"
+      - "If no intersection, both become null at the same time"
+      - "Alternative: compute lengths, advance the longer list by the difference, then walk together"
+      - "Compare node identity, not values"

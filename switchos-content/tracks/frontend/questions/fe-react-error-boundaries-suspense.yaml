@@ -1,0 +1,77 @@
+topic: fe-react-error-boundaries-suspense
+questions:
+  - id: error-boundary-basics
+    kind: concept
+    difficulty: easy
+    prompt: "What do error boundaries catch, and what do they not catch?"
+    key_points:
+      - "Catch errors during rendering, lifecycle and constructors of descendants"
+      - "Do not catch event handler errors, async code, or SSR errors in the boundary itself"
+      - "Still class components (getDerivedStateFromError, componentDidCatch) or a library"
+      - "Show fallback UI and log"
+  - id: lazy-loading
+    kind: concept
+    difficulty: easy
+    prompt: "How does React.lazy work with Suspense? Give a route-based code splitting example."
+    key_points:
+      - "lazy(() => import('./Page')) returns a component loaded on demand"
+      - "Suspense shows fallback while it loads"
+      - "Requires default export (or map named export)"
+      - "Route-level splitting reduces initial bundle"
+  - id: boundary-placement
+    kind: design
+    difficulty: medium
+    prompt: "Where would you place error boundaries and Suspense boundaries in a dashboard with multiple widgets?"
+    key_points:
+      - "Root boundary for catastrophic failure"
+      - "Per widget so one failing widget does not blank the page"
+      - "Suspense boundaries matching intended loading UI"
+      - "Avoid too many spinners; group related content"
+      - "Provide reset/retry"
+  - id: event-error
+    kind: debugging
+    difficulty: medium
+    prompt: "An error thrown in a button's onClick crashes nothing but the error boundary does not show fallback. Why, and how do you surface it?"
+    key_points:
+      - "Event handler errors are outside render"
+      - "Catch in handler and set error state"
+      - "Throwing from setState updater during render would hit boundary"
+      - "Report to monitoring via window error handler"
+  - id: portal
+    kind: hands_on
+    difficulty: medium
+    prompt: "Implement a Tooltip using createPortal. How do events and context behave across the portal?"
+    key_points:
+      - "createPortal(children, document.body)"
+      - "Escapes overflow/stacking context clipping"
+      - "Events bubble through React tree, not DOM tree"
+      - "Context still available"
+      - "Manage focus and aria-describedby"
+  - id: chunk-load-error
+    kind: scenario
+    difficulty: medium
+    prompt: "After each deploy, some users get 'ChunkLoadError: Loading chunk failed' when navigating. Why, and how do you handle it?"
+    key_points:
+      - "Old HTML references hashed chunks removed by the new deploy"
+      - "Keep old assets for a while on CDN"
+      - "Catch chunk errors in boundary and prompt reload"
+      - "Retry import once"
+      - "Version check to prompt refresh"
+  - id: suspense-waterfall
+    kind: debugging
+    difficulty: hard
+    prompt: "Nested Suspense components each fetch their own data on render, and the page loads slowly in sequence. Explain and fix."
+    key_points:
+      - "Child fetch starts only after parent resolves: waterfall"
+      - "Hoist/preload fetches in parallel"
+      - "Start fetches in loader or server component"
+      - "Pass promises down and read with use()"
+  - id: suspense-transition
+    kind: concept
+    difficulty: hard
+    prompt: "Why does wrapping a tab switch in startTransition prevent the already-visible content from being replaced by a Suspense fallback?"
+    key_points:
+      - "Transitions mark updates as non-urgent"
+      - "React keeps showing old UI instead of hiding revealed content"
+      - "isPending lets you show subtle indicator"
+      - "Fallback still shows for newly mounted boundaries"

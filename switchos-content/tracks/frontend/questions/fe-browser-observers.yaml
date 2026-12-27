@@ -1,0 +1,82 @@
+topic: fe-browser-observers
+questions:
+  - id: io-vs-scroll
+    kind: concept
+    difficulty: easy
+    prompt: "How does IntersectionObserver work, and why is it preferred over a scroll listener with getBoundingClientRect for lazy loading?"
+    key_points:
+      - "Browser computes intersections asynchronously; no per-scroll-event layout reads on the main thread"
+      - "Options: root, rootMargin (preload distance), threshold (single value or array)"
+      - "Callback receives entries with isIntersecting, intersectionRatio, boundingClientRect"
+      - "unobserve the element after it loads; disconnect on teardown"
+      - "Native loading=lazy on img/iframe often covers simple image cases without JS"
+  - id: three-observers
+    kind: concept
+    difficulty: easy
+    prompt: "Compare IntersectionObserver, ResizeObserver and MutationObserver: what each watches and one real use case for each."
+    key_points:
+      - "IO: visibility of an element relative to a root/viewport (lazy load, impressions, infinite scroll)"
+      - "RO: changes to an element's content/border box size (charts, canvas, responsive components)"
+      - "MO: DOM changes (childList, attributes, characterData, subtree) e.g. reacting to third-party injected nodes"
+      - "All are async and batch records; all need disconnect to avoid leaks"
+      - "MO callbacks run as microtasks; RO runs after layout before paint; IO on the rendering step"
+  - id: ro-loop-error
+    kind: debugging
+    difficulty: medium
+    prompt: "Your error tracker is flooded with 'ResizeObserver loop completed with undelivered notifications'. What causes it and how do you fix it?"
+    key_points:
+      - "Callback changes the size of an observed element, triggering another resize in the same frame"
+      - "Browser defers those notifications to the next frame and reports this error"
+      - "Avoid mutating the observed element's size in the callback, or compare against last size before setting state"
+      - "Defer layout-affecting work with requestAnimationFrame when needed"
+      - "Often benign but signals layout thrash; do not just silence it globally"
+  - id: use-in-view-hook
+    kind: hands_on
+    difficulty: medium
+    prompt: "Write a useInView(options) React hook that returns [ref, inView] and supports a 'once' flag so it stops observing after the first time the element is visible."
+    key_points:
+      - "Create the observer inside an effect (or callback ref) and observe the element"
+      - "Disconnect in cleanup; once=true unobserves after the first isIntersecting"
+      - "Keep options stable (memoise threshold arrays) so the observer is not recreated every render"
+      - "Guard for environments without IntersectionObserver (SSR, old browsers)"
+      - "Handle the ref element changing (callback ref re-observes the new node)"
+  - id: mo-third-party
+    kind: scenario
+    difficulty: medium
+    prompt: "A third-party chat widget injects its launcher into the DOM at an unknown time. You must restyle it and move focus handling once it appears. How?"
+    key_points:
+      - "MutationObserver with childList and subtree on the narrowest container possible"
+      - "Filter addedNodes for the target selector; handle it being nested inside an added subtree"
+      - "Disconnect once found to avoid ongoing cost"
+      - "Avoid observing attributes/characterData on document.body unless required (expensive)"
+      - "Consider a timeout fallback and check if the node already exists before observing"
+  - id: impression-tracking
+    kind: design
+    difficulty: medium
+    prompt: "Design impression tracking for product cards: a card counts as seen only if at least 50% is visible for 1 continuous second."
+    key_points:
+      - "One shared IntersectionObserver with threshold 0.5 for all cards, not one per card"
+      - "Start a timer on enter, clear on exit; fire once per card id (dedupe set)"
+      - "Pause timers when document.visibilityState is hidden"
+      - "Batch events and flush with navigator.sendBeacon or fetch keepalive on visibilitychange/pagehide"
+      - "Unobserve cards after they have been counted"
+  - id: container-queries-vs-ro
+    kind: scenario
+    difficulty: hard
+    prompt: "A card component must switch between horizontal and stacked layouts based on its own width, not the viewport. Would you use ResizeObserver or CSS container queries? Justify."
+    key_points:
+      - "Container queries (container-type: inline-size + @container) are baseline: no JS, no flash, no re-render"
+      - "ResizeObserver is needed when JS must react to size: canvas sizing, chart re-render, virtualisation math"
+      - "RO fires after layout and before paint, so style updates land in the same frame"
+      - "Use contentBoxSize/borderBoxSize from entries instead of reading layout again"
+      - "Throttle or memoise expensive work triggered by RO callbacks"
+  - id: io-initial-callback
+    kind: output
+    difficulty: hard
+    prompt: "Predict the output and timing:\nconst io = new IntersectionObserver(es => console.log(es.length, es[0].isIntersecting));\nio.observe(offscreenEl);\nconsole.log('after observe');"
+    key_points:
+      - "'after observe' logs first: the IO callback is asynchronous"
+      - "Callback fires once initially after observe even though the element is not visible"
+      - "That initial call logs 1 false"
+      - "Later callbacks fire only when a threshold is crossed"
+      - "Code that assumes the first callback means visible must check isIntersecting"

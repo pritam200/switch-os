@@ -1,0 +1,78 @@
+topic: fr-apt-verbal-ability
+questions:
+  - id: subject-verb
+    kind: output
+    difficulty: easy
+    prompt: "Spot the error: 'Each of the students have submitted their assignment.'"
+    key_points:
+      - "Subject is 'each', which is singular"
+      - "'have' should be 'has'"
+      - "Corrected: Each of the students has submitted the assignment"
+      - "Phrases like 'of the students' do not change the subject"
+  - id: sentence-completion
+    kind: output
+    difficulty: easy
+    prompt: "Fill the blank: 'Despite the ___ evidence, the jury remained unconvinced.' Options: (a) scant (b) compelling (c) missing (d) irrelevant."
+    key_points:
+      - "'Despite' signals contrast"
+      - "Strong evidence and an unconvinced jury is a contrast"
+      - "Answer: (b) compelling"
+      - "Look for the signal word before reading options"
+  - id: rc-strategy
+    kind: concept
+    difficulty: easy
+    prompt: "You have 3 reading comprehension passages in 15 minutes. What strategy keeps both speed and accuracy high?"
+    key_points:
+      - "Skim the questions first to know what to look for"
+      - "Read for main idea and author's tone, not every detail"
+      - "Answer from the passage only, not outside knowledge"
+      - "Eliminate options that are too extreme or out of scope"
+      - "Skip and return to long inference questions"
+  - id: para-jumble
+    kind: output
+    difficulty: medium
+    prompt: "Order: P: As a result, many startups now hire freshers for skills rather than degrees. Q: Over the last decade, online courses have made coding skills widely accessible. R: This has weakened the link between college brand and first job. S: However, interviewers still use problem-solving rounds to verify real skill."
+    key_points:
+      - "Q is the opener: sets time and context"
+      - "R uses 'This' to refer to Q"
+      - "P 'As a result' follows R's consequence"
+      - "S 'However' adds the contrast at the end"
+      - "Answer: QRPS"
+  - id: one-of-those
+    kind: output
+    difficulty: medium
+    prompt: "Spot the error: 'He is one of those engineers who always meets the deadline.'"
+    key_points:
+      - "'who' refers to 'engineers', which is plural"
+      - "'meets' should be 'meet'"
+      - "Corrected: who always meet their deadlines"
+      - "Common trap in 'one of those ... who' structures"
+  - id: rc-inference
+    kind: output
+    difficulty: medium
+    prompt: "Passage: 'The city added bike lanes on three main roads. Bike trips there doubled within a year, but traffic accidents on those roads did not fall.' Which can be inferred? (a) Bike lanes cause accidents (b) More people cycled on those roads (c) Cars were banned (d) Lanes failed completely."
+    key_points:
+      - "Inference must be directly supported"
+      - "Doubling of bike trips supports (b)"
+      - "(a) and (c) add unsupported claims"
+      - "(d) is too extreme: trips rose"
+      - "Answer: (b)"
+  - id: hardly-when
+    kind: output
+    difficulty: hard
+    prompt: "Spot and fix the error: 'Hardly had she left the office than it began to rain.'"
+    key_points:
+      - "'Hardly' pairs with 'when', not 'than'"
+      - "'No sooner' pairs with 'than'"
+      - "Corrected: Hardly had she left the office when it began to rain"
+      - "Inversion 'had she' after 'hardly' is correct"
+  - id: assumption
+    kind: output
+    difficulty: hard
+    prompt: "'Company X's sales rose after it started social media ads, so the ads caused the rise.' Which option most weakens this? (a) Ads were costly (b) A competitor shut down the same month (c) Sales rose in other years too (d) Customers like ads."
+    key_points:
+      - "Argument assumes no other cause of the rise"
+      - "(b) offers an alternative cause at the same time"
+      - "(a) and (d) are irrelevant to causation"
+      - "(c) is weaker without timing details"
+      - "Answer: (b)"

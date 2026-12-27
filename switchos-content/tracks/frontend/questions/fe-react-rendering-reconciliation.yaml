@@ -1,0 +1,76 @@
+topic: fe-react-rendering-reconciliation
+questions:
+  - id: render-vs-commit
+    kind: concept
+    difficulty: easy
+    prompt: "What triggers a render in React, and what is the difference between the render phase and commit phase?"
+    key_points:
+      - "Triggers: initial mount, state update of component or ancestor, context change"
+      - "Render phase calls components to compute new tree; pure, interruptible"
+      - "Commit phase applies DOM changes and runs layout effects"
+      - "Parent re-render re-renders children by default unless memoised"
+  - id: keys-purpose
+    kind: concept
+    difficulty: easy
+    prompt: "Why do lists need keys? Why is using the array index often a bad idea?"
+    key_points:
+      - "Keys identify items across renders for reconciliation"
+      - "Index keys break when items reorder, insert or delete"
+      - "Causes wrong state/inputs attached to wrong items"
+      - "Use stable unique ids from data"
+  - id: index-key-bug
+    kind: debugging
+    difficulty: medium
+    prompt: "In a todo list with checkboxes and text inputs, deleting the first item makes the second item's typed text disappear and the wrong box stays checked. Root cause?"
+    key_points:
+      - "Index keys shift after deletion so React reuses DOM/state of the wrong item"
+      - "Uncontrolled inputs keep DOM state tied to position"
+      - "Use item.id as key"
+      - "Stable keys preserve component state correctly"
+  - id: reconciliation-rules
+    kind: concept
+    difficulty: medium
+    prompt: "Explain React's diffing heuristics: what happens when an element's type changes vs props change at the same position?"
+    key_points:
+      - "Different type at same position: unmount old subtree, mount new"
+      - "Same type: keep instance/DOM and update props"
+      - "Children compared by key then position"
+      - "Defining a component inside another component creates a new type every render, resetting state"
+  - id: state-preserved-output
+    kind: output
+    difficulty: medium
+    prompt: "Toggle isFancy. Is counter state preserved?\nreturn isFancy ? <Counter isFancy /> : <Counter />;"
+    key_points:
+      - "Yes, state is preserved"
+      - "Same component type at same position in the tree"
+      - "React only sees prop change"
+      - "Use different keys to force a reset"
+  - id: fiber
+    kind: concept
+    difficulty: hard
+    prompt: "Conceptually, what is Fiber and what did it enable?"
+    key_points:
+      - "Fiber is a unit of work per component, forming a linked tree"
+      - "Lets React split rendering into chunks and pause/resume"
+      - "Enables priorities, transitions and Suspense"
+      - "Double buffering: current tree and work-in-progress tree"
+      - "Commit is still synchronous"
+  - id: nested-component-def
+    kind: debugging
+    difficulty: medium
+    prompt: "A search input loses focus after every keystroke. The component defines function Field() { return <input ... /> } inside the parent component body. Why?"
+    key_points:
+      - "Inner component function is recreated every render, a new type"
+      - "React unmounts and remounts input, losing focus and state"
+      - "Define components at module level"
+      - "Pass data via props"
+  - id: large-list-design
+    kind: design
+    difficulty: hard
+    prompt: "A transaction history screen needs to render 20,000 rows with sorting and filtering. How do you keep rendering fast?"
+    key_points:
+      - "Virtualise with a windowing library rendering only visible rows"
+      - "Paginate or use infinite loading from server"
+      - "Memoise rows with stable keys and props"
+      - "Use transitions/deferred values for filter input"
+      - "Sort/filter on server or in a worker for large data"

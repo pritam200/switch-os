@@ -1,0 +1,82 @@
+topic: fe-mc-nested-comments-file-explorer
+questions:
+  - id: recursive-comments
+    kind: hands_on
+    difficulty: easy
+    prompt: "Render nested comments from a tree ({id, text, replies: []}) with indentation and collapse/expand per comment."
+    key_points:
+      - "Recursive Comment component rendering its replies"
+      - "Collapsed state per node (local state or a set of ids)"
+      - "Keys from comment ids"
+      - "Indentation via nesting/CSS, not hardcoded margins per depth"
+      - "Show reply count when collapsed"
+  - id: flat-to-tree
+    kind: hands_on
+    difficulty: easy
+    prompt: "Convert a flat array [{id, parentId, text}] into a nested tree. What is the complexity?"
+    key_points:
+      - "Build a Map of id to node with empty children"
+      - "Second pass: attach each node to its parent, or to roots if parentId is null"
+      - "O(n) time and space"
+      - "Handle orphans whose parent is missing"
+      - "Sort children if order matters"
+  - id: file-explorer
+    kind: hands_on
+    difficulty: medium
+    prompt: "Build a file explorer: expand/collapse folders, add a file or folder inside a folder, rename and delete."
+    key_points:
+      - "Recursive tree component; folders toggle open state"
+      - "Immutable recursive update helpers (insert, rename, delete by id)"
+      - "Inline input for new names; validate empty and duplicate names"
+      - "Delete removes the whole subtree"
+      - "Sort folders before files"
+  - id: normalised-tree
+    kind: design
+    difficulty: medium
+    prompt: "Should you store the explorer tree nested or normalised (byId plus childIds)? Compare."
+    key_points:
+      - "Nested is easy to render but updates need recursive copies"
+      - "Normalised gives O(1) lookup and update by id"
+      - "Moving nodes is simpler with parentId and childIds"
+      - "Normalised state works better with memoised node components"
+      - "Rendering needs a selector to walk from root ids"
+  - id: tree-keyboard
+    kind: hands_on
+    difficulty: medium
+    prompt: "Add accessible keyboard navigation to the file explorer."
+    key_points:
+      - "role=tree, treeitem, group; aria-expanded on folders; aria-level"
+      - "Up/Down move through visible nodes; Right expands or moves to first child; Left collapses or moves to parent"
+      - "Enter activates; Home/End jump"
+      - "Roving tabindex so the tree is one tab stop"
+      - "Keep focus valid when nodes collapse or are deleted"
+  - id: deep-thread
+    kind: debugging
+    difficulty: medium
+    prompt: "A comment thread nested 1,000 levels deep crashes your recursive processing code and renders an unreadable sliver. Fix both."
+    key_points:
+      - "Recursive helpers can overflow the call stack; use iterative traversal with an explicit stack"
+      - "Cap visual depth and show 'continue this thread' links"
+      - "Lazy-load deep replies on demand"
+      - "Memoise nodes so updates do not re-render the whole tree"
+      - "Validate or limit depth server-side"
+  - id: large-tree-perf
+    kind: scenario
+    difficulty: hard
+    prompt: "Your file explorer must handle a repository with 50,000 files. Expanding a large folder freezes the UI. What do you do?"
+    key_points:
+      - "Flatten visible nodes into a list and virtualise it"
+      - "Lazy-load children from the server when a folder expands"
+      - "Normalised state and memoised rows to limit re-renders"
+      - "Defer expensive expansion with startTransition"
+      - "Keep keyboard navigation working over the flattened list"
+  - id: tree-search
+    kind: hands_on
+    difficulty: hard
+    prompt: "Add search to the file explorer: show matching files plus their ancestor folders, auto-expanded, with the match highlighted."
+    key_points:
+      - "Recursive filter: keep a node if it matches or any descendant matches"
+      - "Auto-expand ancestors of matches without losing the user's previous expand state"
+      - "Highlight matched text safely"
+      - "Debounce the search input for large trees"
+      - "Empty state when nothing matches; clearing restores the original view"

@@ -1,0 +1,77 @@
+topic: ops-load-balancers-reverse-proxy-nginx
+questions:
+  - id: l4-vs-l7
+    kind: concept
+    difficulty: easy
+    prompt: "Compare L4 and L7 load balancing. Give one use case where you need each."
+    key_points:
+      - "L4 routes by IP/port; protocol agnostic, very fast"
+      - "L7 understands HTTP: path and host routing, headers, TLS termination"
+      - "L4 for TCP databases or gRPC passthrough"
+      - "L7 for microservice path routing, WAF integration"
+  - id: lb-algorithms
+    kind: concept
+    difficulty: easy
+    prompt: "Explain round robin, least connections and consistent hashing. When does sticky session help and when does it hurt?"
+    key_points:
+      - "Round robin spreads evenly regardless of load"
+      - "Least connections favours less busy servers"
+      - "Consistent hashing keeps keys on the same backend, good for caches"
+      - "Sticky sessions help stateful apps but cause imbalance and hurt failover"
+  - id: nginx-lb-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "With Docker Compose, run two copies of a simple app behind Nginx as a reverse proxy load balancer. Stop one backend and show traffic continues."
+    key_points:
+      - "Upstream block with two servers"
+      - "Response shows which backend served it"
+      - "Pass Host and X-Forwarded-For headers"
+      - "Done when requests alternate and continue succeeding with one backend down"
+  - id: nginx-path-lab
+    kind: hands_on
+    difficulty: medium
+    prompt: "Configure Nginx to route /api to one service and / to a static site, add gzip, and rate limit /api to 10 requests per second per client. Prove the limit works."
+    key_points:
+      - "Two location blocks with proxy_pass and root"
+      - "limit_req zone keyed by client address"
+      - "Use a load tool or loop of curl to exceed the limit"
+      - "Done when excess requests get 429 or 503 per your configuration"
+  - id: 502-debug
+    kind: debugging
+    difficulty: medium
+    prompt: "Users see intermittent 502 Bad Gateway from Nginx. Where do you look and what are common causes?"
+    key_points:
+      - "Nginx error log shows upstream error details"
+      - "Backend crashed, restarted or connection refused"
+      - "Keep-alive timeout mismatch between proxy and backend"
+      - "Upstream sends malformed or too-large headers"
+      - "Health checks not removing bad backends"
+  - id: proxy-pass-output
+    kind: output
+    difficulty: medium
+    prompt: "In Nginx, what is the difference between proxy_pass http://app:8080; and proxy_pass http://app:8080/; inside location /api/ for a request to /api/users?"
+    key_points:
+      - "Without URI part, the full original path /api/users is passed"
+      - "With trailing slash, the location prefix is replaced, backend gets /users"
+      - "This is a common source of 404s after proxying"
+      - "Test with a backend that echoes the path"
+  - id: lb-health-scenario
+    kind: scenario
+    difficulty: hard
+    prompt: "During a deploy, the load balancer sends traffic to new instances before the app is ready, causing a burst of errors. Fix it."
+    key_points:
+      - "Use a proper readiness/health endpoint that checks dependencies"
+      - "Health check thresholds and intervals tuned"
+      - "Connection draining/deregistration delay for old instances"
+      - "Slow start or warm-up for new targets"
+      - "Rolling or blue-green deploy with verification"
+  - id: ha-lb-design
+    kind: design
+    difficulty: hard
+    prompt: "Design highly available ingress for a self-hosted app on VMs without a cloud LB. How do you avoid the load balancer itself being a single point of failure?"
+    key_points:
+      - "Two or more proxies with a floating VIP (keepalived/VRRP)"
+      - "Or DNS with multiple A records and health checks"
+      - "Shared config managed as code"
+      - "Health checks at both layers"
+      - "TLS certificates synced to all proxies"
