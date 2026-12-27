@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api/client";
 import type { Suggestion, UserResource } from "@/lib/types";
 import { problemMessage } from "@/lib/use-session";
-import { Button, Card, Notice } from "@/components/ui";
+import { Button, Card, Notice, PageHeader } from "@/components/ui";
 
 export default function ResourcesPage() {
   const [title, setTitle] = useState("");
@@ -40,30 +40,27 @@ export default function ResourcesPage() {
     } else setMessage({ tone: "error", text: problemMessage(error) });
   }
 
+  const input = "rounded-lg bg-surface-2/75 px-3 py-2 text-ink outline-none ring-1 ring-line placeholder:text-ink-3 focus:bg-surface focus:ring-violet";
+
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
-      <div>
-        <h1 className="text-3xl font-bold">Add your own resource</h1>
-        <p className="text-white/60">Already have a course or book? Paste its chapter list and we&apos;ll fit it into your plan.</p>
-      </div>
+      <PageHeader icon="resources" art="study" title="Add your own resource" subtitle="Already have a course or book? Paste its chapter list and we'll fit it into your plan." />
       {message && <Notice tone={message.tone}>{message.text}</Notice>}
-      <Card className="flex flex-col gap-3">
-        <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Name, e.g. My Udemy Spring course"
-          className="rounded-lg bg-night px-3 py-2 ring-1 ring-white/10 focus:ring-violet" />
-        <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://…"
-          className="rounded-lg bg-night px-3 py-2 ring-1 ring-white/10 focus:ring-violet" />
+      <Card tone="mint" className="flex flex-col gap-3">
+        <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Name, e.g. My Udemy Spring course" className={input} />
+        <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://…" className={input} />
         <textarea value={sectionsText} onChange={(e) => setSectionsText(e.target.value)} rows={8}
           placeholder={"One chapter per line\nSpring Boot basics\nTransactions and @Transactional\nKafka consumers"}
-          className="rounded-lg bg-night p-3 text-sm ring-1 ring-white/10 focus:ring-violet" />
+          className={`${input} p-3 text-sm`} />
         <Button onClick={preview} disabled={!sectionsText.trim()}>Match to my plan</Button>
       </Card>
       {suggestions && (
-        <Card className="flex flex-col gap-3">
-          <h2 className="font-semibold">Check the matches</h2>
+        <Card tone="gold" className="flex flex-col gap-3">
+          <h2 className="font-semibold text-ink">Check the matches</h2>
           {suggestions.map((s, i) => (
             <div key={`${s.section}-${i}`} className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-              <span className="text-sm">{s.section}</span>
-              <select value={s.topicSlug ?? ""} className="rounded-lg bg-night px-2 py-1 text-sm ring-1 ring-white/10"
+              <span className="text-sm text-ink">{s.section}</span>
+              <select value={s.topicSlug ?? ""} className="rounded-lg bg-surface-2 px-2 py-1 text-sm text-ink ring-1 ring-line focus:bg-surface focus:ring-violet"
                 onChange={(e) => setSuggestions((list) => (list ?? []).map((x, j) => (j === i ? { ...x, topicSlug: e.target.value || undefined } : x)))}>
                 <option value="">Skip this chapter</option>
                 {topics.map((t) => <option key={t.slug} value={t.slug}>{t.title}</option>)}
@@ -74,12 +71,12 @@ export default function ResourcesPage() {
         </Card>
       )}
       {mine.length > 0 && (
-        <Card className="flex flex-col gap-2">
-          <h2 className="font-semibold">Your resources</h2>
+        <Card tone="flame" className="flex flex-col gap-2">
+          <h2 className="font-semibold text-ink">Your resources</h2>
           {mine.map((r) => (
-            <a key={r.id} href={r.url} target="_blank" rel="noopener noreferrer" className="flex justify-between rounded-lg px-2 py-2 hover:bg-night">
-              <span>{r.title}</span>
-              <span className="text-xs text-white/50">{r.sections?.length} chapters</span>
+            <a key={r.id} href={r.url} target="_blank" rel="noopener noreferrer" className="flex justify-between rounded-lg px-3 py-2 text-ink transition hover:bg-surface-2">
+              <span className="font-medium">{r.title}</span>
+              <span className="text-xs text-ink-3">{r.sections?.length} chapters</span>
             </a>
           ))}
         </Card>

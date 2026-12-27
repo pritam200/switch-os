@@ -32,6 +32,7 @@ public final class EmbeddedDatabase {
                 postgres = EmbeddedPostgres.builder()
                         .setDataDirectory(dataDirectory.toAbsolutePath())
                         .setCleanDataDirectory(false)
+                        .setPort(Integer.getInteger("switchos.devdb.port", 54329))
                         .start();
             } catch (IOException e) {
                 throw new UncheckedIOException("Could not start embedded Postgres in " + dataDirectory, e);

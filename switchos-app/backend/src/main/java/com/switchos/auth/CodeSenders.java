@@ -23,8 +23,8 @@ class CodeSenders {
     @Bean
     @ConditionalOnProperty(name = "switchos.auth.code-sender", havingValue = "smtp")
     CodeSender smtpCodeSender(SmtpMail mail) {
-        return (email, code) -> mail.send(email, "Your SwitchOS sign-in code: " + code,
-                "Your SwitchOS sign-in code is " + code + ".\n\n"
+        return (email, code) -> mail.send(email, "Your SwitchOS code: " + code,
+                "Your SwitchOS verification code is " + code + ".\n\n"
                         + "It expires in 10 minutes. If you did not ask for it, you can ignore this email.\n");
     }
 

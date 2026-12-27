@@ -51,29 +51,29 @@ export default function AdminPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-3xl font-bold">Admin</h1>
+      <h1 className="text-3xl font-bold text-ink">Admin</h1>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {tiles.map((k) => (
-          <Card key={k}>
-            <p className="text-2xl font-bold">{String(stats[k] ?? 0)}</p>
-            <p className="text-xs text-white/50">{k.replace(/([A-Z])/g, " $1").toLowerCase()}</p>
+          <Card tone="flame" key={k}>
+            <p className="text-2xl font-bold text-ink">{String(stats[k] ?? 0)}</p>
+            <p className="text-xs text-ink-3">{k.replace(/([A-Z])/g, " $1").toLowerCase()}</p>
           </Card>
         ))}
       </div>
-      <Card className="flex flex-col gap-2">
-        <h2 className="font-semibold">Waitlist by role</h2>
-        {Object.keys(waitlist).length === 0 && <p className="text-sm text-white/50">Nobody yet.</p>}
+      <Card tone="violet" className="flex flex-col gap-2">
+        <h2 className="font-semibold text-ink">Waitlist by role</h2>
+        {Object.keys(waitlist).length === 0 && <p className="text-sm text-ink-3">Nobody yet.</p>}
         {Object.entries(waitlist).map(([track, n]) => (
-          <p key={track} className="flex justify-between text-sm"><span>{track}</span><span>{n}</span></p>
+          <p key={track} className="flex justify-between text-sm text-ink-2"><span>{track}</span><span className="font-semibold text-ink">{n}</span></p>
         ))}
       </Card>
-      <Card className="flex flex-col gap-3">
-        <h2 className="font-semibold">Interview reports to review ({reports.length})</h2>
+      <Card tone="sky" className="flex flex-col gap-3">
+        <h2 className="font-semibold text-ink">Interview reports to review ({reports.length})</h2>
         {reports.map((r) => (
-          <div key={r.id} className="rounded-xl bg-night p-3 text-sm">
-            <p className="font-semibold">{r.company} · {r.role} <span className="text-white/40">{r.createdAt}</span></p>
-            <p className="text-white/70">{r.rounds}</p>
-            <p className="text-white/50">{(r.topics ?? []).join(", ")}</p>
+          <div key={r.id} className="rounded-xl bg-surface-2/80 p-3 text-sm ring-1 ring-line/80">
+            <p className="font-semibold text-ink">{r.company} · {r.role} <span className="font-normal text-ink-3">{r.createdAt}</span></p>
+            <p className="text-ink-2">{r.rounds}</p>
+            <p className="text-ink-3">{(r.topics ?? []).join(", ")}</p>
             <div className="mt-2 flex gap-2">
               <Button onClick={() => moderate(r.id ?? "", "approved")}>Approve</Button>
               <Button variant="ghost" onClick={() => moderate(r.id ?? "", "rejected")}>Reject</Button>
@@ -81,12 +81,12 @@ export default function AdminPage() {
           </div>
         ))}
       </Card>
-      <Card className="flex flex-col gap-3">
-        <h2 className="font-semibold">Offer stories to review ({stories.length})</h2>
+      <Card tone="sky" className="flex flex-col gap-3">
+        <h2 className="font-semibold text-ink">Offer stories to review ({stories.length})</h2>
         {stories.map((s) => (
-          <div key={s.id} className="rounded-xl bg-night p-3 text-sm">
-            <p className="text-white/50">{s.companyType} · {s.consentLevel} · {s.createdAt}</p>
-            <p className="mt-1 whitespace-pre-wrap">{s.body}</p>
+          <div key={s.id} className="rounded-xl bg-surface-2/80 p-3 text-sm ring-1 ring-line/80">
+            <p className="text-ink-3">{s.companyType} · {s.consentLevel} · {s.createdAt}</p>
+            <p className="mt-1 whitespace-pre-wrap text-ink">{s.body}</p>
             <div className="mt-2 flex gap-2">
               <Button onClick={() => approve(s.id ?? "", true)}>Publish</Button>
               <Button variant="ghost" onClick={() => approve(s.id ?? "", false)}>Delete</Button>
@@ -94,11 +94,11 @@ export default function AdminPage() {
           </div>
         ))}
       </Card>
-      <Card className="flex flex-col gap-2">
-        <h2 className="font-semibold">Content releases</h2>
+      <Card tone="mint" className="flex flex-col gap-2">
+        <h2 className="font-semibold text-ink">Content releases</h2>
         {releases.map((r) => (
-          <p key={r.id} className="flex justify-between font-mono text-xs">
-            <span>#{r.id} {r.gitCommit?.slice(0, 10)} · {r.status}</span><span className="text-white/50">{r.publishedAt}</span>
+          <p key={r.id} className="flex justify-between font-mono text-xs text-ink">
+            <span>#{r.id} {r.gitCommit?.slice(0, 10)} · {r.status}</span><span className="text-ink-3">{r.publishedAt}</span>
           </p>
         ))}
       </Card>

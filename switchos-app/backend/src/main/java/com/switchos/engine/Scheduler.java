@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.Deque;
 import java.util.EnumMap;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -43,14 +44,23 @@ public final class Scheduler {
     private Scheduler() {
     }
 
+    /** What the user has already done, so a rebuilt schedule neither repeats it nor overfills today. */
+    public record Progress(Map<String, LocalDate> learnFinishedOn, Map<String, LocalDate> lastRevisedOn, Map<String, String> titles,
+                           int minutesDoneToday, boolean firstStudyDay) {
+    }
+
     public static List<Window> windowsForShift(LocalTime wake, LocalTime shiftStart) {
-        LocalTime start = wake.plusHours(1);
-        LocalTime end = shiftStart.minusHours(2);
-        long minutes = Duration.between(start, end).toMinutes();
+        return windowsForShift(wake, shiftStart, Integer.MAX_VALUE);
+    }
+
+    /** From an hour after waking to two hours before the shift (which may start after midnight), at most {@code maxMinutes}. */
+    public static List<Window> windowsForShift(LocalTime wake, LocalTime shiftStart, int maxMinutes) {
+        int awake = Math.floorMod((int) Duration.between(wake, shiftStart).toMinutes(), 24 * 60);
+        int minutes = Math.min(maxMinutes, awake - 180);
         if (minutes < MIN_CHUNK) {
             return List.of();
         }
-        return List.of(new Window("After waking", start, (int) minutes));
+        return List.of(new Window("After waking", wake.plusHours(1), minutes));
     }
 
     public static int xp(Slot slot) {
@@ -106,10 +116,16 @@ public final class Scheduler {
 
     public static List<Task> schedule(List<WorkItem> work, List<WorkItem> missed, Map<String, LocalDate> learnFinishedOn,
                                       Availability availability, LocalDate from, int days) {
+        return schedule(work, missed, new Progress(learnFinishedOn, Map.of(), Map.of(), 0, learnFinishedOn.isEmpty() && missed.isEmpty()),
+                availability, from, days);
+    }
+
+    public static List<Task> schedule(List<WorkItem> work, List<WorkItem> missed, Progress progress,
+                                      Availability availability, LocalDate from, int days) {
         Deque<WorkItem> queue = new ArrayDeque<>(work);
         Deque<WorkItem> catchUp = new ArrayDeque<>(missed);
         Map<String, Integer> learnLeft = new HashMap<>();
-        Map<String, String> titles = new HashMap<>();
+        Map<String, String> titles = new HashMap<>(progress.titles());
         for (WorkItem w : work) {
             titles.put(w.topicSlug(), w.topicTitle());
             if (w.slot() == Slot.LEARN) {
@@ -117,19 +133,24 @@ public final class Scheduler {
             }
         }
         TreeMap<LocalDate, List<String>> reviseDue = new TreeMap<>();
-        learnFinishedOn.forEach((topic, day) -> addRevisions(reviseDue, topic, day));
+        progress.learnFinishedOn().forEach((topic, day) -> addRevisions(reviseDue, topic, day));
+        Set<String> revise = new LinkedHashSet<>();
+        for (LocalDate d = from.minusDays(1); !d.isBefore(from.minusDays(7)) && !hasWindow(availability, d); d = d.minusDays(1)) {
+            addDue(revise, reviseDue, d, progress);
+        }
 
         List<Task> tasks = new ArrayList<>();
         boolean firstDay = true;
         for (int i = 0; i < days; i++) {
             LocalDate date = from.plusDays(i);
             List<Window> windows = availability.windows().getOrDefault(date.getDayOfWeek(), List.of());
+            addDue(revise, reviseDue, date, progress);
             if (windows.isEmpty()) {
                 continue;
             }
             boolean revisionOnly = availability.switchDays().contains(date);
             int[] left = windows.stream().mapToInt(Window::minutes).toArray();
-            if (firstDay && learnFinishedOn.isEmpty() && missed.isEmpty()) {
+            if (firstDay && progress.firstStudyDay()) {
                 int budget = FIRST_DAY_MINUTES;
                 for (int w = 0; w < left.length; w++) {
                     left[w] = Math.min(left[w], budget);
@@ -137,11 +158,19 @@ public final class Scheduler {
                 }
             }
             firstDay = false;
+            if (i == 0) {
+                int used = progress.minutesDoneToday();
+                for (int w = 0; w < left.length; w++) {
+                    int taken = Math.min(left[w], used);
+                    left[w] -= taken;
+                    used -= taken;
+                }
+            }
             boolean catchUpDay = date.getDayOfWeek() == availability.catchUpDay();
 
-            for (String topic : reviseDue.getOrDefault(date, List.of())) {
-                place(tasks, date, windows, left, new WorkItem(topic, titles.getOrDefault(topic, topic), Slot.REVISE, REVISE_MINUTES));
-            }
+            // A revision that finds no room today stays due for the next study day.
+            revise.removeIf(topic -> place(tasks, date, windows, left,
+                    new WorkItem(topic, titles.getOrDefault(topic, topic), Slot.REVISE, REVISE_MINUTES)));
             if (revisionOnly) {
                 continue;
             }
@@ -172,6 +201,19 @@ public final class Scheduler {
             }
         }
         return tasks;
+    }
+
+    private static boolean hasWindow(Availability availability, LocalDate date) {
+        return !availability.windows().getOrDefault(date.getDayOfWeek(), List.of()).isEmpty();
+    }
+
+    private static void addDue(Set<String> revise, Map<LocalDate, List<String>> reviseDue, LocalDate date, Progress progress) {
+        for (String topic : reviseDue.getOrDefault(date, List.of())) {
+            LocalDate revised = progress.lastRevisedOn().get(topic);
+            if (revised == null || revised.isBefore(date)) {
+                revise.add(topic);
+            }
+        }
     }
 
     private static int widest(int[] left) {

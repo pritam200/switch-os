@@ -37,6 +37,12 @@ public class AppUser {
     @Column(name = "deleted_at")
     private Instant deletedAt;
 
+    @Column(name = "password_hash")
+    private String passwordHash;
+
+    @Column(name = "password_changed_at")
+    private Instant passwordChangedAt;
+
     protected AppUser() {
     }
 
@@ -61,6 +67,23 @@ public class AppUser {
         if (this.name == null) {
             this.name = name;
         }
+    }
+
+    public void setPassword(String hash, Instant now) {
+        this.passwordHash = hash;
+        this.passwordChangedAt = now;
+    }
+
+    public void rename(String name) {
+        this.name = name;
+    }
+
+    public String getPasswordHash() {
+        return passwordHash;
+    }
+
+    public boolean hasPassword() {
+        return passwordHash != null;
     }
 
     public UUID getId() {

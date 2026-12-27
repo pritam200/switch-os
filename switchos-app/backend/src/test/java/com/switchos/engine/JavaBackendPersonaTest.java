@@ -76,6 +76,34 @@ class JavaBackendPersonaTest {
         assertThat(indexOfUnit(kept, "Behavioural")).isGreaterThan(firstHld);
     }
 
+    @Test
+    void companyTypeChangesStudyTimeAndTheReasonOnlySaysSoWhenItDoes() {
+        PlanResult product = forCompany("product");
+        PlanResult service = forCompany("service");
+        PlanResult startup = forCompany("startup");
+        assertThat(competencyHours(product, "dsa")).isGreaterThan(competencyHours(service, "dsa"));
+        assertThat(competencyHours(service, "java-spring")).isGreaterThan(competencyHours(product, "java-spring"));
+        assertThat(competencyHours(startup, "hld")).isGreaterThan(competencyHours(service, "hld"));
+
+        PlanResult neutral = forCompany(null);
+        for (PlanResult r : List.of(product, service, startup)) {
+            assertThat(r.feasibility().mustHours()).isCloseTo(neutral.feasibility().mustHours(), org.assertj.core.data.Percentage.withPercentage(3));
+        }
+        for (PlannedTopic t : product.topics()) {
+            assertThat(t.reason().contains("extra time for product companies")).as(t.slug())
+                    .isEqualTo(!t.cut() && t.hours() > hours(neutral, t.slug()));
+        }
+    }
+
+    static PlanResult forCompany(String type) {
+        var p = new Profile(3, null, type, 40, START, START.plusWeeks(24), Map.of(), Set.of(), null);
+        return RoadmapEngine.build(graph, p, synonyms, 1);
+    }
+
+    static double competencyHours(PlanResult r, String competency) {
+        return r.topics().stream().filter(t -> t.competency().equals(competency)).mapToDouble(PlannedTopic::hours).sum();
+    }
+
     static int indexOfUnit(List<PlannedTopic> topics, String unit) {
         for (int i = 0; i < topics.size(); i++) {
             if (unit.equals(topics.get(i).unit())) {

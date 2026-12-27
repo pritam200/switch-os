@@ -4,7 +4,7 @@ import { useCallback, useState } from "react";
 import { api } from "@/lib/api/client";
 import type { SubscriptionState } from "@/lib/types";
 import { problemMessage, useLoad } from "@/lib/use-session";
-import { Button, Card, Loading, Notice } from "@/components/ui";
+import { Button, Card, Loading, Notice, PageHeader } from "@/components/ui";
 
 type RazorpayOptions = {
   key: string;
@@ -84,7 +84,7 @@ export default function BillingPage() {
       subscription_id: data.subscriptionId,
       name: "SwitchOS",
       description: plan === "annual" ? "Founding member, yearly" : "Founding member, monthly",
-      theme: { color: "#6c47ff" },
+      theme: { color: "#4f46e5" },
       handler: () => {
         setBusy(false);
         waitForActivation();
@@ -113,44 +113,44 @@ export default function BillingPage() {
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
-      <h1 className="text-3xl font-bold">Plan &amp; billing</h1>
+      <PageHeader icon="billing" art="celebrate" title="Plan & billing" subtitle="One plan, everything included. Cancel any time." />
       {message && <Notice tone={message.tone}>{message.text}</Notice>}
-      <Card className="flex flex-col gap-1">
-        <p className="text-sm text-white/50">Current status</p>
-        <p className="text-xl font-bold capitalize">{trialOver ? "Trial ended" : state.status?.replace("_", " ")}</p>
-        {state.status === "trialing" && !trialOver && <p className="text-white/70">Free trial until {fmt(state.trialEndsAt)}. No card needed.</p>}
+      <Card tone="gold" className="flex flex-col gap-1">
+        <p className="text-sm text-ink-3">Current status</p>
+        <p className="text-xl font-bold capitalize text-ink">{trialOver ? "Trial ended" : state.status?.replace("_", " ")}</p>
+        {state.status === "trialing" && !trialOver && <p className="text-ink-2">Free trial until {fmt(state.trialEndsAt)}. No card needed.</p>}
         {trialOver && <p className="text-flame">Your free trial ended on {fmt(state.trialEndsAt)}. Your plan and progress are saved: subscribe to pick up where you left off.</p>}
         {cancelled && (
-          <p className="text-white/70">
+          <p className="text-ink-2">
             {state.hasAccess && state.currentPeriodEnd ? <>Cancelled. You keep access until {fmt(state.currentPeriodEnd)} and won&apos;t be charged again.</> : <>Cancelled. Subscribe again any time; your progress is saved.</>}
           </p>
         )}
-        {active && state.currentPeriodEnd && <p className="text-white/70">Renews on {fmt(state.currentPeriodEnd)}.</p>}
-        {state.foundingPriceLockUntil && <p className="text-mint">Founding price locked until {fmt(state.foundingPriceLockUntil)}.</p>}
+        {active && state.currentPeriodEnd && <p className="text-ink-2">Renews on {fmt(state.currentPeriodEnd)}.</p>}
+        {state.foundingPriceLockUntil && <p className="font-medium text-mint">Founding price locked until {fmt(state.foundingPriceLockUntil)}.</p>}
         {state.status === "past_due" && <p className="text-flame">Your last payment didn&apos;t go through. Razorpay will retry; update your payment method there.</p>}
         {(active || state.status === "past_due") && (
-          <button onClick={cancel} disabled={busy} className="mt-3 w-fit text-sm text-white/50 underline hover:text-flame disabled:opacity-50">
+          <button onClick={cancel} disabled={busy} className="mt-3 w-fit text-sm text-ink-3 underline hover:text-flame disabled:opacity-50">
             Cancel subscription
           </button>
         )}
       </Card>
       {!active && (
         <div className="grid gap-4 sm:grid-cols-2">
-          <Card className="flex flex-col gap-3 ring-2 ring-violet">
-            <span className="w-fit rounded-full bg-violet/25 px-2 py-0.5 text-xs font-semibold text-violet">Founding price</span>
-            <p className="text-3xl font-extrabold">₹199<span className="text-base font-normal text-white/60">/month</span></p>
-            <p className="text-sm text-white/60">Locked for your first 12 months. Cancel any time.</p>
+          <Card tone="violet" className="flex flex-col gap-3 ring-2 ring-violet">
+            <span className="w-fit rounded-full bg-violet/10 px-2.5 py-0.5 text-xs font-semibold text-violet">Founding price</span>
+            <p className="text-3xl font-extrabold text-ink">₹199<span className="text-base font-normal text-ink-3">/month</span></p>
+            <p className="text-sm text-ink-2">Locked for your first 12 months. Cancel any time.</p>
             <Button onClick={() => subscribe("monthly")} disabled={busy}>Subscribe monthly</Button>
           </Card>
-          <Card className="flex flex-col gap-3">
-            <span className="w-fit rounded-full bg-gold/20 px-2 py-0.5 text-xs font-semibold text-gold">2 months free</span>
-            <p className="text-3xl font-extrabold">₹1,999<span className="text-base font-normal text-white/60">/year</span></p>
-            <p className="text-sm text-white/60">One payment for the year.</p>
+          <Card tone="gold" className="flex flex-col gap-3">
+            <span className="w-fit rounded-full bg-gold/10 px-2.5 py-0.5 text-xs font-semibold text-gold">2 months free</span>
+            <p className="text-3xl font-extrabold text-ink">₹1,999<span className="text-base font-normal text-ink-3">/year</span></p>
+            <p className="text-sm text-ink-2">One payment for the year.</p>
             <Button variant="ghost" onClick={() => subscribe("annual")} disabled={busy}>Subscribe yearly</Button>
           </Card>
         </div>
       )}
-      <p className="text-xs text-white/40">Payments are handled by Razorpay. SwitchOS never sees or stores your card or bank details.</p>
+      <p className="text-xs text-ink-3">Payments are handled by Razorpay. SwitchOS never sees or stores your card or bank details.</p>
     </div>
   );
 }

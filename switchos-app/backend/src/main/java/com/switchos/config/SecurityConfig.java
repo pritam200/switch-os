@@ -27,7 +27,9 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/api/v1/auth/csrf", "/api/v1/auth/providers", "/api/v1/health", "/api/v1/tracks", "/api/v1/public/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/v1/auth/email-code", "/api/v1/auth/email-code/verify", "/api/v1/preview",
+                        .requestMatchers(HttpMethod.POST, "/api/v1/auth/email-code", "/api/v1/auth/email-code/verify", "/api/v1/auth/register",
+                                "/api/v1/auth/register/verify", "/api/v1/auth/login", "/api/v1/auth/password/forgot", "/api/v1/auth/password/reset",
+                                "/api/v1/preview",
                                 "/api/v1/waitlist", "/api/v1/webhooks/razorpay").permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                         .requestMatchers("/oauth2/**", "/login/oauth2/**").permitAll()

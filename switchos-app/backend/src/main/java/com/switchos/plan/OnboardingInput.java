@@ -29,6 +29,7 @@ public record OnboardingInput(
             @Size(max = 28) List<@Valid Window> windows,
             @Pattern(regexp = "\\d{2}:\\d{2}") String wake,
             @Pattern(regexp = "\\d{2}:\\d{2}") String shiftStart,
+            @Min(15) @Max(480) Integer shiftMinutes,
             @Size(max = 60) List<LocalDate> switchDays,
             @Pattern(regexp = "MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY|SATURDAY|SUNDAY") String catchUpDay) {
     }

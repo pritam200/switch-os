@@ -18,15 +18,15 @@ export const KIND_LABEL: Record<string, string> = {
 };
 
 const STATUS: { value: string; label: string; style: string }[] = [
-  { value: "solved", label: "Solved", style: "bg-mint text-night" },
-  { value: "revise", label: "Revise", style: "bg-gold text-night" },
+  { value: "solved", label: "Solved", style: "bg-mint text-white" },
+  { value: "revise", label: "Revise", style: "bg-gold text-white" },
   { value: "attempted", label: "Tried", style: "bg-violet text-white" },
-  { value: "mastered", label: "Mastered", style: "bg-white text-night" },
+  { value: "mastered", label: "Mastered", style: "bg-ink text-white" },
 ];
 
 export const STATUS_DOT: Record<string, string> = {
   solved: "bg-mint",
-  mastered: "bg-white",
+  mastered: "bg-ink",
   revise: "bg-gold",
   attempted: "bg-violet",
 };
@@ -118,8 +118,8 @@ export function NoteBox({
     <div className="flex flex-col gap-1">
       <textarea value={text} onChange={(e) => change(e.target.value)} onBlur={() => save(text)} rows={rows} maxLength={4000}
         placeholder={placeholder} aria-label={placeholder}
-        className="w-full resize-y rounded-lg bg-night-2 px-3 py-2 text-sm text-white/90 outline-none ring-1 ring-white/10 placeholder:text-white/30 focus:ring-violet" />
-      <p className="text-right text-[11px] text-white/40">
+        className="w-full resize-y rounded-lg bg-surface px-3 py-2 text-sm text-ink outline-none ring-1 ring-line placeholder:text-ink-3 focus:ring-violet" />
+      <p className="text-right text-[11px] text-ink-3">
         {state === "saving" ? "Saving…" : state === "saved" ? "Saved to your Notes" : state === "error" ? "Couldn't save. Try again." : "Saved automatically · see all in Notes"}
       </p>
     </div>
@@ -175,20 +175,20 @@ export function QuestionRow({
   const isProblem = item.kind === "problem";
   const links = practiceLinks(item.kind, track);
   return (
-    <div id={`q-${item.key}`} className={`rounded-xl bg-night ring-1 transition ${status ? "ring-white/10" : "ring-white/5"} ${compact ? "p-3" : "p-4"}`}>
+    <div id={`q-${item.key}`} className={`rounded-xl bg-surface-2/75 ring-1 transition ${status ? "ring-line" : "ring-line/80"} ${compact ? "p-3" : "p-4"}`}>
       <div className="flex items-start gap-3">
-        <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${status ? STATUS_DOT[status] : "bg-white/15"}`} />
+        <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${status ? STATUS_DOT[status] : "bg-ink/20"}`} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="rounded-full bg-white/5 px-2 py-0.5 text-white/70">{KIND_LABEL[item.kind ?? ""] ?? item.kind}</span>
-            <span className={`capitalize ${DIFF_COLOR[item.difficulty ?? ""] ?? "text-white/50"}`}>{item.difficulty}</span>
-            <span className="text-white/40">~{item.minutes} min</span>
-            {item.premium && <span className="text-gold">premium</span>}
-            {state?.nextReviewOn && <span className="text-white/40">· review {formatDay(state.nextReviewOn)}</span>}
-            {hasNote && <span className="text-violet">· has a note</span>}
+            <span className="rounded-full bg-surface px-2 py-0.5 text-ink-2 ring-1 ring-line/70">{KIND_LABEL[item.kind ?? ""] ?? item.kind}</span>
+            <span className={`capitalize font-medium ${DIFF_COLOR[item.difficulty ?? ""] ?? "text-ink-3"}`}>{item.difficulty}</span>
+            <span className="text-ink-3">~{item.minutes} min</span>
+            {item.premium && <span className="font-medium text-gold">premium</span>}
+            {state?.nextReviewOn && <span className="text-ink-3">· review {formatDay(state.nextReviewOn)}</span>}
+            {hasNote && <span className="font-medium text-violet">· has a note</span>}
             {flash && <span className="font-semibold text-mint">{flash}</span>}
           </div>
-          <button onClick={() => setOpen(!open)} aria-expanded={open} className="mt-1 block text-left font-medium leading-snug hover:text-violet">
+          <button onClick={() => setOpen(!open)} aria-expanded={open} className="mt-1 block text-left font-medium leading-snug text-ink hover:text-violet">
             {item.title}
           </button>
         </div>
@@ -197,31 +197,31 @@ export function QuestionRow({
       {open && compact && (
         <div className="mt-3 ml-5 flex flex-col gap-2 text-sm">
           {isProblem ? (
-            <a href={item.url} target="_blank" rel="noopener noreferrer" className="self-start rounded-lg bg-violet px-3 py-1.5 text-xs font-semibold hover:bg-violet/90">
+            <a href={item.url} target="_blank" rel="noopener noreferrer" className="self-start rounded-lg bg-gradient-to-r from-violet to-cobalt px-3 py-1.5 text-xs font-semibold text-white transition hover:brightness-110">
               Solve it on the platform ↗
             </a>
           ) : (
-            <ul className="list-disc space-y-1 rounded-lg bg-night-2 p-3 pl-8 text-white/80">
+            <ul className="list-disc space-y-1 rounded-lg bg-surface p-3 pl-8 text-ink-2 ring-1 ring-line">
               {(item.keyPoints ?? []).map((k) => <li key={k}>{k}</li>)}
             </ul>
           )}
-          <Link href={`/topics/${item.topicSlug}#q-${item.key}`} className="text-xs text-violet hover:underline">Practise with notes on the topic page →</Link>
+          <Link href={`/topics/${item.topicSlug}#q-${item.key}`} className="text-xs font-medium text-violet hover:underline">Practise with notes on the topic page →</Link>
         </div>
       )}
 
       {open && !compact && (
-        <div className="mt-3 ml-5 flex flex-col gap-3 rounded-lg bg-night-2/60 p-3 text-sm">
-          <p className="text-xs font-semibold uppercase tracking-wide text-white/40">Practise here</p>
+        <div className="mt-3 ml-5 flex flex-col gap-3 rounded-lg bg-surface p-3 text-sm ring-1 ring-line">
+          <p className="text-xs font-semibold uppercase tracking-wide text-ink-3">Practise here</p>
           {isProblem ? (
             <div className="flex flex-col gap-2">
-              <p className="text-white/70">1. Solve it on the platform. Read the problem, code it, and pass the hidden tests.</p>
-              <a href={item.url} target="_blank" rel="noopener noreferrer" className="self-start rounded-lg bg-violet px-3 py-1.5 text-xs font-semibold hover:bg-violet/90">
+              <p className="text-ink-2">1. Solve it on the platform. Read the problem, code it, and pass the hidden tests.</p>
+              <a href={item.url} target="_blank" rel="noopener noreferrer" className="self-start rounded-lg bg-gradient-to-r from-violet to-cobalt px-3 py-1.5 text-xs font-semibold text-white transition hover:brightness-110">
                 Open the problem ↗
               </a>
-              <p className="text-white/70">2. Note your approach, its time and space complexity, and the mistake you made.</p>
+              <p className="text-ink-2">2. Note your approach, its time and space complexity, and the mistake you made.</p>
             </div>
           ) : (
-            <p className="text-white/70">
+            <p className="text-ink-2">
               1. Answer out loud or write it below, as you would in the interview.{links.length > 0 && " Run or sketch it first if you need to:"}
             </p>
           )}
@@ -229,7 +229,7 @@ export function QuestionRow({
             <div className="flex flex-wrap gap-2">
               {links.map((l) => (
                 <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer"
-                  className="rounded-lg px-2.5 py-1 text-xs text-white/80 ring-1 ring-white/15 hover:text-white hover:ring-violet">{l.label} ↗</a>
+                  className="rounded-lg bg-surface-2 px-2.5 py-1 text-xs font-medium text-ink ring-1 ring-line hover:ring-violet">{l.label} ↗</a>
               ))}
             </div>
           )}
@@ -238,32 +238,32 @@ export function QuestionRow({
           {!isProblem && (
             <div>
               {!reveal ? (
-                <button onClick={() => setReveal(true)} className="rounded-lg px-2.5 py-1 text-xs text-white/70 ring-1 ring-white/15 hover:text-white">
+                <button onClick={() => setReveal(true)} className="rounded-lg bg-surface-2 px-2.5 py-1 text-xs font-medium text-ink-2 ring-1 ring-line hover:text-ink">
                   2. Compare with what a strong answer covers
                 </button>
               ) : (
                 <div>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-white/40">A strong answer covers</p>
-                  <ul className="list-disc space-y-1 pl-5 text-white/80">
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-3">A strong answer covers</p>
+                  <ul className="list-disc space-y-1 pl-5 text-ink-2">
                     {(item.keyPoints ?? []).map((k) => <li key={k}>{k}</li>)}
                   </ul>
                 </div>
               )}
             </div>
           )}
-          <p className="text-white/50">{isProblem ? "3." : "3."} Mark how it went. Solved questions come back for revision after 3, 7, 21 and 45 days.</p>
+          <p className="text-ink-3">{isProblem ? "3." : "3."} Mark how it went. Solved questions come back for revision after 3, 7, 21 and 45 days.</p>
         </div>
       )}
 
       <div className="mt-3 ml-5 flex flex-wrap items-center gap-1.5">
         {!open && (
-          <button onClick={() => setOpen(true)} className="rounded-lg px-2.5 py-1 text-xs text-white/60 ring-1 ring-white/10 hover:text-white">
+          <button onClick={() => setOpen(true)} className="rounded-lg bg-surface px-2.5 py-1 text-xs font-medium text-ink-2 ring-1 ring-line hover:text-ink">
             {compact ? (isProblem ? "Open" : "Show key points") : "Practise"}
           </button>
         )}
         {STATUS.filter((s) => s.value !== "mastered" || status === "solved" || status === "mastered").map((s) => (
           <button key={s.value} disabled={busy} onClick={() => mark(s.value)}
-            className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition disabled:opacity-50 ${status === s.value ? s.style : "text-white/60 ring-1 ring-white/10 hover:text-white"}`}>
+            className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition disabled:opacity-50 ${status === s.value ? s.style : "bg-surface text-ink-2 ring-1 ring-line hover:text-ink"}`}>
             {s.label}
           </button>
         ))}

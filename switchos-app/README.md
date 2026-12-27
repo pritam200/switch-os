@@ -42,7 +42,7 @@ All settings can live in one YAML file: `backend/config/local.yaml` by default, 
 | `SWITCHOS_DB_URL`, `SWITCHOS_DB_USER`, `SWITCHOS_DB_PASSWORD` | PostgreSQL (Mumbai) |
 | `SWITCHOS_CODE_PEPPER` | Secret used to hash sign-in codes; required, keep in the secret store |
 | `SWITCHOS_CODE_SENDER` | `smtp` to email codes (needs `SPRING_MAIL_HOST`, `SPRING_MAIL_PORT`, `SPRING_MAIL_USERNAME`, `SPRING_MAIL_PASSWORD`, `SWITCHOS_MAIL_FROM`); `none` switches email sign-in off (503); `log` prints codes, dev profile only |
-| `SWITCHOS_WEB_BASE_URL` | Public web origin, for example `https://switchos.in` |
+| `SWITCHOS_WEB_BASE_URL` | Public web origin, for example `https://switchos.in`. Set it for the API and also when running `npm run build` for the web app; without it, link previews point at `localhost` |
 | `SPRING_PROFILES_ACTIVE=google` + `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in; redirect URI is `<web origin>/login/oauth2/code/google` |
 | `SWITCHOS_RAZORPAY_KEY_ID`, `SWITCHOS_RAZORPAY_KEY_SECRET` | Razorpay API keys; without them `/billing/subscribe` returns 503 |
 | `SWITCHOS_RAZORPAY_WEBHOOK_SECRET` | Secret set on the Razorpay webhook pointing at `<api origin>/api/v1/webhooks/razorpay` |

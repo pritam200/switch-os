@@ -59,7 +59,7 @@ class RoadmapEngineTest {
 
     @Test
     void cutsNiceToHaveTopicsWhenTimeIsShortAndOffersOptionsWhenMustDoesNotFit() {
-        var tight = profile(1, Map.of("dsa", 0, "frontend", 0), 3, START.plusWeeks(6), Set.of(), null);
+        var tight = profile(1, Map.of("dsa", 0, "frontend", 0), 2, START.plusWeeks(6), Set.of(), null);
         PlanResult r = RoadmapEngine.build(GRAPH, tight, List.of(), 1);
         assertThat(r.feasibility().status()).isEqualTo(Status.RED);
         assertThat(r.feasibility().options()).anyMatch(o -> o.startsWith("Study ")).anyMatch(o -> o.contains("moved to optional"));

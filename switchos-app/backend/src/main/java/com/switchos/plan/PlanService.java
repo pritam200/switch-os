@@ -7,9 +7,11 @@ import com.switchos.engine.EngineModel.PlanResult;
 import com.switchos.engine.EngineModel.Profile;
 import com.switchos.engine.EngineModel.Synonym;
 import com.switchos.engine.EngineModel.TrackGraph;
+import com.switchos.engine.PassedTopics;
 import com.switchos.engine.RoadmapEngine;
 import com.switchos.engine.Scheduler;
 import com.switchos.engine.Scheduler.Availability;
+import com.switchos.engine.Scheduler.Progress;
 import com.switchos.engine.Scheduler.Slot;
 import com.switchos.engine.Scheduler.Task;
 import com.switchos.engine.Scheduler.Window;
@@ -39,6 +41,7 @@ import tools.jackson.databind.json.JsonMapper;
 public class PlanService {
 
     public static final int HORIZON_DAYS = 371;
+    static final int DEFAULT_SHIFT_MINUTES = 90;
 
     private final JdbcClient jdbc;
     private final ContentRepository content;
@@ -85,10 +88,9 @@ public class PlanService {
     public ActivePlan build(UUID userId, String createdBy) {
         OnboardingInput input = onboarding(userId).orElseThrow(() -> ApiProblem.conflict("Finish onboarding first"));
         long release = content.latestRelease();
-        Set<String> testedOut = new HashSet<>(jdbc.sql("""
-                        select distinct topic_slug from checkpoint_attempt where user_id = ? and score >= 4
-                        """).param(userId).query(String.class).list());
-        PlanResult result = fit(content.graph(release, input.track()), input, testedOut, content.synonyms(release), release);
+        Set<String> testedOut = passedTopics(userId);
+        TrackGraph graph = content.graph(release, input.track());
+        PlanResult result = fit(graph, input, testedOut, content.synonyms(release), release);
 
         jdbc.sql("insert into skill_report (user_id, track_slug, release_id, report) values (?, ?, ?, ?::jsonb)")
                 .params(userId, input.track(), release, json.writeValueAsString(skillReport(result, input, trackName(release, input.track()))))
@@ -107,8 +109,14 @@ public class PlanService {
                 .params(planId, versionNo, release, result.inputsHash(), json.writeValueAsString(result), result.cutIndex(), createdBy, parent)
                 .query(UUID.class).single();
         jdbc.sql("update plan set active_version_id = ? where id = ?").params(versionId, planId).update();
-        regenerateSchedule(userId, versionId, result, input);
-        return new ActivePlan(planId, versionId, versionNo, release, result, createdBy);
+        PlanResult withPassed = PassedTopics.merge(result, graph, testedOut);
+        regenerateSchedule(userId, versionId, withPassed, input);
+        return new ActivePlan(planId, versionId, versionNo, release, withPassed, createdBy);
+    }
+
+    private Set<String> passedTopics(UUID userId) {
+        return new HashSet<>(jdbc.sql("select distinct topic_slug from checkpoint_attempt where user_id = ? and score >= 4")
+                .param(userId).query(String.class).list());
     }
 
     @Transactional
@@ -141,7 +149,20 @@ public class PlanService {
                 .param(userId)
                 .query((rs, n) -> new ActivePlan(rs.getObject(1, UUID.class), rs.getObject(2, UUID.class), rs.getInt(3), rs.getLong(4),
                         json.readValue(rs.getString(5), PlanResult.class), rs.getString(6)))
-                .optional();
+                .optional()
+                .map(plan -> withPassedTopics(userId, plan));
+    }
+
+    /** Stored versions leave out topics passed before (or after) they were built, so they are added back on every read. */
+    private ActivePlan withPassedTopics(UUID userId, ActivePlan plan) {
+        Set<String> passed = passedTopics(userId);
+        Set<String> kept = new HashSet<>();
+        plan.result().topics().stream().filter(t -> !t.cut()).forEach(t -> kept.add(t.slug()));
+        if (kept.containsAll(passed)) {
+            return plan;
+        }
+        PlanResult merged = PassedTopics.merge(plan.result(), content.graph(plan.releaseId(), plan.result().trackSlug()), passed);
+        return new ActivePlan(plan.planId(), plan.versionId(), plan.versionNo(), plan.releaseId(), merged, plan.createdBy());
     }
 
     public void saveVersion(UUID userId, PlanResult result, String createdBy) {
@@ -171,6 +192,7 @@ public class PlanService {
                 .list();
         Map<String, Map<Slot, Integer>> done = new HashMap<>();
         Map<String, LocalDate> lastLearn = new HashMap<>();
+        Map<String, LocalDate> lastRevised = new HashMap<>();
         jdbc.sql("""
                         select topic_slug, slot, sum(minutes), max(task_date) from scheduled_task
                         where user_id = ? and status = 'done' and sprint_id is null group by topic_slug, slot
@@ -181,12 +203,18 @@ public class PlanService {
                     done.computeIfAbsent(rs.getString(1), k -> new EnumMap<>(Slot.class)).put(slot, rs.getInt(3));
                     if (slot == Slot.LEARN) {
                         lastLearn.put(rs.getString(1), rs.getDate(4).toLocalDate());
+                    } else if (slot == Slot.REVISE) {
+                        lastRevised.put(rs.getString(1), rs.getDate(4).toLocalDate());
                     }
                     return null;
                 })
                 .list();
         Set<String> withCheckpoint = content.checkpointTopics(content.latestRelease());
-        List<WorkItem> work = new ArrayList<>(Scheduler.workFor(result.topics(), done, withCheckpoint::contains));
+        Set<String> passed = passedTopics(userId);
+        Map<String, String> titles = new HashMap<>();
+        result.topics().forEach(t -> titles.put(t.slug(), t.title()));
+        List<WorkItem> work = new ArrayList<>(Scheduler.workFor(
+                result.topics().stream().filter(t -> !passed.contains(t.slug())).toList(), done, withCheckpoint::contains));
         List<WorkItem> catchUp = new ArrayList<>();
         for (WorkItem m : missed) {
             for (int i = 0; i < work.size(); i++) {
@@ -200,16 +228,25 @@ public class PlanService {
         }
         Set<String> learnPending = new HashSet<>();
         work.stream().filter(w -> w.slot() == Slot.LEARN).forEach(w -> learnPending.add(w.topicSlug()));
+        catchUp.stream().filter(w -> w.slot() == Slot.LEARN).forEach(w -> learnPending.add(w.topicSlug()));
         Map<String, LocalDate> learnFinished = new HashMap<>();
         lastLearn.forEach((topic, day) -> {
-            if (!learnPending.contains(topic)) {
+            if (!learnPending.contains(topic) && titles.containsKey(topic)) {
                 learnFinished.put(topic, day);
             }
         });
         Set<LocalDate> sprintDays = new HashSet<>(jdbc.sql("""
                         select distinct task_date from scheduled_task where user_id = ? and sprint_id is not null and task_date >= ?
                         """).params(userId, Date.valueOf(today)).query((rs, n) -> rs.getDate(1).toLocalDate()).list());
-        List<Task> tasks = Scheduler.schedule(work, catchUp, learnFinished, availability(input.schedule()), today, HORIZON_DAYS);
+        int doneToday = jdbc.sql("""
+                        select coalesce(sum(minutes), 0) from scheduled_task
+                        where user_id = ? and status = 'done' and task_date = ? and sprint_id is null
+                        """).params(userId, Date.valueOf(today)).query(Integer.class).single();
+        boolean studiedBefore = jdbc.sql("""
+                        select exists (select 1 from scheduled_task where user_id = ? and status = 'done' and task_date < ?)
+                        """).params(userId, Date.valueOf(today)).query(Boolean.class).single();
+        Progress progress = new Progress(learnFinished, lastRevised, titles, doneToday, !studiedBefore && missed.isEmpty());
+        List<Task> tasks = Scheduler.schedule(work, catchUp, progress, availability(input.schedule()), today, HORIZON_DAYS);
         List<Task> keep = tasks.stream()
                 .filter(t -> !sprintDays.contains(t.date()) && !(t.slot() == Slot.REVISE && t.date().isBefore(today)))
                 .toList();
@@ -276,7 +313,9 @@ public class PlanService {
             if (schedule.wake() == null || schedule.shiftStart() == null) {
                 throw ApiProblem.badRequest("Shift schedules need wake and shiftStart");
             }
-            windows.putAll(Scheduler.sameEveryDay(Scheduler.windowsForShift(LocalTime.parse(schedule.wake()), LocalTime.parse(schedule.shiftStart())),
+            int minutes = schedule.shiftMinutes() == null ? DEFAULT_SHIFT_MINUTES : schedule.shiftMinutes();
+            windows.putAll(Scheduler.sameEveryDay(
+                    Scheduler.windowsForShift(LocalTime.parse(schedule.wake()), LocalTime.parse(schedule.shiftStart()), minutes),
                     EnumSet.allOf(DayOfWeek.class)));
         } else {
             for (OnboardingInput.Window w : schedule.windows() == null ? List.<OnboardingInput.Window>of() : schedule.windows()) {

@@ -5,7 +5,15 @@ import { useCallback, useState } from "react";
 import { api } from "@/lib/api/client";
 import type { PlanView, TopicProgress } from "@/lib/types";
 import { problemMessage, useLoad } from "@/lib/use-session";
-import { Button, Card, LinkButton, Loading, Notice } from "@/components/ui";
+import { Icon } from "@/components/icons";
+import { Bar, Button, Card, LinkButton, Loading, Notice, PageHeader, TONE_HEX, type Tone } from "@/components/ui";
+
+const UNIT_TONES: Tone[] = ["violet", "sky", "mint", "gold", "flame", "pink"];
+const UNIT_ICON: [RegExp, string][] = [
+  [/dsa|algorithm|coding/i, "code"], [/spring|service|backend/i, "server"], [/data|sql/i, "tracker"], [/cloud|deploy|kube|devops/i, "cloud"],
+  [/design|architect/i, "layout"], [/test|quality/i, "bug"], [/behav|career/i, "invite"], [/cach|messag|perf/i, "bolt"],
+];
+const NODE_ICON = { done: "check", active: "bolt", todo: "book", cut: "lock" };
 
 function state(t: TopicProgress): "done" | "active" | "todo" | "cut" {
   if (t.cut) return "cut";
@@ -16,10 +24,10 @@ function state(t: TopicProgress): "done" | "active" | "todo" | "cut" {
 }
 
 const NODE = {
-  done: "bg-mint text-night ring-mint",
-  active: "bg-violet text-white ring-violet animate-pulse",
-  todo: "bg-night text-white/70 ring-white/15",
-  cut: "bg-night text-white/30 ring-white/5",
+  done: "bg-mint text-white ring-mint shadow-sm",
+  active: "bg-violet text-white ring-violet/30 shadow-lg shadow-violet/30",
+  todo: "bg-surface text-ink-2 ring-line shadow-sm",
+  cut: "bg-surface-2 text-ink-3 ring-line",
 };
 
 export default function JourneyPage() {
@@ -51,51 +59,58 @@ export default function JourneyPage() {
     if (last && last.unit === t.unit) last.items.push(t);
     else units.push({ unit: t.unit ?? "", items: [t] });
   }
+  const unitNames = [...new Set(units.map((u) => u.unit))];
   const done = topics.filter((t) => state(t) === "done").length;
   const planned = topics.filter((t) => !t.cut).length;
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-sm text-white/50">Version {plan.versionNo} · {plan.createdBy?.replace("_", " ")}</p>
-          <h1 className="text-3xl font-bold">Your journey</h1>
-          <p className="text-white/60">{done} of {planned} topics done</p>
-        </div>
-        <div className="flex flex-wrap gap-2">
+      <PageHeader icon="journey" art="climb" eyebrow={`Version ${plan.versionNo} · ${plan.createdBy?.replace("_", " ")}`} title="Your journey"
+        subtitle={`${done} of ${planned} topics done. Every step takes you closer to the offer.`}
+        actions={<>
           <LinkButton href="/resources" variant="ghost">Add my own resource</LinkButton>
           <Button variant="ghost" onClick={() => run("replan")}>Rebuild plan</Button>
           {plan.canUndo && <Button variant="ghost" onClick={() => run("undo")}>Undo last change</Button>}
           <LinkButton href="/onboarding" variant="ghost">Edit answers</LinkButton>
-        </div>
-      </div>
+        </>}>
+        <div className="max-w-md"><Bar value={planned ? (done / planned) * 100 : 0} color="bg-gradient-to-r from-mint to-lime" /></div>
+      </PageHeader>
       {message && <Notice tone={message.tone}>{message.text}</Notice>}
 
-      {units.map((u) => (
+      {units.map((u) => {
+        const [a, b] = TONE_HEX[UNIT_TONES[Math.max(0, unitNames.indexOf(u.unit)) % UNIT_TONES.length]];
+        const inUnit = topics.filter((t) => !t.cut && (t.unit ?? "") === u.unit);
+        return (
         <section key={`${u.unit}-${u.items[0]?.slug}`} className="flex flex-col gap-3">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-white/50">{u.unit}</h2>
-          <div className="relative flex flex-col gap-3 pl-8">
-            <div className="absolute bottom-2 left-[15px] top-2 w-0.5 bg-white/10" />
+          <div className="mt-2 flex items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-white shadow-sm" style={{ backgroundImage: `linear-gradient(135deg, ${a}, ${b})` }}>
+              <Icon name={UNIT_ICON.find(([re]) => re.test(u.unit))?.[1] ?? "book"} className="h-5 w-5" />
+            </span>
+            <h2 className="text-lg font-extrabold text-ink">{u.unit || "Topics"}</h2>
+            {inUnit.length > 0 && <span className="text-xs font-medium text-ink-3">{inUnit.filter((t) => state(t) === "done").length} of {inUnit.length} in this unit done</span>}
+          </div>
+          <div className="relative flex flex-col gap-3 pl-12">
+            <div className="absolute bottom-2 left-[19px] top-2 w-1 rounded-full opacity-35" style={{ backgroundImage: `linear-gradient(${a}, ${b})` }} />
             {u.items.map((t) => {
               const s = state(t);
               return (
                 <div key={t.slug} className="relative">
-                  <span className={`absolute -left-8 top-4 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold ring-2 ${NODE[s]}`}>
-                    {s === "done" ? "✓" : t.must ? "★" : "·"}
+                  <span className={`absolute -left-12 top-4 flex h-10 w-10 items-center justify-center rounded-2xl ring-2 ${NODE[s]}`}>
+                    <Icon name={s === "todo" && t.must ? "star" : NODE_ICON[s]} className="h-5 w-5" />
                   </span>
-                  <Card className={`flex flex-col gap-1 ${s === "cut" ? "opacity-50" : ""}`}>
+                  <Card className={`flex flex-col gap-1 ${s === "cut" ? "opacity-55" : ""}`}>
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <Link href={`/topics/${t.slug}`} className="text-lg font-semibold hover:text-violet">{t.title}</Link>
-                      <span className="text-xs text-white/50">
+                      <Link href={`/topics/${t.slug}`} className="text-lg font-semibold text-ink hover:text-violet">{t.title}</Link>
+                      <span className="text-xs text-ink-3">
                         {Math.round((t.minutesDone ?? 0) / 60 * 10) / 10} / {t.hours} h
-                        {t.must && <span className="ml-2 rounded-full bg-violet/20 px-2 py-0.5 text-violet">must</span>}
-                        {t.checkpointPassed && <span className="ml-2 rounded-full bg-mint/20 px-2 py-0.5 text-mint">checkpoint ✓</span>}
+                        {t.must && <span className="ml-2 rounded-full bg-violet/10 px-2 py-0.5 font-semibold text-violet">must</span>}
+                        {t.checkpointPassed && <span className="ml-2 rounded-full bg-mint/10 px-2 py-0.5 font-semibold text-mint">checkpoint passed</span>}
                       </span>
                     </div>
-                    <p className="text-sm text-white/60">{t.reason}</p>
+                    <p className="text-sm text-ink-2">{t.reason}</p>
                     {t.hasCheckpoint && !t.checkpointPassed && !t.cut && (
-                      <Link href={`/checkpoint/${t.slug}`} className="w-fit text-xs font-semibold text-flame hover:underline">
-                        Already know this? Take the 5-question checkpoint →
+                      <Link href={`/checkpoint/${t.slug}`} className="mt-1 flex w-fit items-center gap-1.5 text-xs font-semibold text-gold hover:underline">
+                        <Icon name="quiz" className="h-4 w-4" /> Already know this? Take the 5-question checkpoint
                       </Link>
                     )}
                   </Card>
@@ -104,10 +119,11 @@ export default function JourneyPage() {
             })}
           </div>
         </section>
-      ))}
+        );
+      })}
 
       {topics.some((t) => t.cut) && (
-        <button onClick={() => setShowCut((v) => !v)} className="w-fit text-sm text-white/50 hover:text-white">
+        <button onClick={() => setShowCut((v) => !v)} className="w-fit text-sm font-medium text-ink-3 hover:text-ink">
           {showCut ? "Hide" : "Show"} {topics.filter((t) => t.cut).length} topics that didn&apos;t fit your time
         </button>
       )}

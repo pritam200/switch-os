@@ -56,6 +56,11 @@ public class EmailCodeService {
 
     @Transactional(noRollbackFor = InvalidCodeException.class)
     public AppUser verify(String rawEmail, String code) {
+        return accounts.findOrCreateByEmail(consume(rawEmail, code));
+    }
+
+    @Transactional(noRollbackFor = InvalidCodeException.class)
+    public String consume(String rawEmail, String code) {
         String email = UserAccounts.normalizeEmail(rawEmail);
         Instant now = clock.instant();
         var latest = jdbc.sql("""
@@ -80,7 +85,7 @@ public class EmailCodeService {
         jdbc.sql("update email_code set consumed_at = ? where email = ? and consumed_at is null")
                 .params(Timestamp.from(now), email)
                 .update();
-        return accounts.findOrCreateByEmail(email);
+        return email;
     }
 
     private String hash(String email, String code) {

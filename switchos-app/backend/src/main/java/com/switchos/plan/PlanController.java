@@ -26,6 +26,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 
 @RestController
@@ -132,8 +133,15 @@ public class PlanController {
     public SkillReportView skillReport(@AuthenticationPrincipal SwitchosPrincipal me) {
         return jdbc.sql("select id, shared, report::text from skill_report where user_id = ? order by created_at desc limit 1")
                 .param(me.userId())
-                .query((rs, n) -> new SkillReportView(rs.getString(1), rs.getBoolean(2), json.readValue(rs.getString(3), SkillReport.class)))
+                .query((rs, n) -> new SkillReportView(rs.getString(1), rs.getBoolean(2), readReport(rs.getString(3))))
                 .optional().orElseThrow(() -> ApiProblem.notFound("Skill report"));
+    }
+
+    private SkillReport readReport(String text) {
+        return json.readerFor(SkillReport.class)
+                .without(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES)
+                .without(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+                .readValue(text);
     }
 
     public record ShareRequest(boolean shared) {
@@ -158,7 +166,7 @@ public class PlanController {
     @GetMapping("/public/skill-reports/{id}")
     public PublicSkillReport publicReport(@PathVariable UUID id) {
         SkillReport r = jdbc.sql("select report::text from skill_report where id = ? and shared").param(id).query(String.class).optional()
-                .map(text -> json.readValue(text, SkillReport.class))
+                .map(this::readReport)
                 .orElseThrow(() -> ApiProblem.notFound("Skill report"));
         return new PublicSkillReport(r.trackName(), r.readinessPercent(), r.gaps(), r.firstTopics());
     }

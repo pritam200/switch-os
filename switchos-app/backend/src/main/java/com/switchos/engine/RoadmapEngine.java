@@ -36,6 +36,7 @@ public final class RoadmapEngine {
     static final double REAL_LIFE = 0.9;
     public static final int MAX_WEEKS = 16;
     static final double MIN_DEPTH = 0.6;
+    static final double MAX_COMPANY_SHIFT = 0.2;
 
     private static final Map<String, Map<String, Double>> COMPANY_MODIFIERS = Map.of(
             "product", Map.of("dsa", 1.15, "hld", 1.1, "lld", 1.1),
@@ -92,13 +93,20 @@ public final class RoadmapEngine {
 
         Map<String, Double> score = new HashMap<>();
         Map<String, Double> effectiveHours = new HashMap<>();
+        Map<String, Double> companyTime = companyTimeFactors(graph, weights, companyMods, gaps);
+        Set<String> extraTime = new HashSet<>();
         for (Topic t : graph.topics()) {
             CompetencyGap g = gaps.get(t.competency());
             double w = weights.getOrDefault(t.competency(), 0.0);
             double jdMod = topicJd.getOrDefault(t.slug(), 1.0) * competencyJd.getOrDefault(t.competency(), 1.0);
             double s = w * g.gap() * (t.importance() / 5.0) * jdMod * companyMods.getOrDefault(t.competency(), 1.0);
             score.put(t.slug(), round2(s * 100));
-            effectiveHours.put(t.slug(), roundHalf(Math.max(0.5, t.hours() * (0.35 + 0.65 * g.gap()))));
+            double base = gapHours(t, g);
+            double hours = roundHalf(Math.max(0.5, base * companyTime.getOrDefault(t.competency(), 1.0)));
+            effectiveHours.put(t.slug(), hours);
+            if (hours > roundHalf(Math.max(0.5, base))) {
+                extraTime.add(t.slug());
+            }
         }
 
         List<Topic> ordered = curriculumOrder(graph.topics(), testedOut, effectiveHours);
@@ -155,7 +163,8 @@ public final class RoadmapEngine {
                     if (candidate == null) {
                         continue;
                     }
-                    double overShare = area.getValue() / Math.max(0.01, weights.getOrDefault(area.getKey(), 0.0));
+                    double overShare = area.getValue() / Math.max(0.01,
+                            weights.getOrDefault(area.getKey(), 0.0) * companyMods.getOrDefault(area.getKey(), 1.0));
                     if (overShare > worst) {
                         worst = overShare;
                         victim = candidate;
@@ -195,7 +204,7 @@ public final class RoadmapEngine {
         for (Topic t : ordered) {
             boolean kept = keep.contains(t.slug());
             String reason = kept
-                    ? reason(t, gaps.get(t.competency()), topicJdTerm.get(t.slug()), companyMods, profile, dependents.getOrDefault(t.slug(), 0))
+                    ? reason(t, gaps.get(t.competency()), topicJdTerm.get(t.slug()), extraTime.contains(t.slug()), profile, dependents.getOrDefault(t.slug(), 0))
                     : trimmed.contains(t.slug())
                     ? "Lower priority for you; moved to optional to fit " + weeks + " weeks at " + fmt(profile.weeklyHours())
                             + " h/week. Do it if you finish early or study more each week"
@@ -240,6 +249,37 @@ public final class RoadmapEngine {
         Map<String, Double> normalized = new LinkedHashMap<>();
         raw.forEach((k, v) -> normalized.put(k, total == 0 ? 0 : v / total));
         return normalized;
+    }
+
+    private static double gapHours(Topic t, CompetencyGap g) {
+        return t.hours() * (0.35 + 0.65 * g.gap());
+    }
+
+    /**
+     * How much a company type stretches or shrinks study time per competency: the track's own variant weights win over the defaults.
+     * Scaled so time moves between competencies while the must-cover total stays the same.
+     */
+    private static Map<String, Double> companyTimeFactors(TrackGraph graph, Map<String, Double> weights, Map<String, Double> companyMods,
+                                                          Map<String, CompetencyGap> gaps) {
+        Map<String, Double> base = weights(graph, null);
+        Map<String, Double> factors = new HashMap<>();
+        for (Competency c : graph.competencies()) {
+            boolean ownWeights = c.variantWeights() != null && !c.variantWeights().isEmpty() && base.get(c.slug()) > 0;
+            double factor = ownWeights ? weights.get(c.slug()) / base.get(c.slug()) : companyMods.getOrDefault(c.slug(), 1.0);
+            factors.put(c.slug(), Math.max(1 - MAX_COMPANY_SHIFT, Math.min(1 + MAX_COMPANY_SHIFT, factor)));
+        }
+        double before = 0;
+        double after = 0;
+        for (Topic t : graph.topics()) {
+            if (t.must()) {
+                double hours = gapHours(t, gaps.get(t.competency()));
+                before += hours;
+                after += hours * factors.getOrDefault(t.competency(), 1.0);
+            }
+        }
+        double scale = after == 0 ? 1 : before / after;
+        factors.replaceAll((competency, factor) -> factor * scale);
+        return factors;
     }
 
     static boolean sideLane(Topic t) {
@@ -323,15 +363,15 @@ public final class RoadmapEngine {
         return counts;
     }
 
-    private static String reason(Topic t, CompetencyGap g, String jdTerm, Map<String, Double> companyMods, Profile profile, int dependents) {
+    private static String reason(Topic t, CompetencyGap g, String jdTerm, boolean extraTime, Profile profile, int dependents) {
         StringBuilder sb = new StringBuilder();
         if (jdTerm != null) {
             sb.append("Your job description asks for ").append(jdTerm).append(". ");
         }
         sb.append(g.name()).append(": you rated yourself ").append(g.current()).append("/5; target for ")
                 .append(band(profile.years())).append(" years is ").append(g.target()).append("/5.");
-        if (companyMods.getOrDefault(t.competency(), 1.0) > 1.0) {
-            sb.append(" Weighted up for ").append(profile.companyType()).append(" companies.");
+        if (extraTime && profile.companyType() != null) {
+            sb.append(" Gets extra time for ").append("gcc".equals(profile.companyType()) ? "GCC" : profile.companyType()).append(" companies.");
         }
         if (dependents > 0) {
             sb.append(" Needed before ").append(dependents).append(dependents == 1 ? " later topic." : " later topics.");

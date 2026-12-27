@@ -6,6 +6,7 @@ import com.switchos.content.ContentRepository.Question;
 import com.switchos.plan.PlanService;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Service;
@@ -63,7 +64,9 @@ public class CheckpointService {
             score += correct ? 1 : 0;
             results.add(new QuestionResult(i + 1, correct, qs.get(i).answer(), qs.get(i).explanation()));
         }
-        long release = plans.activePlan(userId).map(PlanService.ActivePlan::releaseId).orElseGet(content::latestRelease);
+        Optional<PlanService.ActivePlan> plan = plans.activePlan(userId);
+        long release = plan.map(PlanService.ActivePlan::releaseId).orElseGet(content::latestRelease);
+        boolean inPlan = plan.map(a -> a.result().topics().stream().anyMatch(t -> t.slug().equals(topic) && !t.cut())).orElse(false);
         boolean passedBefore = jdbc.sql("select exists (select 1 from checkpoint_attempt where user_id = ? and topic_slug = ? and score >= ?)")
                 .params(userId, topic, PASS_SCORE).query(Boolean.class).single();
         jdbc.sql("insert into checkpoint_attempt (user_id, release_id, topic_slug, score, answers) values (?, ?, ?, ?, ?::jsonb)")
@@ -77,13 +80,12 @@ public class CheckpointService {
             jdbc.sql("update scheduled_task set status = 'done', xp = 0, updated_at = now() where user_id = ? and topic_slug = ? and slot = 'check' and status = 'pending'")
                     .params(userId, topic).update();
             progress.grantBadges(userId);
-            boolean inPlan = plans.activePlan(userId)
-                    .map(a -> a.result().topics().stream().anyMatch(t -> t.slug().equals(topic) && !t.cut())).orElse(false);
             if (inPlan) {
                 plans.build(userId, "replan");
             }
         }
-        return new Attempt(topic, score, passed, results, xp);
+        // Retakes use the same questions, so which ones were wrong and the answers stay hidden until the topic is passed.
+        return new Attempt(topic, score, passed, passed || passedBefore ? results : List.of(), xp);
     }
 
     private List<Question> load(UUID userId, String topic) {

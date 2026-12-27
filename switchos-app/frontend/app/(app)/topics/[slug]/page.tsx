@@ -5,7 +5,8 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api/client";
 import type { TopicDetail, TopicPractice } from "@/lib/types";
-import { Bar, Card, LinkButton, Loading, Notice } from "@/components/ui";
+import { Icon, resourceIcon } from "@/components/icons";
+import { Bar, Card, LinkButton, Loading, Notice, PageHeader } from "@/components/ui";
 import { NoteBox, QuestionRow } from "@/components/practice";
 
 const FILTERS = [
@@ -64,47 +65,46 @@ export default function TopicPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <Link href="/plan" className="text-sm text-white/50 hover:text-white">← My plan</Link>
-        <h1 className="mt-1 text-3xl font-bold">{topic.title}</h1>
-        <p className="mt-2 max-w-2xl text-white/60">{topic.reason}</p>
-      </div>
+      <PageHeader icon="book" art="study" eyebrow={<Link href="/plan" className="hover:text-violet">← My plan</Link>} title={topic.title} subtitle={topic.reason} />
       {blocked && (
-        <Notice tone="warn">Your trial has ended. <Link href="/billing" className="font-semibold underline">Subscribe for ₹199/month</Link> to keep tracking.</Notice>
+        <Notice tone="warn">Your trial has ended. <Link href="/billing" className="font-semibold text-flame underline">Subscribe for ₹199/month</Link> to keep tracking.</Notice>
       )}
 
-      <Card className="flex flex-col gap-4">
+      <Card tone="violet" className="flex flex-col gap-4">
         <div className="flex items-baseline justify-between">
-          <h2 className="text-lg font-semibold">1 · Learn</h2>
-          {practice?.minutes && <span className="text-sm text-white/50">about {Math.round(practice.minutes / 6) / 10} h</span>}
+          <h2 className="flex items-center gap-2 text-lg font-semibold text-ink"><Icon name="book" className="h-5 w-5 text-violet" /> 1 · Learn</h2>
+          {practice?.minutes && <span className="text-sm text-ink-3">about {Math.round(practice.minutes / 6) / 10} h</span>}
         </div>
         {practice?.focus && (
-          <div className="rounded-xl bg-violet/10 p-4 text-sm leading-relaxed ring-1 ring-violet/25">
+          <div className="rounded-xl bg-violet/[0.06] p-4 text-sm leading-relaxed text-ink ring-1 ring-violet/20">
             <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-violet">What to do</p>
             {practice.focus}
           </div>
         )}
-        {resources.length === 0 && <p className="text-sm text-white/50">We&apos;re still picking the best resource for this topic.</p>}
+        {resources.length === 0 && <p className="text-sm text-ink-3">We&apos;re still picking the best resource for this topic.</p>}
         {[...primary, ...others].map((r) => {
           const state = practice?.resources?.[r.id ?? ""];
           return (
-            <div key={`${r.id}-${r.role}`} className={`flex flex-wrap items-center gap-3 rounded-xl bg-night p-4 ring-1 ${r.role === "primary" ? "ring-violet/30" : "ring-white/5"}`}>
-              <a href={r.url} target="_blank" rel="noopener noreferrer" className="min-w-0 flex-1 hover:text-violet">
-                <p className={`font-semibold ${state?.done ? "line-through opacity-60" : ""}`}>{r.title} <span className="text-xs text-white/40">↗</span></p>
-                <p className="text-xs text-white/50">
-                  {r.role === "primary" ? "Start here" : "Alternative"} · {r.provider} · {r.type} ·{" "}
-                  <span className={r.free ? "text-mint" : "text-gold"}>{r.free ? "Free" : "Paid"}</span>
+            <div key={`${r.id}-${r.role}`} className={`flex flex-wrap items-center gap-3 rounded-xl bg-surface-2/75 p-4 ring-1 ${r.role === "primary" ? "ring-violet/30" : "ring-line/80"}`}>
+              <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${r.role === "primary" ? "bg-gradient-to-br from-violet to-cobalt text-white shadow-sm" : "bg-surface text-ink-2 ring-1 ring-line"}`}>
+                <Icon name={resourceIcon(r.type)} className="h-5 w-5" />
+              </span>
+              <a href={r.url} target="_blank" rel="noopener noreferrer" className="min-w-0 flex-1 text-ink hover:text-violet">
+                <p className={`font-semibold ${state?.done ? "line-through opacity-60" : ""}`}>{r.title} <Icon name="external" className="ml-1 inline h-3.5 w-3.5 text-ink-3" /></p>
+                <p className="text-xs text-ink-3">
+                  {r.role === "primary" ? "Start here" : "Alternative"} · {r.provider} · {r.type?.replace("_", " ")} ·{" "}
+                  <span className={r.free ? "font-medium text-mint" : "font-medium text-gold"}>{r.free ? "Free" : "Paid"}</span>
                 </p>
               </a>
               <div className="flex items-center gap-1.5 text-xs">
                 <button onClick={() => markResource(r.id ?? "", !state?.done, state?.helpful ?? undefined)}
-                  className={`rounded-lg px-2.5 py-1 font-semibold ${state?.done ? "bg-mint text-night" : "text-white/60 ring-1 ring-white/10 hover:text-white"}`}>
-                  {state?.done ? "✓ Done" : "Mark done"}
+                  className={`rounded-lg px-2.5 py-1 font-semibold ${state?.done ? "bg-mint text-white" : "bg-surface text-ink-2 ring-1 ring-line hover:text-ink"}`}>
+                  {state?.done ? "Done" : "Mark done"}
                 </button>
-                <button aria-label="Helpful" onClick={() => markResource(r.id ?? "", state?.done ?? false, state?.helpful === 1 ? undefined : 1)}
-                  className={`rounded-lg px-2 py-1 ${state?.helpful === 1 ? "bg-mint/20" : "ring-1 ring-white/10"}`}>👍</button>
-                <button aria-label="Not helpful" onClick={() => markResource(r.id ?? "", state?.done ?? false, state?.helpful === -1 ? undefined : -1)}
-                  className={`rounded-lg px-2 py-1 ${state?.helpful === -1 ? "bg-flame/20" : "ring-1 ring-white/10"}`}>👎</button>
+                <button aria-label="Helpful" aria-pressed={state?.helpful === 1} onClick={() => markResource(r.id ?? "", state?.done ?? false, state?.helpful === 1 ? undefined : 1)}
+                  className={`rounded-lg px-2 py-1 ${state?.helpful === 1 ? "bg-mint text-white" : "bg-surface text-ink-2 ring-1 ring-line hover:text-ink"}`}><Icon name="thumbUp" className="h-4 w-4" /></button>
+                <button aria-label="Not helpful" aria-pressed={state?.helpful === -1} onClick={() => markResource(r.id ?? "", state?.done ?? false, state?.helpful === -1 ? undefined : -1)}
+                  className={`rounded-lg px-2 py-1 ${state?.helpful === -1 ? "bg-flame text-white" : "bg-surface text-ink-2 ring-1 ring-line hover:text-ink"}`}><Icon name="thumbDown" className="h-4 w-4" /></button>
               </div>
             </div>
           );
@@ -112,21 +112,21 @@ export default function TopicPage() {
       </Card>
 
       {rows.length > 0 && (
-        <Card className="flex flex-col gap-4">
+        <Card tone="sky" className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-lg font-semibold">2 · Practise, question by question</h2>
-              <p className="text-sm text-white/50">Answer out loud first, then open the key points. Mark each one; we bring it back for revision.</p>
+              <h2 className="flex items-center gap-2 text-lg font-semibold text-ink"><Icon name="code" className="h-5 w-5 text-sky" /> 2 · Practise, question by question</h2>
+              <p className="text-sm text-ink-2">Answer out loud first, then open the key points. Mark each one; we bring it back for revision.</p>
             </div>
             <div className="w-40">
-              <p className="mb-1 text-right text-sm text-white/60">{finished} / {rows.length} done</p>
+              <p className="mb-1 text-right text-sm font-medium text-ink-2">{finished} / {rows.length} done</p>
               <Bar value={(finished / rows.length) * 100} color="bg-mint" />
             </div>
           </div>
           <div className="flex gap-1 text-sm">
             {FILTERS.map((f) => (
               <button key={f.value} onClick={() => setFilter(f.value)}
-                className={`rounded-lg px-3 py-1 ${filter === f.value ? "bg-violet/20 text-white" : "text-white/50 hover:text-white"}`}>
+                className={`rounded-lg px-3 py-1 font-medium transition ${filter === f.value ? "bg-violet/10 text-violet" : "text-ink-2 hover:bg-surface-2 hover:text-ink"}`}>
                 {f.label}
               </button>
             ))}
@@ -137,16 +137,16 @@ export default function TopicPage() {
                 onBlocked={() => setBlocked(true)}
                 onChange={(p) => setStatuses((s) => ({ ...s, [r.item?.key ?? ""]: p?.status }))} />
             ))}
-            {visible.length === 0 && <p className="py-4 text-center text-sm text-white/40">Nothing here.</p>}
+            {visible.length === 0 && <p className="py-4 text-center text-sm text-ink-3">Nothing here.</p>}
           </div>
         </Card>
       )}
 
       {practice && (
-        <Card className="flex flex-col gap-3">
+        <Card tone="gold" className="flex flex-col gap-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-lg font-semibold">My notes on this topic</h2>
-            <Link href="/notes" className="text-sm text-violet hover:underline">All my notes →</Link>
+            <h2 className="flex items-center gap-2 text-lg font-semibold text-ink"><Icon name="notes" className="h-5 w-5 text-gold" /> My notes on this topic</h2>
+            <Link href="/notes" className="text-sm font-medium text-violet hover:underline">All my notes →</Link>
           </div>
           <NoteBox key={slug} noteKey={`t:${slug}`} topic={slug} initial={practice.topicNote} rows={5} onBlocked={() => setBlocked(true)}
             placeholder="Summary in your own words, gotchas, things to say in the interview…" />
@@ -154,10 +154,10 @@ export default function TopicPage() {
       )}
 
       {topic.hasCheckpoint && (
-        <Card className="flex items-center justify-between gap-4">
+        <Card tone="mint" className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-lg font-semibold">3 · Prove it</h2>
-            <p className="text-sm text-white/50">A 5-question checkpoint. Pass it to close the topic.</p>
+            <h2 className="flex items-center gap-2 text-lg font-semibold text-ink"><Icon name="trophy" className="h-5 w-5 text-mint" /> 3 · Prove it</h2>
+            <p className="text-sm text-ink-2">A 5-question checkpoint. Pass it to close the topic.</p>
           </div>
           <LinkButton href={`/checkpoint/${topic.slug}`}>Take the checkpoint</LinkButton>
         </Card>

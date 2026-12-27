@@ -4,6 +4,8 @@ import com.switchos.user.AppUser;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.util.List;
+import java.util.UUID;
+import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContext;
@@ -18,6 +20,19 @@ public class SessionLogin {
 
     private final SecurityContextHolderStrategy holder = SecurityContextHolder.getContextHolderStrategy();
     private final SecurityContextRepository repository = new HttpSessionSecurityContextRepository();
+
+    private final JdbcClient jdbc;
+
+    public SessionLogin(JdbcClient jdbc) {
+        this.jdbc = jdbc;
+    }
+
+    public void endOtherSessions(UUID userId, HttpServletRequest request) {
+        var current = request.getSession(false);
+        jdbc.sql("delete from spring_session where principal_name = ? and session_id <> ?")
+                .params(userId.toString(), current == null ? "" : current.getId())
+                .update();
+    }
 
     public SwitchosPrincipal signIn(AppUser user, HttpServletRequest request, HttpServletResponse response) {
         SwitchosPrincipal principal = new SwitchosPrincipal(user.getId(), user.getEmail(), user.isAdmin());

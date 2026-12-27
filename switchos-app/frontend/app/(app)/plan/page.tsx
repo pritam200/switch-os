@@ -6,14 +6,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "@/lib/api/client";
 import { useLoad } from "@/lib/use-session";
 import type { PlanSchedule, ScheduleDay, ScheduleTask } from "@/lib/types";
-import { Bar, Button, Card, Loading, Notice } from "@/components/ui";
+import { Bar, Button, Card, EmptyState, Loading, Notice, PageHeader } from "@/components/ui";
 import { DIFF_COLOR, STATUS_DOT, formatDay } from "@/components/practice";
 
 const SLOT: Record<string, { label: string; chip: string; bar: string }> = {
-  learn: { label: "Learn", chip: "bg-violet/20 text-violet", bar: "bg-violet" },
-  practice: { label: "Practise", chip: "bg-mint/15 text-mint", bar: "bg-mint" },
-  revise: { label: "Revise", chip: "bg-gold/15 text-gold", bar: "bg-gold" },
-  check: { label: "Checkpoint", chip: "bg-flame/15 text-flame", bar: "bg-flame" },
+  learn: { label: "Learn", chip: "bg-violet/10 text-violet", bar: "bg-violet" },
+  practice: { label: "Practise", chip: "bg-mint/10 text-mint", bar: "bg-mint" },
+  revise: { label: "Revise", chip: "bg-gold/10 text-gold", bar: "bg-gold" },
+  check: { label: "Checkpoint", chip: "bg-flame/10 text-flame", bar: "bg-flame" },
 };
 
 function weekday(date?: string) {
@@ -25,24 +25,24 @@ function TaskLine({ t, past }: { t: ScheduleTask; past: boolean }) {
   const done = t.status === "done";
   const missed = !done && past && t.status !== "skipped";
   return (
-    <div className={`rounded-lg px-3 py-2 ${done ? "opacity-55" : ""} ${missed ? "ring-1 ring-flame/40" : ""}`}>
+    <div className={`rounded-lg px-3 py-2 ${done ? "opacity-55" : ""} ${missed ? "bg-flame/5 ring-1 ring-flame/35" : ""}`}>
       <div className="flex items-center gap-2 text-xs">
         <span className={`rounded-full px-2 py-0.5 font-semibold ${slot.chip}`}>{slot.label}</span>
-        <span className="text-white/40">{t.minutes} min</span>
-        {done && <span className="text-mint">✓ done</span>}
-        {missed && <span className="text-flame">missed</span>}
-        {t.status === "skipped" && <span className="text-white/40">skipped</span>}
+        <span className="text-ink-3">{t.minutes} min</span>
+        {done && <span className="font-medium text-mint">✓ done</span>}
+        {missed && <span className="font-medium text-flame">missed</span>}
+        {t.status === "skipped" && <span className="text-ink-3">skipped</span>}
       </div>
       <Link href={t.slot === "check" ? `/checkpoint/${t.topicSlug}` : `/topics/${t.topicSlug}`}
-        className={`mt-0.5 block text-sm font-medium hover:text-violet ${done ? "line-through" : ""}`}>
+        className={`mt-0.5 block text-sm font-medium text-ink hover:text-violet ${done ? "line-through" : ""}`}>
         {t.topicTitle || t.topicSlug}
       </Link>
-      {t.focus && <p className="mt-0.5 line-clamp-2 text-xs text-white/45">{t.focus}</p>}
+      {t.focus && <p className="mt-0.5 line-clamp-2 text-xs text-ink-3">{t.focus}</p>}
       {(t.items ?? []).length > 0 && (
         <ul className="mt-1 space-y-0.5">
           {(t.items ?? []).map((r) => (
-            <li key={r.item?.key} className="flex items-center gap-2 text-xs text-white/65">
-              <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${r.progress?.status ? STATUS_DOT[r.progress.status] : "bg-white/20"}`} />
+            <li key={r.item?.key} className="flex items-center gap-2 text-xs text-ink-2">
+              <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${r.progress?.status ? STATUS_DOT[r.progress.status] : "bg-ink/20"}`} />
               <span className="truncate">{r.item?.title}</span>
               <span className={`shrink-0 capitalize ${DIFF_COLOR[r.item?.difficulty ?? ""] ?? ""}`}>{r.item?.difficulty}</span>
             </li>
@@ -58,12 +58,12 @@ function DayCard({ d }: { d: ScheduleDay }) {
   const done = tasks.filter((t) => t.status === "done").length;
   return (
     <div id={d.today ? "today" : undefined}
-      className={`flex flex-col gap-1 rounded-xl bg-night p-3 ring-1 ${d.today ? "ring-2 ring-violet shadow-lg shadow-violet/20" : "ring-white/5"}`}>
+      className={`flex flex-col gap-1 rounded-xl p-3 ring-1 ${d.today ? "bg-violet/[0.04] ring-2 ring-violet shadow-md shadow-violet/10" : "bg-surface-2/75 ring-line/80"}`}>
       <div className="flex items-baseline justify-between px-1">
-        <p className="text-sm font-semibold">
-          {d.today ? <span className="text-violet">Today</span> : weekday(d.date)} <span className="font-normal text-white/40">{formatDay(d.date)}</span>
+        <p className="text-sm font-semibold text-ink">
+          {d.today ? <span className="text-violet">Today</span> : weekday(d.date)} <span className="font-normal text-ink-3">{formatDay(d.date)}</span>
         </p>
-        <p className="text-xs text-white/40">Day {d.dayNo} · {d.minutes} min{done ? ` · ${done}/${tasks.length}` : ""}</p>
+        <p className="text-xs text-ink-3">Day {d.dayNo} · {d.minutes} min{done ? ` · ${done}/${tasks.length}` : ""}</p>
       </div>
       {tasks.map((t) => <TaskLine key={t.id} t={t} past={!!d.past} />)}
     </div>
@@ -109,26 +109,21 @@ export default function PlanPage() {
   if (!plan) return <Loading />;
   const weeks = plan.weeks ?? [];
   if (weeks.length === 0) {
-    return <Card><p className="text-lg font-semibold">Your schedule is empty.</p><p className="mt-1 text-white/60">Rebuild it from <a href="/journey" className="underline">Journey</a>, or edit your answers in <a href="/onboarding" className="underline">onboarding</a>.</p></Card>;
+    return <EmptyState title="Your schedule is empty"><p>Rebuild it from <a href="/journey" className="font-medium text-violet underline">Journey</a>, or edit your answers in <a href="/onboarding" className="font-medium text-violet underline">onboarding</a>.</p></EmptyState>;
   }
   const total = plan.totalTasks ?? 0;
   const pct = total ? ((plan.doneTasks ?? 0) / total) * 100 : 0;
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold">My plan</h1>
-          <p className="mt-1 text-white/60">
-            {weeks.length} weeks · {formatDay(plan.start)} to {formatDay(plan.end)} · every task, in order. Click a topic to open its questions.
-          </p>
+      <PageHeader icon="plan" art="climb" title="My plan"
+        subtitle={`${weeks.length} weeks · ${formatDay(plan.start)} to ${formatDay(plan.end)} · every task, in order. Click a topic to open its questions.`}>
+        <div className="max-w-md">
+          <p className="mb-1.5 text-sm font-semibold text-ink">{plan.doneTasks} of {total} tasks done</p>
+          <Bar value={pct} color="bg-gradient-to-r from-mint to-lime" />
         </div>
-        <div className="w-56">
-          <p className="mb-1 text-right text-sm text-white/60">{plan.doneTasks} of {total} tasks done</p>
-          <Bar value={pct} color="bg-mint" />
-        </div>
-      </div>
-      {blocked && <Notice tone="warn">Your trial has ended. <Link href="/billing" className="font-semibold underline">Subscribe</Link> to re-plan.</Notice>}
+      </PageHeader>
+      {blocked && <Notice tone="warn">Your trial has ended. <Link href="/billing" className="font-semibold text-flame underline">Subscribe</Link> to re-plan.</Notice>}
       {(plan.missedTasks ?? 0) > 0 && (
         <Notice tone="warn">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -138,7 +133,7 @@ export default function PlanPage() {
         </Notice>
       )}
 
-      <ol className="relative flex flex-col gap-3 border-l border-white/10 pl-6">
+      <ol className="relative flex flex-col gap-3 border-l border-line pl-6">
         {weeks.map((w) => {
           const days = w.days ?? [];
           const isCurrent = days.some((d) => d.today);
@@ -147,22 +142,22 @@ export default function PlanPage() {
           const expanded = open[w.weekNo ?? 0];
           return (
             <li key={w.weekNo} className="relative">
-              <span className={`absolute -left-[31px] top-5 h-3.5 w-3.5 rounded-full ring-4 ring-night ${isCurrent ? "bg-violet" : isPast ? (weekPct >= 99 ? "bg-mint" : "bg-flame") : "bg-white/20"}`} />
-              <Card className={`!p-0 ${isCurrent ? "ring-violet/40" : ""}`}>
+              <span className={`absolute -left-[31px] top-5 h-3.5 w-3.5 rounded-full ring-4 ring-canvas ${isCurrent ? "bg-violet" : isPast ? (weekPct >= 99 ? "bg-mint" : "bg-flame") : "bg-ink/20"}`} />
+              <Card tone="sky" className={`!p-0 ${isCurrent ? "ring-violet/40" : ""}`}>
                 <button onClick={() => setOpen({ ...open, [w.weekNo ?? 0]: !expanded })} className="flex w-full flex-wrap items-center gap-4 p-5 text-left">
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs uppercase tracking-wide text-white/40">
-                      Week {w.weekNo} · {formatDay(w.start)}{isCurrent && <span className="ml-2 rounded-full bg-violet px-2 py-0.5 text-[10px] font-bold text-white">YOU ARE HERE</span>}
+                    <p className="text-xs font-medium uppercase tracking-wide text-ink-3">
+                      Week {w.weekNo} · {formatDay(w.start)}{isCurrent && <span className="ml-2 rounded-full bg-gradient-to-r from-violet to-cobalt px-2 py-0.5 text-[10px] font-bold text-white">YOU ARE HERE</span>}
                     </p>
                     {(w.topics ?? []).length === 0 ? (
-                      <p className="mt-0.5 text-lg font-semibold">{w.headline}</p>
+                      <p className="mt-0.5 text-lg font-semibold text-ink">{w.headline}</p>
                     ) : (
                       <ol className="mt-1.5 flex flex-col gap-1">
                         {(w.topics ?? []).map((t, i) => (
                           <li key={t.slug} className="flex min-w-0 items-baseline gap-2">
-                            <span className="w-4 shrink-0 text-right text-xs text-white/35">{i + 1}</span>
-                            <span className="truncate font-semibold">{t.title}</span>
-                            {t.unit && <span className="shrink-0 text-[10px] uppercase tracking-wide text-violet/80">{t.unit}</span>}
+                            <span className="w-4 shrink-0 text-right text-xs text-ink-3">{i + 1}</span>
+                            <span className="truncate font-semibold text-ink">{t.title}</span>
+                            {t.unit && <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wide text-violet">{t.unit}</span>}
                           </li>
                         ))}
                       </ol>
@@ -170,14 +165,14 @@ export default function PlanPage() {
                   </div>
                   <div className="flex items-center gap-4">
                     <div className="w-32">
-                      <p className="mb-1 text-right text-xs text-white/50">{Math.round((w.minutes ?? 0) / 6) / 10} h</p>
+                      <p className="mb-1 text-right text-xs text-ink-3">{Math.round((w.minutes ?? 0) / 6) / 10} h</p>
                       <Bar value={weekPct} color={isPast && weekPct < 99 ? "bg-flame" : "bg-mint"} />
                     </div>
-                    <span className="text-white/40">{expanded ? "▾" : "▸"}</span>
+                    <span className="text-ink-3">{expanded ? "▾" : "▸"}</span>
                   </div>
                 </button>
                 {expanded && (
-                  <div className="grid gap-3 border-t border-white/5 p-4 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="grid gap-3 border-t border-line p-4 sm:grid-cols-2 lg:grid-cols-3">
                     {days.map((d) => <DayCard key={d.date} d={d} />)}
                   </div>
                 )}

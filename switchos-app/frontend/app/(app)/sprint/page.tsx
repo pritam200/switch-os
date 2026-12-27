@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api } from "@/lib/api/client";
 import type { CompanyView, Sprint } from "@/lib/types";
 import { problemMessage, useLoad } from "@/lib/use-session";
-import { Button, Card, Loading, Notice } from "@/components/ui";
+import { Button, Card, Loading, Notice, PageHeader } from "@/components/ui";
 
 export default function SprintPage() {
   const [sprint, setSprint] = useState<Sprint | null | undefined>(undefined);
@@ -40,44 +40,41 @@ export default function SprintPage() {
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-6">
-      <div>
-        <h1 className="text-3xl font-bold">Interview sprint</h1>
-        <p className="text-white/60">Got an interview coming up? Switch your next few days to what that company asks most.</p>
-      </div>
+      <PageHeader icon="bolt" art="climb" title="Interview sprint" subtitle="Got an interview coming up? Switch your next few days to what that company asks most." />
       {error && <Notice tone="error">{error}</Notice>}
       {sprint ? (
-        <Card className="flex flex-col gap-3 ring-2 ring-flame/50">
-          <p className="text-sm text-flame">Sprint running</p>
-          <p className="text-2xl font-bold">{sprint.companyName}</p>
-          <p className="text-white/70">{sprint.days} days · {sprint.startDate} → {sprint.endDate}</p>
-          {(sprint.sourceCount ?? 0) > 0 && <p className="text-xs text-white/50">Based on {sprint.sourceCount} verified interview reports.</p>}
+        <Card tone="flame" className="flex flex-col gap-3 ring-2 ring-flame/40">
+          <p className="text-sm font-semibold text-flame">Sprint running</p>
+          <p className="text-2xl font-bold text-ink">{sprint.companyName}</p>
+          <p className="text-ink-2">{sprint.days} days · {sprint.startDate} → {sprint.endDate}</p>
+          {(sprint.sourceCount ?? 0) > 0 && <p className="text-xs text-ink-3">Based on {sprint.sourceCount} verified interview reports.</p>}
           <div className="flex flex-wrap gap-2">
-            {(sprint.focusTopics ?? []).map((t) => <span key={t} className="rounded-full bg-white/5 px-3 py-1 text-sm">{t}</span>)}
+            {(sprint.focusTopics ?? []).map((t) => <span key={t} className="rounded-full bg-surface-2 px-3 py-1 text-sm text-ink ring-1 ring-line">{t}</span>)}
           </div>
           <div className="flex gap-2 pt-2">
-            <Link href="/today" className="rounded-xl bg-violet px-4 py-2.5 text-sm font-semibold">Go to today</Link>
+            <Link href="/today" className="rounded-xl bg-gradient-to-r from-violet to-cobalt px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-violet/25">Go to today</Link>
             <Button variant="ghost" onClick={end}>End sprint</Button>
           </div>
         </Card>
       ) : companies.length === 0 ? (
-        <Card>
-          <p className="font-semibold">Company sprints are coming soon.</p>
-          <p className="mt-1 text-sm text-white/60">
+        <Card tone="violet">
+          <p className="font-semibold text-ink">Company sprints are coming soon.</p>
+          <p className="mt-1 text-sm text-ink-2">
             We only build a sprint from verified interview reports, and we don&apos;t have enough yet. You can help by{" "}
-            <Link href="/settings#stories" className="text-violet hover:underline">sharing your interview experience</Link>.
+            <Link href="/settings#stories" className="font-medium text-violet hover:underline">sharing your interview experience</Link>.
           </p>
         </Card>
       ) : (
-        <Card className="flex flex-col gap-4">
-          <label className="flex flex-col gap-1 text-sm">Company
-            <select value={company} onChange={(e) => setCompany(e.target.value)} className="rounded-lg bg-night px-3 py-2 ring-1 ring-white/10">
+        <Card tone="violet" className="flex flex-col gap-4">
+          <label className="flex flex-col gap-1 text-sm text-ink-2">Company
+            <select value={company} onChange={(e) => setCompany(e.target.value)} className="rounded-lg bg-surface-2 px-3 py-2 text-ink ring-1 ring-line focus:bg-surface focus:ring-violet">
               <option value="">Pick a company</option>
               {companies.map((c) => <option key={c.slug} value={c.slug}>{c.name} ({c.sourceCount} reports)</option>)}
             </select>
           </label>
           <div className="flex gap-2">
             {([3, 7, 14] as const).map((d) => (
-              <button key={d} onClick={() => setDays(d)} className={`rounded-lg px-4 py-2 text-sm ring-1 ${days === d ? "bg-violet/25 ring-violet" : "ring-white/10"}`}>{d} days</button>
+              <button key={d} onClick={() => setDays(d)} className={`rounded-lg px-4 py-2 text-sm ring-1 transition ${days === d ? "bg-violet/10 font-semibold text-violet ring-violet" : "bg-surface text-ink-2 ring-line hover:ring-ink/25"}`}>{d} days</button>
             ))}
           </div>
           <Button onClick={start} disabled={!company}>Start sprint</Button>

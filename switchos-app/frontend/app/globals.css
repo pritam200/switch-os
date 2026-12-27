@@ -1,17 +1,158 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-violet: #6c47ff;
-  --color-night: #16123a;
-  --color-night-2: #1e1650;
-  --color-flame: #ff7a1a;
-  --color-gold: #ffd43b;
-  --color-mint: #12b886;
+  --color-canvas: #f7f8fc;
+  --color-surface: #ffffff;
+  --color-surface-2: #f1f5f9;
+  --color-ink: #0f172a;
+  --color-ink-2: #475569;
+  --color-ink-3: #64748b;
+  --color-line: #e2e8f0;
+
+  --color-violet: #4f46e5;
+  --color-cobalt: #2563eb;
+  --color-night: #0f172a;
+  --color-night-2: #1e293b;
+  --color-night-3: #334155;
+  --color-flame: #ea580c;
+  --color-gold: #d97706;
+  --color-mint: #059669;
+  --color-pink: #e11d48;
+  --color-sky: #0284c7;
+  --color-lime: #10b981;
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
+:root {
+  --accent: #4f46e5;
+  --accent-2: #2563eb;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--color-night);
-  color: #ffffff;
+  background-color: var(--color-canvas);
+  background-image:
+    radial-gradient(64rem 34rem at 105% -12%, rgba(79, 70, 229, 0.08), transparent 60%),
+    radial-gradient(52rem 30rem at -10% -5%, rgba(2, 132, 199, 0.08), transparent 60%),
+    radial-gradient(44rem 28rem at 50% 115%, rgba(234, 88, 12, 0.05), transparent 60%);
+  background-attachment: fixed;
+  color: var(--color-ink);
+}
+
+[data-accent="violet"] { --accent: #4f46e5; --accent-2: #2563eb; }
+[data-accent="pink"] { --accent: #e11d48; --accent-2: #f97316; }
+[data-accent="sky"] { --accent: #0284c7; --accent-2: #0d9488; }
+[data-accent="mint"] { --accent: #059669; --accent-2: #10b981; }
+[data-accent="gold"] { --accent: #d97706; --accent-2: #f59e0b; }
+[data-accent="flame"] { --accent: #ea580c; --accent-2: #f97316; }
+
+.app-main h1 {
+  color: var(--color-ink);
+  letter-spacing: -0.025em;
+}
+
+.text-gradient {
+  background-image: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-accent-gradient {
+  background-image: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+.card-glow {
+  position: relative;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 8px 24px -14px rgba(15, 23, 42, 0.09);
+}
+
+.card-accent::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  border-radius: 1rem 1rem 0 0;
+  background-image: linear-gradient(90deg, var(--card-a, var(--accent)), var(--card-b, var(--accent-2)));
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.app-main > * {
+  animation: rise 280ms ease-out both;
+}
+
+/* Soft tinted banner at the top of each page; follows the page accent. */
+.hero-panel {
+  background-color: var(--color-surface);
+  background-image:
+    radial-gradient(28rem 16rem at 96% 0%, color-mix(in srgb, var(--accent-2) 15%, transparent), transparent 72%),
+    linear-gradient(125deg, color-mix(in srgb, var(--accent) 9%, #ffffff) 0%, #ffffff 58%, color-mix(in srgb, var(--accent-2) 6%, #ffffff) 100%);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 12px 30px -16px rgba(15, 23, 42, 0.1);
+}
+
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+
+.skeleton {
+  background-image: linear-gradient(90deg, rgba(15, 23, 42, 0.05) 25%, rgba(15, 23, 42, 0.1) 50%, rgba(15, 23, 42, 0.05) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+@keyframes pop {
+  0% { opacity: 0; transform: scale(0.7) translateY(12px); }
+  60% { opacity: 1; transform: scale(1.06); }
+  100% { transform: none; }
+}
+
+.pop {
+  animation: pop 420ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes confetti {
+  from { transform: translate(0, -20px) rotate(0); opacity: 1; }
+  to { transform: translate(var(--drift), 560px) rotate(var(--spin)); opacity: 0; }
+}
+
+.confetti {
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 13px;
+  border-radius: 2px;
+  animation: confetti 2.4s ease-in both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton, .pop, .float { animation: none; }
+  .confetti { display: none; }
+  .app-main > * { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }

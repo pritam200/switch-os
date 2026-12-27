@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { api } from "@/lib/api/client";
 import type { components } from "@/lib/api/schema";
-import { Card, Loading, Notice } from "@/components/ui";
+import { Card, EmptyState, LinkButton, Loading, Notice, PageHeader } from "@/components/ui";
 import { KIND_LABEL } from "@/components/practice";
 
 type NoteGroup = components["schemas"]["NoteGroup"];
@@ -43,49 +43,44 @@ export default function NotesPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold">My notes</h1>
-          <p className="text-sm text-white/50">{total} note{total === 1 ? "" : "s"} across {groups.length} topic{groups.length === 1 ? "" : "s"}, in plan order. Read these before an interview.</p>
-        </div>
+      <PageHeader icon="notes" art="study" title="My notes"
+        subtitle={`${total} note${total === 1 ? "" : "s"} across ${groups.length} topic${groups.length === 1 ? "" : "s"}, in plan order. Read these before an interview.`}>
         {total > 0 && (
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search notes" aria-label="Search notes"
-            className="w-full max-w-xs rounded-xl bg-night-2 px-3 py-2 text-sm outline-none ring-1 ring-white/10 focus:ring-violet" />
+            className="w-full max-w-xs rounded-xl bg-surface px-3 py-2 text-sm text-ink outline-none ring-1 ring-line placeholder:text-ink-3 focus:ring-violet" />
         )}
-      </div>
+      </PageHeader>
 
       {total === 0 && (
-        <Card className="flex flex-col gap-2 text-sm text-white/70">
-          <p className="font-semibold text-white">No notes yet</p>
+        <EmptyState art="study" title="No notes yet" action={<LinkButton href="/today">Go to today&apos;s tasks</LinkButton>}>
           <p>Open any topic and click Practise on a question. Write your answer or approach in the box: it saves automatically and shows up here.
             Each topic page also has a &quot;My notes on this topic&quot; box for summaries and gotchas.</p>
-          <Link href="/today" className="text-violet hover:underline">Go to today&apos;s tasks →</Link>
-        </Card>
+        </EmptyState>
       )}
 
       {filtered.map((g) => (
-        <Card key={g.topicSlug} className="flex flex-col gap-3">
+        <Card tone="gold" key={g.topicSlug} className="flex flex-col gap-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <Link href={`/topics/${g.topicSlug}`} className="text-lg font-semibold hover:text-violet">{g.topicTitle}</Link>
-            {g.unit && <span className="text-[11px] uppercase tracking-wide text-violet/80">{g.unit}</span>}
+            <Link href={`/topics/${g.topicSlug}`} className="text-lg font-semibold text-ink hover:text-violet">{g.topicTitle}</Link>
+            {g.unit && <span className="text-[11px] font-semibold uppercase tracking-wide text-violet">{g.unit}</span>}
           </div>
           {(g.notes ?? []).map((n) => (
-            <div key={n.key} className="rounded-xl bg-night p-4">
-              <div className="mb-1 flex flex-wrap items-center gap-2 text-xs text-white/50">
-                <span className="rounded-full bg-white/5 px-2 py-0.5">{n.kind === "topic" ? "Topic" : KIND_LABEL[n.kind ?? ""] ?? n.kind}</span>
+            <div key={n.key} className="rounded-xl bg-surface-2/80 p-4 ring-1 ring-line/80">
+              <div className="mb-1 flex flex-wrap items-center gap-2 text-xs text-ink-3">
+                <span className="rounded-full bg-surface px-2 py-0.5 text-ink-2 ring-1 ring-line/70">{n.kind === "topic" ? "Topic" : KIND_LABEL[n.kind ?? ""] ?? n.kind}</span>
                 <span>{when(n.updatedAt)}</span>
               </div>
               {n.kind === "topic" ? (
-                <p className="mb-1 text-sm font-medium">Topic notes</p>
+                <p className="mb-1 text-sm font-semibold text-ink">Topic notes</p>
               ) : (
-                <Link href={`/topics/${g.topicSlug}#q-${n.key}`} className="mb-1 block text-sm font-medium hover:text-violet">{n.title}</Link>
+                <Link href={`/topics/${g.topicSlug}#q-${n.key}`} className="mb-1 block text-sm font-semibold text-ink hover:text-violet">{n.title}</Link>
               )}
-              <p className="whitespace-pre-wrap text-sm text-white/80">{n.body}</p>
+              <p className="whitespace-pre-wrap text-sm text-ink-2">{n.body}</p>
             </div>
           ))}
         </Card>
       ))}
-      {total > 0 && filtered.length === 0 && <p className="text-sm text-white/50">No notes match “{query}”.</p>}
+      {total > 0 && filtered.length === 0 && <p className="text-sm text-ink-3">No notes match “{query}”.</p>}
     </div>
   );
 }

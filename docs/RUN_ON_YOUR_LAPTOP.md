@@ -100,6 +100,8 @@ Leave this terminal open. Sign-in codes appear here.
 
 Accounts, answers, plans and progress are saved in `switchos-app/backend/.devdb`, so they are still there after you restart the API. To start again with an empty database, stop the API and delete that folder. Content you edit in `switchos-content` is loaded as a new release on the next start.
 
+To look at the tables in a database app such as Postico, connect to host `localhost`, port `54329`, user `postgres`, no password, database `postgres`. The tables are in the `public` schema. The database only runs while the API is running.
+
 ## 5. Start the web app (terminal 2)
 
 ```bash

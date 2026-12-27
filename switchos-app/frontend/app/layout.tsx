@@ -13,7 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SwitchOS",
+  metadataBase: new URL(process.env.SWITCHOS_WEB_BASE_URL ?? "http://localhost:3000"),
+  title: { default: "SwitchOS: know what to study tonight to land the switch", template: "%s · SwitchOS" },
   description: "Your personal switch plan: what to study tonight, why, and how close you are to the job.",
 };
 

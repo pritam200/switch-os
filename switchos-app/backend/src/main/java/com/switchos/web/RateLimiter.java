@@ -21,6 +21,10 @@ public class RateLimiter {
         this.clock = clock;
     }
 
+    public void clear() {
+        hits.clear();
+    }
+
     public void check(String bucket, String key, int limit, Duration window) {
         Instant now = clock.instant();
         Deque<Instant> q = hits.computeIfAbsent(bucket + ":" + key, k -> new ArrayDeque<>());

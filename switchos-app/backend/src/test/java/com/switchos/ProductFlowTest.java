@@ -139,10 +139,14 @@ class ProductFlowTest {
 
         JsonNode afterPass = read(me.get("/api/v1/plan"));
         assertThat(afterPass.path("versionNo").asInt()).isEqualTo(2);
-        assertThat(afterPass.path("topics").toString()).doesNotContain("\"slug\":\"arrays\"");
+        assertPassedArraysStaysWithoutStudyTime(me, afterPass);
+        assertThat(me.get("/api/v1/topics/arrays").getStatus()).isEqualTo(200);
+        assertThat(me.get("/api/v1/topics/arrays/practice").getStatus()).isEqualTo(200);
         assertThat(read(me.postJson("/api/v1/plan/replan", "{}")).path("versionNo").asInt()).isEqualTo(3);
         assertThat(read(me.postJson("/api/v1/plan/undo", "{}")).path("versionNo").asInt()).isEqualTo(2);
-        assertThat(read(me.postJson("/api/v1/plan/undo", "{}")).path("versionNo").asInt()).isEqualTo(1);
+        JsonNode undone = read(me.postJson("/api/v1/plan/undo", "{}"));
+        assertThat(undone.path("versionNo").asInt()).isEqualTo(1);
+        assertPassedArraysStaysWithoutStudyTime(me, undone);
         assertThat(me.postJson("/api/v1/plan/undo", "{}").getStatus()).isEqualTo(409);
 
         JsonNode suggestions = read(me.postJson("/api/v1/resources/preview", "{\"sections\":[\"Hashing and arrays deep dive\",\"Cooking pasta\"]}"));
@@ -169,6 +173,49 @@ class ProductFlowTest {
         assertThat(sprintToday.path("tasks").toString()).contains("\"sprint\":true");
         assertThat(me.delete("/api/v1/sprints/active").getStatus()).isEqualTo(204);
         assertThat(read(me.get("/api/v1/today")).path("tasks").toString()).doesNotContain("\"sprint\":true");
+    }
+
+    private void assertPassedArraysStaysWithoutStudyTime(Browser me, JsonNode plan) {
+        JsonNode arrays = null;
+        for (JsonNode t : plan.path("topics")) {
+            if ("arrays".equals(t.path("slug").asString())) {
+                arrays = t;
+            }
+        }
+        assertThat(arrays).isNotNull();
+        assertThat(arrays.path("checkpointPassed").asBoolean()).isTrue();
+        assertThat(arrays.path("cut").asBoolean()).isFalse();
+        assertThat(jdbc.sql("select count(*) from scheduled_task where topic_slug = 'arrays' and status = 'pending' and slot <> 'revise'")
+                .query(Integer.class).single()).isZero();
+    }
+
+    @Test
+    void failedCheckpointHidesAnswersUntilPassed() throws Exception {
+        Browser me = signIn("asha@example.com", null);
+        assertThat(me.putJson("/api/v1/onboarding", ONBOARDING).getStatus()).isEqualTo(200);
+
+        MockHttpServletResponse failed = me.postJson("/api/v1/checkpoints/arrays/attempts", "{\"answers\":[0,0,0,0,1]}");
+        assertThat(read(failed).path("passed").asBoolean()).isFalse();
+        assertThat(read(failed).path("score").asInt()).isEqualTo(1);
+        assertThat(read(failed).path("results").size()).isZero();
+        assertThat(failed.getContentAsString()).doesNotContain("correctAnswer").doesNotContain("explanation");
+
+        JsonNode passed = read(me.postJson("/api/v1/checkpoints/arrays/attempts", "{\"answers\":[0,1,2,3,0]}"));
+        assertThat(passed.path("results").size()).isEqualTo(5);
+        assertThat(passed.path("results").get(0).path("explanation").asString()).isNotBlank();
+        assertThat(read(me.postJson("/api/v1/checkpoints/arrays/attempts", "{\"answers\":[0,0,0,0,1]}")).path("results").size()).isEqualTo(5);
+    }
+
+    @Test
+    void replanningAfterFinishingTodayAddsNothingMoreToday() throws Exception {
+        Browser me = signIn("asha@example.com", null);
+        assertThat(me.putJson("/api/v1/onboarding", ONBOARDING).getStatus()).isEqualTo(200);
+        JsonNode tasks = read(me.get("/api/v1/today")).path("tasks");
+        for (JsonNode t : tasks) {
+            assertThat(me.postJson("/api/v1/tasks/" + t.path("id").asLong() + "/complete", "{}").getStatus()).isEqualTo(200);
+        }
+        me.postJson("/api/v1/plan/replan", "{}");
+        assertThat(read(me.get("/api/v1/today")).path("tasks").size()).isEqualTo(tasks.size());
     }
 
     @Test

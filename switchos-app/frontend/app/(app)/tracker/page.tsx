@@ -6,7 +6,8 @@ import { useCallback, useMemo, useState } from "react";
 import { api } from "@/lib/api/client";
 import { useLoad } from "@/lib/use-session";
 import type { Tracker } from "@/lib/types";
-import { Bar, Card, Loading, Notice } from "@/components/ui";
+import { Icon } from "@/components/icons";
+import { Bar, Card, Loading, Notice, PageHeader, StatTile } from "@/components/ui";
 import { KIND_LABEL, QuestionRow } from "@/components/practice";
 
 function iso(d: Date) {
@@ -28,7 +29,7 @@ function Heatmap({ days }: { days: { date?: string; count?: number }[] }) {
     }
     weeks.push(week);
   }
-  const shade = (n: number) => (n === 0 ? "bg-white/5" : n < 3 ? "bg-mint/30" : n < 6 ? "bg-mint/60" : "bg-mint");
+  const shade = (n: number) => (n === 0 ? "bg-ink/[0.06]" : n < 3 ? "bg-mint/35" : n < 6 ? "bg-mint/65" : "bg-mint");
   return (
     <div className="flex gap-[3px] overflow-x-auto pb-1">
       {weeks.map((w, i) => (
@@ -41,15 +42,6 @@ function Heatmap({ days }: { days: { date?: string; count?: number }[] }) {
           })}
         </div>
       ))}
-    </div>
-  );
-}
-
-function Stat({ value, label, tone = "" }: { value: number | string; label: string; tone?: string }) {
-  return (
-    <div className="rounded-xl bg-night p-4 ring-1 ring-white/5">
-      <p className={`text-2xl font-bold ${tone}`}>{value}</p>
-      <p className="text-xs text-white/50">{label}</p>
     </div>
   );
 }
@@ -81,37 +73,34 @@ export default function TrackerPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-3xl font-bold">Tracker</h1>
-        <p className="mt-1 text-white/60">Every question and problem in your plan, and where you stand on each.</p>
-      </div>
-      {blocked && <Notice tone="warn">Your trial has ended. <Link href="/billing" className="font-semibold underline">Subscribe</Link> to keep tracking.</Notice>}
+      <PageHeader icon="tracker" art="climb" title="Tracker" subtitle="Every question and problem in your plan, and where you stand on each." />
+      {blocked && <Notice tone="warn">Your trial has ended. <Link href="/billing" className="font-semibold text-flame underline">Subscribe</Link> to keep tracking.</Notice>}
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat value={`${done} / ${total}`} label="questions done" tone="text-mint" />
-        <Stat value={t.revise ?? 0} label="marked revise" tone="text-gold" />
-        <Stat value={due.length} label="due for revision today" tone={due.length ? "text-flame" : ""} />
-        <Stat value={`${Math.round((t.minutesSpent ?? 0) / 6) / 10} h`} label={`practised · ${t.activeDays ?? 0} active days`} />
+        <StatTile tone="mint" icon={<Icon name="check" className="h-5 w-5" />} value={`${done}/${total}`} label="questions done" />
+        <StatTile tone="gold" icon={<Icon name="star" className="h-5 w-5" />} value={t.revise ?? 0} label="marked revise" />
+        <StatTile tone="flame" icon={<Icon name="flame" className="h-5 w-5" />} value={due.length} label="due for revision today" />
+        <StatTile tone="sky" icon={<Icon name="clock" className="h-5 w-5" />} value={`${Math.round((t.minutesSpent ?? 0) / 6) / 10} h`} label="practised" hint={`${t.activeDays ?? 0} active days`} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
-        <Card className="flex flex-col gap-3">
+      <div className="grid gap-6 xl:grid-cols-[1fr_320px]">
+        <Card tone="mint" className="flex flex-col gap-3">
           <div className="flex items-baseline justify-between">
-            <h2 className="font-semibold">Last 6 months</h2>
-            <span className="text-xs text-white/40">🔥 {t.stats?.streakDays ?? 0}-day streak</span>
+            <h2 className="font-semibold text-ink">Last 6 months</h2>
+            <span className="flex items-center gap-1 text-xs font-semibold text-flame"><Icon name="flame" className="h-4 w-4" /> {t.stats?.streakDays ?? 0}-day streak</span>
           </div>
           <Heatmap days={t.heatmap ?? []} />
         </Card>
-        <Card className="flex flex-col gap-3">
-          <h2 className="font-semibold">Solved by difficulty</h2>
+        <Card tone="gold" className="flex flex-col gap-3">
+          <h2 className="font-semibold text-ink">Solved by difficulty</h2>
           {(t.solvedByDifficulty ?? []).map((d) => (
             <div key={d.key} className="flex items-center gap-3 text-sm">
-              <span className="w-16 capitalize text-white/60">{d.key}</span>
+              <span className="w-16 capitalize text-ink-2">{d.key}</span>
               <div className="flex-1"><Bar value={done ? ((d.count ?? 0) / done) * 100 : 0} color={d.key === "easy" ? "bg-mint" : d.key === "hard" ? "bg-flame" : "bg-gold"} /></div>
-              <span className="w-8 text-right">{d.count}</span>
+              <span className="w-8 text-right font-medium text-ink">{d.count}</span>
             </div>
           ))}
-          <p className="text-xs text-white/40">
+          <p className="text-xs text-ink-3">
             {t.problemsSolved ?? 0} coding problems · {t.questionsSolved ?? 0} interview questions
             {(t.solvedByKind ?? []).length > 0 && ` · most: ${KIND_LABEL[t.solvedByKind![0].key ?? ""] ?? t.solvedByKind![0].key}`}
           </p>
@@ -119,31 +108,31 @@ export default function TrackerPage() {
       </div>
 
       {due.length > 0 && (
-        <Card className="flex flex-col gap-3">
-          <h2 className="font-semibold">Revise today <span className="text-sm font-normal text-white/50">· spaced revision brings these back at 3, 7, 21 and 45 days</span></h2>
+        <Card tone="flame" className="flex flex-col gap-3">
+          <h2 className="font-semibold text-ink">Revise today <span className="text-sm font-normal text-ink-3">· spaced revision brings these back at 3, 7, 21 and 45 days</span></h2>
           {due.map((d) => (
             <QuestionRow key={d.item?.key} item={d.item!} progress={d.progress} compact onBlocked={() => setBlocked(true)} onChange={() => load()} />
           ))}
         </Card>
       )}
 
-      <Card className="flex flex-col gap-5">
-        <h2 className="font-semibold">By topic</h2>
+      <Card tone="sky" className="flex flex-col gap-5">
+        <h2 className="font-semibold text-ink">By topic</h2>
         {[...units.entries()].map(([unit, topics]) => (
           <div key={unit}>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-white/40">{unit}</p>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-3">{unit}</p>
             <div className="grid gap-2 sm:grid-cols-2">
               {topics.map((tp) => {
                 const pct = tp.total ? ((tp.solved ?? 0) / tp.total) * 100 : 0;
                 return (
-                  <Link key={tp.slug} href={`/topics/${tp.slug}`} className="rounded-xl bg-night p-3 ring-1 ring-white/5 hover:ring-violet">
+                  <Link key={tp.slug} href={`/topics/${tp.slug}`} className="rounded-xl bg-surface-2/75 p-3 ring-1 ring-line/80 transition hover:bg-surface hover:ring-violet">
                     <div className="flex items-baseline justify-between gap-2">
-                      <p className="truncate text-sm font-medium">{tp.title}</p>
-                      <p className="shrink-0 text-xs text-white/50">{tp.solved}/{tp.total}</p>
+                      <p className="truncate text-sm font-medium text-ink">{tp.title}</p>
+                      <p className="shrink-0 text-xs text-ink-3">{tp.solved}/{tp.total}</p>
                     </div>
-                    <div className="mt-2"><Bar value={pct} color={pct >= 100 ? "bg-mint" : "bg-violet"} /></div>
+                    <div className="mt-2"><Bar value={pct} color={pct >= 100 ? "bg-gradient-to-r from-mint to-lime" : "bg-gradient-to-r from-sky to-violet"} /></div>
                     {((tp.revise ?? 0) > 0 || (tp.dueCount ?? 0) > 0) && (
-                      <p className="mt-1 text-xs text-gold">
+                      <p className="mt-1 text-xs font-medium text-gold">
                         {tp.revise ? `${tp.revise} to revise` : ""}{tp.revise && tp.dueCount ? " · " : ""}{tp.dueCount ? `${tp.dueCount} due` : ""}
                       </p>
                     )}
