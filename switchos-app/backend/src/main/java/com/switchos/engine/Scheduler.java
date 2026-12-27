@@ -63,6 +63,11 @@ public final class Scheduler {
     }
 
     public static List<WorkItem> workFor(List<PlannedTopic> topics, Map<String, Map<Slot, Integer>> doneMinutes) {
+        return workFor(topics, doneMinutes, slug -> true);
+    }
+
+    public static List<WorkItem> workFor(List<PlannedTopic> topics, Map<String, Map<Slot, Integer>> doneMinutes,
+                                         java.util.function.Predicate<String> hasCheckpoint) {
         List<WorkItem> items = new ArrayList<>();
         for (PlannedTopic t : topics) {
             if (t.cut()) {
@@ -73,7 +78,8 @@ public final class Scheduler {
             List<WorkItem> learn = new ArrayList<>();
             List<WorkItem> practice = new ArrayList<>();
             addChunks(learn, t, Slot.LEARN, (int) Math.round(total * 0.4) - done.getOrDefault(Slot.LEARN, 0));
-            addChunks(practice, t, Slot.PRACTICE, (int) Math.round(total * 0.5) - done.getOrDefault(Slot.PRACTICE, 0));
+            boolean checkpoint = hasCheckpoint.test(t.slug());
+            addChunks(practice, t, Slot.PRACTICE, (int) Math.round(total * (checkpoint ? 0.5 : 0.6)) - done.getOrDefault(Slot.PRACTICE, 0));
             for (int i = 0; i < Math.max(learn.size(), practice.size()); i++) {
                 if (i < learn.size()) {
                     items.add(learn.get(i));
@@ -83,7 +89,7 @@ public final class Scheduler {
                 }
             }
             int check = Math.max(MIN_CHUNK, (int) Math.round(total * 0.1));
-            if (done.getOrDefault(Slot.CHECK, 0) == 0) {
+            if (checkpoint && done.getOrDefault(Slot.CHECK, 0) == 0) {
                 items.add(new WorkItem(t.slug(), t.title(), Slot.CHECK, check));
             }
         }
@@ -144,14 +150,38 @@ public final class Scheduler {
                     catchUp.poll();
                 }
             }
-            while (!queue.isEmpty() && place(tasks, date, windows, left, queue.peek())) {
-                WorkItem done = queue.poll();
-                if (done.slot() == Slot.LEARN && learnLeft.merge(done.topicSlug(), -1, Integer::sum) == 0) {
-                    addRevisions(reviseDue, done.topicSlug(), date);
+            while (!queue.isEmpty()) {
+                if (place(tasks, date, windows, left, queue.peek())) {
+                    WorkItem done = queue.poll();
+                    if (done.slot() == Slot.LEARN && learnLeft.merge(done.topicSlug(), -1, Integer::sum) == 0) {
+                        addRevisions(reviseDue, done.topicSlug(), date);
+                    }
+                    continue;
                 }
+                WorkItem head = queue.peek();
+                int w = widest(left);
+                if ((head.slot() == Slot.LEARN || head.slot() == Slot.PRACTICE) && left[w] >= MIN_CHUNK && head.minutes() - left[w] >= MIN_CHUNK) {
+                    int part = left[w];
+                    left[w] = 0;
+                    tasks.add(new Task(date, windows.get(w).label(), head.slot(), head.topicSlug(), head.topicTitle(), part, xp(head.slot())));
+                    queue.poll();
+                    queue.push(new WorkItem(head.topicSlug(), head.topicTitle(), head.slot(), head.minutes() - part));
+                    continue;
+                }
+                break;
             }
         }
         return tasks;
+    }
+
+    private static int widest(int[] left) {
+        int best = 0;
+        for (int i = 1; i < left.length; i++) {
+            if (left[i] > left[best]) {
+                best = i;
+            }
+        }
+        return best;
     }
 
     private static void addRevisions(TreeMap<LocalDate, List<String>> reviseDue, String topic, LocalDate learnDay) {

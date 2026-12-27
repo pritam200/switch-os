@@ -8,4 +8,7 @@ public interface RazorpayGateway {
     }
 
     CreatedSubscription createSubscription(String planId, int totalCount, UUID userId);
+
+    default void cancelSubscription(String subscriptionId, boolean atCycleEnd) {
+    }
 }

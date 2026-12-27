@@ -73,6 +73,22 @@ public class BillingService {
         return new Checkout(props.keyId(), created.id(), created.shortUrl(), plan);
     }
 
+    @Transactional
+    public AccessService.SubscriptionState cancel(UUID userId, boolean immediately) {
+        AccessService.SubscriptionState state = access.state(userId);
+        String subscriptionId = jdbc.sql("select razorpay_subscription_id from subscription where user_id = ?").param(userId)
+                .query(String.class).optional().orElse(null);
+        boolean billable = subscriptionId != null && (state.status().equals("active") || state.status().equals("past_due")
+                || (state.status().equals("trialing") && !"trial".equals(state.planCode())));
+        if (billable) {
+            gateway.cancelSubscription(subscriptionId, !immediately);
+            jdbc.sql("update subscription set status = 'cancelled', updated_at = now() where user_id = ?").param(userId).update();
+        } else if (!immediately) {
+            throw ApiProblem.conflict("You don't have a paid subscription to cancel");
+        }
+        return access.state(userId);
+    }
+
     public boolean validSignature(byte[] body, String signature) {
         if (signature == null || props.webhookSecret() == null || props.webhookSecret().isBlank()) {
             return false;

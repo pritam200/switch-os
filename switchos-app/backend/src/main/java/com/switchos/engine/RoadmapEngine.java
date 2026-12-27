@@ -33,8 +33,9 @@ import java.util.regex.Pattern;
 
 public final class RoadmapEngine {
 
-    public static final int DEFAULT_WEEKS = 16;
     static final double REAL_LIFE = 0.9;
+    public static final int MAX_WEEKS = 16;
+    static final double MIN_DEPTH = 0.6;
 
     private static final Map<String, Map<String, Double>> COMPANY_MODIFIERS = Map.of(
             "product", Map.of("dsa", 1.15, "hld", 1.1, "lld", 1.1),
@@ -57,7 +58,7 @@ public final class RoadmapEngine {
         Map<String, Double> weights = weights(graph, profile.variant());
         Map<String, CompetencyGap> gaps = new LinkedHashMap<>();
         for (Competency c : graph.competencies()) {
-            int current = Math.max(0, Math.min(5, profile.selfRatings().getOrDefault(c.slug(), 1)));
+            int current = Math.max(0, Math.min(5, profile.selfRatings().getOrDefault(c.slug(), 0)));
             double gap = Math.max(0.1, (double) Math.max(0, target - current) / target);
             gaps.put(c.slug(), new CompetencyGap(c.slug(), c.name(), current, target, round2(gap), round2(weights.get(c.slug()))));
         }
@@ -104,10 +105,6 @@ public final class RoadmapEngine {
         Map<String, Integer> dependents = dependentCounts(graph.topics());
 
         LocalDate start = profile.startDate();
-        int weeks = profile.deadline() == null ? DEFAULT_WEEKS
-                : (int) Math.max(1, ChronoUnit.DAYS.between(start, profile.deadline()) / 7);
-        double available = round1(profile.weeklyHours() * weeks * REAL_LIFE);
-
         Set<String> keep = new HashSet<>();
         for (Topic t : ordered) {
             if (t.must()) {
@@ -115,12 +112,73 @@ public final class RoadmapEngine {
                 keep.addAll(ancestors(t, topics, testedOut));
             }
         }
+        double mustHours = keep.stream().mapToDouble(effectiveHours::get).sum();
+        int weeks = profile.deadline() == null ? MAX_WEEKS
+                : (int) Math.max(1, Math.min(MAX_WEEKS, ChronoUnit.DAYS.between(start, profile.deadline()) / 7));
+        double capacity = profile.weeklyHours() * profile.capacityFactor();
+        double available = round1(capacity * weeks * REAL_LIFE);
+        double depth = 1;
+        Set<String> trimmed = new LinkedHashSet<>();
+        Map<String, Integer> pathIndex = new HashMap<>();
+        for (int i = 0; i < ordered.size(); i++) {
+            pathIndex.put(ordered.get(i).slug(), i);
+        }
+        Set<String> jdBoosted = new HashSet<>();
+        for (Topic t : graph.topics()) {
+            if (topicJd.getOrDefault(t.slug(), 1.0) * competencyJd.getOrDefault(t.competency(), 1.0) > 1.0) {
+                jdBoosted.add(t.slug());
+            }
+        }
+        if (mustHours > available) {
+            depth = Math.max(MIN_DEPTH, available / mustHours);
+            for (Map.Entry<String, Double> e : effectiveHours.entrySet()) {
+                e.setValue(roundHalf(Math.max(0.5, e.getValue() * depth)));
+            }
+            double kept = keep.stream().mapToDouble(effectiveHours::get).sum();
+            Map<String, Double> keptByArea = new HashMap<>();
+            for (String slug : keep) {
+                keptByArea.merge(topics.get(slug).competency(), effectiveHours.get(slug), Double::sum);
+            }
+            while (kept > available) {
+                Topic victim = null;
+                double worst = -1;
+                for (Map.Entry<String, Double> area : keptByArea.entrySet()) {
+                    if ("behavioural".equals(area.getKey())) {
+                        continue;
+                    }
+                    Topic candidate = ordered.stream()
+                            .filter(t -> keep.contains(t.slug()) && t.competency().equals(area.getKey()))
+                            .filter(t -> keep.stream().map(topics::get).noneMatch(o -> o.requires().contains(t.slug())))
+                            .min(Comparator.comparingInt((Topic t) -> trimRank(t, jdBoosted))
+                                    .thenComparingInt(t -> -pathIndex.get(t.slug())))
+                            .orElse(null);
+                    if (candidate == null) {
+                        continue;
+                    }
+                    double overShare = area.getValue() / Math.max(0.01, weights.getOrDefault(area.getKey(), 0.0));
+                    if (overShare > worst) {
+                        worst = overShare;
+                        victim = candidate;
+                    }
+                }
+                if (victim == null) {
+                    break;
+                }
+                keep.remove(victim.slug());
+                trimmed.add(victim.slug());
+                kept -= effectiveHours.get(victim.slug());
+                keptByArea.merge(victim.competency(), -effectiveHours.get(victim.slug()), Double::sum);
+            }
+        }
         double keptHours = keep.stream().mapToDouble(effectiveHours::get).sum();
-        double mustHours = keptHours;
         List<Topic> niceByPriority = ordered.stream().filter(t -> !keep.contains(t.slug()))
-                .sorted(Comparator.comparingDouble((Topic t) -> -score.get(t.slug())).thenComparingInt(Topic::position))
+                .sorted(Comparator.comparing((Topic t) -> !t.must())
+                        .thenComparingDouble(t -> -score.get(t.slug())).thenComparingInt(Topic::position))
                 .toList();
         for (Topic t : niceByPriority) {
+            if (!t.must() && trimmed.stream().anyMatch(slug -> !keep.contains(slug))) {
+                continue;
+            }
             Set<String> needed = new LinkedHashSet<>(ancestors(t, topics, testedOut));
             needed.add(t.slug());
             needed.removeAll(keep);
@@ -131,12 +189,16 @@ public final class RoadmapEngine {
             }
         }
 
+        trimmed.removeIf(keep::contains);
         List<PlannedTopic> planned = new ArrayList<>();
         List<PlannedTopic> cut = new ArrayList<>();
         for (Topic t : ordered) {
             boolean kept = keep.contains(t.slug());
             String reason = kept
                     ? reason(t, gaps.get(t.competency()), topicJdTerm.get(t.slug()), companyMods, profile, dependents.getOrDefault(t.slug(), 0))
+                    : trimmed.contains(t.slug())
+                    ? "Lower priority for you; moved to optional to fit " + weeks + " weeks at " + fmt(profile.weeklyHours())
+                            + " h/week. Do it if you finish early or study more each week"
                     : "Nice-to-have; left out to fit " + weeks + " weeks at " + fmt(profile.weeklyHours()) + " h/week";
             PlannedTopic p = new PlannedTopic(t.slug(), t.title(), t.unit(), t.competency(), effectiveHours.get(t.slug()),
                     score.get(t.slug()), t.must(), !kept, reason);
@@ -145,7 +207,8 @@ public final class RoadmapEngine {
         int cutIndex = planned.size();
         planned.addAll(cut);
 
-        Feasibility feasibility = feasibility(round1(mustHours), round1(keptHours), available, weeks, profile, ordered, score, start);
+        List<String> trimmedTitles = ordered.stream().filter(t -> trimmed.contains(t.slug())).map(Topic::title).toList();
+        Feasibility feasibility = feasibility(round1(mustHours), round1(keptHours), available, weeks, profile, depth, trimmedTitles);
         double weightedGap = 0;
         double weightTotal = 0;
         for (CompetencyGap g : gaps.values()) {
@@ -279,22 +342,27 @@ public final class RoadmapEngine {
         return sb.toString();
     }
 
+    private static int trimRank(Topic t, Set<String> jdBoosted) {
+        return t.importance() + (jdBoosted.contains(t.slug()) ? 1 : 0);
+    }
+
     private static Feasibility feasibility(double mustHours, double plannedHours, double available, int weeks, Profile profile,
-                                           List<Topic> ordered, Map<String, Double> score, LocalDate start) {
-        double ratio = available == 0 ? Double.POSITIVE_INFINITY : mustHours / available;
-        Status status = ratio <= 0.85 ? Status.GREEN : ratio <= 1.0 ? Status.AMBER : Status.RED;
+                                           double depth, List<String> trimmed) {
+        Status status = !trimmed.isEmpty() ? Status.RED : depth < 1 || plannedHours > available * 0.85 ? Status.AMBER : Status.GREEN;
         List<String> options = new ArrayList<>();
-        if (status == Status.RED) {
-            double neededWeekly = Math.ceil(mustHours / (weeks * REAL_LIFE));
-            options.add("Study " + fmt(neededWeekly) + " h/week instead of " + fmt(profile.weeklyHours()));
-            long neededWeeks = (long) Math.ceil(mustHours / (profile.weeklyHours() * REAL_LIFE));
-            options.add("Move your target date to " + start.plusWeeks(neededWeeks));
-            List<String> trim = ordered.stream().filter(Topic::must)
-                    .sorted(Comparator.comparingDouble(t -> score.get(t.slug())))
-                    .limit(3).map(Topic::title).toList();
-            options.add("Trim the lowest-priority must-cover topics: " + String.join("; ", trim));
-        } else if (status == Status.AMBER) {
-            options.add("Little buffer: a week under " + fmt(Math.ceil(profile.weeklyHours() * 0.8)) + " h will trigger a re-plan");
+        if (status != Status.GREEN) {
+            double neededWeekly = Math.ceil(mustHours / (weeks * REAL_LIFE * Math.max(0.1, profile.capacityFactor())));
+            if (neededWeekly > profile.weeklyHours()) {
+                options.add("Study " + fmt(neededWeekly) + " h/week instead of " + fmt(profile.weeklyHours())
+                        + " to cover every must-cover topic at full depth in " + weeks + " weeks");
+            }
+            if (depth < 1) {
+                options.add("Time per topic is trimmed to about " + Math.round(depth * 100) + "% so the plan fits " + weeks + " weeks");
+            }
+            if (!trimmed.isEmpty()) {
+                options.add(trimmed.size() + " lower-priority topic" + (trimmed.size() == 1 ? "" : "s") + " moved to optional: "
+                        + String.join("; ", trimmed.subList(0, Math.min(4, trimmed.size()))) + (trimmed.size() > 4 ? "; …" : ""));
+            }
         }
         return new Feasibility(status, mustHours, plannedHours, available, weeks, List.copyOf(options));
     }

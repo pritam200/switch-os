@@ -37,6 +37,12 @@ public class BillingController {
         return billing.subscribe(me.userId(), body.plan() == null ? "monthly" : body.plan());
     }
 
+    @PostMapping(path = "/api/v1/billing/cancel", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public AccessService.SubscriptionState cancel(@AuthenticationPrincipal SwitchosPrincipal me,
+                                                  @RequestBody(required = false) java.util.Map<String, Object> ignored) {
+        return billing.cancel(me.userId(), false);
+    }
+
     @PostMapping(path = "/api/v1/webhooks/razorpay", consumes = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.OK)
     public void webhook(@RequestBody byte[] body,

@@ -11,6 +11,7 @@ import com.switchos.progress.ProgressService;
 import java.sql.Date;
 import java.sql.Timestamp;
 import java.time.Clock;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -104,13 +105,63 @@ public class PracticeService {
             return Map.of();
         }
         return jdbc.sql("""
-                        select item_key, status, attempts, minutes_spent, note, next_review_on, first_solved_on from practice_progress
-                        where user_id = :user and topic_slug in (:topics)
+                        select p.item_key, p.status, p.attempts, p.minutes_spent, n.body, p.next_review_on, p.first_solved_on
+                        from practice_progress p left join note n on n.user_id = p.user_id and n.item_key = p.item_key
+                        where p.user_id = :user and p.topic_slug in (:topics)
                         """)
                 .param("user", userId).param("topics", topics)
                 .query((rs, n) -> new ItemProgress(rs.getString(1), rs.getString(2), rs.getInt(3), rs.getInt(4), rs.getString(5),
                         rs.getDate(6) == null ? null : rs.getDate(6).toLocalDate(), rs.getDate(7) == null ? null : rs.getDate(7).toLocalDate()))
                 .list().stream().collect(Collectors.toMap(ItemProgress::key, p -> p));
+    }
+
+    public record NoteRow(String key, String topicSlug, String body, Instant updatedAt) {
+    }
+
+    public Map<String, String> notes(UUID userId, Collection<String> topics) {
+        if (topics.isEmpty()) {
+            return Map.of();
+        }
+        return jdbc.sql("select item_key, body from note where user_id = :user and topic_slug in (:topics)")
+                .param("user", userId).param("topics", topics)
+                .query((rs, n) -> Map.entry(rs.getString(1), rs.getString(2))).list().stream()
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+    }
+
+    public List<NoteRow> allNotes(UUID userId) {
+        return jdbc.sql("select item_key, topic_slug, body, updated_at from note where user_id = ? order by updated_at desc")
+                .param(userId)
+                .query((rs, n) -> new NoteRow(rs.getString(1), rs.getString(2), rs.getString(3), rs.getTimestamp(4).toInstant())).list();
+    }
+
+    @Transactional
+    public NoteRow saveNote(UUID userId, String key, String topic, String body) {
+        if (key == null || key.length() > 200 || !(key.startsWith("q:") || key.startsWith("p:") || key.startsWith("t:"))) {
+            throw ApiProblem.badRequest("Unknown note target");
+        }
+        if (topic == null || topic.isBlank() || topic.length() > 120) {
+            throw ApiProblem.badRequest("Topic is required");
+        }
+        boolean inPlan = plans.activePlan(userId).map(a -> a.result().topics().stream().anyMatch(t -> t.slug().equals(topic))).orElse(false);
+        if (!inPlan) {
+            throw ApiProblem.notFound("Topic");
+        }
+        String text = body == null ? "" : body.strip();
+        if (text.length() > 4000) {
+            throw ApiProblem.badRequest("Notes can be at most 4000 characters");
+        }
+        Instant now = clock.instant();
+        if (text.isEmpty()) {
+            jdbc.sql("delete from note where user_id = ? and item_key = ?").params(userId, key).update();
+            return new NoteRow(key, topic, "", now);
+        }
+        jdbc.sql("""
+                        insert into note (user_id, item_key, topic_slug, body, created_at, updated_at) values (?, ?, ?, ?, ?, ?)
+                        on conflict (user_id, item_key) do update set body = excluded.body, topic_slug = excluded.topic_slug,
+                            updated_at = excluded.updated_at
+                        """)
+                .params(userId, key, topic, text, Timestamp.from(now), Timestamp.from(now)).update();
+        return new NoteRow(key, topic, text, now);
     }
 
     static boolean finished(ItemProgress p) {
@@ -168,9 +219,8 @@ public class PracticeService {
             firstSolved = today;
         }
         int minutes = u.minutes() == null ? 0 : Math.max(0, Math.min(600, u.minutes()));
-        String note = u.note() == null ? null : u.note().strip();
-        if (note != null && note.length() > 2000) {
-            throw ApiProblem.badRequest("Notes can be at most 2000 characters");
+        if (u.note() != null && !u.note().isBlank()) {
+            saveNote(userId, u.key(), u.topic(), u.note());
         }
         jdbc.sql("""
                         insert into practice_progress (user_id, item_key, topic_slug, status, attempts, minutes_spent, note, review_step,
@@ -183,7 +233,7 @@ public class PracticeService {
                             review_step = excluded.review_step, next_review_on = excluded.next_review_on,
                             first_solved_on = excluded.first_solved_on, updated_at = excluded.updated_at
                         """)
-                .params(userId, u.key(), u.topic(), u.status(), minutes, note, step, next == null ? null : Date.valueOf(next),
+                .params(userId, u.key(), u.topic(), u.status(), minutes, null, step, next == null ? null : Date.valueOf(next),
                         firstSolved == null ? null : Date.valueOf(firstSolved), now)
                 .update();
         jdbc.sql("insert into practice_event (user_id, item_key, status, event_date, created_at) values (?, ?, ?, ?, ?)")

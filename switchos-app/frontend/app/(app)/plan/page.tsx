@@ -109,7 +109,7 @@ export default function PlanPage() {
   if (!plan) return <Loading />;
   const weeks = plan.weeks ?? [];
   if (weeks.length === 0) {
-    return <Card><p className="text-lg font-semibold">Your schedule is empty.</p><p className="mt-1 text-white/60">Re-plan from Settings to build it again.</p></Card>;
+    return <Card><p className="text-lg font-semibold">Your schedule is empty.</p><p className="mt-1 text-white/60">Rebuild it from <a href="/journey" className="underline">Journey</a>, or edit your answers in <a href="/onboarding" className="underline">onboarding</a>.</p></Card>;
   }
   const total = plan.totalTasks ?? 0;
   const pct = total ? ((plan.doneTasks ?? 0) / total) * 100 : 0;
@@ -154,8 +154,19 @@ export default function PlanPage() {
                     <p className="text-xs uppercase tracking-wide text-white/40">
                       Week {w.weekNo} · {formatDay(w.start)}{isCurrent && <span className="ml-2 rounded-full bg-violet px-2 py-0.5 text-[10px] font-bold text-white">YOU ARE HERE</span>}
                     </p>
-                    <p className="mt-0.5 text-lg font-semibold">{w.headline}</p>
-                    {(w.units ?? []).length > 2 && <p className="text-xs text-white/40">also {(w.units ?? []).slice(2).join(", ")}</p>}
+                    {(w.topics ?? []).length === 0 ? (
+                      <p className="mt-0.5 text-lg font-semibold">{w.headline}</p>
+                    ) : (
+                      <ol className="mt-1.5 flex flex-col gap-1">
+                        {(w.topics ?? []).map((t, i) => (
+                          <li key={t.slug} className="flex min-w-0 items-baseline gap-2">
+                            <span className="w-4 shrink-0 text-right text-xs text-white/35">{i + 1}</span>
+                            <span className="truncate font-semibold">{t.title}</span>
+                            {t.unit && <span className="shrink-0 text-[10px] uppercase tracking-wide text-violet/80">{t.unit}</span>}
+                          </li>
+                        ))}
+                      </ol>
+                    )}
                   </div>
                   <div className="flex items-center gap-4">
                     <div className="w-32">

@@ -12,6 +12,12 @@ const DAYS = ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"
 const WEEKDAYS = DAYS.slice(0, 5);
 const WEEKEND = DAYS.slice(5);
 const STEPS = ["Role", "You", "Skills", "Schedule", "Job post"];
+function isoDate(daysAhead: number) {
+  const d = new Date();
+  d.setDate(d.getDate() + daysAhead);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
 const RATING_LABELS = ["Never touched", "Heard of it", "Basics", "Comfortable", "Strong", "Could teach it"];
 
 type Draft = {
@@ -56,7 +62,24 @@ function weeklyHours(d: Draft): number {
     if (mins < 0) mins += 24 * 60;
     return Math.min(60, Math.max(1, Math.round(((mins * 7) / 60) * 10) / 10));
   }
-  return Math.max(1, Math.round(((d.weekdayMinutes * 5 + d.weekendMinutes * 2) / 60) * 10) / 10);
+  return Math.round(((d.weekdayMinutes * 5 + d.weekendMinutes * 2) / 60) * 10) / 10;
+}
+
+function scheduleFrom(schedule: OnboardingInput["schedule"] | undefined, d: Draft): Partial<Draft> {
+  if (!schedule) return {};
+  const windows = schedule.windows ?? [];
+  const weekday = windows.find((w) => WEEKDAYS.includes(w.day as (typeof WEEKDAYS)[number]));
+  const weekend = windows.find((w) => WEEKEND.includes(w.day as (typeof WEEKEND)[number]));
+  return {
+    mode: schedule.mode === "shift" ? "shift" : "windows",
+    weekdayStart: weekday?.start?.slice(0, 5) ?? d.weekdayStart,
+    weekdayMinutes: weekday ? weekday.minutes ?? d.weekdayMinutes : schedule.mode === "windows" ? 0 : d.weekdayMinutes,
+    weekendStart: weekend?.start?.slice(0, 5) ?? d.weekendStart,
+    weekendMinutes: weekend ? weekend.minutes ?? d.weekendMinutes : schedule.mode === "windows" ? 0 : d.weekendMinutes,
+    wake: schedule.wake?.slice(0, 5) ?? d.wake,
+    shiftStart: schedule.shiftStart?.slice(0, 5) ?? d.shiftStart,
+    catchUpDay: schedule.catchUpDay ?? d.catchUpDay,
+  };
 }
 
 function toInput(d: Draft): OnboardingInput {
@@ -114,6 +137,7 @@ export default function OnboardingPage() {
         deadline: data.deadline ?? "",
         ratings: (data.ratings as Record<string, number>) ?? {},
         jdText: data.jdText ?? "",
+        ...scheduleFrom(data.schedule, d),
       }));
     });
   }, []);
@@ -217,9 +241,11 @@ export default function OnboardingPage() {
               </div>
             </div>
             <label className="flex flex-col gap-2">
-              <span className="text-sm text-white/70">Target date (optional)</span>
+              <span className="text-sm text-white/70">Target date (optional, up to 4 months away)</span>
               <input type="date" value={draft.deadline} onChange={(e) => set("deadline", e.target.value)}
+                min={isoDate(1)} max={isoDate(16 * 7)}
                 className="w-fit rounded-lg bg-night px-3 py-2 ring-1 ring-white/10" />
+              <span className="text-xs text-white/40">Leave it empty and we plan for 16 weeks. Plans never run longer than 4 months.</span>
             </label>
           </div>
         )}

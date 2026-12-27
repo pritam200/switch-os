@@ -29,9 +29,9 @@ export function PublicReport() {
       {report && (
         <Card className="flex flex-col gap-5">
           <div className="flex items-center gap-4">
-            <ProgressRing value={report.readinessPercent ?? 0} size={110} label="ready" />
+            <ProgressRing value={report.readinessPercent ?? 0} size={110} label="start" />
             <div>
-              <p className="text-sm text-white/50">Switching to</p>
+              <p className="text-sm text-white/50">Starting point, switching to</p>
               <p className="text-2xl font-bold">{report.trackName}</p>
             </div>
           </div>

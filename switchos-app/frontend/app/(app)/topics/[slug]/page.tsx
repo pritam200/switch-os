@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api/client";
 import type { TopicDetail, TopicPractice } from "@/lib/types";
 import { Bar, Card, LinkButton, Loading, Notice } from "@/components/ui";
-import { QuestionRow } from "@/components/practice";
+import { NoteBox, QuestionRow } from "@/components/practice";
 
 const FILTERS = [
   { value: "all", label: "All" },
@@ -35,6 +35,8 @@ export default function TopicPage() {
       const s: Record<string, string | undefined> = {};
       (data.items ?? []).forEach((r) => { s[r.item?.key ?? ""] = r.progress?.status; });
       setStatuses(s);
+      const hash = decodeURIComponent(window.location.hash.slice(1));
+      if (hash) setTimeout(() => document.getElementById(hash)?.scrollIntoView({ behavior: "smooth", block: "center" }), 100);
     });
   }, [slug]);
 
@@ -131,12 +133,23 @@ export default function TopicPage() {
           </div>
           <div className="flex flex-col gap-2">
             {visible.map((r) => (
-              <QuestionRow key={r.item?.key} item={r.item!} progress={r.progress}
+              <QuestionRow key={r.item?.key} item={r.item!} progress={r.progress} note={r.note} track={practice?.track}
                 onBlocked={() => setBlocked(true)}
                 onChange={(p) => setStatuses((s) => ({ ...s, [r.item?.key ?? ""]: p?.status }))} />
             ))}
             {visible.length === 0 && <p className="py-4 text-center text-sm text-white/40">Nothing here.</p>}
           </div>
+        </Card>
+      )}
+
+      {practice && (
+        <Card className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-lg font-semibold">My notes on this topic</h2>
+            <Link href="/notes" className="text-sm text-violet hover:underline">All my notes →</Link>
+          </div>
+          <NoteBox key={slug} noteKey={`t:${slug}`} topic={slug} initial={practice.topicNote} rows={5} onBlocked={() => setBlocked(true)}
+            placeholder="Summary in your own words, gotchas, things to say in the interview…" />
         </Card>
       )}
 

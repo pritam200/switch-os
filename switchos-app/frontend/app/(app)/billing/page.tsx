@@ -93,8 +93,23 @@ export default function BillingPage() {
     }).open();
   }
 
+  async function cancel() {
+    if (!window.confirm("Cancel your subscription? You keep access until the end of the period you've paid for, and you won't be charged again.")) return;
+    setBusy(true);
+    const { data, error } = await api.POST("/api/v1/billing/cancel", { body: {} });
+    setBusy(false);
+    if (data) {
+      setState(data);
+      setMessage({ tone: "ok", text: "Cancelled. You won't be charged again." });
+    } else {
+      setMessage({ tone: "error", text: problemMessage(error, "Couldn't cancel. Try again.") });
+    }
+  }
+
   if (!state) return <Loading />;
   const active = state.status === "active";
+  const trialOver = state.status === "trialing" && !state.hasAccess;
+  const cancelled = state.status === "cancelled";
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
@@ -102,11 +117,22 @@ export default function BillingPage() {
       {message && <Notice tone={message.tone}>{message.text}</Notice>}
       <Card className="flex flex-col gap-1">
         <p className="text-sm text-white/50">Current status</p>
-        <p className="text-xl font-bold capitalize">{state.status?.replace("_", " ")}</p>
-        {state.status === "trialing" && <p className="text-white/70">Free trial until {fmt(state.trialEndsAt)}. No card needed.</p>}
+        <p className="text-xl font-bold capitalize">{trialOver ? "Trial ended" : state.status?.replace("_", " ")}</p>
+        {state.status === "trialing" && !trialOver && <p className="text-white/70">Free trial until {fmt(state.trialEndsAt)}. No card needed.</p>}
+        {trialOver && <p className="text-flame">Your free trial ended on {fmt(state.trialEndsAt)}. Your plan and progress are saved: subscribe to pick up where you left off.</p>}
+        {cancelled && (
+          <p className="text-white/70">
+            {state.hasAccess && state.currentPeriodEnd ? <>Cancelled. You keep access until {fmt(state.currentPeriodEnd)} and won&apos;t be charged again.</> : <>Cancelled. Subscribe again any time; your progress is saved.</>}
+          </p>
+        )}
         {active && state.currentPeriodEnd && <p className="text-white/70">Renews on {fmt(state.currentPeriodEnd)}.</p>}
         {state.foundingPriceLockUntil && <p className="text-mint">Founding price locked until {fmt(state.foundingPriceLockUntil)}.</p>}
         {state.status === "past_due" && <p className="text-flame">Your last payment didn&apos;t go through. Razorpay will retry; update your payment method there.</p>}
+        {(active || state.status === "past_due") && (
+          <button onClick={cancel} disabled={busy} className="mt-3 w-fit text-sm text-white/50 underline hover:text-flame disabled:opacity-50">
+            Cancel subscription
+          </button>
+        )}
       </Card>
       {!active && (
         <div className="grid gap-4 sm:grid-cols-2">

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api, logout } from "@/lib/api/client";
 import { problemMessage } from "@/lib/use-session";
 import { Button, Card, Notice } from "@/components/ui";
@@ -13,6 +13,22 @@ export default function SettingsPage() {
   const [message, setMessage] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
   const [report, setReport] = useState({ company: "", role: "", rounds: "", topics: "", consent: false, ndaConfirmed: false });
   const [story, setStory] = useState({ companyType: "product", consentLevel: "anonymous", body: "" });
+  const [reminders, setReminders] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    api.GET("/api/v1/me/notifications").then(({ data }) => {
+      if (data) setReminders(data.emailReminders ?? true);
+    });
+  }, []);
+
+  async function toggleReminders(value: boolean) {
+    setReminders(value);
+    const { data } = await api.PUT("/api/v1/me/notifications", { body: { emailReminders: value } });
+    if (!data) {
+      setReminders(!value);
+      setMessage({ tone: "error", text: "Couldn't save your email setting. Try again." });
+    }
+  }
 
   async function signOut() {
     await logout();
@@ -63,6 +79,15 @@ export default function SettingsPage() {
         <Link href="/billing" className="rounded-xl bg-night px-4 py-2.5 text-sm font-semibold ring-1 ring-white/10 hover:ring-violet">Plan &amp; billing</Link>
         <Link href="/onboarding" className="rounded-xl bg-night px-4 py-2.5 text-sm font-semibold ring-1 ring-white/10 hover:ring-violet">Edit my answers</Link>
         <Button variant="ghost" onClick={signOut}>Sign out</Button>
+      </Card>
+
+      <Card id="notifications" className="flex flex-col gap-2">
+        <h2 className="font-semibold">Email reminders</h2>
+        <label className="flex items-center justify-between gap-4 text-sm">
+          <span className="text-white/70">A short email at 7 am IST with today&apos;s tasks</span>
+          <input type="checkbox" className="h-5 w-5 accent-violet" checked={reminders ?? true} disabled={reminders === null}
+            onChange={(e) => toggleReminders(e.target.checked)} aria-label="Daily email reminders" />
+        </label>
       </Card>
 
       <Card id="stories" className="flex flex-col gap-3">

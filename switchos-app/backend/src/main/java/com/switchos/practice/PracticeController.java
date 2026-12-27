@@ -23,6 +23,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collectors;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -56,7 +57,77 @@ public class PracticeController {
         this.clock = clock;
     }
 
-    public record Row(Item item, ItemProgress progress) {
+    public record Row(Item item, ItemProgress progress, String note) {
+    }
+
+    public record NoteInput(String key, String topic, String body) {
+    }
+
+    @PutMapping(path = "/notes", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public PracticeService.NoteRow saveNote(@AuthenticationPrincipal SwitchosPrincipal me, @RequestBody NoteInput body) {
+        access.requireAccess(me.userId());
+        return practice.saveNote(me.userId(), body.key(), body.topic(), body.body());
+    }
+
+    public record SearchHit(String type, String topicSlug, String topicTitle, String key, String title, String kind, String snippet) {
+    }
+
+    @GetMapping("/search")
+    public List<SearchHit> search(@AuthenticationPrincipal SwitchosPrincipal me, @org.springframework.web.bind.annotation.RequestParam String q) {
+        String query = q == null ? "" : q.strip().toLowerCase(java.util.Locale.ROOT);
+        if (query.length() < 2 || query.length() > 80) {
+            return List.of();
+        }
+        PlanService.ActivePlan active = plans.activePlan(me.userId()).orElseThrow(() -> ApiProblem.notFound("Plan"));
+        Map<String, PlannedTopic> topics = new LinkedHashMap<>();
+        active.result().topics().forEach(t -> topics.put(t.slug(), t));
+        List<SearchHit> hits = new ArrayList<>();
+        topics.values().stream().filter(t -> t.title().toLowerCase(java.util.Locale.ROOT).contains(query)
+                        || (t.unit() != null && t.unit().toLowerCase(java.util.Locale.ROOT).contains(query)))
+                .limit(15).forEach(t -> hits.add(new SearchHit("topic", t.slug(), t.title(), null, t.title(), null, t.unit())));
+        practice.catalogue(active.releaseId(), topics.keySet()).forEach((slug, items) -> items.stream()
+                .filter(i -> i.title().toLowerCase(java.util.Locale.ROOT).contains(query)
+                        || (i.keyPoints() != null && i.keyPoints().stream().anyMatch(k -> k.toLowerCase(java.util.Locale.ROOT).contains(query))))
+                .forEach(i -> hits.add(new SearchHit("question", slug, topics.get(slug).title(), i.key(), i.title(), i.kind(), null))));
+        practice.allNotes(me.userId()).stream()
+                .filter(n -> topics.containsKey(n.topicSlug()) && n.body().toLowerCase(java.util.Locale.ROOT).contains(query))
+                .limit(20).forEach(n -> {
+                    int at = Math.max(0, n.body().toLowerCase(java.util.Locale.ROOT).indexOf(query) - 40);
+                    String snippet = n.body().substring(at, Math.min(n.body().length(), at + 140));
+                    hits.add(new SearchHit("note", n.topicSlug(), topics.get(n.topicSlug()).title(), n.key(), "Your note", null, snippet));
+                });
+        return hits.size() > 60 ? hits.subList(0, 60) : hits;
+    }
+
+    public record NoteView(String key, String kind, String title, String body, java.time.Instant updatedAt) {
+    }
+
+    public record NoteGroup(String topicSlug, String topicTitle, String unit, List<NoteView> notes) {
+    }
+
+    @GetMapping("/notes")
+    public List<NoteGroup> notes(@AuthenticationPrincipal SwitchosPrincipal me) {
+        PlanService.ActivePlan active = plans.activePlan(me.userId()).orElseThrow(() -> ApiProblem.notFound("Plan"));
+        List<PracticeService.NoteRow> all = practice.allNotes(me.userId());
+        Map<String, PlannedTopic> topics = new LinkedHashMap<>();
+        active.result().topics().forEach(t -> topics.put(t.slug(), t));
+        List<String> slugs = all.stream().map(PracticeService.NoteRow::topicSlug).distinct().filter(topics::containsKey).toList();
+        Map<String, Item> items = new HashMap<>();
+        practice.catalogue(active.releaseId(), slugs).values().forEach(list -> list.forEach(i -> items.put(i.key(), i)));
+        Map<String, List<NoteView>> grouped = new LinkedHashMap<>();
+        for (PracticeService.NoteRow n : all) {
+            if (!topics.containsKey(n.topicSlug())) {
+                continue;
+            }
+            Item i = items.get(n.key());
+            String kind = n.key().startsWith("t:") ? "topic" : i == null ? "question" : i.kind();
+            String title = n.key().startsWith("t:") ? "Topic notes" : i == null ? "Question no longer in the bank" : i.title();
+            grouped.computeIfAbsent(n.topicSlug(), k -> new ArrayList<>()).add(new NoteView(n.key(), kind, title, n.body(), n.updatedAt()));
+        }
+        List<NoteGroup> out = new ArrayList<>();
+        topics.values().stream().filter(t -> grouped.containsKey(t.slug()))
+                .forEach(t -> out.add(new NoteGroup(t.slug(), t.title(), t.unit(), grouped.get(t.slug()))));
+        return out;
     }
 
     @PutMapping(path = "/practice", consumes = MediaType.APPLICATION_JSON_VALUE)
@@ -73,7 +144,7 @@ public class PracticeController {
     public record ResourceState(boolean done, Integer helpful) {
     }
 
-    public record TopicPractice(String focus, Integer minutes, List<Row> items, Map<String, ResourceState> resources) {
+    public record TopicPractice(String focus, Integer minutes, List<Row> items, Map<String, ResourceState> resources, String topicNote, String track) {
     }
 
     @GetMapping("/topics/{slug}/practice")
@@ -83,12 +154,13 @@ public class PracticeController {
             throw ApiProblem.notFound("Topic");
         }
         Map<String, ItemProgress> prog = practice.progress(me.userId(), List.of(slug));
+        Map<String, String> notes = practice.notes(me.userId(), List.of(slug));
         List<Row> rows = practice.catalogue(active.releaseId(), List.of(slug)).get(slug).stream()
-                .map(i -> new Row(i, prog.get(i.key()))).toList();
+                .map(i -> new Row(i, prog.get(i.key()), notes.get(i.key()))).toList();
         var guide = content.learnGuide(active.releaseId(), slug).orElse(null);
         List<String> ids = content.learnResources(active.releaseId(), slug).stream().map(ContentRepository.LearnResource::id).toList();
         return new TopicPractice(guide == null ? null : guide.focus(), guide == null ? null : guide.minutes(), rows,
-                resourceStates(me.userId(), ids));
+                resourceStates(me.userId(), ids), notes.get("t:" + slug), active.result().trackSlug());
     }
 
     private Map<String, ResourceState> resourceStates(UUID userId, List<String> ids) {
@@ -128,7 +200,7 @@ public class PracticeController {
         return new ResourceState(body.done(), body.helpful());
     }
 
-    public record TodayPractice(Map<Long, List<Row>> tasks, List<DueItem> due) {
+    public record TodayPractice(Map<Long, List<Row>> tasks, List<DueItem> due, int missedTasks) {
     }
 
     @GetMapping("/today/practice")
@@ -138,7 +210,7 @@ public class PracticeController {
         Map<Long, List<Row>> tasks = new LinkedHashMap<>();
         s.weeks().forEach(w -> w.days().stream().filter(d -> d.date().equals(today))
                 .forEach(d -> d.tasks().stream().filter(t -> !t.items().isEmpty()).forEach(t -> tasks.put(t.id(), t.items()))));
-        return new TodayPractice(tasks, practice.due(me.userId()));
+        return new TodayPractice(tasks, practice.due(me.userId()), s.missedTasks());
     }
 
     public record ScheduleTask(long id, String slot, String topicSlug, String topicTitle, String unit, int minutes, int xp, String status,
@@ -148,7 +220,10 @@ public class PracticeController {
     public record ScheduleDay(LocalDate date, int dayNo, boolean today, boolean past, int minutes, List<ScheduleTask> tasks) {
     }
 
-    public record ScheduleWeek(int weekNo, LocalDate start, String headline, List<String> units, int minutes, int minutesDone,
+    public record WeekTopic(String slug, String title, String unit) {
+    }
+
+    public record ScheduleWeek(int weekNo, LocalDate start, String headline, List<WeekTopic> topics, int minutes, int minutesDone,
                                List<ScheduleDay> days) {
     }
 
@@ -182,7 +257,9 @@ public class PracticeController {
         List<ScheduledPractice> practiceTasks = rows.stream().filter(r -> "practice".equals(r.slot()) && "pending".equals(r.status()))
                 .map(r -> new ScheduledPractice(r.id(), r.topicSlug(), r.minutes())).toList();
         Map<Long, List<Item>> assigned = practice.assignPractice(userId, active.releaseId(), practiceTasks);
-        Map<String, ItemProgress> prog = practice.progress(userId, rows.stream().map(TaskRow::topicSlug).distinct().toList());
+        List<String> taskTopics = rows.stream().map(TaskRow::topicSlug).distinct().toList();
+        Map<String, ItemProgress> prog = practice.progress(userId, taskTopics);
+        Map<String, String> notes = practice.notes(userId, taskTopics);
 
         LocalDate start = rows.getFirst().date();
         Map<Integer, Map<LocalDate, List<ScheduleTask>>> byWeek = new LinkedHashMap<>();
@@ -196,7 +273,7 @@ public class PracticeController {
             }
             int week = (int) (ChronoUnit.DAYS.between(start, r.date()) / 7) + 1;
             var guide = "learn".equals(r.slot()) ? guides.get(r.topicSlug()) : null;
-            List<Row> items = assigned.getOrDefault(r.id(), List.of()).stream().map(i -> new Row(i, prog.get(i.key()))).toList();
+            List<Row> items = assigned.getOrDefault(r.id(), List.of()).stream().map(i -> new Row(i, prog.get(i.key()), notes.get(i.key()))).toList();
             byWeek.computeIfAbsent(week, k -> new LinkedHashMap<>()).computeIfAbsent(r.date(), k -> new ArrayList<>())
                     .add(new ScheduleTask(r.id(), r.slot(), r.topicSlug(), r.topicTitle(), unitOf.getOrDefault(r.topicSlug(), ""), r.minutes(),
                             r.xp(), r.status(), guide == null ? null : guide.focus(), items));
@@ -204,20 +281,23 @@ public class PracticeController {
         List<ScheduleWeek> weeks = new ArrayList<>();
         byWeek.forEach((weekNo, days) -> {
             List<ScheduleDay> dayList = new ArrayList<>();
-            List<String> units = new ArrayList<>();
+            Map<String, WeekTopic> topics = new LinkedHashMap<>();
             int minutes = 0;
             int minutesDone = 0;
             for (var e : days.entrySet()) {
                 int dayMinutes = e.getValue().stream().mapToInt(ScheduleTask::minutes).sum();
                 minutes += dayMinutes;
                 minutesDone += e.getValue().stream().filter(t -> "done".equals(t.status())).mapToInt(ScheduleTask::minutes).sum();
-                e.getValue().stream().filter(t -> !"revise".equals(t.slot())).map(ScheduleTask::unit)
-                        .filter(u -> !u.isBlank() && !units.contains(u)).forEach(units::add);
+                e.getValue().stream().filter(t -> !"revise".equals(t.slot()))
+                        .forEach(t -> topics.putIfAbsent(t.topicSlug(), new WeekTopic(t.topicSlug(), t.topicTitle(), t.unit())));
                 dayList.add(new ScheduleDay(e.getKey(), (int) ChronoUnit.DAYS.between(start, e.getKey()) + 1, e.getKey().equals(today),
                         e.getKey().isBefore(today), dayMinutes, e.getValue()));
             }
-            String headline = units.isEmpty() ? "Revision" : String.join(" + ", units.subList(0, Math.min(2, units.size())));
-            weeks.add(new ScheduleWeek(weekNo, start.plusDays((weekNo - 1) * 7L), headline, units, minutes, minutesDone, dayList));
+            List<WeekTopic> list = List.copyOf(topics.values());
+            String headline = list.isEmpty() ? "Revision"
+                    : list.stream().limit(2).map(WeekTopic::title).collect(Collectors.joining(" · "))
+                            + (list.size() > 2 ? " +" + (list.size() - 2) + " more" : "");
+            weeks.add(new ScheduleWeek(weekNo, start.plusDays((weekNo - 1) * 7L), headline, list, minutes, minutesDone, dayList));
         });
         return new PlanSchedule(today, start, rows.getLast().date(), rows.size(), done, missed, weeks);
     }

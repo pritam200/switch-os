@@ -62,4 +62,31 @@ class HttpRazorpayGateway implements RazorpayGateway {
             throw new ApiProblem(HttpStatus.SERVICE_UNAVAILABLE, "Interrupted");
         }
     }
+
+    @Override
+    public void cancelSubscription(String subscriptionId, boolean atCycleEnd) {
+        if (subscriptionId == null || !subscriptionId.matches("sub_[A-Za-z0-9]+")) {
+            throw ApiProblem.badRequest("No subscription to cancel");
+        }
+        String auth = Base64.getEncoder().encodeToString((props.keyId() + ":" + props.keySecret()).getBytes(StandardCharsets.UTF_8));
+        HttpRequest request = HttpRequest.newBuilder(URI.create(SUBSCRIPTIONS + "/" + subscriptionId + "/cancel"))
+                .timeout(Duration.ofSeconds(10))
+                .header("Authorization", "Basic " + auth)
+                .header("Content-Type", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString(json.writeValueAsString(Map.of("cancel_at_cycle_end", atCycleEnd ? 1 : 0))))
+                .build();
+        try {
+            HttpResponse<String> response = http.send(request, HttpResponse.BodyHandlers.ofString());
+            if (response.statusCode() / 100 != 2) {
+                log.warn("Razorpay subscription cancel failed with status {}", response.statusCode());
+                throw new ApiProblem(HttpStatus.BAD_GATEWAY, "Couldn't reach the payment provider to cancel. Try again shortly");
+            }
+        } catch (java.io.IOException e) {
+            log.warn("Razorpay subscription cancel failed: {}", e.getClass().getSimpleName());
+            throw new ApiProblem(HttpStatus.BAD_GATEWAY, "Couldn't reach the payment provider to cancel. Try again shortly");
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new ApiProblem(HttpStatus.SERVICE_UNAVAILABLE, "Interrupted");
+        }
+    }
 }

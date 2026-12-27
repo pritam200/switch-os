@@ -1,5 +1,7 @@
+"use client";
+
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 export function Card({ children, className = "", id }: { children: ReactNode; className?: string; id?: string }) {
   return <div id={id} className={`rounded-2xl bg-night-2 p-6 ring-1 ring-white/5 ${className}`}>{children}</div>;
@@ -85,5 +87,19 @@ export function Notice({ tone = "info", children }: { tone?: "info" | "warn" | "
 }
 
 export function Loading() {
-  return <p className="py-16 text-center text-white/50">Loading…</p>;
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setSlow(true), 8000);
+    return () => clearTimeout(t);
+  }, []);
+  return (
+    <div className="flex flex-col items-center gap-3 py-16 text-center text-white/50">
+      <p>{slow ? "This is taking longer than it should." : "Loading…"}</p>
+      {slow && (
+        <button onClick={() => window.location.reload()} className="rounded-lg px-3 py-1.5 text-sm text-white ring-1 ring-white/20 hover:ring-violet">
+          Try again
+        </button>
+      )}
+    </div>
+  );
 }

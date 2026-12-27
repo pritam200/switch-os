@@ -5,6 +5,8 @@ import com.switchos.common.Ist;
 import com.switchos.content.ContentRepository;
 import com.switchos.engine.EngineModel.PlanResult;
 import com.switchos.engine.EngineModel.Profile;
+import com.switchos.engine.EngineModel.Synonym;
+import com.switchos.engine.EngineModel.TrackGraph;
 import com.switchos.engine.RoadmapEngine;
 import com.switchos.engine.Scheduler;
 import com.switchos.engine.Scheduler.Availability;
@@ -16,6 +18,7 @@ import java.sql.Date;
 import java.time.Clock;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -54,7 +57,7 @@ public class PlanService {
 
     public PlanResult preview(OnboardingInput input) {
         long release = content.latestRelease();
-        return RoadmapEngine.build(content.graph(release, input.track()), profile(input, Set.of()), content.synonyms(release), release);
+        return fit(content.graph(release, input.track()), input, Set.of(), content.synonyms(release), release);
     }
 
     @Transactional
@@ -85,11 +88,10 @@ public class PlanService {
         Set<String> testedOut = new HashSet<>(jdbc.sql("""
                         select distinct topic_slug from checkpoint_attempt where user_id = ? and score >= 4
                         """).param(userId).query(String.class).list());
-        PlanResult result = RoadmapEngine.build(content.graph(release, input.track()), profile(input, testedOut),
-                content.synonyms(release), release);
+        PlanResult result = fit(content.graph(release, input.track()), input, testedOut, content.synonyms(release), release);
 
         jdbc.sql("insert into skill_report (user_id, track_slug, release_id, report) values (?, ?, ?, ?::jsonb)")
-                .params(userId, input.track(), release, json.writeValueAsString(SkillReport.from(result, trackName(release, input.track()))))
+                .params(userId, input.track(), release, json.writeValueAsString(skillReport(result, input, trackName(release, input.track()))))
                 .update();
         UUID planId = jdbc.sql("""
                         insert into plan (user_id, track_slug) values (?, ?)
@@ -183,7 +185,8 @@ public class PlanService {
                     return null;
                 })
                 .list();
-        List<WorkItem> work = new ArrayList<>(Scheduler.workFor(result.topics(), done));
+        Set<String> withCheckpoint = content.checkpointTopics(content.latestRelease());
+        List<WorkItem> work = new ArrayList<>(Scheduler.workFor(result.topics(), done, withCheckpoint::contains));
         List<WorkItem> catchUp = new ArrayList<>();
         for (WorkItem m : missed) {
             for (int i = 0; i < work.size(); i++) {
@@ -224,9 +227,47 @@ public class PlanService {
         }
     }
 
-    Profile profile(OnboardingInput input, Set<String> testedOut) {
+    public SkillReport skillReport(PlanResult result, OnboardingInput input, String trackName) {
+        LocalDate today = Ist.today(clock);
+        LocalDate deadline = input.deadline() == null ? null : input.deadline().isAfter(targetEnd(input, today)) ? targetEnd(input, today) : input.deadline();
+        return SkillReport.from(result, trackName, today, simulate(result, input, today), deadline, input.weeklyHours());
+    }
+
+    public static LocalDate targetEnd(OnboardingInput input, LocalDate today) {
+        LocalDate max = today.plusWeeks(RoadmapEngine.MAX_WEEKS);
+        return input.deadline() == null || input.deadline().isAfter(max) ? max : input.deadline();
+    }
+
+    private LocalDate simulate(PlanResult result, OnboardingInput input, LocalDate today) {
+        try {
+            Set<String> withCheckpoint = content.checkpointTopics(content.latestRelease());
+            List<Task> tasks = Scheduler.schedule(Scheduler.workFor(result.topics(), Map.of(), withCheckpoint::contains), List.of(), Map.of(),
+                    availability(input.schedule()), today, HORIZON_DAYS);
+            return tasks.isEmpty() ? today : tasks.getLast().date();
+        } catch (ApiProblem e) {
+            return null;
+        }
+    }
+
+    private PlanResult fit(TrackGraph graph, OnboardingInput input, Set<String> testedOut, List<Synonym> synonyms, long release) {
+        LocalDate today = Ist.today(clock);
+        LocalDate end = targetEnd(input, today);
+        double factor = 1.0;
+        PlanResult result = RoadmapEngine.build(graph, profile(input, testedOut, factor), synonyms, release);
+        for (int i = 0; i < 5; i++) {
+            LocalDate finish = simulate(result, input, today);
+            if (finish == null || !finish.isAfter(end)) {
+                break;
+            }
+            factor *= 0.97 * (ChronoUnit.DAYS.between(today, end) + 1) / (double) (ChronoUnit.DAYS.between(today, finish) + 1);
+            result = RoadmapEngine.build(graph, profile(input, testedOut, factor), synonyms, release);
+        }
+        return result;
+    }
+
+    Profile profile(OnboardingInput input, Set<String> testedOut, double capacityFactor) {
         return new Profile(input.years(), input.variant(), input.companyType(), input.weeklyHours(), Ist.today(clock),
-                input.deadline(), input.ratings(), testedOut, input.jdText());
+                input.deadline(), input.ratings(), testedOut, input.jdText(), capacityFactor);
     }
 
     public static Availability availability(OnboardingInput.Schedule schedule) {

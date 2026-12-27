@@ -77,6 +77,11 @@ public class CheckpointService {
             jdbc.sql("update scheduled_task set status = 'done', xp = 0, updated_at = now() where user_id = ? and topic_slug = ? and slot = 'check' and status = 'pending'")
                     .params(userId, topic).update();
             progress.grantBadges(userId);
+            boolean inPlan = plans.activePlan(userId)
+                    .map(a -> a.result().topics().stream().anyMatch(t -> t.slug().equals(topic) && !t.cut())).orElse(false);
+            if (inPlan) {
+                plans.build(userId, "replan");
+            }
         }
         return new Attempt(topic, score, passed, results, xp);
     }

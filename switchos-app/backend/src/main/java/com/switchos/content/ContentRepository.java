@@ -156,6 +156,10 @@ public class ContentRepository {
                 .params(release, topic).query(LearnGuide.class).optional();
     }
 
+    public java.util.Set<String> checkpointTopics(long release) {
+        return new java.util.HashSet<>(jdbc.sql("select topic_slug from checkpoint where release_id = ?").param(release).query(String.class).list());
+    }
+
     public Optional<List<Question>> checkpoint(long release, String topic) {
         return jdbc.sql("select questions::text from checkpoint where release_id = ? and topic_slug = ?").params(release, topic)
                 .query(String.class).optional()

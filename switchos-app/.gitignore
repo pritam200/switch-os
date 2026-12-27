@@ -11,3 +11,4 @@ out/
 .vscode/
 backend/config/local.yaml
 backend/config/*.local.yaml
+backend/.devdb/

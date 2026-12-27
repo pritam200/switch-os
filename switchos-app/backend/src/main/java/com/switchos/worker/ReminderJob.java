@@ -62,7 +62,11 @@ public class ReminderJob {
                         select u.id, u.email, count(t.id), sum(t.minutes) from app_user u
                         join scheduled_task t on t.user_id = u.id and t.task_date = ? and t.status = 'pending'
                         left join notification_pref p on p.user_id = u.id and p.channel = 'email'
-                        where coalesce(p.enabled, true)
+                        join subscription s on s.user_id = u.id
+                        where coalesce(p.enabled, true) and u.deleted_at is null
+                          and ((s.status = 'trialing' and s.trial_ends_at > now())
+                            or (s.status in ('active', 'past_due') and (s.current_period_end is null or s.current_period_end + interval '3 days' > now()))
+                            or (s.status = 'cancelled' and s.current_period_end > now()))
                           and not exists (select 1 from reminder_log r where r.user_id = u.id and r.sent_on = ?)
                         group by u.id, u.email
                         """)
@@ -72,7 +76,7 @@ public class ReminderJob {
         for (Due d : due) {
             email.send(d.email(), "Today's plan: " + d.tasks() + " tasks, " + d.minutes() + " min",
                     "Your SwitchOS plan for today is ready: " + d.tasks() + " tasks, about " + d.minutes() + " minutes.\n\n"
-                            + webBaseUrl + "/today\n\nTurn these emails off any time in Settings.");
+                            + webBaseUrl + "/today\n\nDon't want these? Turn them off here: " + webBaseUrl + "/settings#notifications");
             jdbc.sql("insert into reminder_log (user_id, sent_on) values (?, ?) on conflict do nothing").params(d.userId(), Date.valueOf(today)).update();
         }
         log.info("Sent {} reminders", due.size());

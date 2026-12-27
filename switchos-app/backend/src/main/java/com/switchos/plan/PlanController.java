@@ -61,7 +61,7 @@ public class PlanController {
     public SkillReport preview(@Valid @RequestBody OnboardingInput input, HttpServletRequest request) {
         limiter.check("preview", request.getRemoteAddr(), 20, Duration.ofMinutes(10));
         PlanResult result = plans.preview(input);
-        return SkillReport.from(result, trackName(input.track()));
+        return plans.skillReport(result, input, trackName(input.track()));
     }
 
     @GetMapping("/onboarding")
@@ -142,7 +142,12 @@ public class PlanController {
     @PostMapping(path = "/skill-report/share", consumes = MediaType.APPLICATION_JSON_VALUE)
     public SkillReportView share(@AuthenticationPrincipal SwitchosPrincipal me, @RequestBody ShareRequest body) {
         SkillReportView latest = skillReport(me);
-        jdbc.sql("update skill_report set shared = ? where id = ?::uuid and user_id = ?").params(body.shared(), latest.id(), me.userId()).update();
+        if (body.shared()) {
+            jdbc.sql("update skill_report set shared = false where user_id = ? and id <> ?::uuid").params(me.userId(), latest.id()).update();
+            jdbc.sql("update skill_report set shared = true where id = ?::uuid and user_id = ?").params(latest.id(), me.userId()).update();
+        } else {
+            jdbc.sql("update skill_report set shared = false where user_id = ?").param(me.userId()).update();
+        }
         return new SkillReportView(latest.id(), body.shared(), latest.report());
     }
 

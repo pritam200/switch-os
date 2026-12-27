@@ -153,7 +153,8 @@ resources:
     provider: Arpit Bhayani
     type: course
     language: en
-    free: true
+    free: false
+    price_inr: 19999
     recorded_year: 2024
     verified: true
   - id: neetcode-150
@@ -2278,3 +2279,4161 @@ resources:
     recorded_year: 2026
     free: true
     verified: true
+  - id: dox-nana-what-is-devops
+    title: "What is DevOps? REALLY understand it | DevOps vs SRE"
+    url: "https://www.youtube.com/watch?v=0yWAtQ6wYNM"
+    provider: "TechWorld with Nana"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2022
+  - id: dox-nana-what-is-sre
+    title: "What is SRE | Tasks and Responsibilities of an SRE | SRE vs DevOps"
+    url: "https://www.youtube.com/watch?v=OnK4IKgLl24"
+    provider: "TechWorld with Nana"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2022
+  - id: dox-ms-wsl-install
+    title: "Install WSL (Microsoft Learn)"
+    url: "https://learn.microsoft.com/en-us/windows/wsl/install"
+    provider: "Microsoft"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-github-ssh-keys
+    title: "Generating a new SSH key and adding it to the ssh-agent"
+    url: "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent"
+    provider: "GitHub"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-vscode-wsl
+    title: "Developing in WSL with VS Code"
+    url: "https://code.visualstudio.com/docs/remote/wsl"
+    provider: "Microsoft"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-missing-semester-data-wrangling
+    title: "Missing Semester: Data Wrangling (pipes, grep, sed, awk)"
+    url: "https://missing.csail.mit.edu/2020/data-wrangling/"
+    provider: "MIT CSAIL"
+    type: course
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2020
+  - id: dox-tlcl-book
+    title: "The Linux Command Line (free book by William Shotts)"
+    url: "https://linuxcommand.org/tlcl.php"
+    provider: "LinuxCommand.org"
+    type: book
+    language: en
+    free: true
+    verified: true
+  - id: dox-kunal-devops-bootcamp
+    title: "DevOps Bootcamp (Linux, Git, networking, containers)"
+    url: "https://www.youtube.com/playlist?list=PL9gnSGHSqcnoqBXdMwUTRod4Gi3eac2Ak"
+    provider: "Kunal Kushwaha"
+    type: playlist
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2022
+  - id: dox-linux-journey-file-permissions
+    title: "Linux Journey: File Permissions"
+    url: "https://labex.io/lesson/file-permissions"
+    provider: "Linux Journey"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: dox-archwiki-file-permissions
+    title: "ArchWiki: File permissions and attributes"
+    url: "https://wiki.archlinux.org/title/File_permissions_and_attributes"
+    provider: "ArchWiki"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-linux-journey-process-details
+    title: "Linux Journey: Processes"
+    url: "https://labex.io/lesson/process-details"
+    provider: "Linux Journey"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: dox-man7-signal
+    title: "signal(7) Linux manual page"
+    url: "https://man7.org/linux/man-pages/man7/signal.7.html"
+    provider: "man7.org"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-man7-proc
+    title: "proc(5) Linux manual page"
+    url: "https://man7.org/linux/man-pages/man5/proc.5.html"
+    provider: "man7.org"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-archwiki-systemd
+    title: "ArchWiki: systemd"
+    url: "https://wiki.archlinux.org/title/Systemd"
+    provider: "ArchWiki"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-do-journalctl
+    title: "How To Use journalctl to View and Manipulate systemd Logs"
+    url: "https://www.digitalocean.com/community/tutorials/how-to-use-journalctl-to-view-and-manipulate-systemd-logs"
+    provider: "DigitalOcean"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: dox-linux-journey-boot-process
+    title: "Linux Journey: Boot Process Overview"
+    url: "https://labex.io/lesson/boot-process-overview"
+    provider: "Linux Journey"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: dox-do-lvm-concepts
+    title: "LVM concepts, terminology and operations"
+    url: "https://www.digitalocean.com/community/tutorials/an-introduction-to-lvm-concepts-terminology-and-operations"
+    provider: "DigitalOcean"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: dox-archwiki-lvm
+    title: "ArchWiki: LVM"
+    url: "https://wiki.archlinux.org/title/LVM"
+    provider: "ArchWiki"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-linux-journey-filesystem-hierarchy
+    title: "Linux Journey: Filesystem Hierarchy"
+    url: "https://labex.io/lesson/filesystem-hierarchy"
+    provider: "Linux Journey"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: dox-linux-journey-package-repositories
+    title: "Linux Journey: Package Repositories"
+    url: "https://labex.io/lesson/package-repositories"
+    provider: "Linux Journey"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: dox-do-logrotate
+    title: "How To Manage Logfiles with Logrotate on Ubuntu"
+    url: "https://www.digitalocean.com/community/tutorials/how-to-manage-logfiles-with-logrotate-on-ubuntu-20-04"
+    provider: "DigitalOcean"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: dox-crontab-guru
+    title: "crontab.guru: cron schedule expression editor"
+    url: "https://crontab.guru/"
+    provider: "crontab.guru"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: dox-do-ssh-essentials
+    title: "SSH Essentials: Working with SSH Servers, Clients, and Keys"
+    url: "https://www.digitalocean.com/community/tutorials/ssh-essentials-working-with-ssh-servers-clients-and-keys"
+    provider: "DigitalOcean"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: dox-mozilla-openssh-guidelines
+    title: "Mozilla OpenSSH security guidelines"
+    url: "https://infosec.mozilla.org/guidelines/openssh"
+    provider: "Mozilla"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-archwiki-openssh
+    title: "ArchWiki: OpenSSH (keys, hardening, jump hosts)"
+    url: "https://wiki.archlinux.org/title/OpenSSH"
+    provider: "ArchWiki"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-practical-networking-subnetting
+    title: "Subnetting Mastery (free video series)"
+    url: "https://www.practicalnetworking.net/stand-alone/subnetting-mastery/"
+    provider: "Practical Networking"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: dox-fcc-computer-networking
+    title: "Computer Networking Course (CompTIA Network+ prep)"
+    url: "https://www.youtube.com/watch?v=qiQR5rTSshw"
+    provider: "freeCodeCamp"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2020
+  - id: dox-subnettingpractice
+    title: "subnettingpractice.com: subnetting questions"
+    url: "https://subnettingpractice.com/"
+    provider: "subnettingpractice.com"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: dox-howdns-works
+    title: "How DNS works (illustrated comic)"
+    url: "https://dnsimple.com/comics/how-dns-works/"
+    provider: "DNSimple"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: dox-illustrated-tls13
+    title: "The Illustrated TLS 1.3 Connection: every byte explained"
+    url: "https://tls13.xargs.org/"
+    provider: "xargs.org"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: dox-nginx-beginners-guide
+    title: "nginx Beginner's Guide"
+    url: "https://nginx.org/en/docs/beginners_guide.html"
+    provider: "nginx"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-nginx-reverse-proxy-guide
+    title: "NGINX Reverse Proxy admin guide"
+    url: "https://docs.f5.com/nginx/admin-guide/web-server/reverse-proxy/"
+    provider: "F5 NGINX"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-nana-nginx-explained
+    title: "NGINX Explained - What is Nginx"
+    url: "https://www.youtube.com/watch?v=iInUBOVeBCc"
+    provider: "TechWorld with Nana"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2024
+  - id: dox-archwiki-network-configuration
+    title: "ArchWiki: Network configuration (ip, ss, routing)"
+    url: "https://wiki.archlinux.org/title/Network_configuration"
+    provider: "ArchWiki"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-jvns-tcpdump
+    title: "tcpdump is amazing"
+    url: "https://jvns.ca/blog/2016/03/16/tcpdump-is-amazing/"
+    provider: "Julia Evans"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: dox-archwiki-nftables
+    title: "ArchWiki: nftables"
+    url: "https://wiki.archlinux.org/title/Nftables"
+    provider: "ArchWiki"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-wooledge-bashguide
+    title: "BashGuide (Greg's Wiki)"
+    url: "https://mywiki.wooledge.org/BashGuide"
+    provider: "Greg's Wiki"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-shellcheck
+    title: "ShellCheck: shell script analysis tool"
+    url: "https://www.shellcheck.net/"
+    provider: "ShellCheck"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: dox-fcc-bash-scripting
+    title: "Bash Scripting Tutorial for Beginners"
+    url: "https://www.youtube.com/watch?v=tK9Oc6AEnR4"
+    provider: "freeCodeCamp"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2023
+  - id: dox-python-tutorial
+    title: "The Python Tutorial (official)"
+    url: "https://docs.python.org/3/tutorial/"
+    provider: "Python"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-python-venv
+    title: "venv: creation of virtual environments"
+    url: "https://docs.python.org/3/library/venv.html"
+    provider: "Python"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-boto3-quickstart
+    title: "Boto3 Quickstart"
+    url: "https://docs.aws.amazon.com/boto3/latest/guide/quickstart.html"
+    provider: "AWS"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-python-subprocess
+    title: "subprocess: subprocess management"
+    url: "https://docs.python.org/3/library/subprocess.html"
+    provider: "Python"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-requests-quickstart
+    title: "Requests Quickstart"
+    url: "https://requests.readthedocs.io/en/latest/user/quickstart/"
+    provider: "Requests"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-jq-playground
+    title: "jq playground"
+    url: "https://play.jqlang.org/"
+    provider: "jq project"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: dox-learnxinyminutes-yaml
+    title: "Learn YAML in Y Minutes"
+    url: "https://learnxinyminutes.com/yaml/"
+    provider: "Learn X in Y Minutes"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: dox-atlassian-git-workflows
+    title: "Comparing Git workflows"
+    url: "https://www.atlassian.com/git/tutorials/comparing-workflows"
+    provider: "Atlassian"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: dox-semver
+    title: "Semantic Versioning 2.0.0"
+    url: "https://semver.org/"
+    provider: "semver.org"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-fcc-aws-cloud-practitioner
+    title: "AWS Certified Cloud Practitioner (CLF-C02) full course"
+    url: "https://www.youtube.com/watch?v=NhDYbskXRgc"
+    provider: "freeCodeCamp"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2023
+  - id: dox-veeramalla-aws-zero-to-hero
+    title: "AWS Zero to Hero"
+    url: "https://www.youtube.com/playlist?list=PLdpzxOOAlwvLNOxX0RfndiYSt1Le9azze"
+    provider: "Abhishek Veeramalla"
+    type: playlist
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2023
+  - id: dox-aws-iam-best-practices
+    title: "Security best practices in IAM"
+    url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+    provider: "AWS"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-aws-vpc-what-is
+    title: "What is Amazon VPC?"
+    url: "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+    provider: "AWS"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-aws-vpc-infrastructure-security
+    title: "Infrastructure security in Amazon VPC (security groups vs NACLs)"
+    url: "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html"
+    provider: "AWS"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-veeramalla-vpc-explained
+    title: "Best VPC Explanation for Beginners"
+    url: "https://www.youtube.com/watch?v=ngDkstGcAbI"
+    provider: "Abhishek Veeramalla"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2025
+  - id: dox-aws-s3-storage-classes
+    title: "Understanding and managing Amazon S3 storage classes"
+    url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+    provider: "AWS"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-aws-s3-lifecycle
+    title: "Managing the lifecycle of S3 objects"
+    url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+    provider: "AWS"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-aws-route53-docs
+    title: "What is Amazon Route 53?"
+    url: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"
+    provider: "AWS"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-aws-cloudfront-docs
+    title: "What is Amazon CloudFront?"
+    url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+    provider: "AWS"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-aws-rds-docs
+    title: "What is Amazon RDS?"
+    url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+    provider: "AWS"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-aws-ecs-docs
+    title: "What is Amazon ECS?"
+    url: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+    provider: "AWS"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-aws-eks-docs
+    title: "What is Amazon EKS?"
+    url: "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+    provider: "AWS"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-eks-workshop
+    title: "Amazon EKS Workshop"
+    url: "https://www.eksworkshop.com/"
+    provider: "AWS"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: dox-azure-for-aws-professionals
+    title: "Azure for AWS professionals (service mapping)"
+    url: "https://learn.microsoft.com/en-us/azure/architecture/aws-professional/"
+    provider: "Microsoft"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-gcp-aws-azure-comparison
+    title: "Compare AWS and Azure services to Google Cloud"
+    url: "https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison"
+    provider: "Google Cloud"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-ms-learn-az900-cloud-concepts
+    title: "Microsoft Learn: Describe cloud concepts (AZ-900 path)"
+    url: "https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/"
+    provider: "Microsoft"
+    type: course
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2026
+  - id: dox-docker-what-is-a-container
+    title: "Docker: What is a container?"
+    url: "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/"
+    provider: "Docker"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-nana-docker-full-course
+    title: "Docker Tutorial for Beginners (full course)"
+    url: "https://www.youtube.com/watch?v=3c-iBn73dDE"
+    provider: "TechWorld with Nana"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2020
+  - id: dox-docker-compose-docs
+    title: "Docker Compose documentation"
+    url: "https://docs.docker.com/compose/"
+    provider: "Docker"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-docker-compose-quickstart
+    title: "Docker Compose Quickstart"
+    url: "https://docs.docker.com/compose/gettingstarted/"
+    provider: "Docker"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-trivy-docs
+    title: "Trivy documentation"
+    url: "https://trivy.dev/docs/latest/guide/"
+    provider: "Aqua Security"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-docker-build-best-practices
+    title: "Docker building best practices (non-root USER, minimal bases)"
+    url: "https://docs.docker.com/build/building/best-practices/"
+    provider: "Docker"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-distroless
+    title: "Distroless container images"
+    url: "https://github.com/GoogleContainerTools/distroless"
+    provider: "Google"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: dox-k8s-probes
+    title: "Configure liveness, readiness and startup probes"
+    url: "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+    provider: "Kubernetes"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-k8s-configmaps
+    title: "Kubernetes ConfigMaps"
+    url: "https://kubernetes.io/docs/concepts/configuration/configmap/"
+    provider: "Kubernetes"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-nana-k8s-full-course
+    title: "Kubernetes Tutorial for Beginners (full course)"
+    url: "https://www.youtube.com/watch?v=X48VuDVv0do"
+    provider: "TechWorld with Nana"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2020
+  - id: dox-k8s-taints-tolerations
+    title: "Taints and Tolerations"
+    url: "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/"
+    provider: "Kubernetes"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-k8s-assign-pod-node
+    title: "Assigning Pods to Nodes (affinity)"
+    url: "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/"
+    provider: "Kubernetes"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-k8s-rbac
+    title: "Using RBAC Authorization"
+    url: "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
+    provider: "Kubernetes"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-k8s-network-policies
+    title: "Kubernetes Network Policies"
+    url: "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+    provider: "Kubernetes"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-helm-quickstart
+    title: "Helm Quickstart Guide"
+    url: "https://helm.sh/docs/intro/quickstart/"
+    provider: "Helm"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-k8s-kustomize
+    title: "Declarative management of Kubernetes objects using Kustomize"
+    url: "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/"
+    provider: "Kubernetes"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-nana-helm-explained
+    title: "What is Helm in Kubernetes? Helm and Helm Charts explained"
+    url: "https://www.youtube.com/watch?v=-ykwb1d0DXU"
+    provider: "TechWorld with Nana"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2020
+  - id: dox-k8s-hpa-walkthrough
+    title: "HorizontalPodAutoscaler Walkthrough"
+    url: "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/"
+    provider: "Kubernetes"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-k8s-operator-pattern
+    title: "Operator pattern"
+    url: "https://kubernetes.io/docs/concepts/extend-kubernetes/operator/"
+    provider: "Kubernetes"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-fowler-continuous-integration
+    title: "Continuous Integration (Martin Fowler)"
+    url: "https://martinfowler.com/articles/continuousIntegration.html"
+    provider: "Martin Fowler"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: dox-atlassian-ci-vs-cd
+    title: "Continuous integration vs. delivery vs. deployment"
+    url: "https://www.atlassian.com/continuous-delivery/principles/continuous-integration-vs-delivery-vs-deployment"
+    provider: "Atlassian"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: dox-fireship-cicd-100s
+    title: "DevOps CI/CD Explained in 100 Seconds"
+    url: "https://www.youtube.com/watch?v=scEDHsr3APg"
+    provider: "Fireship"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2020
+  - id: dox-gh-actions-quickstart
+    title: "Quickstart for GitHub Actions"
+    url: "https://docs.github.com/en/actions/get-started/quickstart"
+    provider: "GitHub"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-gh-skills-hello-actions
+    title: "GitHub Skills: Hello GitHub Actions"
+    url: "https://github.com/skills/hello-github-actions"
+    provider: "GitHub"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: dox-nana-github-actions
+    title: "GitHub Actions Tutorial - Basic Concepts and CI/CD Pipeline with Docker"
+    url: "https://www.youtube.com/watch?v=R8_veQiYBjI"
+    provider: "TechWorld with Nana"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2020
+  - id: dox-jenkins-pipeline-docs
+    title: "Jenkins User Handbook: Pipeline"
+    url: "https://www.jenkins.io/doc/book/pipeline/"
+    provider: "Jenkins"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-jenkins-shared-libraries
+    title: "Jenkins: Extending with Shared Libraries"
+    url: "https://www.jenkins.io/doc/book/pipeline/shared-libraries/"
+    provider: "Jenkins"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-fcc-jenkins-course
+    title: "Jenkins Tutorial (full course)"
+    url: "https://www.youtube.com/watch?v=f4idgaq2VqA"
+    provider: "freeCodeCamp"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2022
+  - id: dox-fowler-blue-green
+    title: "Blue Green Deployment (Martin Fowler)"
+    url: "https://martinfowler.com/bliki/BlueGreenDeployment.html"
+    provider: "Martin Fowler"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: dox-fowler-feature-toggles
+    title: "Feature Toggles (aka Feature Flags)"
+    url: "https://martinfowler.com/articles/feature-toggles.html"
+    provider: "Martin Fowler"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: dox-argo-rollouts-concepts
+    title: "Argo Rollouts concepts (canary, blue-green)"
+    url: "https://argo-rollouts.readthedocs.io/en/stable/concepts/"
+    provider: "Argo Project"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-gh-actions-oidc
+    title: "GitHub Actions: OpenID Connect to cloud providers"
+    url: "https://docs.github.com/en/actions/concepts/security/openid-connect"
+    provider: "GitHub"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-owasp-cicd-top10
+    title: "OWASP Top 10 CI/CD Security Risks"
+    url: "https://owasp.org/www-project-top-10-ci-cd-security-risks/"
+    provider: "OWASP"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-gh-skills-supply-chain
+    title: "GitHub Skills: Secure your repository supply chain"
+    url: "https://github.com/skills/secure-repository-supply-chain"
+    provider: "GitHub"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: dox-tf-state-docs
+    title: "Terraform language: State"
+    url: "https://developer.hashicorp.com/terraform/language/state"
+    provider: "HashiCorp"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-tf-s3-backend
+    title: "Terraform backend type: s3 (remote state and locking)"
+    url: "https://developer.hashicorp.com/terraform/language/backend/s3"
+    provider: "HashiCorp"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-grafana-red-method
+    title: "The RED Method: how to instrument your services"
+    url: "https://grafana.com/blog/the-red-method-how-to-instrument-your-services/"
+    provider: "Grafana Labs"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: dox-otel-observability-primer
+    title: "OpenTelemetry: Observability primer"
+    url: "https://opentelemetry.io/docs/concepts/observability-primer/"
+    provider: "OpenTelemetry"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-promql-basics
+    title: "Prometheus: Querying basics (PromQL)"
+    url: "https://prometheus.io/docs/prometheus/latest/querying/basics/"
+    provider: "Prometheus"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-promlabs-cheatsheet
+    title: "PromQL Cheat Sheet"
+    url: "https://promlabs.com/promql-cheat-sheet/"
+    provider: "PromLabs"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: dox-nana-prometheus
+    title: "How Prometheus Monitoring works | Prometheus Architecture explained"
+    url: "https://www.youtube.com/watch?v=h4Sl21AKiDg"
+    provider: "TechWorld with Nana"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2020
+  - id: dox-alertmanager-docs
+    title: "Prometheus Alertmanager"
+    url: "https://prometheus.io/docs/alerting/latest/alertmanager/"
+    provider: "Prometheus"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-loki-overview
+    title: "Grafana Loki overview"
+    url: "https://grafana.com/docs/loki/latest/get-started/overview/"
+    provider: "Grafana Labs"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-fluentbit-docs
+    title: "What is Fluent Bit? (official manual)"
+    url: "https://docs.fluentbit.io/manual/about/what-is-fluent-bit"
+    provider: "Fluent Bit"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-veeramalla-observability
+    title: "Observability Zero to Hero"
+    url: "https://www.youtube.com/playlist?list=PLdpzxOOAlwvJUIfwmmVDoPYqXXUNbdBmb"
+    provider: "Abhishek Veeramalla"
+    type: playlist
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2024
+  - id: dox-otel-traces
+    title: "OpenTelemetry: Traces"
+    url: "https://opentelemetry.io/docs/concepts/signals/traces/"
+    provider: "OpenTelemetry"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-jaeger-getting-started
+    title: "Jaeger: Getting Started"
+    url: "https://www.jaegertracing.io/docs/latest/getting-started/"
+    provider: "Jaeger"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-atlassian-sla-slo-sli
+    title: "SLA vs SLO vs SLI"
+    url: "https://www.atlassian.com/incident-management/kpis/sla-vs-slo-vs-sli"
+    provider: "Atlassian"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: dox-gcloud-sre-fundamentals-slos
+    title: "SRE fundamentals: SLAs vs SLOs vs SLIs"
+    url: "https://cloud.google.com/blog/products/devops-sre/sre-fundamentals-slis-slas-and-slos"
+    provider: "Google Cloud"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: dox-datadog-burn-rate
+    title: "Burn Rate Alerts (SLO docs)"
+    url: "https://docs.datadoghq.com/service_level_objectives/burn_rate/"
+    provider: "Datadog"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-sloth
+    title: "Sloth: SLO generator for Prometheus (multiwindow burn-rate alerts)"
+    url: "https://sloth.dev/"
+    provider: "Sloth"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-sre-book-eliminating-toil
+    title: "SRE book: Eliminating Toil"
+    url: "https://sre.google/sre-book/eliminating-toil/"
+    provider: "Google"
+    type: book
+    language: en
+    free: true
+    verified: true
+  - id: dox-sre-workbook-eliminating-toil
+    title: "SRE workbook: Eliminating Toil"
+    url: "https://sre.google/workbook/eliminating-toil/"
+    provider: "Google"
+    type: book
+    language: en
+    free: true
+    verified: true
+  - id: dox-sre-book-postmortem-culture
+    title: "SRE book: Postmortem Culture"
+    url: "https://sre.google/sre-book/postmortem-culture/"
+    provider: "Google"
+    type: book
+    language: en
+    free: true
+    verified: true
+  - id: dox-atlassian-blameless-postmortem
+    title: "How to run a blameless postmortem"
+    url: "https://www.atlassian.com/incident-management/postmortem/blameless"
+    provider: "Atlassian"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: dox-danluu-post-mortems
+    title: "A collection of public postmortems"
+    url: "https://github.com/danluu/post-mortems"
+    provider: "Dan Luu"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: dox-aws-secrets-manager
+    title: "What is AWS Secrets Manager?"
+    url: "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+    provider: "AWS"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-vault-get-started
+    title: "Vault foundations tutorials"
+    url: "https://developer.hashicorp.com/vault/tutorials/get-started"
+    provider: "HashiCorp"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-sealed-secrets
+    title: "Sealed Secrets (Kubernetes controller)"
+    url: "https://github.com/bitnami/sealed-secrets"
+    provider: "Bitnami"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: dox-amazon-leadership-principles
+    title: "Amazon Leadership Principles"
+    url: "https://www.amazon.jobs/content/en/our-workplace/leadership-principles"
+    provider: "Amazon"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: dox-star-method-video
+    title: "Answering Behavioral Interview Questions Using the STAR Method"
+    url: "https://www.youtube.com/watch?v=ZSSID5mp93o"
+    provider: "Self Made Millennial"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2021
+  - id: frx-cppreference-containers
+    title: "C++ containers library reference"
+    url: "https://en.cppreference.com/w/cpp/container"
+    provider: "cppreference.com"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: frx-python-time-complexity
+    title: "Python built-ins time complexity"
+    url: "https://wiki.python.org/moin/TimeComplexity"
+    provider: "Python"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: frx-tuf-cpp-stl-video
+    title: "Complete C++ STL in 1 Video | Time Complexity and Notes"
+    url: "https://www.youtube.com/watch?v=RRVYpIET_RU"
+    provider: "takeUforward"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2022
+  - id: frx-cpalgo-sieve
+    title: "Sieve of Eratosthenes"
+    url: "https://cp-algorithms.com/algebra/sieve-of-eratosthenes.html"
+    provider: "cp-algorithms"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-cpalgo-euclid-gcd
+    title: "Euclidean algorithm for GCD"
+    url: "https://cp-algorithms.com/algebra/euclid-algorithm.html"
+    provider: "cp-algorithms"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-gh-skills-intro-github
+    title: "GitHub Skills: Introduction to GitHub"
+    url: "https://github.com/skills/introduction-to-github"
+    provider: "GitHub"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: frx-kunal-git-github
+    title: "Complete Git and GitHub Tutorial"
+    url: "https://www.youtube.com/watch?v=apGV9Kg7ics"
+    provider: "Kunal Kushwaha"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2021
+  - id: frx-tuf-hashing-video
+    title: "Hashing | Maps | Time Complexity | Collisions (Striver A2Z)"
+    url: "https://www.youtube.com/watch?v=KEs5UyBJ39g"
+    provider: "takeUforward"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2023
+  - id: frx-gfg-hashing
+    title: "Hashing in Data Structure"
+    url: "https://www.geeksforgeeks.org/dsa/hashing-data-structure/"
+    provider: "GeeksforGeeks"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-gfg-two-pointers
+    title: "Two Pointers Technique"
+    url: "https://www.geeksforgeeks.org/dsa/two-pointers-technique/"
+    provider: "GeeksforGeeks"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-usaco-two-pointers
+    title: "USACO Guide: Two Pointers"
+    url: "https://usaco.guide/silver/two-pointers"
+    provider: "USACO Guide"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-gfg-sliding-window
+    title: "Sliding Window Technique"
+    url: "https://www.geeksforgeeks.org/dsa/window-sliding-technique/"
+    provider: "GeeksforGeeks"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-cpalgo-binary-search
+    title: "Binary Search"
+    url: "https://cp-algorithms.com/num_methods/binary_search.html"
+    provider: "cp-algorithms"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-usaco-binary-search
+    title: "USACO Guide: Binary Search (incl. binary search on answer)"
+    url: "https://usaco.guide/silver/binary-search"
+    provider: "USACO Guide"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-gfg-matrix
+    title: "Matrix Data Structure"
+    url: "https://www.geeksforgeeks.org/dsa/matrix/"
+    provider: "GeeksforGeeks"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-neetcode-merge-intervals
+    title: "Merge Intervals - Leetcode 56"
+    url: "https://www.youtube.com/watch?v=44H3cEC2fFM"
+    provider: "NeetCode"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2021
+  - id: frx-gfg-merge-intervals
+    title: "Merge Overlapping Intervals"
+    url: "https://www.geeksforgeeks.org/dsa/merging-intervals/"
+    provider: "GeeksforGeeks"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-tuf-bit-manipulation-playlist
+    title: "Bit Manipulation Playlist (Striver)"
+    url: "https://www.youtube.com/playlist?list=PLgUwDviBIf0rnqh8QsJaHyIX7KUiaPUv7"
+    provider: "takeUforward"
+    type: playlist
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2024
+  - id: frx-cpalgo-bit-manipulation
+    title: "Bit manipulation"
+    url: "https://cp-algorithms.com/algebra/bit-manipulation.html"
+    provider: "cp-algorithms"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-visualgo-list
+    title: "VisuAlgo: Linked List, Stack, Queue, Deque"
+    url: "https://visualgo.net/en/list"
+    provider: "VisuAlgo"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: frx-gfg-floyd-cycle
+    title: "Floyd's Cycle Finding Algorithm"
+    url: "https://www.geeksforgeeks.org/dsa/floyds-cycle-finding-algorithm/"
+    provider: "GeeksforGeeks"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-cpalgo-min-stack-queue
+    title: "Minimum Stack / Minimum Queue"
+    url: "https://cp-algorithms.com/data_structures/stack_queue_modification.html"
+    provider: "cp-algorithms"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-gfg-recursion-intro
+    title: "Introduction to Recursion"
+    url: "https://www.geeksforgeeks.org/dsa/introduction-to-recursion-2/"
+    provider: "GeeksforGeeks"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-visualgo-bst
+    title: "VisuAlgo: Binary Search Tree, AVL Tree"
+    url: "https://visualgo.net/en/bst"
+    provider: "VisuAlgo"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: frx-visualgo-heap
+    title: "VisuAlgo: Binary Heap (Priority Queue)"
+    url: "https://visualgo.net/en/heap"
+    provider: "VisuAlgo"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: frx-tuf-trie-playlist
+    title: "Trie Series (Striver)"
+    url: "https://www.youtube.com/playlist?list=PLgUwDviBIf0pcIDCZnxhv0LkHf5KzG9zp"
+    provider: "takeUforward"
+    type: playlist
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2021
+  - id: frx-gfg-trie
+    title: "Trie Data Structure"
+    url: "https://www.geeksforgeeks.org/dsa/trie-insert-and-search/"
+    provider: "GeeksforGeeks"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-visualgo-dfsbfs
+    title: "VisuAlgo: Graph Traversal (DFS/BFS)"
+    url: "https://visualgo.net/en/dfsbfs"
+    provider: "VisuAlgo"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: frx-cpalgo-topological-sort
+    title: "Topological Sorting"
+    url: "https://cp-algorithms.com/graph/topological-sort.html"
+    provider: "cp-algorithms"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-cpalgo-dijkstra
+    title: "Dijkstra: shortest paths from a given vertex"
+    url: "https://cp-algorithms.com/graph/dijkstra.html"
+    provider: "cp-algorithms"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-visualgo-sssp
+    title: "VisuAlgo: Single-Source Shortest Paths"
+    url: "https://visualgo.net/en/sssp"
+    provider: "VisuAlgo"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: frx-cpalgo-dsu
+    title: "Disjoint Set Union"
+    url: "https://cp-algorithms.com/data_structures/disjoint_set_union.html"
+    provider: "cp-algorithms"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-visualgo-mst
+    title: "VisuAlgo: Minimum Spanning Tree (Prim, Kruskal)"
+    url: "https://visualgo.net/en/mst"
+    provider: "VisuAlgo"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: frx-fcc-dynamic-programming
+    title: "Dynamic Programming - Learn to Solve Algorithmic Problems"
+    url: "https://www.youtube.com/watch?v=oBt53YbR9Kk"
+    provider: "freeCodeCamp"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2020
+  - id: frx-cpalgo-knapsack
+    title: "Knapsack Problem"
+    url: "https://cp-algorithms.com/dynamic_programming/knapsack.html"
+    provider: "cp-algorithms"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-cpalgo-lis
+    title: "Longest increasing subsequence"
+    url: "https://cp-algorithms.com/sequences/longest_increasing_subsequence.html"
+    provider: "cp-algorithms"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-ostep-book
+    title: "Operating Systems: Three Easy Pieces (free online book)"
+    url: "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+    provider: "OSTEP (UW-Madison)"
+    type: book
+    language: en
+    free: true
+    verified: true
+  - id: frx-gfg-cpu-scheduling
+    title: "CPU Scheduling in Operating Systems"
+    url: "https://www.geeksforgeeks.org/operating-systems/cpu-scheduling-in-operating-systems/"
+    provider: "GeeksforGeeks"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-gfg-semaphores
+    title: "Semaphores in Process Synchronization"
+    url: "https://www.geeksforgeeks.org/operating-systems/semaphores-in-process-synchronization/"
+    provider: "GeeksforGeeks"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-gfg-bankers-algorithm
+    title: "Banker's Algorithm"
+    url: "https://www.geeksforgeeks.org/operating-systems/bankers-algorithm-in-operating-system-2/"
+    provider: "GeeksforGeeks"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-gfg-paging
+    title: "Paging in Operating System"
+    url: "https://www.geeksforgeeks.org/operating-systems/paging-in-operating-system/"
+    provider: "GeeksforGeeks"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-gfg-normal-forms
+    title: "Normal Forms in DBMS"
+    url: "https://www.geeksforgeeks.org/dbms/normal-forms-in-dbms/"
+    provider: "GeeksforGeeks"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-gfg-acid
+    title: "ACID Properties in DBMS"
+    url: "https://www.geeksforgeeks.org/dbms/acid-properties-in-dbms/"
+    provider: "GeeksforGeeks"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-apna-college-sql
+    title: "SQL - Complete Course in 3 Hours (MySQL)"
+    url: "https://www.youtube.com/watch?v=hlGoQC332VM"
+    provider: "Apna College"
+    type: video
+    language: hi
+    free: true
+    verified: true
+    recorded_year: 2023
+  - id: frx-thoughtspot-sql-joins
+    title: "SQL Joins (Mode SQL tutorial)"
+    url: "https://www.thoughtspot.com/sql-tutorial/sql-joins"
+    provider: "ThoughtSpot (Mode)"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-thoughtspot-window-functions
+    title: "SQL Window Functions (Mode SQL tutorial)"
+    url: "https://www.thoughtspot.com/sql-tutorial/sql-window-functions"
+    provider: "ThoughtSpot (Mode)"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-postgres-window-functions
+    title: "PostgreSQL tutorial: Window Functions"
+    url: "https://www.postgresql.org/docs/current/tutorial-window.html"
+    provider: "PostgreSQL"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: frx-mongodb-sql-vs-nosql
+    title: "NoSQL vs SQL Databases"
+    url: "https://www.mongodb.com/resources/basics/databases/nosql-explained/nosql-vs-sql"
+    provider: "MongoDB"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-gfg-tcp-handshake
+    title: "TCP 3-Way Handshake Process"
+    url: "https://www.geeksforgeeks.org/computer-networks/tcp-3-way-handshake-process/"
+    provider: "GeeksforGeeks"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-what-happens-when
+    title: "What happens when you type google.com and press Enter"
+    url: "https://github.com/alex/what-happens-when"
+    provider: "alex/what-happens-when"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: frx-gfg-solid
+    title: "SOLID Principles with Real Life Examples"
+    url: "https://www.geeksforgeeks.org/system-design/solid-principle-in-programming-understand-with-real-life-examples/"
+    provider: "GeeksforGeeks"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-careerride-quant-playlist
+    title: "Quantitative Aptitude Tutorials"
+    url: "https://www.youtube.com/playlist?list=PLpyc33gOcbVA4qXMoQ5vmhefTruk5t9lt"
+    provider: "CareerRide"
+    type: playlist
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2017
+  - id: frx-prepinsta-aptitude
+    title: "PrepInsta: Learn Aptitude (topic-wise placement questions)"
+    url: "https://prepinsta.com/learn-aptitude/"
+    provider: "PrepInsta"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-gfg-aptitude
+    title: "Aptitude Questions and Answers"
+    url: "https://www.geeksforgeeks.org/aptitude/aptitude-questions-and-answers/"
+    provider: "GeeksforGeeks"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-careerride-reasoning-playlist
+    title: "Logical Reasoning Tutorial"
+    url: "https://www.youtube.com/playlist?list=PLpyc33gOcbVADMKqylI__O_O_RMeHTyNK"
+    provider: "CareerRide"
+    type: playlist
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2017
+  - id: frx-prepinsta-logical-reasoning
+    title: "PrepInsta: Learn Logical Reasoning"
+    url: "https://prepinsta.com/learn-logical-reasoning/"
+    provider: "PrepInsta"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-neso-aptitude-reasoning-playlist
+    title: "Aptitude & Reasoning for GATE, ESE, and Placements"
+    url: "https://www.youtube.com/playlist?list=PLBlnK6fEyqRhMP7gwIe2j0hb1PCvYn0RI"
+    provider: "Neso Academy"
+    type: playlist
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2020
+  - id: frx-careerride-verbal-playlist
+    title: "Verbal Ability Tutorials"
+    url: "https://www.youtube.com/playlist?list=PLpyc33gOcbVBbD8Vfy-gCbivjSSHbMpUX"
+    provider: "CareerRide"
+    type: playlist
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2022
+  - id: frx-prepinsta-verbal
+    title: "PrepInsta: Learn Verbal English"
+    url: "https://prepinsta.com/learn-verbal-english/"
+    provider: "PrepInsta"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: frx-indiabix-online-tests
+    title: "IndiaBix online aptitude tests (timed)"
+    url: "https://www.indiabix.com/online-test/aptitude-test/"
+    provider: "IndiaBix"
+    type: problem_set
+    language: en
+    free: true
+    verified: true
+  - id: frx-javascript-info
+    title: "The Modern JavaScript Tutorial"
+    url: "https://javascript.info/"
+    provider: "javascript.info"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: frx-express-getting-started
+    title: "Express.js: Getting started"
+    url: "https://expressjs.com/en/starter/installing.html"
+    provider: "Express"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: frx-roadmap-fullstack-projects
+    title: "Full Stack project ideas"
+    url: "https://roadmap.sh/full-stack/projects"
+    provider: "roadmap.sh"
+    type: problem_set
+    language: en
+    free: true
+    verified: true
+  - id: frx-roadmap-backend-projects
+    title: "Backend project ideas"
+    url: "https://roadmap.sh/backend/projects"
+    provider: "roadmap.sh"
+    type: problem_set
+    language: en
+    free: true
+    verified: true
+  - id: frx-build-your-own-x
+    title: "Build your own X"
+    url: "https://github.com/codecrafters-io/build-your-own-x"
+    provider: "CodeCrafters"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: frx-render-free-deploy
+    title: "Render: Deploy for Free"
+    url: "https://render.com/docs/free"
+    provider: "Render"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: frx-overleaf-jakes-resume
+    title: "Jake's Resume (ATS-friendly LaTeX template)"
+    url: "https://www.overleaf.com/latex/templates/jakes-resume/syzfjbzwjncs"
+    provider: "Overleaf"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: frx-aps-resume-video
+    title: "My Resume That Got Selected at Google, Amazon, Microsoft and Meta"
+    url: "https://www.youtube.com/watch?v=qhocVNbvNHs"
+    provider: "Ashish Pratap Singh"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2023
+  - id: frx-diksha-tmay-video
+    title: "Tell Me About Yourself (freshers and experienced)"
+    url: "https://www.youtube.com/watch?v=k_f4Mb2ARdA"
+    provider: "Diksha Arora"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2025
+  - id: frx-tih-self-introduction
+    title: "Crafting the perfect self introduction"
+    url: "https://www.techinterviewhandbook.org/self-introduction/"
+    provider: "Tech Interview Handbook"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-mdn-hoisting
+    title: "MDN: Hoisting (glossary)"
+    url: "https://developer.mozilla.org/en-US/docs/Glossary/Hoisting"
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-javascript-info-var
+    title: "javascript.info: The old \"var\" (hoisting and function scope)"
+    url: "https://javascript.info/var"
+    provider: "javascript.info"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-css-tricks-debounce-throttle
+    title: "CSS-Tricks: Debouncing and Throttling Explained Through Examples"
+    url: "https://css-tricks.com/debouncing-throttling-explained-examples/"
+    provider: "CSS-Tricks"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-wds-debounce-throttle-video
+    title: "Web Dev Simplified: Learn Debounce and Throttle in 16 Minutes"
+    url: "https://www.youtube.com/watch?v=cjIswDCKgu0"
+    provider: "Web Dev Simplified (YouTube)"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2022
+  - id: fex-mdn-js-modules
+    title: "MDN: JavaScript modules guide"
+    url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-mdn-iterators-generators
+    title: "MDN: Iterators and generators guide"
+    url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators"
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-mdn-keyed-collections
+    title: "MDN: Keyed collections (Map, Set, WeakMap, WeakSet)"
+    url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Keyed_collections"
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-fcc-typescript-beginners-guide
+    title: "freeCodeCamp: Learn TypeScript, the ultimate beginners guide"
+    url: "https://www.freecodecamp.org/news/learn-typescript-beginners-guide/"
+    provider: "freeCodeCamp"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-fcc-typescript-full-tutorial
+    title: "freeCodeCamp: Learn TypeScript, full tutorial (video)"
+    url: "https://www.youtube.com/watch?v=30LWjhZzg50"
+    provider: "freeCodeCamp"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2022
+  - id: fex-ts-handbook-narrowing
+    title: "TypeScript Handbook: Narrowing"
+    url: "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+    provider: "TypeScript"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-react-dev-typescript
+    title: "react.dev: Using TypeScript"
+    url: "https://react.dev/learn/typescript"
+    provider: "React"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-ts-handbook-types-from-types
+    title: "TypeScript Handbook: Creating Types from Types (conditional, mapped, template literal)"
+    url: "https://www.typescriptlang.org/docs/handbook/2/types-from-types.html"
+    provider: "TypeScript"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-web-dev-learn-html
+    title: "web.dev: Learn HTML"
+    url: "https://web.dev/learn/html"
+    provider: "web.dev"
+    type: course
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2022
+  - id: fex-web-dev-learn-forms
+    title: "web.dev: Learn Forms"
+    url: "https://web.dev/learn/forms"
+    provider: "web.dev"
+    type: course
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2021
+  - id: fex-javascript-info-dom
+    title: "javascript.info: Document and DOM manipulation"
+    url: "https://javascript.info/document"
+    provider: "javascript.info"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-mdn-box-model
+    title: "MDN: The box model"
+    url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model"
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-mdn-specificity
+    title: "MDN: Specificity"
+    url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity"
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-josh-comeau-stacking-contexts
+    title: "Josh W. Comeau: What The Heck, z-index?? (stacking contexts)"
+    url: "https://www.joshwcomeau.com/css/stacking-contexts/"
+    provider: "Josh W. Comeau"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-josh-comeau-flexbox
+    title: "Josh W. Comeau: An Interactive Guide to Flexbox"
+    url: "https://www.joshwcomeau.com/css/interactive-guide-to-flexbox/"
+    provider: "Josh W. Comeau"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-josh-comeau-grid
+    title: "Josh W. Comeau: An Interactive Guide to CSS Grid"
+    url: "https://www.joshwcomeau.com/css/interactive-guide-to-grid/"
+    provider: "Josh W. Comeau"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-css-grid-garden
+    title: "Grid Garden: a game for learning CSS Grid"
+    url: "https://cssgridgarden.com/"
+    provider: "Codepip"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: fex-mdn-responsive-design
+    title: "MDN: Responsive web design"
+    url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design"
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-mdn-container-queries
+    title: "MDN: Using container size and style queries"
+    url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_size_and_style_queries"
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-josh-comeau-container-queries
+    title: "Josh W. Comeau: Container Queries Unleashed"
+    url: "https://www.joshwcomeau.com/css/container-queries-unleashed/"
+    provider: "Josh W. Comeau"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-mdn-learn-accessibility
+    title: "MDN: Accessibility on the web (Learn module)"
+    url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility"
+    provider: "MDN"
+    type: course
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2025
+  - id: fex-a11ycasts-playlist
+    title: "A11ycasts with Rob Dodson (Chrome for Developers)"
+    url: "https://www.youtube.com/playlist?list=PLNYkxOF6rcICWx0C9LVWWVqvHlYJyqw7g"
+    provider: "Chrome for Developers (YouTube)"
+    type: playlist
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2018
+  - id: fex-tailwind-utility-classes
+    title: "Tailwind CSS docs: Styling with utility classes"
+    url: "https://tailwindcss.com/docs/styling-with-utility-classes"
+    provider: "Tailwind CSS"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-css-modules-repo
+    title: "CSS Modules: specification and documentation"
+    url: "https://github.com/css-modules/css-modules"
+    provider: "CSS Modules (GitHub)"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: fex-josh-comeau-styled-components
+    title: "Josh W. Comeau: The styled-components Happy Path"
+    url: "https://www.joshwcomeau.com/css/styled-components/"
+    provider: "Josh W. Comeau"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-kcd-react-context-effectively
+    title: "Kent C. Dodds: How to use React Context effectively"
+    url: "https://kentcdodds.com/blog/how-to-use-react-context-effectively"
+    provider: "Kent C. Dodds"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-zustand-docs
+    title: "Zustand docs"
+    url: "https://zustand.docs.pmnd.rs/"
+    provider: "Poimandres"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-tkdodo-practical-react-query
+    title: "TkDodo: Practical React Query"
+    url: "https://tkdodo.eu/blog/practical-react-query"
+    provider: "TkDodo (Dominik Dorfmeister)"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-josh-comeau-data-binding
+    title: "Josh W. Comeau: Data binding in React (controlled inputs and forms)"
+    url: "https://www.joshwcomeau.com/react/data-binding/"
+    provider: "Josh W. Comeau"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-zod-docs
+    title: "Zod docs (schema validation)"
+    url: "https://zod.dev/"
+    provider: "Zod"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-kcd-react-error-boundary
+    title: "Kent C. Dodds: Use react-error-boundary to handle errors in React"
+    url: "https://kentcdodds.com/blog/use-react-error-boundary-to-handle-errors-in-react"
+    provider: "Kent C. Dodds"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-react-dev-lazy
+    title: "react.dev: lazy"
+    url: "https://react.dev/reference/react/lazy"
+    provider: "React"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-react-dev-create-portal
+    title: "react.dev: createPortal"
+    url: "https://react.dev/reference/react-dom/createPortal"
+    provider: "React"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-nextjs-docs-app-router
+    title: "Next.js docs: App Router"
+    url: "https://nextjs.org/docs/app"
+    provider: "Vercel"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-kcd-compound-components
+    title: "Kent C. Dodds: React Hooks, Compound Components"
+    url: "https://kentcdodds.com/blog/compound-components-with-react-hooks"
+    provider: "Kent C. Dodds"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-react-legacy-render-props
+    title: "Legacy React docs: Render Props"
+    url: "https://legacy.reactjs.org/docs/render-props.html"
+    provider: "React"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-react-legacy-hoc
+    title: "Legacy React docs: Higher-Order Components"
+    url: "https://legacy.reactjs.org/docs/higher-order-components.html"
+    provider: "React"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-mdn-critical-rendering-path
+    title: "MDN: Critical rendering path"
+    url: "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path"
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-chrome-inside-browser-part3
+    title: "Chrome for Developers: Inside look at modern web browser (part 3, rendering)"
+    url: "https://developer.chrome.com/blog/inside-browser-part3"
+    provider: "Chrome for Developers"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-javascript-info-cookies
+    title: "javascript.info: Cookies, document.cookie"
+    url: "https://javascript.info/cookie"
+    provider: "javascript.info"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-javascript-info-localstorage
+    title: "javascript.info: LocalStorage, sessionStorage"
+    url: "https://javascript.info/localstorage"
+    provider: "javascript.info"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-javascript-info-indexeddb
+    title: "javascript.info: IndexedDB"
+    url: "https://javascript.info/indexeddb"
+    provider: "javascript.info"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-jake-archibald-in-the-loop
+    title: "Jake Archibald: In The Loop (event loop, rAF, microtasks), JSConf"
+    url: "https://www.youtube.com/watch?v=cCOL7MC4Pl0"
+    provider: "JSConf (YouTube)"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2018
+  - id: fex-web-dev-optimize-long-tasks
+    title: "web.dev: Optimize long tasks"
+    url: "https://web.dev/articles/optimize-long-tasks"
+    provider: "web.dev"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-mdn-web-workers
+    title: "MDN: Using Web Workers"
+    url: "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers"
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-mdn-service-worker-api
+    title: "MDN: Service Worker API"
+    url: "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API"
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-mdn-resize-observer
+    title: "MDN: ResizeObserver"
+    url: "https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver"
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-mdn-mutation-observer
+    title: "MDN: MutationObserver"
+    url: "https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver"
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-javascript-info-mutation-observer
+    title: "javascript.info: Mutation observer"
+    url: "https://javascript.info/mutation-observer"
+    provider: "javascript.info"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-mdn-evolution-of-http
+    title: "MDN: Evolution of HTTP (HTTP/1.1, HTTP/2, HTTP/3)"
+    url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Evolution_of_HTTP"
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-mdn-http-caching
+    title: "MDN: HTTP caching"
+    url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-jake-archibald-caching
+    title: "Jake Archibald: Caching best practices and max-age gotchas"
+    url: "https://jakearchibald.com/2016/caching-best-practices/"
+    provider: "Jake Archibald"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-graphql-learn
+    title: "GraphQL: Learn (official)"
+    url: "https://graphql.org/learn/"
+    provider: "GraphQL Foundation"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-javascript-info-websocket
+    title: "javascript.info: WebSocket"
+    url: "https://javascript.info/websocket"
+    provider: "javascript.info"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-mdn-server-sent-events
+    title: "MDN: Using server-sent events"
+    url: "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-javascript-info-fetch-abort
+    title: "javascript.info: Fetch, Abort"
+    url: "https://javascript.info/fetch-abort"
+    provider: "javascript.info"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-mdn-using-fetch
+    title: "MDN: Using the Fetch API"
+    url: "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-web-dev-optimize-lcp
+    title: "web.dev: Optimize Largest Contentful Paint"
+    url: "https://web.dev/articles/optimize-lcp"
+    provider: "web.dev"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-webpack-code-splitting
+    title: "webpack: Code Splitting guide"
+    url: "https://webpack.js.org/guides/code-splitting/"
+    provider: "webpack"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-mdn-tree-shaking
+    title: "MDN: Tree shaking (glossary)"
+    url: "https://developer.mozilla.org/en-US/docs/Glossary/Tree_shaking"
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-web-dev-code-splitting-payloads
+    title: "web.dev: Reduce JavaScript payloads with code splitting"
+    url: "https://web.dev/articles/reduce-javascript-payloads-with-code-splitting"
+    provider: "web.dev"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-mdn-preload
+    title: "MDN: rel=\"preload\""
+    url: "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preload"
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-mdn-responsive-images
+    title: "MDN: Using responsive images in HTML"
+    url: "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images"
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-web-dev-virtualize-lists
+    title: "web.dev: Virtualize large lists with react-window"
+    url: "https://web.dev/articles/virtualize-long-lists-react-window"
+    provider: "web.dev"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-nextjs-isr-guide
+    title: "Next.js docs: Incremental Static Regeneration (ISR)"
+    url: "https://nextjs.org/docs/app/guides/incremental-static-regeneration"
+    provider: "Vercel"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-mdn-csp
+    title: "MDN: Content Security Policy (CSP)"
+    url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP"
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-portswigger-xss
+    title: "PortSwigger Web Security Academy: Cross-site scripting (with free labs)"
+    url: "https://portswigger.net/web-security/cross-site-scripting"
+    provider: "PortSwigger"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-portswigger-csrf
+    title: "PortSwigger Web Security Academy: CSRF (with free labs)"
+    url: "https://portswigger.net/web-security/csrf"
+    provider: "PortSwigger"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-portswigger-cors
+    title: "PortSwigger Web Security Academy: CORS (with free labs)"
+    url: "https://portswigger.net/web-security/cors"
+    provider: "PortSwigger"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-auth0-refresh-tokens
+    title: "Auth0 docs: Refresh tokens"
+    url: "https://auth0.com/docs/secure/tokens/refresh-tokens"
+    provider: "Auth0"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-oauth-com-simplified
+    title: "OAuth 2.0 Simplified (Aaron Parecki, free online book)"
+    url: "https://www.oauth.com/"
+    provider: "OAuth.com"
+    type: book
+    language: en
+    free: true
+    verified: true
+  - id: fex-jwt-io-introduction
+    title: "jwt.io: Introduction to JSON Web Tokens"
+    url: "https://www.jwt.io/introduction"
+    provider: "jwt.io"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-kcd-testing-trophy
+    title: "Kent C. Dodds: The Testing Trophy and Testing Classifications"
+    url: "https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications"
+    provider: "Kent C. Dodds"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-wds-intersection-observer-video
+    title: "Web Dev Simplified: Learn Intersection Observer in 15 Minutes"
+    url: "https://www.youtube.com/watch?v=2IbRtjez6ag"
+    provider: "Web Dev Simplified (YouTube)"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2021
+  - id: fex-wai-apg-carousel
+    title: "W3C WAI-ARIA APG: Carousel pattern"
+    url: "https://www.w3.org/WAI/ARIA/apg/patterns/carousel/"
+    provider: "W3C WAI"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-mdn-html-video-audio
+    title: "MDN: HTML video and audio"
+    url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_video_and_audio"
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-fowler-micro-frontends
+    title: "martinfowler.com: Micro Frontends (Cam Jackson)"
+    url: "https://martinfowler.com/articles/micro-frontends.html"
+    provider: "Martin Fowler"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-monorepo-tools
+    title: "monorepo.tools: Monorepos explained"
+    url: "https://monorepo.tools/"
+    provider: "monorepo.tools"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-mdn-intl
+    title: "MDN: Intl (internationalization API)"
+    url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl"
+    provider: "MDN"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-wai-apg-tabs
+    title: "W3C WAI-ARIA APG: Tabs pattern"
+    url: "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/"
+    provider: "W3C WAI"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-javascript-info-drag-and-drop
+    title: "javascript.info: Drag'n'Drop with mouse events"
+    url: "https://javascript.info/mouse-drag-and-drop"
+    provider: "javascript.info"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: fex-dnd-kit-docs
+    title: "dnd kit docs (React drag and drop toolkit)"
+    url: "https://dndkit.com/"
+    provider: "dnd kit"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-tanstack-table-docs
+    title: "TanStack Table docs (sorting, filtering, pagination)"
+    url: "https://tanstack.com/table/latest"
+    provider: "TanStack"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-wai-apg-alert
+    title: "W3C WAI-ARIA APG: Alert pattern (toasts)"
+    url: "https://www.w3.org/WAI/ARIA/apg/patterns/alert/"
+    provider: "W3C WAI"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-react-dev-tic-tac-toe
+    title: "react.dev: Tutorial, Tic-Tac-Toe"
+    url: "https://react.dev/learn/tutorial-tic-tac-toe"
+    provider: "React"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-xstate-docs
+    title: "Stately and XState docs (state machines)"
+    url: "https://stately.ai/docs"
+    provider: "Stately"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: fex-leetcode-lru-cache
+    title: "LeetCode 146: LRU Cache"
+    url: "https://leetcode.com/problems/lru-cache/"
+    provider: "LeetCode"
+    type: problem_set
+    language: en
+    free: true
+    verified: true
+  - id: fex-tih-behavioral-questions
+    title: "Tech Interview Handbook: Behavioral interview questions"
+    url: "https://www.techinterviewhandbook.org/behavioral-interview-questions/"
+    provider: "Tech Interview Handbook"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-intellij-first-java-app
+    title: "IntelliJ IDEA docs: Create your first Java application"
+    url: "https://www.jetbrains.com/help/idea/creating-and-running-your-first-java-application.html"
+    provider: "JetBrains"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-fcc-java-full-course-video
+    title: "freeCodeCamp: Java Programming for Beginners, full course (video)"
+    url: "https://www.youtube.com/watch?v=A74TOX803D0"
+    provider: "freeCodeCamp"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2022
+  - id: qax-fcc-java-handbook
+    title: "freeCodeCamp: The Java Handbook"
+    url: "https://www.freecodecamp.org/news/the-java-handbook/"
+    provider: "freeCodeCamp"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-baeldung-java-string-interview
+    title: "Baeldung: Java String interview questions"
+    url: "https://www.baeldung.com/java-string-interview-questions"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-baeldung-java-arrays-guide
+    title: "Baeldung: Arrays in Java, a reference guide"
+    url: "https://www.baeldung.com/java-arrays-guide"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-baeldung-java-oop
+    title: "Baeldung: Object-oriented programming concepts in Java"
+    url: "https://www.baeldung.com/java-oop"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-baeldung-java-polymorphism
+    title: "Baeldung: Polymorphism in Java"
+    url: "https://www.baeldung.com/java-polymorphism"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-baeldung-java-exceptions
+    title: "Baeldung: Exception handling in Java"
+    url: "https://www.baeldung.com/java-exceptions"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-baeldung-reading-file
+    title: "Baeldung: How to read a file in Java"
+    url: "https://www.baeldung.com/reading-file-in-java"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-baeldung-java-properties
+    title: "Baeldung: Getting started with Java Properties"
+    url: "https://www.baeldung.com/java-properties"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-baeldung-java-streams
+    title: "Baeldung: The Java Stream API tutorial"
+    url: "https://www.baeldung.com/java-8-streams"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-gfg-stlc
+    title: "GeeksforGeeks: Software Testing Life Cycle (STLC)"
+    url: "https://www.geeksforgeeks.org/software-testing/software-testing-life-cycle-stlc/"
+    provider: "GeeksforGeeks"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-gfg-bug-life-cycle
+    title: "GeeksforGeeks: Bug life cycle in software development"
+    url: "https://www.geeksforgeeks.org/software-engineering/bug-life-cycle-in-software-development/"
+    provider: "GeeksforGeeks"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-gfg-boundary-value-analysis
+    title: "GeeksforGeeks: Boundary Value Analysis"
+    url: "https://www.geeksforgeeks.org/software-testing/software-testing-boundary-value-analysis/"
+    provider: "GeeksforGeeks"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-gfg-equivalence-partitioning
+    title: "GeeksforGeeks: Equivalence Partitioning method"
+    url: "https://www.geeksforgeeks.org/software-engineering/equivalence-partitioning-method/"
+    provider: "GeeksforGeeks"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-pairwise-org
+    title: "pairwise.org: Pairwise testing and combinatorial test generation tools"
+    url: "https://www.pairwise.org/"
+    provider: "pairwise.org"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-fowler-practical-test-pyramid
+    title: "martinfowler.com: The Practical Test Pyramid (Ham Vocke)"
+    url: "https://martinfowler.com/articles/practical-test-pyramid.html"
+    provider: "Martin Fowler"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-google-testing-blog-e2e
+    title: "Google Testing Blog: Just Say No to More End-to-End Tests"
+    url: "https://testing.googleblog.com/2015/04/just-say-no-to-more-end-to-end-tests.html"
+    provider: "Google Testing Blog"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-cucumber-gherkin-reference
+    title: "Cucumber docs: Gherkin reference"
+    url: "https://cucumber.io/docs/gherkin/reference/"
+    provider: "Cucumber"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-cucumber-better-gherkin
+    title: "Cucumber docs: Writing better Gherkin"
+    url: "https://cucumber.io/docs/bdd/better-gherkin/"
+    provider: "Cucumber"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-automation-panda-good-gherkin
+    title: "Automation Panda: BDD 101, Writing Good Gherkin"
+    url: "https://automationpanda.com/2017/01/30/bdd-101-writing-good-gherkin/"
+    provider: "Automation Panda"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-atlassian-merging-vs-rebasing
+    title: "Atlassian Git tutorial: Merging vs. Rebasing"
+    url: "https://www.atlassian.com/git/tutorials/merging-vs-rebasing"
+    provider: "Atlassian"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-fcc-git-github-crash-course
+    title: "freeCodeCamp: Git and GitHub for Beginners, crash course (video)"
+    url: "https://www.youtube.com/watch?v=RGOj5yH7evk"
+    provider: "freeCodeCamp"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2020
+  - id: qax-maven-build-lifecycle
+    title: "Maven: Introduction to the build lifecycle"
+    url: "https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html"
+    provider: "Apache Software Foundation"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-npm-package-json
+    title: "npm docs: package.json"
+    url: "https://docs.npmjs.com/cli/v11/configuring-npm/package-json/"
+    provider: "npm"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-baeldung-maven
+    title: "Baeldung: Apache Maven tutorial"
+    url: "https://www.baeldung.com/maven"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-w3c-webdriver-spec
+    title: "W3C: WebDriver specification"
+    url: "https://www.w3.org/TR/webdriver2/"
+    provider: "W3C"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-browserstack-selenium-webdriver
+    title: "BrowserStack guide: Selenium WebDriver tutorial and architecture"
+    url: "https://www.browserstack.com/guide/selenium-webdriver-tutorial"
+    provider: "BrowserStack"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-baeldung-selenium-waits
+    title: "Baeldung: Implicit wait vs explicit wait in Selenium WebDriver"
+    url: "https://www.baeldung.com/selenium-implicit-explicit-wait"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-baeldung-testng
+    title: "Baeldung: Introduction to TestNG"
+    url: "https://www.baeldung.com/testng"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-docker-selenium-repo
+    title: "SeleniumHQ docker-selenium (Grid in Docker)"
+    url: "https://github.com/SeleniumHQ/docker-selenium"
+    provider: "SeleniumHQ (GitHub)"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: qax-docker-get-started
+    title: "Docker docs: Get started"
+    url: "https://docs.docker.com/get-started/"
+    provider: "Docker"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-fcc-docker-course-video
+    title: "freeCodeCamp: Docker Tutorial for Beginners, full course (video)"
+    url: "https://www.youtube.com/watch?v=fqMOX6JJhGo"
+    provider: "freeCodeCamp"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2019
+  - id: qax-playwright-browser-contexts
+    title: "Playwright docs: Isolation and browser contexts"
+    url: "https://playwright.dev/docs/browser-contexts"
+    provider: "Microsoft"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-playwright-test-fixtures
+    title: "Playwright docs: Fixtures"
+    url: "https://playwright.dev/docs/test-fixtures"
+    provider: "Microsoft"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-playwright-auth
+    title: "Playwright docs: Authentication (storage state)"
+    url: "https://playwright.dev/docs/auth"
+    provider: "Microsoft"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-checkly-playwright-auth
+    title: "Checkly: How to manage authentication in Playwright"
+    url: "https://www.checklyhq.com/docs/learn/playwright/authentication/"
+    provider: "Checkly"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-playwright-mock-apis
+    title: "Playwright docs: Mock APIs"
+    url: "https://playwright.dev/docs/mock"
+    provider: "Microsoft"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-checkly-playwright-intercept
+    title: "Checkly: How to intercept requests in Playwright"
+    url: "https://www.checklyhq.com/docs/learn/playwright/intercept-requests/"
+    provider: "Checkly"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-playwright-visual-comparisons
+    title: "Playwright docs: Visual comparisons"
+    url: "https://playwright.dev/docs/test-snapshots"
+    provider: "Microsoft"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-playwright-accessibility-testing
+    title: "Playwright docs: Accessibility testing"
+    url: "https://playwright.dev/docs/accessibility-testing"
+    provider: "Microsoft"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-axe-core-repo
+    title: "Deque axe-core: accessibility engine for automated testing"
+    url: "https://github.com/dequelabs/axe-core"
+    provider: "Deque"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: qax-playwright-test-agents
+    title: "Playwright docs: Test Agents (planner, generator, healer)"
+    url: "https://playwright.dev/docs/test-agents"
+    provider: "Microsoft"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-debbie-codes-playwright-agents
+    title: "Debbie O'Brien: Playwright Agents, planner, generator and healer in action"
+    url: "https://debbie.codes/blog/playwright-agents-planner-generator-and-healer-in-action"
+    provider: "Debbie O'Brien"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-playwright-mcp-repo
+    title: "Playwright MCP server"
+    url: "https://github.com/microsoft/playwright-mcp"
+    provider: "Microsoft"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: qax-postman-newman-docs
+    title: "Postman docs: Newman CLI"
+    url: "https://learning.postman.com/docs/collections/using-newman-cli/command-line-integration-with-newman/"
+    provider: "Postman"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-postman-scripts-docs
+    title: "Postman docs: Use scripts to add logic and tests"
+    url: "https://learning.postman.com/docs/tests-and-scripts/write-scripts/intro-to-scripts/"
+    provider: "Postman"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-fcc-postman-course-video
+    title: "freeCodeCamp: Postman Beginner's Course, API testing (video)"
+    url: "https://www.youtube.com/watch?v=VywxIQ2ZXw4"
+    provider: "freeCodeCamp"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2021
+  - id: qax-postman-authorization-types
+    title: "Postman docs: Authorization types"
+    url: "https://learning.postman.com/docs/sending-requests/authorization/authorization-types/"
+    provider: "Postman"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-baeldung-jackson-objectmapper
+    title: "Baeldung: Intro to the Jackson ObjectMapper"
+    url: "https://www.baeldung.com/jackson-object-mapper-tutorial"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-json-schema-getting-started
+    title: "JSON Schema: Creating your first schema"
+    url: "https://json-schema.org/learn/getting-started-step-by-step"
+    provider: "JSON Schema"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-playwright-api-testing
+    title: "Playwright docs: API testing"
+    url: "https://playwright.dev/docs/api-testing"
+    provider: "Microsoft"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-wiremock-docs
+    title: "WireMock docs"
+    url: "https://wiremock.org/docs/"
+    provider: "WireMock"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-pact-docs
+    title: "Pact docs: Introduction to contract testing"
+    url: "https://docs.pact.io/"
+    provider: "Pact"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-fowler-contract-test
+    title: "martinfowler.com: Contract Test"
+    url: "https://martinfowler.com/bliki/ContractTest.html"
+    provider: "Martin Fowler"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-postman-graphql
+    title: "Postman docs: GraphQL in Postman"
+    url: "https://learning.postman.com/docs/sending-requests/graphql/graphql-overview/"
+    provider: "Postman"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-countries-graphql-repo
+    title: "trevorblades/countries: public GraphQL API to practise against"
+    url: "https://github.com/trevorblades/countries"
+    provider: "trevorblades (GitHub)"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: qax-postgres-tutorial-joins
+    title: "PostgreSQL tutorial: Joins between tables"
+    url: "https://www.postgresql.org/docs/current/tutorial-join.html"
+    provider: "PostgreSQL"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-postgres-tutorial-aggregates
+    title: "PostgreSQL tutorial: Aggregate functions (GROUP BY, HAVING)"
+    url: "https://www.postgresql.org/docs/current/tutorial-agg.html"
+    provider: "PostgreSQL"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-oracle-jdbc-basics
+    title: "Oracle Java Tutorials: JDBC basics"
+    url: "https://docs.oracle.com/javase/tutorial/jdbc/basics/index.html"
+    provider: "Oracle"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-baeldung-jdbc
+    title: "Baeldung: Introduction to JDBC"
+    url: "https://www.baeldung.com/java-jdbc"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-testcontainers-java
+    title: "Testcontainers for Java"
+    url: "https://java.testcontainers.org/"
+    provider: "Testcontainers"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-fowler-page-object
+    title: "martinfowler.com: Page Object"
+    url: "https://martinfowler.com/bliki/PageObject.html"
+    provider: "Martin Fowler"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-selenium-page-object-models
+    title: "Selenium docs: Page object models"
+    url: "https://www.selenium.dev/documentation/test_practices/encouraged/page_object_models/"
+    provider: "Selenium"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-playwright-pom
+    title: "Playwright docs: Page object models"
+    url: "https://playwright.dev/docs/pom"
+    provider: "Microsoft"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-baeldung-apache-poi
+    title: "Baeldung: Working with Microsoft Excel in Java (Apache POI)"
+    url: "https://www.baeldung.com/java-microsoft-excel"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-playwright-parameterize
+    title: "Playwright docs: Parameterize tests"
+    url: "https://playwright.dev/docs/test-parameterize"
+    provider: "Microsoft"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-baeldung-java-singleton
+    title: "Baeldung: Singletons in Java"
+    url: "https://www.baeldung.com/java-singleton"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-baeldung-threadlocal
+    title: "Baeldung: An introduction to ThreadLocal in Java"
+    url: "https://www.baeldung.com/java-threadlocal"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-log4j2-manual
+    title: "Apache Log4j 2 manual"
+    url: "https://logging.apache.org/log4j/2.x/manual/index.html"
+    provider: "Apache Software Foundation"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-baeldung-log4j2
+    title: "Baeldung: Intro to Log4j2, appenders, layouts and filters"
+    url: "https://www.baeldung.com/log4j2-appenders-layouts-filters"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-cucumber-10-minute-tutorial
+    title: "Cucumber docs: 10-minute tutorial"
+    url: "https://cucumber.io/docs/guides/10-minute-tutorial/"
+    provider: "Cucumber"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-automation-panda-introducing-bdd
+    title: "Automation Panda: BDD 101, Introducing BDD"
+    url: "https://automationpanda.com/2017/01/25/bdd-101-introducing-bdd/"
+    provider: "Automation Panda"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-fowler-given-when-then
+    title: "martinfowler.com: Given When Then"
+    url: "https://martinfowler.com/bliki/GivenWhenThen.html"
+    provider: "Martin Fowler"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-github-actions-docs
+    title: "GitHub Actions documentation"
+    url: "https://docs.github.com/en/actions"
+    provider: "GitHub"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-jenkins-pipeline-getting-started
+    title: "Jenkins: Getting started with Pipeline"
+    url: "https://www.jenkins.io/doc/book/pipeline/getting-started/"
+    provider: "Jenkins"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-fcc-github-actions-guide
+    title: "freeCodeCamp: Learn to use GitHub Actions, step-by-step guide"
+    url: "https://www.freecodecamp.org/news/learn-to-use-github-actions-step-by-step-guide/"
+    provider: "freeCodeCamp"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-playwright-sharding
+    title: "Playwright docs: Sharding"
+    url: "https://playwright.dev/docs/test-sharding"
+    provider: "Microsoft"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-heuristic-test-strategy-model
+    title: "James Bach: Heuristic Test Strategy Model"
+    url: "https://www.satisfice.com/download/heuristic-test-strategy-model"
+    provider: "Satisfice"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-jmeter-web-test-plan
+    title: "Apache JMeter user manual: Building a web test plan"
+    url: "https://jmeter.apache.org/usermanual/build-web-test-plan.html"
+    provider: "Apache Software Foundation"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: qax-grafana-types-of-load-testing
+    title: "Grafana: Types of load testing (smoke, load, stress, spike, soak)"
+    url: "https://grafana.com/load-testing/types-of-load-testing/"
+    provider: "Grafana Labs"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-mot-explain-framework-thread
+    title: "Ministry of Testing Club: How to explain your automation framework in an interview"
+    url: "https://club.ministryoftesting.com/t/how-to-explain-your-automation-framework-in-an-interview/85419"
+    provider: "Ministry of Testing"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: qax-promode-explain-framework
+    title: "The Testing Academy (Pramod Dutta): How to explain a test automation framework to the interviewer"
+    url: "https://dev.to/promode/how-to-explain-test-automation-framework-to-the-interviewerwith-2-examples-3ohb"
+    provider: "The Testing Academy"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-baeldung-equals-hashcode
+    title: "Java equals() and hashCode() Contracts"
+    url: "https://www.baeldung.com/java-equals-hashcode-contracts"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-baeldung-immutable-objects
+    title: "Immutable Objects in Java"
+    url: "https://www.baeldung.com/java-immutable-object"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-cwj-lambda-expressions
+    title: "Lambda Expressions in Java - Full Simple Tutorial"
+    url: "https://www.youtube.com/watch?v=tj5sLSFjVj4"
+    provider: "Coding with John"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2022
+  - id: jbx-telusko-stream-api
+    title: "Stream API in Java"
+    url: "https://www.youtube.com/watch?v=tklkyVa7KZo"
+    provider: "Telusko"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2022
+  - id: jbx-baeldung-volatile
+    title: "Guide to the Volatile Keyword in Java"
+    url: "https://www.baeldung.com/java-volatile"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-defog-java-memory-model
+    title: "Java Memory Model in 10 minutes"
+    url: "https://www.youtube.com/watch?v=Z4hMFBvCDV4"
+    provider: "Defog Tech"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2018
+  - id: jbx-defog-java-concurrency-playlist
+    title: "Java Concurrency (playlist)"
+    url: "https://www.youtube.com/playlist?list=PLhfHPmPYPPRk6yMrcbfafFGSbE2EPK_A6"
+    provider: "Defog Tech"
+    type: playlist
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2020
+  - id: jbx-baeldung-java-util-concurrent
+    title: "Overview of the java.util.concurrent"
+    url: "https://www.baeldung.com/java-util-concurrent"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-baeldung-completablefuture
+    title: "Guide To CompletableFuture"
+    url: "https://www.baeldung.com/java-completablefuture"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-jep-491-virtual-threads-pinning
+    title: "JEP 491: Synchronize Virtual Threads without Pinning"
+    url: "https://openjdk.org/jeps/491"
+    provider: "OpenJDK"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jbx-java-virtual-threads-roadto21
+    title: "Java 21 new feature: Virtual Threads #RoadTo21"
+    url: "https://www.youtube.com/watch?v=5E0LU85EnTI"
+    provider: "Java (Oracle)"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2023
+  - id: jbx-baeldung-structured-concurrency
+    title: "Structured Concurrency in Java"
+    url: "https://www.baeldung.com/java-structured-concurrency"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-baeldung-jvm-garbage-collectors
+    title: "JVM Garbage Collectors"
+    url: "https://www.baeldung.com/jvm-garbage-collectors"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-baeldung-java-flight-recorder
+    title: "Monitoring Java Applications with Flight Recorder"
+    url: "https://www.baeldung.com/java-flight-recorder-monitoring"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-cwj-garbage-collection
+    title: "Java's Garbage Collection Explained"
+    url: "https://www.youtube.com/watch?v=Mlbyft_MFYM"
+    provider: "Coding with John"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2023
+  - id: jbx-jep-441-pattern-matching-switch
+    title: "JEP 441: Pattern Matching for switch"
+    url: "https://openjdk.org/jeps/441"
+    provider: "OpenJDK"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jbx-baeldung-sealed-classes
+    title: "Sealed Classes and Interfaces in Java"
+    url: "https://www.baeldung.com/java-sealed-classes-interfaces"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-java-pattern-matching-roadto21
+    title: "Java 21 Pattern Matching Tutorial #RoadTo21"
+    url: "https://www.youtube.com/watch?v=QrwFrm1R8OY"
+    provider: "Java (Oracle)"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2023
+  - id: jbx-baeldung-spring-ioc-di
+    title: "Inversion of Control and Dependency Injection with Spring"
+    url: "https://www.baeldung.com/inversion-control-and-dependency-injection-in-spring"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-baeldung-spring-bean-scopes
+    title: "Quick Guide to Spring Bean Scopes"
+    url: "https://www.baeldung.com/spring-bean-scopes"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-telusko-spring-ioc-di
+    title: "IoC and DI in Spring"
+    url: "https://www.youtube.com/watch?v=5cRaQqQb14Q"
+    provider: "Telusko"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2024
+  - id: jbx-baeldung-custom-auto-configuration
+    title: "A Custom Auto-Configuration with Spring Boot"
+    url: "https://www.baeldung.com/spring-boot-custom-auto-configuration"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-baeldung-spring-boot-actuator
+    title: "Spring Boot Actuator"
+    url: "https://www.baeldung.com/spring-boot-actuators"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-in28min-boot-auto-config
+    title: "Spring Boot Auto Configuration - Understand The Magic"
+    url: "https://www.youtube.com/watch?v=J_kTukE7hr8"
+    provider: "in28minutes"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2017
+  - id: jbx-spring-guide-rest-services
+    title: "Building REST services with Spring"
+    url: "https://spring.io/guides/tutorials/rest"
+    provider: "Spring"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-spring-problemdetail-error-responses
+    title: "Spring MVC Error Responses (ProblemDetail)"
+    url: "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html"
+    provider: "Spring"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jbx-amigoscode-spring-boot-course
+    title: "Spring Boot Tutorial | Full Course"
+    url: "https://www.youtube.com/watch?v=9SGDpanrc8U"
+    provider: "Amigoscode"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2021
+  - id: jbx-baeldung-persistence-context
+    title: "JPA/Hibernate Persistence Context"
+    url: "https://www.baeldung.com/jpa-hibernate-persistence-context"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-thorben-entity-lifecycle
+    title: "Entity Lifecycle Model in JPA & Hibernate"
+    url: "https://thorben-janssen.com/entity-lifecycle-model/"
+    provider: "Thorben Janssen"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-thorben-n-plus-one-entitygraphs
+    title: "Fix N+1 Select Issues with Hibernate's EntityGraphs"
+    url: "https://www.youtube.com/watch?v=7gm30iX3Nfw"
+    provider: "Thorben Janssen"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2024
+  - id: jbx-marcobehler-transactional
+    title: "Spring Transaction Management: @Transactional In-Depth"
+    url: "https://www.marcobehler.com/guides/spring-transaction-management-transactional-in-depth"
+    provider: "Marco Behler"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-baeldung-tx-propagation-isolation
+    title: "Transaction Propagation and Isolation in Spring @Transactional"
+    url: "https://www.baeldung.com/spring-transactional-propagation-isolation"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-marcobehler-spring-security
+    title: "Spring Security: Authentication and Authorization In-Depth"
+    url: "https://www.marcobehler.com/guides/spring-security"
+    provider: "Marco Behler"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-spring-security-architecture
+    title: "Spring Security Servlet Architecture"
+    url: "https://docs.spring.io/spring-security/reference/servlet/architecture.html"
+    provider: "Spring"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jbx-amigoscode-security-architecture
+    title: "Spring Security Architecture Explained"
+    url: "https://www.youtube.com/watch?v=h-9vhFeM3MY"
+    provider: "Amigoscode"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2023
+  - id: jbx-testcontainers-spring-boot-guide
+    title: "Getting started with Testcontainers in a Java Spring Boot Project"
+    url: "https://testcontainers.com/guides/testing-spring-boot-rest-api-using-testcontainers/"
+    provider: "Testcontainers"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-baeldung-junit-5
+    title: "A Guide to JUnit 5"
+    url: "https://www.baeldung.com/junit-5"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-baeldung-mockito-series
+    title: "Mockito Series"
+    url: "https://www.baeldung.com/mockito-series"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-spring-boot-4-migration-guide
+    title: "Spring Boot 4.0 Migration Guide"
+    url: "https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide"
+    provider: "Spring"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jbx-spring-blog-boot-4-0-0
+    title: "Spring Boot 4.0.0 available now"
+    url: "https://spring.io/blog/2025/11/20/spring-boot-4-0-0-available-now"
+    provider: "Spring"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-danvega-boot-4-modularization
+    title: "Spring Boot 4 Modularization Explained"
+    url: "https://www.youtube.com/watch?v=kTLuhE7_jGU"
+    provider: "Dan Vega"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2025
+  - id: jbx-spring-webflux-docs
+    title: "Spring WebFlux reference"
+    url: "https://docs.spring.io/spring-framework/reference/web/webflux.html"
+    provider: "Spring"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jbx-baeldung-spring-webflux
+    title: "Guide to Spring WebFlux"
+    url: "https://www.baeldung.com/spring-webflux"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-java-vthreads-vs-reactive
+    title: "Are Virtual Threads Going to Make Reactive Programming Irrelevant?"
+    url: "https://www.youtube.com/watch?v=zPhkg8dYysY"
+    provider: "Java (Oracle)"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2024
+  - id: jbx-ms-learn-web-api-design
+    title: "Web API design best practices"
+    url: "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+    provider: "Microsoft Learn"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jbx-nasser-http-crash-course
+    title: "HTTP Crash Course: HTTP/1.0, 1.1, HTTP/2, HTTP/3"
+    url: "https://www.youtube.com/watch?v=0OrmKCB0UrQ"
+    provider: "Hussein Nasser"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2019
+  - id: jbx-bytebytego-session-vs-jwt
+    title: "Session vs JWT: The Differences You May Not Know"
+    url: "https://www.youtube.com/watch?v=fyTxwIa-1U0"
+    provider: "ByteByteGo"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2024
+  - id: jbx-grpc-introduction
+    title: "Introduction to gRPC"
+    url: "https://grpc.io/docs/what-is-grpc/introduction/"
+    provider: "gRPC"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jbx-bytebytego-api-architecture-styles
+    title: "Top 6 Most Popular API Architecture Styles"
+    url: "https://www.youtube.com/watch?v=4vLxWqE94l4"
+    provider: "ByteByteGo"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2023
+  - id: jbx-stripe-idempotent-requests
+    title: "Idempotent requests (Stripe API reference)"
+    url: "https://docs.stripe.com/api/idempotent_requests"
+    provider: "Stripe"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jbx-aws-timeouts-retries-backoff
+    title: "Timeouts, retries, and backoff with jitter"
+    url: "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"
+    provider: "AWS"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-stripe-rate-limiters
+    title: "Scaling your API with rate limiters"
+    url: "https://stripe.com/blog/rate-limiters"
+    provider: "Stripe"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-postgres-using-explain
+    title: "PostgreSQL: Using EXPLAIN"
+    url: "https://www.postgresql.org/docs/current/using-explain.html"
+    provider: "PostgreSQL"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jbx-nasser-what-is-db-index
+    title: "What is a database index?"
+    url: "https://www.youtube.com/watch?v=Jemuod4wKWo"
+    provider: "Hussein Nasser"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2021
+  - id: jbx-vlad-locking-lost-update
+    title: "A beginner's guide to database locking and the lost update phenomena"
+    url: "https://vladmihalcea.com/a-beginners-guide-to-database-locking-and-the-lost-update-phenomena/"
+    provider: "Vlad Mihalcea"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-nasser-acid-transactions
+    title: "Relational Database ACID Transactions (Explained by Example)"
+    url: "https://www.youtube.com/watch?v=pomxJOFVcQs"
+    provider: "Hussein Nasser"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2019
+  - id: jbx-mongodb-data-modeling
+    title: "Data Modeling in MongoDB"
+    url: "https://www.mongodb.com/docs/manual/data-modeling/"
+    provider: "MongoDB"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jbx-aws-what-is-nosql
+    title: "What is a NoSQL Database?"
+    url: "https://aws.amazon.com/nosql/"
+    provider: "AWS"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-bytebytego-choose-database
+    title: "How To Choose The Right Database?"
+    url: "https://www.youtube.com/watch?v=kkeFE6iRfMM"
+    provider: "ByteByteGo"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2022
+  - id: jbx-digitalocean-db-sharding
+    title: "Understanding Database Sharding"
+    url: "https://www.digitalocean.com/community/tutorials/understanding-database-sharding"
+    provider: "DigitalOcean"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-postgres-high-availability
+    title: "PostgreSQL: High Availability, Load Balancing, and Replication"
+    url: "https://www.postgresql.org/docs/current/high-availability.html"
+    provider: "PostgreSQL"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jbx-nasser-when-to-shard
+    title: "When should you shard your database?"
+    url: "https://www.youtube.com/watch?v=iHNovZUZM3A"
+    provider: "Hussein Nasser"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2020
+  - id: jbx-hikaricp-repo
+    title: "HikariCP"
+    url: "https://github.com/brettwooldridge/HikariCP"
+    provider: "HikariCP"
+    type: repo
+    language: en
+    free: true
+    verified: true
+  - id: jbx-hikaricp-pool-sizing
+    title: "About Pool Sizing (HikariCP wiki)"
+    url: "https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing"
+    provider: "HikariCP"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-baeldung-hikaricp
+    title: "Introduction to HikariCP"
+    url: "https://www.baeldung.com/hikaricp"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-redis-data-types
+    title: "Redis data types"
+    url: "https://redis.io/docs/latest/develop/data-types/"
+    provider: "Redis"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jbx-baeldung-spring-cache
+    title: "A Guide To Caching in Spring"
+    url: "https://www.baeldung.com/spring-cache-tutorial"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-bytebytego-cache-systems
+    title: "Cache Systems Every Developer Should Know"
+    url: "https://www.youtube.com/watch?v=dGAgxozNWFE"
+    provider: "ByteByteGo"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2023
+  - id: jbx-rabbitmq-tutorials
+    title: "RabbitMQ Tutorials"
+    url: "https://www.rabbitmq.com/tutorials"
+    provider: "RabbitMQ"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jbx-confluent-exactly-once-blog
+    title: "Exactly-once Semantics is Possible: Here's How Apache Kafka Does it"
+    url: "https://www.confluent.io/blog/exactly-once-semantics-are-possible-heres-how-apache-kafka-does-it/"
+    provider: "Confluent"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-kafka-design-docs
+    title: "Apache Kafka Design"
+    url: "https://kafka.apache.org/44/design/design/"
+    provider: "Apache Kafka"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jbx-confluent-kafka-architecture-course
+    title: "Apache Kafka Architecture Deep Dive"
+    url: "https://developer.confluent.io/courses/architecture/get-started/"
+    provider: "Confluent"
+    type: course
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2022
+  - id: jbx-confluent-kafka-partitioning-video
+    title: "Apache Kafka 101: Partitioning"
+    url: "https://www.youtube.com/watch?v=y9BStKvVzSs"
+    provider: "Confluent"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2020
+  - id: jbx-baeldung-spring-kafka
+    title: "Intro to Apache Kafka with Spring"
+    url: "https://www.baeldung.com/spring-kafka"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-baeldung-kafka-spring-dlq
+    title: "Dead Letter Queue for Kafka With Spring"
+    url: "https://www.baeldung.com/kafka-spring-dead-letter-queue"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-javatechie-kafka-retry-dlt
+    title: "Kafka Error Handling with Spring Boot: Retry and Dead Letter Topics"
+    url: "https://www.youtube.com/watch?v=aNBSd7T-RGA"
+    provider: "Java Techie"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2024
+  - id: jbx-fowler-microservices
+    title: "Microservices (Lewis & Fowler)"
+    url: "https://martinfowler.com/articles/microservices.html"
+    provider: "Martin Fowler"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-fowler-bounded-context
+    title: "Bounded Context"
+    url: "https://martinfowler.com/bliki/BoundedContext.html"
+    provider: "Martin Fowler"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-fowler-microservices-goto-talk
+    title: "Microservices - Martin Fowler - GOTO 2014"
+    url: "https://www.youtube.com/watch?v=wgdBVIX9ifA"
+    provider: "GOTO Conferences"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2015
+  - id: jbx-ms-learn-interservice-communication
+    title: "Interservice communication in microservices"
+    url: "https://learn.microsoft.com/en-us/azure/architecture/microservices/design/interservice-communication"
+    provider: "Microsoft Learn"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jbx-baeldung-spring-cloud-gateway
+    title: "Exploring the New Spring Cloud Gateway"
+    url: "https://www.baeldung.com/spring-cloud-gateway"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-bytebytego-api-gateway
+    title: "What is API Gateway?"
+    url: "https://www.youtube.com/watch?v=6ULyxuHKxg8"
+    provider: "ByteByteGo"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2022
+  - id: jbx-resilience4j-circuitbreaker-docs
+    title: "Resilience4j CircuitBreaker"
+    url: "https://resilience4j.readme.io/docs/circuitbreaker"
+    provider: "Resilience4j"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jbx-fowler-circuit-breaker
+    title: "Circuit Breaker"
+    url: "https://martinfowler.com/bliki/CircuitBreaker.html"
+    provider: "Martin Fowler"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-ms-learn-saga-pattern
+    title: "Saga design pattern"
+    url: "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga"
+    provider: "Microsoft Learn"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jbx-debezium-outbox-pattern
+    title: "Reliable Microservices Data Exchange With the Outbox Pattern"
+    url: "https://debezium.io/blog/2019/02/19/reliable-microservices-data-exchange-with-the-outbox-pattern/"
+    provider: "Debezium"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-confluent-outbox-video
+    title: "What is the Transactional Outbox Pattern?"
+    url: "https://www.youtube.com/watch?v=5YLpjPmsPCA"
+    provider: "Confluent"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2024
+  - id: jbx-opentelemetry-java-docs
+    title: "OpenTelemetry Java"
+    url: "https://opentelemetry.io/docs/languages/java/"
+    provider: "OpenTelemetry"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jbx-micrometer-docs
+    title: "Micrometer Documentation"
+    url: "https://docs.micrometer.io/micrometer/reference/"
+    provider: "Micrometer"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jbx-danvega-boot-4-opentelemetry
+    title: "Spring Boot 4 OpenTelemetry: From Zero to Full Observability"
+    url: "https://www.youtube.com/watch?v=6_Y41z7OIv8"
+    provider: "Dan Vega"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2025
+  - id: jbx-leetcode-contests
+    title: "LeetCode weekly and biweekly contests"
+    url: "https://leetcode.com/contest/"
+    provider: "LeetCode"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: jbx-codeforces-contests
+    title: "Codeforces contests"
+    url: "https://codeforces.com/contests"
+    provider: "Codeforces"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: jbx-baeldung-solid
+    title: "A Solid Guide to SOLID Principles"
+    url: "https://www.baeldung.com/solid-principles"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-concept-coding-lld-playlist
+    title: "Low Level Design from Basics to Advanced (playlist)"
+    url: "https://www.youtube.com/playlist?list=PL6W8uoQQ2c61X_9e6Net0WdYZidm7zooW"
+    provider: "Concept && Coding (Shrayansh Jain)"
+    type: playlist
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2025
+  - id: jbx-baeldung-creational-patterns
+    title: "Introduction to Creational Design Patterns"
+    url: "https://www.baeldung.com/creational-design-patterns"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-baeldung-singleton-dcl
+    title: "Double-Checked Locking with Singleton"
+    url: "https://www.baeldung.com/java-singleton-double-checked-locking"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-okhravi-design-patterns
+    title: "Design Patterns in Object Oriented Programming (playlist)"
+    url: "https://www.youtube.com/playlist?list=PLrhzvIcii6GNjpARdnO4ueTUAVR9eMBpc"
+    provider: "Christopher Okhravi"
+    type: playlist
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2020
+  - id: jbx-baeldung-structural-patterns
+    title: "Proxy, Decorator, Adapter and Bridge Patterns"
+    url: "https://www.baeldung.com/java-structural-design-patterns"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-baeldung-behavioral-patterns
+    title: "Behavioral Patterns in Core Java"
+    url: "https://www.baeldung.com/java-behavioral-patterns-jdk"
+    provider: "Baeldung"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-leetcode-concurrency-problems
+    title: "LeetCode Concurrency problems"
+    url: "https://leetcode.com/problemset/concurrency/"
+    provider: "LeetCode"
+    type: problem_set
+    language: en
+    free: true
+    verified: true
+  - id: jbx-bytebytego-sdi-framework
+    title: "A Framework for System Design Interviews (free chapter)"
+    url: "https://bytebytego.com/courses/system-design-interview/a-framework-for-system-design-interviews"
+    provider: "ByteByteGo"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-hello-interview-delivery-video
+    title: "How to Answer Any System Design Interview (The Delivery Framework)"
+    url: "https://www.youtube.com/watch?v=FkLAEAcQXcc"
+    provider: "Hello Interview"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2026
+  - id: jbx-tih-system-design
+    title: "System design interview guide for Software Engineers"
+    url: "https://www.techinterviewhandbook.org/system-design/"
+    provider: "Tech Interview Handbook"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-bytebytego-back-of-envelope
+    title: "Back-of-the-envelope Estimation (free chapter)"
+    url: "https://bytebytego.com/courses/system-design-interview/back-of-the-envelope-estimation"
+    provider: "ByteByteGo"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-latency-numbers-gist
+    title: "Latency Numbers Every Programmer Should Know"
+    url: "https://gist.github.com/jboner/2841832"
+    provider: "Jonas Boner (GitHub Gist)"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-bytebytego-estimation-video
+    title: "Back-Of-The-Envelope Estimation / Capacity Planning"
+    url: "https://www.youtube.com/watch?v=UC5xf8FbdJc"
+    provider: "ByteByteGo"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2022
+  - id: jbx-bytebytego-proxy-gateway-lb
+    title: "Reverse Proxy vs API Gateway vs Load Balancer"
+    url: "https://www.youtube.com/watch?v=RqfaTIWc3LQ"
+    provider: "ByteByteGo"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2024
+  - id: jbx-gaurav-sen-consistent-hashing
+    title: "What is Consistent Hashing and Where is it used?"
+    url: "https://www.youtube.com/watch?v=zaRkONvyGr8"
+    provider: "Gaurav Sen"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2018
+  - id: jbx-bytebytego-consistent-hashing
+    title: "Design Consistent Hashing (free chapter)"
+    url: "https://bytebytego.com/courses/system-design-interview/design-consistent-hashing"
+    provider: "ByteByteGo"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-raft-visualization
+    title: "Raft: Understandable Distributed Consensus (visualisation)"
+    url: "https://thesecretlivesofdata.com/raft/"
+    provider: "The Secret Lives of Data"
+    type: lab
+    language: en
+    free: true
+    verified: true
+  - id: jbx-kleppmann-cp-or-ap
+    title: "Please stop calling databases CP or AP"
+    url: "https://martin.kleppmann.com/2015/05/11/please-stop-calling-databases-cp-or-ap.html"
+    provider: "Martin Kleppmann"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-bytebytego-cap-video
+    title: "CAP Theorem Simplified"
+    url: "https://www.youtube.com/watch?v=BHqjEjzAicA"
+    provider: "ByteByteGo"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2023
+  - id: jbx-aws-choose-database
+    title: "Choosing an AWS database service"
+    url: "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html"
+    provider: "AWS"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jbx-fowler-event-driven
+    title: "What do you mean by “Event-Driven”?"
+    url: "https://martinfowler.com/articles/201701-event-driven.html"
+    provider: "Martin Fowler"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-bytebytego-rate-limiter
+    title: "Design a Rate Limiter (free chapter)"
+    url: "https://bytebytego.com/courses/system-design-interview/design-a-rate-limiter"
+    provider: "ByteByteGo"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-bytebytego-url-shortener
+    title: "Design a URL Shortener (free chapter)"
+    url: "https://bytebytego.com/courses/system-design-interview/design-a-url-shortener"
+    provider: "ByteByteGo"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-hello-interview-bitly
+    title: "Design a URL Shortener Like Bitly"
+    url: "https://www.hellointerview.com/learn/system-design/problem-breakdowns/bitly"
+    provider: "Hello Interview"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-bytebytego-news-feed
+    title: "Design a News Feed System (free chapter)"
+    url: "https://bytebytego.com/courses/system-design-interview/design-a-news-feed-system"
+    provider: "ByteByteGo"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-bytebytego-chat-system
+    title: "Design a Chat System (free chapter)"
+    url: "https://bytebytego.com/courses/system-design-interview/design-a-chat-system"
+    provider: "ByteByteGo"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-hello-interview-whatsapp-video
+    title: "Design WhatsApp: System Design Interview"
+    url: "https://www.youtube.com/watch?v=cr6p0n0N-VA"
+    provider: "Hello Interview"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2024
+  - id: jbx-hello-interview-ticketmaster
+    title: "Design a Ticket Booking Site Like Ticketmaster"
+    url: "https://www.hellointerview.com/learn/system-design/problem-breakdowns/ticketmaster"
+    provider: "Hello Interview"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-hello-interview-uber-video
+    title: "Design Uber: System Design Interview breakdown"
+    url: "https://www.youtube.com/watch?v=lsKU38RKQSo"
+    provider: "Hello Interview"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2024
+  - id: jbx-arpit-payments-idempotency
+    title: "Build a robust Payments service using Idempotency Keys"
+    url: "https://www.youtube.com/watch?v=m6DtqSb1BDM"
+    provider: "Arpit Bhayani"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2022
+  - id: jbx-bytebytego-design-youtube
+    title: "Design YouTube (free chapter)"
+    url: "https://bytebytego.com/courses/system-design-interview/design-youtube"
+    provider: "ByteByteGo"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-hello-interview-dropbox
+    title: "Design a File Storage Service Like Dropbox"
+    url: "https://www.hellointerview.com/learn/system-design/problem-breakdowns/dropbox"
+    provider: "Hello Interview"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-tushar-roy-typeahead
+    title: "System design: Design Autocomplete or Typeahead Suggestions"
+    url: "https://www.youtube.com/watch?v=us0qySiUsGU"
+    provider: "Tushar Roy - Coding Made Simple"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2017
+  - id: jbx-gaurav-sen-upi-mock
+    title: "UPI System Design Mock Interview"
+    url: "https://www.youtube.com/watch?v=QpLy0_c_RXk"
+    provider: "Gaurav Sen"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2022
+  - id: jbx-gaurav-sen-zomato-delivery
+    title: "System Design of a Delivery System like Zomato"
+    url: "https://www.youtube.com/watch?v=nHh3DnjnPig"
+    provider: "Gaurav Sen"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2024
+  - id: jbx-singhajit-flash-sale
+    title: "Flash Sale System Design: Architecture, Scale, and Oversell"
+    url: "https://singhajit.com/flash-sale-system-design/"
+    provider: "Ajit Singh"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-hello-interview-mock-auction
+    title: "Senior/Staff System Design Mock Interview: Design Online Auction"
+    url: "https://www.youtube.com/watch?v=o8nSXW-B7Rw"
+    provider: "Hello Interview"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2025
+  - id: jbx-gaurav-sen-tiktok-mock
+    title: "System Design Interview: TikTok architecture (mock)"
+    url: "https://www.youtube.com/watch?v=07BVxmVFDGY"
+    provider: "Gaurav Sen"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2021
+  - id: jbx-fcc-behavioral-interviews
+    title: "Master Behavioral Interviews (for Software Engineers)"
+    url: "https://www.youtube.com/watch?v=8hpSMnCwCxY"
+    provider: "freeCodeCamp"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2023
+  - id: jbx-hello-interview-behavioral-video
+    title: "Behavioral Interview: Common Questions Broken Down"
+    url: "https://www.youtube.com/watch?v=CAda15Tawlg"
+    provider: "Hello Interview"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2025
+  - id: jbx-aced-amazon-lp-video
+    title: "Amazon Behavioral Interview Questions: Leadership Principles Explained"
+    url: "https://www.youtube.com/watch?v=6p1m2nCE7jE"
+    provider: "Aced (formerly Exponent)"
+    type: video
+    language: en
+    free: true
+    verified: true
+    recorded_year: 2022
+  - id: jbx-haseebq-negotiation-rules
+    title: "Ten Rules for Negotiating a Job Offer"
+    url: "https://haseebq.com/my-ten-rules-for-negotiating-a-job-offer/"
+    provider: "Haseeb Qureshi"
+    type: article
+    language: en
+    free: true
+    verified: true
+  - id: jbx-levels-fyi
+    title: "Levels.fyi salary data"
+    url: "https://www.levels.fyi/"
+    provider: "Levels.fyi"
+    type: docs
+    language: en
+    free: true
+    verified: true
+  - id: jbx-love-babbar-salary-negotiation
+    title: "Salary Negotiation Techniques for Software Engineers in India"
+    url: "https://www.youtube.com/watch?v=D9u9dmZJAc0"
+    provider: "Love Babbar"
+    type: video
+    language: hi
+    free: true
+    verified: true
+    recorded_year: 2022

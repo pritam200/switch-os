@@ -24,7 +24,12 @@ public final class EngineModel {
     }
 
     public record Profile(int years, String variant, String companyType, double weeklyHours, LocalDate startDate,
-                          LocalDate deadline, Map<String, Integer> selfRatings, Set<String> testedOut, String jdText) {
+                          LocalDate deadline, Map<String, Integer> selfRatings, Set<String> testedOut, String jdText,
+                          double capacityFactor) {
+        public Profile(int years, String variant, String companyType, double weeklyHours, LocalDate startDate,
+                       LocalDate deadline, Map<String, Integer> selfRatings, Set<String> testedOut, String jdText) {
+            this(years, variant, companyType, weeklyHours, startDate, deadline, selfRatings, testedOut, jdText, 1.0);
+        }
     }
 
     public record CompetencyGap(String slug, String name, int current, int target, double gap, double weight) {

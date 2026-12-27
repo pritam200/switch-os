@@ -8,6 +8,7 @@ topics:
     must: true
     learn:
       primary: dev-java-learn
+      alternates: [qax-intellij-first-java-app, qa-res-maven-in-5-minutes, qax-fcc-java-full-course-video]
       focus: "In dev.java 'Your First Steps in Java', do 'Your first Java code' and 'Using IDEs'; skip JShell. Afterwards, create, run and debug a Java class in IntelliJ on JDK 21+ and explain what the JDK provides."
       minutes: 60
   - slug: qa-java-basics-control-flow
@@ -20,6 +21,7 @@ topics:
     requires: [qa-java-setup-ide-maven]
     learn:
       primary: dev-java-learn
+      alternates: [qax-fcc-java-handbook, qax-fcc-java-full-course-video, fr-kunal-java-dsa-course]
       focus: "In dev.java 'Getting to Know the Language' > 'Language Basics', read the parts on variables, primitive types, operators and control-flow statements; skip the rest. Afterwards, write if/switch/loop programs without help."
       minutes: 120
   - slug: qa-java-strings
@@ -32,6 +34,7 @@ topics:
     requires: [qa-java-basics-control-flow]
     learn:
       primary: dev-java-learn
+      alternates: [qax-baeldung-java-string-interview, fr-kunal-java-dsa-course]
       focus: "On dev.java, find the material on strings by subject: immutability, common String methods and StringBuilder; skip regex. Afterwards, code reverse, palindrome and char-count programs and explain why String is immutable."
       minutes: 90
     practice:
@@ -46,6 +49,7 @@ topics:
     requires: [qa-java-basics-control-flow]
     learn:
       primary: dev-java-learn
+      alternates: [qax-baeldung-java-arrays-guide, fr-kunal-java-dsa-course]
       focus: "In dev.java 'Language Basics', read the arrays part only. Then write the classic programs yourself: reverse an array, find duplicates, max/min, second largest. Afterwards, solve each in under 10 minutes on paper."
       minutes: 90
     practice:
@@ -60,6 +64,7 @@ topics:
     requires: [qa-java-basics-control-flow]
     learn:
       primary: dev-java-learn
+      alternates: [qax-baeldung-java-oop, fr-kunal-java-dsa-course]
       focus: "In dev.java 'Object Oriented-Programming', read the parts on classes, objects, constructors, this and static members; skip nested classes. Afterwards, model a Page class with constructor and static helpers and explain this vs super."
       minutes: 120
   - slug: qa-java-oop-pillars
@@ -72,6 +77,7 @@ topics:
     requires: [qa-java-oop-classes-objects]
     learn:
       primary: dev-java-learn
+      alternates: [qax-baeldung-java-polymorphism, fr-interviewbit-oops-questions, fr-kunal-java-dsa-course]
       focus: "In dev.java 'Object Oriented-Programming', read inheritance, interfaces and abstract classes; skip records/enums. Afterwards, point to each pillar in a real framework: BasePage inheritance, WebDriver interface, private locators."
       minutes: 150
   - slug: qa-java-collections
@@ -84,7 +90,7 @@ topics:
     requires: [qa-java-oop-classes-objects]
     learn:
       primary: dev-java-learn
-      alternates: [baeldung-collections-interview]
+      alternates: [baeldung-collections-interview, baeldung-hashmap-advanced]
       focus: "In dev.java 'Collections and Streams', read the List, Set and Map parts and how to iterate them; skip streams for now. Then use the Baeldung Q&A for HashMap internals. Afterwards, pick the right collection and explain hashing basics."
       minutes: 150
     practice:
@@ -100,6 +106,7 @@ topics:
     requires: [qa-java-oop-classes-objects]
     learn:
       primary: dev-java-learn
+      alternates: [qax-baeldung-java-exceptions, qax-baeldung-reading-file, qax-baeldung-java-properties]
       focus: "In dev.java 'Annotations and Exceptions', read the exceptions part (checked vs unchecked, custom); then 'Managing Out-of-Memory Data' for reading files only. Afterwards, write a custom exception and load a config.properties file."
       minutes: 120
   - slug: qa-java-streams-lambdas
@@ -112,7 +119,7 @@ topics:
     requires: [qa-java-collections]
     learn:
       primary: dev-java-learn
-      alternates: [qa-tutorialspoint-java-for-testers]
+      alternates: [qa-tutorialspoint-java-for-testers, qax-baeldung-java-streams]
       focus: "In dev.java 'Generics, Lambda, and Pattern Matching' read the lambda part, then the stream part of 'Collections and Streams' and Optional. Skip parallel streams. Afterwards, filter/map/collect a list of WebElements' texts."
       minutes: 120
   - slug: qa-typescript-essentials
@@ -125,7 +132,7 @@ topics:
     requires: [qa-java-basics-control-flow]
     learn:
       primary: qa-playwright-docs
-      alternates: [qa-testers-talk-playwright-ts-index]
+      alternates: [qa-testers-talk-playwright-ts-index, fe-ts-handbook, fe-javascript-info-async]
       focus: "In playwright.dev read 'TypeScript' under Playwright Test and 'Writing tests'; learn types, async/await and import/export by subject only as tests need them. Afterwards, write a typed async Playwright test without missing awaits."
       minutes: 90
   - slug: qa-stlc-sdlc-agile-bug-lifecycle
@@ -137,6 +144,7 @@ topics:
     must: true
     learn:
       primary: qa-roadmap-sh-qa
+      alternates: [qa-res-istqb-ctfl-syllabus, qax-gfg-stlc, qax-gfg-bug-life-cycle]
       focus: "On roadmap.sh QA, use the nodes covering SDLC models, Agile/Scrum testing and the defect life cycle; skip tools nodes. It is a refresher: afterwards, explain STLC phases and each bug status transition in two minutes."
       minutes: 45
   - slug: qa-test-design-techniques
@@ -149,6 +157,7 @@ topics:
     requires: [qa-stlc-sdlc-agile-bug-lifecycle]
     learn:
       primary: qa-res-istqb-ctfl-syllabus
+      alternates: [qax-gfg-boundary-value-analysis, qax-gfg-equivalence-partitioning, qax-pairwise-org]
       focus: "Read ISTQB CTFL syllabus section 4.2 'Black-box Test Techniques': 4.2.1 to 4.2.4 (EP, BVA, decision table, state transition); skip chapters 1-3. Pairwise is not in it; look it up separately. Afterwards, derive cases for a login form."
       minutes: 90
   - slug: qa-test-pyramid-automation-roi
@@ -161,7 +170,7 @@ topics:
     requires: [qa-stlc-sdlc-agile-bug-lifecycle]
     learn:
       primary: qa-selenium-docs
-      alternates: [qa-roadmap-sh-qa]
+      alternates: [qa-roadmap-sh-qa, qax-fowler-practical-test-pyramid, qax-google-testing-blog-e2e]
       focus: "In Selenium docs 'Test Practices', read 'Overview' and 'Testing Types', and skim the 'Discouraged' list. Afterwards, argue which checks go at unit, API and UI level, and estimate automation ROI including flaky-test maintenance cost."
       minutes: 45
   - slug: qa-automation-ready-test-cases-gherkin
@@ -172,6 +181,11 @@ topics:
     importance: 3
     must: false
     requires: [qa-test-design-techniques]
+    learn:
+      primary: qax-cucumber-gherkin-reference
+      alternates: [qax-cucumber-better-gherkin, qax-automation-panda-good-gherkin]
+      focus: "Read the Gherkin reference, then the guide on writing better Gherkin. Afterwards: rewrite three manual test cases as Given/When/Then scenarios with one behaviour each and no UI clicks in the steps."
+      minutes: 90
   - slug: qa-git-basics
     title: "Git: clone, branch, commit, PR, merge conflicts, rebase basics"
     unit: Version control and build
@@ -181,6 +195,7 @@ topics:
     must: true
     learn:
       primary: ops-pro-git
+      alternates: [ops-learn-git-branching, qax-atlassian-merging-vs-rebasing, qax-fcc-git-github-crash-course]
       focus: "Pro Git: read 2.1-2.5 (repo, commits, history, undoing, remotes) and 3.1, 3.2, 3.5, 3.6 (branching, merging, remote branches, rebasing); skip tagging and aliases. Afterwards, branch, resolve a merge conflict and rebase."
       minutes: 150
   - slug: qa-maven-npm-build
@@ -193,6 +208,7 @@ topics:
     requires: [qa-java-setup-ide-maven]
     learn:
       primary: qa-res-maven-in-5-minutes
+      alternates: [qax-maven-build-lifecycle, qax-npm-package-json, qax-baeldung-maven]
       focus: "Do Apache 'Maven in 5 Minutes': 'The POM', 'Build the Project' and 'Maven Phases'; skip site generation. Then learn by subject how surefire runs tests and what package.json scripts do. Afterwards, run mvn test and npm test from CLI."
       minutes: 60
   - slug: qa-selenium-architecture
@@ -205,6 +221,7 @@ topics:
     requires: [qa-java-oop-classes-objects]
     learn:
       primary: qa-selenium-docs
+      alternates: [qax-w3c-webdriver-spec, qax-browserstack-selenium-webdriver]
       focus: "In Selenium docs read 'Getting Started', 'Selenium Manager' and the 'BiDi' overview; skip Grid and per-browser pages. Afterwards, explain W3C WebDriver client-driver-browser flow and how Selenium Manager resolves drivers."
       minutes: 60
   - slug: qa-selenium-locators
@@ -243,7 +260,7 @@ topics:
     requires: [qa-selenium-element-actions]
     learn:
       primary: qa-selenium-docs
-      alternates: [qa-the-internet-herokuapp]
+      alternates: [qa-the-internet-herokuapp, qax-baeldung-selenium-waits]
       focus: "Read Selenium docs 'Waits' and 'Expected Conditions' under Support Features; skip other support features. Afterwards, explain implicit vs explicit vs fluent waits, why mixing them is risky and why Thread.sleep makes tests slow and flaky."
       minutes: 60
   - slug: qa-selenium-alerts-frames-windows-actions
@@ -282,6 +299,7 @@ topics:
     requires: [qa-java-collections]
     learn:
       primary: qa-res-testng-docs
+      alternates: [qax-baeldung-testng, qa-allure-testng]
       focus: "In TestNG Documentation read 3.2 Annotations, 3.3 testng.xml, 3.5 (groups), 3.6.2 Parameters with DataProviders, 3.11 Parallelism and 3.17 TestNG Listeners; skip 3.13-3.16. Afterwards, build a parallel suite XML with groups and a listener."
       minutes: 150
   - slug: qa-selenium-grid-docker
@@ -294,6 +312,7 @@ topics:
     requires: [qa-testng]
     learn:
       primary: qa-selenium-docs
+      alternates: [qax-docker-selenium-repo, qax-docker-get-started, qax-fcc-docker-course-video]
   - slug: qa-playwright-architecture
     title: "Playwright architecture vs Selenium: browser contexts, auto-waiting, isolation"
     unit: UI automation with Playwright
@@ -304,7 +323,7 @@ topics:
     requires: [qa-typescript-essentials]
     learn:
       primary: qa-playwright-docs
-      alternates: [qa-playwright-java-docs]
+      alternates: [qa-playwright-java-docs, qa-tau-playwright-intro, qax-playwright-browser-contexts]
       focus: "In playwright.dev read 'Isolation' (browser contexts) and 'Auto-waiting'; skip library mode. Afterwards, explain how Playwright differs from Selenium: one connection per browser, fresh context per test, actionability checks."
       minutes: 45
   - slug: qa-playwright-locators-assertions
@@ -330,7 +349,7 @@ topics:
     requires: [qa-playwright-locators-assertions]
     learn:
       primary: qa-playwright-docs
-      alternates: [qa-testers-talk-playwright-ts-index, qa-playwright-java-docs]
+      alternates: [qa-testers-talk-playwright-ts-index, qa-playwright-java-docs, qa-tau-playwright-intro, qax-playwright-test-fixtures]
       focus: "In playwright.dev Playwright Test read 'Fixtures', 'Configuration', 'Projects', 'Parallelism' and 'Retries'; skip Emulation. Afterwards, write a custom fixture and a config with multiple browser projects, workers and CI retries."
       minutes: 120
   - slug: qa-playwright-auth-state
@@ -343,7 +362,7 @@ topics:
     requires: [qa-playwright-fixtures-config-parallelism]
     learn:
       primary: qa-playwright-docs
-      alternates: [qa-testers-talk-playwright-ts-index]
+      alternates: [qa-testers-talk-playwright-ts-index, qax-playwright-auth, qax-checkly-playwright-auth]
       focus: "Read the playwright.dev 'Authentication' guide and 'Global setup and teardown'. Afterwards, log in once in a setup project, save storage state, reuse it across tests and explain when per-worker accounts are needed."
       minutes: 60
   - slug: qa-playwright-network-mocking
@@ -356,7 +375,7 @@ topics:
     requires: [qa-playwright-fixtures-config-parallelism]
     learn:
       primary: qa-playwright-docs
-      alternates: [qa-testers-talk-playwright-ts-index]
+      alternates: [qa-testers-talk-playwright-ts-index, qax-playwright-mock-apis, qax-checkly-playwright-intercept]
       focus: "Read the playwright.dev 'Mock APIs' and 'Network' guides; skip 'Mock browser APIs'. Afterwards, intercept a route, fulfil it with a stubbed JSON response, modify a real response and wait for a specific request."
       minutes: 60
   - slug: qa-playwright-trace-debugging-codegen
@@ -382,6 +401,7 @@ topics:
     requires: [qa-playwright-fixtures-config-parallelism]
     learn:
       primary: qa-playwright-docs
+      alternates: [qax-playwright-visual-comparisons, qax-playwright-accessibility-testing, qax-axe-core-repo]
   - slug: qa-playwright-agents-ai-testing
     title: "Playwright Agents and AI-assisted test generation (awareness)"
     unit: UI automation with Playwright
@@ -392,7 +412,7 @@ topics:
     requires: [qa-playwright-trace-debugging-codegen]
     learn:
       primary: qa-playwright-docs
-      alternates: [qa-playwright-release-notes]
+      alternates: [qa-playwright-release-notes, qax-playwright-test-agents, qax-debbie-codes-playwright-agents, qax-playwright-mcp-repo]
   - slug: qa-http-rest-fundamentals
     title: "HTTP and REST fundamentals: methods, status codes, headers, idempotency, JSON"
     unit: API testing
@@ -402,7 +422,7 @@ topics:
     must: true
     learn:
       primary: qa-tau-exploring-service-apis
-      alternates: [qa-restful-booker]
+      alternates: [qa-restful-booker, fe-mdn-http]
       focus: "TAU 'Exploring Service APIs': watch Chapter 1 'Intro to API testing' and Chapter 2 'Exploring APIs with Postman'; skip chapter 4. Afterwards, explain methods, status code classes, headers and idempotency, and hit restful-booker by hand."
       minutes: 60
   - slug: qa-postman-newman
@@ -415,7 +435,7 @@ topics:
     requires: [qa-http-rest-fundamentals]
     learn:
       primary: qa-tau-postman
-      alternates: [qa-automationexercise-api-list]
+      alternates: [qa-automationexercise-api-list, qax-postman-newman-docs, qax-postman-scripts-docs, qax-fcc-postman-course-video]
       focus: "TAU Postman course: do Chapters 1.1-1.3 and Chapter 5 'Newman Runner'; skip mocks, monitors, workspaces. Environments, variables and test scripts: practise by subject on the practice API. Afterwards, run a collection with Newman in CLI."
       minutes: 120
   - slug: qa-api-auth
@@ -428,7 +448,7 @@ topics:
     requires: [qa-http-rest-fundamentals]
     learn:
       primary: qa-rest-assured-usage
-      alternates: [qa-restful-booker]
+      alternates: [qa-restful-booker, qax-postman-authorization-types, fex-jwt-io-introduction]
       focus: "Read the REST Assured 'Authentication' page (basic, preemptive, OAuth, form). Learn bearer/JWT and OAuth 2.0 flows conceptually by subject. Afterwards, get a token from restful-booker /auth and send it on a protected request."
       minutes: 60
   - slug: qa-rest-assured-basics
@@ -454,7 +474,7 @@ topics:
     requires: [qa-rest-assured-basics]
     learn:
       primary: qa-rest-assured-usage
-      alternates: [qa-expandtesting-practice]
+      alternates: [qa-expandtesting-practice, qax-baeldung-jackson-objectmapper, qax-json-schema-getting-started]
       focus: "In REST Assured docs read 'Getting response data', 'Object mapping' and 'JSON Schema validation'. Afterwards, extract nested values with JsonPath, deserialize a response into a POJO with Jackson and validate it against a schema."
       minutes: 120
   - slug: qa-api-request-chaining-crud
@@ -480,7 +500,7 @@ topics:
     requires: [qa-playwright-fixtures-config-parallelism, qa-http-rest-fundamentals]
     learn:
       primary: qa-playwright-docs
-      alternates: [qa-practice-software-testing]
+      alternates: [qa-practice-software-testing, qax-playwright-api-testing]
       focus: "Read the playwright.dev 'API testing' guide fully. Afterwards, use the request fixture to create data via API, then verify it in the UI (hybrid test) on Practice Software Testing, and share auth between API and browser context."
       minutes: 75
   - slug: qa-api-mocking-contract-testing
@@ -491,6 +511,11 @@ topics:
     importance: 2
     must: false
     requires: [qa-api-request-chaining-crud]
+    learn:
+      primary: qax-pact-docs
+      alternates: [qax-wiremock-docs, qax-fowler-contract-test]
+      focus: "Read what contract testing is in the Pact docs and stub one endpoint in WireMock. Afterwards: explain when you mock a dependency, when you write a consumer contract, and what each one cannot catch."
+      minutes: 90
   - slug: qa-graphql-testing
     title: "GraphQL testing basics"
     unit: API testing
@@ -499,6 +524,11 @@ topics:
     importance: 2
     must: false
     requires: [qa-api-request-chaining-crud]
+    learn:
+      primary: fex-graphql-learn
+      alternates: [qax-postman-graphql, qax-countries-graphql-repo]
+      focus: "Learn queries, mutations, variables and errors, then send queries to the public countries API from Postman. Afterwards: explain why GraphQL errors can come back with HTTP 200 and how you assert on them."
+      minutes: 90
   - slug: qa-sql-select-dml
     title: "SQL: SELECT, WHERE, ORDER BY, LIMIT; DML basics"
     unit: SQL
@@ -508,7 +538,7 @@ topics:
     must: true
     learn:
       primary: qa-sqlbolt
-      alternates: [fr-leetcode-top-sql-50]
+      alternates: [fr-leetcode-top-sql-50, jb-postgres-sql-tutorial]
       focus: "SQLBolt: do Lessons 1-4, the SELECT review, and Lessons 13-15 (insert, update, delete); skip 16-18. Solve every exercise. Afterwards, write filtered, sorted, limited queries and safe UPDATE/DELETE with WHERE from memory."
       minutes: 90
     practice:
@@ -523,7 +553,7 @@ topics:
     requires: [qa-sql-select-dml]
     learn:
       primary: qa-sqlbolt
-      alternates: [fr-leetcode-top-sql-50]
+      alternates: [fr-leetcode-top-sql-50, qax-postgres-tutorial-joins]
       focus: "SQLBolt Lessons 6 'Multi-table queries with JOINs', 7 'OUTER JOINs' and 8 'A short note on NULLs'; then LeetCode SQL 50 'Basic Joins'. Self join by subject. Afterwards, choose inner vs left join and handle NULLs correctly."
       minutes: 90
     practice:
@@ -539,7 +569,7 @@ topics:
     requires: [qa-sql-joins]
     learn:
       primary: qa-sqlbolt
-      alternates: [fr-leetcode-top-sql-50]
+      alternates: [fr-leetcode-top-sql-50, qax-postgres-tutorial-aggregates]
       focus: "SQLBolt Lessons 9-12 (expressions, aggregates, order of execution), then LeetCode SQL 50 'Basic Aggregate Functions', 'Sorting and Grouping' and 'Subqueries'. Afterwards, write GROUP BY/HAVING and nth-highest-salary queries."
       minutes: 120
     practice:
@@ -555,7 +585,7 @@ topics:
     requires: [qa-sql-group-by-subqueries]
     learn:
       primary: fr-leetcode-top-sql-50
-      alternates: [qa-sqlbolt]
+      alternates: [qa-sqlbolt, frx-postgres-window-functions]
     practice:
       core: ["leetcode:176", "leetcode:177", "leetcode:178", "leetcode:184"]
       stretch: ["leetcode:185", "leetcode:180"]
@@ -567,6 +597,11 @@ topics:
     importance: 3
     must: false
     requires: [qa-sql-group-by-subqueries, qa-java-exceptions-file-io]
+    learn:
+      primary: qax-oracle-jdbc-basics
+      alternates: [qax-baeldung-jdbc, qax-testcontainers-java]
+      focus: "Connect, run a PreparedStatement and read a ResultSet, then run the same check against a Testcontainers Postgres. Afterwards: write a test that creates an order through the API and verifies the row in the database."
+      minutes: 90
   - slug: qa-page-object-model
     title: "Page Object Model (and PageFactory critique), component objects"
     unit: Framework design and reporting
@@ -577,7 +612,7 @@ topics:
     requires: [qa-selenium-tables-dynamic-elements-files]
     learn:
       primary: qa-selenium-docs
-      alternates: [qa-playwright-docs]
+      alternates: [qa-playwright-docs, qax-fowler-page-object, qax-selenium-page-object-models, qax-playwright-pom]
       focus: "In Selenium docs 'Test Practices' read 'Page object models' under Encouraged; then playwright.dev 'Page object models'. PageFactory critique by subject. Afterwards, design page and component objects with no assertions inside them."
       minutes: 60
   - slug: qa-data-driven-config
@@ -590,6 +625,7 @@ topics:
     requires: [qa-page-object-model, qa-java-exceptions-file-io]
     learn:
       primary: qa-res-apache-poi-quick-guide
+      alternates: [qax-baeldung-apache-poi, qax-playwright-parameterize, qa-res-testng-docs]
       focus: "Apache POI quick guide: read 'Files vs InputStreams', 'Iterate over rows and cells' and 'Getting the cell contents'; skip formatting and drawing. JSON/CSV and env configs by subject. Afterwards, feed Excel rows into a DataProvider."
       minutes: 90
   - slug: qa-framework-design-patterns
@@ -602,6 +638,7 @@ topics:
     requires: [qa-java-oop-pillars, qa-page-object-model]
     learn:
       primary: refactoring-guru-patterns-java
+      alternates: [qax-baeldung-threadlocal, qax-baeldung-java-singleton]
       focus: "On Refactoring.Guru read Singleton, Factory Method and Builder (main article and Java example); skip other patterns. ThreadLocal by subject. Afterwards, implement a thread-safe ThreadLocal driver factory and a test-data builder."
       minutes: 120
   - slug: qa-reporting-logging
@@ -614,7 +651,7 @@ topics:
     requires: [qa-page-object-model]
     learn:
       primary: qa-allure-testng
-      alternates: [qa-allure-playwright, qa-allure-playwright-java, qa-allure-3]
+      alternates: [qa-allure-playwright, qa-allure-playwright-java, qa-allure-3, qax-log4j2-manual, qax-baeldung-log4j2]
       focus: "Allure TestNG reference: read 'Test steps', 'Attachments', 'Parametrized tests' and 'Results history'; skip TestOps fields. ExtentReports and Log4j2 by subject. Afterwards, attach screenshots on failure and produce a report with steps."
       minutes: 90
   - slug: qa-bdd-cucumber
@@ -625,6 +662,11 @@ topics:
     importance: 3
     must: false
     requires: [qa-page-object-model]
+    learn:
+      primary: qax-cucumber-10-minute-tutorial
+      alternates: [qax-automation-panda-introducing-bdd, qax-fowler-given-when-then]
+      focus: "Do the 10-minute tutorial, then wire step definitions to your page objects and add a Before hook. Afterwards: explain when BDD helps (shared language with product) and when it only adds a layer of glue code."
+      minutes: 180
   - slug: qa-ci-pipelines-for-tests
     title: "GitHub Actions or Jenkins pipeline for tests; artifacts and reports"
     unit: CI/CD, debugging and strategy
@@ -635,7 +677,7 @@ topics:
     requires: [qa-git-basics, qa-reporting-logging]
     learn:
       primary: qa-playwright-docs
-      alternates: [qa-selenium-docs]
+      alternates: [qa-selenium-docs, qax-github-actions-docs, qax-jenkins-pipeline-getting-started, qax-fcc-github-actions-guide]
       focus: "Read playwright.dev 'Setting up CI' and follow its GitHub Actions example; Jenkins by subject. Afterwards, write a workflow that installs browsers, runs tests on push and uploads the HTML report and traces as artifacts."
       minutes: 90
   - slug: qa-docker-parallel-sharding
@@ -648,7 +690,7 @@ topics:
     requires: [qa-ci-pipelines-for-tests]
     learn:
       primary: qa-playwright-docs
-      alternates: [qa-selenium-docs]
+      alternates: [qa-selenium-docs, qax-playwright-sharding, qax-docker-get-started, ops-helsinki-devops-with-docker]
       focus: "In playwright.dev read 'Sharding' and the Docker page under 'Integrations'; Docker basics by subject. Afterwards, run tests inside the official image, split a suite across shards in CI and merge the shard reports."
       minutes: 90
   - slug: qa-flaky-test-diagnosis
@@ -674,7 +716,7 @@ topics:
     requires: [qa-test-pyramid-automation-roi]
     learn:
       primary: qa-tau-exploring-service-apis
-      alternates: [qa-roadmap-sh-qa]
+      alternates: [qa-roadmap-sh-qa, qax-heuristic-test-strategy-model]
       focus: "TAU 'Exploring Service APIs': watch Chapter 3.0 'POISED API testing strategy' and 3.6 'Data'. Risk-based prioritisation and environments by subject. Afterwards, write a one-page test strategy with scope, risks, test data and environments."
       minutes: 75
   - slug: qa-performance-testing-basics
@@ -687,7 +729,7 @@ topics:
     requires: [qa-http-rest-fundamentals]
     learn:
       primary: qa-k6-get-started
-      alternates: [qa-k6-test-types]
+      alternates: [qa-k6-test-types, qax-jmeter-web-test-plan, qax-grafana-types-of-load-testing]
   - slug: qa-dsa-subset
     title: "DSA subset for SDETs: strings, arrays, hashing, two pointers, stack, basic linked list"
     unit: DSA and interview readiness
@@ -698,6 +740,7 @@ topics:
     requires: [qa-java-collections]
     learn:
       primary: neetcode-150
+      alternates: [fr-kunal-java-dsa-course, fr-striver-arrays-playlist]
       focus: "NeetCode 150: do only Arrays & Hashing, Two Pointers, Stack and the easy Linked List problems; skip trees, graphs and DP. Afterwards, solve an easy-medium string/array problem in 25 minutes and explain its complexity."
       minutes: 900
     practice:
@@ -713,5 +756,6 @@ topics:
     requires: [qa-page-object-model]
     learn:
       primary: fe-tih-behavioral
+      alternates: [qax-mot-explain-framework-thread, qax-promode-explain-framework, dox-amazon-leadership-principles]
       focus: "Tech Interview Handbook: read '1. Learn the STAR answer format', '2. Organize your key stories' and '3. Prepare answers to the Big Three Questions'. Afterwards, deliver a 2-minute framework pitch, a switch story and a bug-advocacy story."
       minutes: 60

@@ -11,7 +11,7 @@ export function useSession(): SessionUser | null {
     let cancelled = false;
     api.GET("/api/v1/me").then(({ data, response }) => {
       if (cancelled) return;
-      if (response.status === 401) router.replace("/sign-in");
+      if (response.status === 401) router.replace(`/sign-in?next=${encodeURIComponent(window.location.pathname)}`);
       else if (data) setUser(data);
     });
     return () => {

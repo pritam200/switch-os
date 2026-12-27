@@ -62,7 +62,14 @@ export default function TodayPage() {
 
   async function replanWeek() {
     const { response } = await api.POST("/api/v1/plan/reschedule", { body: {} });
-    if (response.status === 402) setBlocked(true);
+    if (response.status === 402) {
+      setBlocked(true);
+      return;
+    }
+    if (response.ok) {
+      setCelebrate("Re-planned. Missed work is spread over the coming days and your finish date is updated.");
+      setTimeout(() => setCelebrate(null), 3500);
+    }
     await load();
   }
 
@@ -81,7 +88,7 @@ export default function TodayPage() {
             <p className="text-sm text-white/50">
               {new Date(`${today.date}T00:00:00`).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}
             </p>
-            <h1 className="text-3xl font-bold">Tonight&apos;s plan</h1>
+            <h1 className="text-3xl font-bold">Today&apos;s plan</h1>
           </div>
           <p className="text-sm text-white/60">{done} / {planned} min</p>
         </div>
@@ -91,6 +98,15 @@ export default function TodayPage() {
           </Notice>
         )}
         {celebrate && <Notice tone="ok">{celebrate}</Notice>}
+        {(practice?.missedTasks ?? 0) > 0 && (
+          <Card className="flex flex-wrap items-center justify-between gap-3 ring-flame/30">
+            <p className="text-sm">
+              <b>{practice?.missedTasks} task{practice?.missedTasks === 1 ? "" : "s"} overdue</b>
+              <span className="text-white/60"> from earlier days. Re-plan to fit them into the coming days.</span>
+            </p>
+            <Button onClick={replanWeek}>Re-plan now</Button>
+          </Card>
+        )}
         {tasks.length === 0 && (
           <Card>
             <p className="text-lg font-semibold">Nothing scheduled today.</p>
@@ -146,7 +162,7 @@ export default function TodayPage() {
                 <div className="flex flex-col gap-2 sm:pl-[60px]">
                   <p className="text-xs text-white/40">Work through these, mark each one, then tick the task:</p>
                   {(practice?.tasks?.[String(t.id)] ?? []).map((r) => (
-                    <QuestionRow key={r.item?.key} item={r.item!} progress={r.progress} compact onBlocked={() => setBlocked(true)} />
+                    <QuestionRow key={r.item?.key} item={r.item!} progress={r.progress} note={r.note} compact onBlocked={() => setBlocked(true)} />
                   ))}
                 </div>
               )}

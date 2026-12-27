@@ -137,7 +137,11 @@ class ProductFlowTest {
         assertThat(publicReport.getStatus()).isEqualTo(200);
         assertThat(publicReport.getContentAsString()).contains("Demo track").doesNotContain("asha");
 
-        assertThat(read(me.postJson("/api/v1/plan/replan", "{}")).path("versionNo").asInt()).isEqualTo(2);
+        JsonNode afterPass = read(me.get("/api/v1/plan"));
+        assertThat(afterPass.path("versionNo").asInt()).isEqualTo(2);
+        assertThat(afterPass.path("topics").toString()).doesNotContain("\"slug\":\"arrays\"");
+        assertThat(read(me.postJson("/api/v1/plan/replan", "{}")).path("versionNo").asInt()).isEqualTo(3);
+        assertThat(read(me.postJson("/api/v1/plan/undo", "{}")).path("versionNo").asInt()).isEqualTo(2);
         assertThat(read(me.postJson("/api/v1/plan/undo", "{}")).path("versionNo").asInt()).isEqualTo(1);
         assertThat(me.postJson("/api/v1/plan/undo", "{}").getStatus()).isEqualTo(409);
 
@@ -152,7 +156,7 @@ class ProductFlowTest {
         JsonNode afterResource = read(me.get("/api/v1/plan"));
         assertThat(afterResource.path("createdBy").asString()).isEqualTo("add_resource");
         assertThat(afterResource.path("topics").toString()).contains("Using your resource");
-        assertThat(afterResource.path("versionNo").asInt()).isEqualTo(3);
+        assertThat(afterResource.path("versionNo").asInt()).isEqualTo(4);
         assertThat(read(me.postJson("/api/v1/plan/undo", "{}")).path("versionNo").asInt()).isEqualTo(1);
         me.postJson("/api/v1/resources",
                 "{\"title\":\"My notes\",\"url\":\"https://example.com/notes\",\"sections\":[{\"section\":\"Hashing\",\"topicSlug\":\"arrays\"}]}");

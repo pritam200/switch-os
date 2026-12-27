@@ -2,7 +2,7 @@ import Link from "next/link";
 import { LandingExtras } from "@/components/landing-extras";
 
 const STEPS = [
-  { icon: "🎯", title: "Tell us the job", text: "Your role, years, target companies and the hours you really have." },
+  { icon: "🎯", title: "Tell us the job", text: "Your role, years, the kind of company you want and the hours you really have." },
   { icon: "🧭", title: "Get your roadmap", text: "Every topic ordered and explained. Nothing you already know." },
   { icon: "🔥", title: "Show up tonight", text: "A short plan each night, with revision built in, streaks and XP." },
 ];
@@ -24,7 +24,7 @@ export default function Home() {
             Know exactly what to study <span className="bg-gradient-to-r from-violet to-mint bg-clip-text text-transparent">tonight</span> to land the switch.
           </h1>
           <p className="max-w-xl text-lg text-white/70">
-            A personal roadmap built from your role, your hours and your target companies, with every step explained.
+            A personal roadmap built from your role, your hours and the kind of company you are aiming for, with every step explained. Done in 16 weeks or less.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link href="/sign-in" className="rounded-xl bg-violet px-6 py-3 text-lg font-semibold shadow-lg shadow-violet/30 hover:bg-violet/90">

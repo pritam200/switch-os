@@ -30,3 +30,5 @@ export type ScheduleWeek = S["ScheduleWeek"];
 export type ScheduleDay = S["ScheduleDay"];
 export type ScheduleTask = S["ScheduleTask"];
 export type Tracker = S["Tracker"];
+export type LiveReport = S["LiveReport"];
+export type AreaReport = S["AreaReport"];

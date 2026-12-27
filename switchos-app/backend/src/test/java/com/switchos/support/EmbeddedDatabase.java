@@ -3,6 +3,8 @@ package com.switchos.support;
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import javax.sql.DataSource;
 
 public final class EmbeddedDatabase {
@@ -21,6 +23,21 @@ public final class EmbeddedDatabase {
             }
         }
         return postgres;
+    }
+
+    public static synchronized String persistent(Path dataDirectory) {
+        if (postgres == null) {
+            try {
+                Files.createDirectories(dataDirectory);
+                postgres = EmbeddedPostgres.builder()
+                        .setDataDirectory(dataDirectory.toAbsolutePath())
+                        .setCleanDataDirectory(false)
+                        .start();
+            } catch (IOException e) {
+                throw new UncheckedIOException("Could not start embedded Postgres in " + dataDirectory, e);
+            }
+        }
+        return jdbcUrl();
     }
 
     public static DataSource dataSource() {

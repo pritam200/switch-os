@@ -24,6 +24,26 @@ export function SignInForm() {
     setProviders({ email: data?.email ?? true, google: data?.google ?? false });
   }, []));
 
+  const next = (() => {
+    const n = params.get("next");
+    return n && /^\/[a-z0-9/_\-#.]*$/i.test(n) && !n.startsWith("//") ? n : "/today";
+  })();
+
+  useEffect(() => {
+    api.GET("/api/v1/me").then(({ response }) => {
+      if (response.ok) router.replace(next);
+    });
+  }, [router, next]);
+
+  const [resent, setResent] = useState(false);
+  async function resend() {
+    setResent(false);
+    const { response } = await api.POST("/api/v1/auth/email-code", { body: { email } });
+    if (response.status === 202) setResent(true);
+    else if (response.status === 429) setError("Too many codes requested. Wait a few minutes and try again.");
+    else setError("We couldn't send a code right now. Please try again.");
+  }
+
   useEffect(() => {
     const ref = params.get("ref");
     if (ref && /^[A-Za-z0-9]{4,16}$/.test(ref)) {
@@ -57,7 +77,7 @@ export function SignInForm() {
     const { response } = await api.POST("/api/v1/auth/email-code/verify", { body: { email, code, ref } });
     setBusy(false);
     if (response.ok) {
-      router.replace("/today");
+      router.replace(next);
     } else {
       setError("That code is wrong or has expired.");
     }
@@ -83,9 +103,12 @@ export function SignInForm() {
                  value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
                  className={`${input} tracking-[0.5em] text-center text-xl`} placeholder="••••••" />
           <button type="submit" disabled={busy || code.length !== 6} className={button}>{busy ? "Checking…" : "Sign in"}</button>
-          <button type="button" onClick={() => { setStep("email"); setCode(""); }} className="text-sm text-white/60 hover:text-white">
-            Use a different email
-          </button>
+          <div className="flex justify-between text-sm">
+            <button type="button" onClick={resend} className="text-white/60 hover:text-white">{resent ? "New code sent" : "Resend code"}</button>
+            <button type="button" onClick={() => { setStep("email"); setCode(""); setResent(false); }} className="text-white/60 hover:text-white">
+              Use a different email
+            </button>
+          </div>
         </form>
       )}
       {providers?.email === false && (

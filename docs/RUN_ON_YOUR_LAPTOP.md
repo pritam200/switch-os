@@ -98,6 +98,8 @@ The API is now on http://localhost:8080 and Swagger UI is at http://localhost:80
 
 Leave this terminal open. Sign-in codes appear here.
 
+Accounts, answers, plans and progress are saved in `switchos-app/backend/.devdb`, so they are still there after you restart the API. To start again with an empty database, stop the API and delete that folder. Content you edit in `switchos-content` is loaded as a new release on the next start.
+
 ## 5. Start the web app (terminal 2)
 
 ```bash

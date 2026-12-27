@@ -62,9 +62,14 @@ class RoadmapEngineTest {
         var tight = profile(1, Map.of("dsa", 0, "frontend", 0), 3, START.plusWeeks(6), Set.of(), null);
         PlanResult r = RoadmapEngine.build(GRAPH, tight, List.of(), 1);
         assertThat(r.feasibility().status()).isEqualTo(Status.RED);
-        assertThat(r.feasibility().options()).hasSize(3);
-        assertThat(r.topics().subList(r.cutIndex(), r.topics().size())).allMatch(PlannedTopic::cut).noneMatch(PlannedTopic::must);
-        assertThat(r.topics().subList(r.cutIndex(), r.topics().size())).allMatch(t -> t.reason().startsWith("Nice-to-have; left out"));
+        assertThat(r.feasibility().options()).anyMatch(o -> o.startsWith("Study ")).anyMatch(o -> o.contains("moved to optional"));
+        List<PlannedTopic> cut = r.topics().subList(r.cutIndex(), r.topics().size());
+        assertThat(cut).isNotEmpty().allMatch(PlannedTopic::cut);
+        assertThat(cut).allMatch(t -> t.must() ? t.reason().contains("moved to optional") : t.reason().startsWith("Nice-to-have; left out"));
+        Set<String> kept = new HashSet<>();
+        r.topics().subList(0, r.cutIndex()).forEach(t -> kept.add(t.slug()));
+        assertThat(kept).doesNotContain("perf");
+        assertThat(r.feasibility().plannedHours()).isLessThanOrEqualTo(r.feasibility().availableHours());
     }
 
     @Test

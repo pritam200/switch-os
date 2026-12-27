@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { api } from "@/lib/api/client";
 import type { ItemProgress, PracticeItem } from "@/lib/types";
 
@@ -35,22 +36,117 @@ export function formatDay(date?: string) {
   return new Date(`${date}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
 }
 
+const SANDBOX: Record<string, { label: string; url: string }[]> = {
+  "java-backend": [{ label: "Run Java in OneCompiler", url: "https://onecompiler.com/java" }],
+  frontend: [
+    { label: "Open a React sandbox (StackBlitz)", url: "https://stackblitz.com/fork/react" },
+    { label: "TypeScript playground", url: "https://www.typescriptlang.org/play" },
+  ],
+  "devops-sre": [
+    { label: "Free Linux / Kubernetes playground (Killercoda)", url: "https://killercoda.com/playgrounds" },
+    { label: "Play with Docker", url: "https://labs.play-with-docker.com/" },
+  ],
+  sdet: [
+    { label: "Playwright playground", url: "https://try.playwright.tech/" },
+    { label: "Run Java in OneCompiler", url: "https://onecompiler.com/java" },
+  ],
+  "fresher-sde": [
+    { label: "Run Java in OneCompiler", url: "https://onecompiler.com/java" },
+    { label: "Run Python in OneCompiler", url: "https://onecompiler.com/python" },
+  ],
+};
+
+const RUNNABLE = new Set(["hands_on", "output", "debugging"]);
+
+export function practiceLinks(kind?: string, track?: string): { label: string; url: string }[] {
+  if (kind === "design") return [{ label: "Sketch it on Excalidraw (free, no sign-in)", url: "https://excalidraw.com/" }];
+  if (kind && RUNNABLE.has(kind) && track) return SANDBOX[track] ?? [];
+  return [];
+}
+
+export function NoteBox({
+  noteKey,
+  topic,
+  initial,
+  placeholder,
+  rows = 4,
+  onBlocked,
+  onSaved,
+}: {
+  noteKey: string;
+  topic: string;
+  initial?: string | null;
+  placeholder: string;
+  rows?: number;
+  onBlocked?: () => void;
+  onSaved?: (body: string) => void;
+}) {
+  const [text, setText] = useState(initial ?? "");
+  const [state, setState] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const saved = useRef(initial ?? "");
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  async function save(value: string) {
+    if (value.trim() === saved.current.trim()) return;
+    setState("saving");
+    const { data, response } = await api.PUT("/api/v1/notes", { body: { key: noteKey, topic, body: value } });
+    if (response.status === 402) {
+      setState("idle");
+      onBlocked?.();
+      return;
+    }
+    if (!data) {
+      setState("error");
+      return;
+    }
+    saved.current = value;
+    setState("saved");
+    onSaved?.(value.trim());
+  }
+
+  useEffect(() => () => {
+    if (timer.current) clearTimeout(timer.current);
+  }, []);
+
+  function change(value: string) {
+    setText(value);
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => save(value), 1200);
+  }
+
+  return (
+    <div className="flex flex-col gap-1">
+      <textarea value={text} onChange={(e) => change(e.target.value)} onBlur={() => save(text)} rows={rows} maxLength={4000}
+        placeholder={placeholder} aria-label={placeholder}
+        className="w-full resize-y rounded-lg bg-night-2 px-3 py-2 text-sm text-white/90 outline-none ring-1 ring-white/10 placeholder:text-white/30 focus:ring-violet" />
+      <p className="text-right text-[11px] text-white/40">
+        {state === "saving" ? "Saving…" : state === "saved" ? "Saved to your Notes" : state === "error" ? "Couldn't save. Try again." : "Saved automatically · see all in Notes"}
+      </p>
+    </div>
+  );
+}
+
 export function QuestionRow({
   item,
   progress,
+  note,
+  track,
   onChange,
   onBlocked,
   compact = false,
 }: {
   item: PracticeItem;
   progress?: ItemProgress | null;
+  note?: string | null;
+  track?: string;
   onChange?: (p: ItemProgress | undefined, xp: number) => void;
   onBlocked?: () => void;
   compact?: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  const [reveal, setReveal] = useState(false);
   const [state, setState] = useState<ItemProgress | undefined>(progress ?? undefined);
-  const [note, setNote] = useState(progress?.note ?? "");
+  const [hasNote, setHasNote] = useState(Boolean(note));
   const [busy, setBusy] = useState(false);
   const [flash, setFlash] = useState<string | null>(null);
   const status = state?.status;
@@ -59,7 +155,7 @@ export function QuestionRow({
     setBusy(true);
     const next = status === value ? "todo" : value;
     const { data, response } = await api.PUT("/api/v1/practice", {
-      body: { key: item.key, topic: item.topicSlug, status: next, minutes: next === "todo" ? 0 : item.minutes, note: note.trim() || undefined },
+      body: { key: item.key, topic: item.topicSlug, status: next, minutes: next === "todo" ? 0 : item.minutes },
     });
     setBusy(false);
     if (response.status === 402) {
@@ -77,8 +173,9 @@ export function QuestionRow({
   }
 
   const isProblem = item.kind === "problem";
+  const links = practiceLinks(item.kind, track);
   return (
-    <div className={`rounded-xl bg-night ring-1 transition ${status ? "ring-white/10" : "ring-white/5"} ${compact ? "p-3" : "p-4"}`}>
+    <div id={`q-${item.key}`} className={`rounded-xl bg-night ring-1 transition ${status ? "ring-white/10" : "ring-white/5"} ${compact ? "p-3" : "p-4"}`}>
       <div className="flex items-start gap-3">
         <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${status ? STATUS_DOT[status] : "bg-white/15"}`} />
         <div className="min-w-0 flex-1">
@@ -88,31 +185,80 @@ export function QuestionRow({
             <span className="text-white/40">~{item.minutes} min</span>
             {item.premium && <span className="text-gold">premium</span>}
             {state?.nextReviewOn && <span className="text-white/40">· review {formatDay(state.nextReviewOn)}</span>}
+            {hasNote && <span className="text-violet">· has a note</span>}
             {flash && <span className="font-semibold text-mint">{flash}</span>}
           </div>
-          {isProblem ? (
-            <a href={item.url} target="_blank" rel="noopener noreferrer" className="mt-1 block font-semibold hover:text-violet">
-              {item.title} <span className="text-xs text-white/40">↗</span>
-            </a>
-          ) : (
-            <button onClick={() => setOpen(!open)} className="mt-1 block text-left font-medium leading-snug hover:text-violet">
-              {item.title}
-            </button>
-          )}
+          <button onClick={() => setOpen(!open)} aria-expanded={open} className="mt-1 block text-left font-medium leading-snug hover:text-violet">
+            {item.title}
+          </button>
         </div>
       </div>
-      {!isProblem && open && (
-        <div className="mt-3 ml-5 rounded-lg bg-night-2 p-3 text-sm">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-white/40">A strong answer covers</p>
-          <ul className="list-disc space-y-1 pl-5 text-white/80">
-            {(item.keyPoints ?? []).map((k) => <li key={k}>{k}</li>)}
-          </ul>
+
+      {open && compact && (
+        <div className="mt-3 ml-5 flex flex-col gap-2 text-sm">
+          {isProblem ? (
+            <a href={item.url} target="_blank" rel="noopener noreferrer" className="self-start rounded-lg bg-violet px-3 py-1.5 text-xs font-semibold hover:bg-violet/90">
+              Solve it on the platform ↗
+            </a>
+          ) : (
+            <ul className="list-disc space-y-1 rounded-lg bg-night-2 p-3 pl-8 text-white/80">
+              {(item.keyPoints ?? []).map((k) => <li key={k}>{k}</li>)}
+            </ul>
+          )}
+          <Link href={`/topics/${item.topicSlug}#q-${item.key}`} className="text-xs text-violet hover:underline">Practise with notes on the topic page →</Link>
         </div>
       )}
+
+      {open && !compact && (
+        <div className="mt-3 ml-5 flex flex-col gap-3 rounded-lg bg-night-2/60 p-3 text-sm">
+          <p className="text-xs font-semibold uppercase tracking-wide text-white/40">Practise here</p>
+          {isProblem ? (
+            <div className="flex flex-col gap-2">
+              <p className="text-white/70">1. Solve it on the platform. Read the problem, code it, and pass the hidden tests.</p>
+              <a href={item.url} target="_blank" rel="noopener noreferrer" className="self-start rounded-lg bg-violet px-3 py-1.5 text-xs font-semibold hover:bg-violet/90">
+                Open the problem ↗
+              </a>
+              <p className="text-white/70">2. Note your approach, its time and space complexity, and the mistake you made.</p>
+            </div>
+          ) : (
+            <p className="text-white/70">
+              1. Answer out loud or write it below, as you would in the interview.{links.length > 0 && " Run or sketch it first if you need to:"}
+            </p>
+          )}
+          {links.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {links.map((l) => (
+                <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer"
+                  className="rounded-lg px-2.5 py-1 text-xs text-white/80 ring-1 ring-white/15 hover:text-white hover:ring-violet">{l.label} ↗</a>
+              ))}
+            </div>
+          )}
+          <NoteBox noteKey={item.key ?? ""} topic={item.topicSlug ?? ""} initial={note} onBlocked={onBlocked} onSaved={(b) => setHasNote(b.length > 0)}
+            placeholder={isProblem ? "My approach, complexity and the mistake I made…" : "My answer…"} />
+          {!isProblem && (
+            <div>
+              {!reveal ? (
+                <button onClick={() => setReveal(true)} className="rounded-lg px-2.5 py-1 text-xs text-white/70 ring-1 ring-white/15 hover:text-white">
+                  2. Compare with what a strong answer covers
+                </button>
+              ) : (
+                <div>
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-white/40">A strong answer covers</p>
+                  <ul className="list-disc space-y-1 pl-5 text-white/80">
+                    {(item.keyPoints ?? []).map((k) => <li key={k}>{k}</li>)}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
+          <p className="text-white/50">{isProblem ? "3." : "3."} Mark how it went. Solved questions come back for revision after 3, 7, 21 and 45 days.</p>
+        </div>
+      )}
+
       <div className="mt-3 ml-5 flex flex-wrap items-center gap-1.5">
-        {!isProblem && !open && (
-          <button onClick={() => setOpen(true)} className="rounded-lg px-2.5 py-1 text-xs text-white/50 ring-1 ring-white/10 hover:text-white">
-            Show key points
+        {!open && (
+          <button onClick={() => setOpen(true)} className="rounded-lg px-2.5 py-1 text-xs text-white/60 ring-1 ring-white/10 hover:text-white">
+            {compact ? (isProblem ? "Open" : "Show key points") : "Practise"}
           </button>
         )}
         {STATUS.filter((s) => s.value !== "mastered" || status === "solved" || status === "mastered").map((s) => (
@@ -121,10 +267,6 @@ export function QuestionRow({
             {s.label}
           </button>
         ))}
-        {!compact && (
-          <input value={note} onChange={(e) => setNote(e.target.value)} maxLength={2000} placeholder="Note to self (saved when you mark)"
-            className="ml-auto min-w-[12rem] flex-1 rounded-lg bg-night-2 px-2.5 py-1 text-xs text-white/80 outline-none ring-1 ring-white/5 placeholder:text-white/30 focus:ring-violet" />
-        )}
       </div>
     </div>
   );

@@ -52,6 +52,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["notes"];
+        put: operations["saveNote"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/notifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["notifications"];
+        put: operations["setNotifications"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/webhooks/razorpay": {
         parameters: {
             query?: never;
@@ -324,6 +356,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/billing/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/email-code": {
         parameters: {
             query?: never;
@@ -540,6 +588,38 @@ export interface paths {
             cookie?: never;
         };
         get: operations["skillReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["search"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["report"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1002,6 +1082,21 @@ export interface components {
             checkpointPassed?: boolean;
             hasCheckpoint?: boolean;
         };
+        NoteInput: {
+            key?: string;
+            topic?: string;
+            body?: string;
+        };
+        NoteRow: {
+            key?: string;
+            topicSlug?: string;
+            body?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+        };
+        NotificationPrefs: {
+            emailReminders?: boolean;
+        };
         WaitlistRequest: {
             /** Format: email */
             email: string;
@@ -1044,6 +1139,18 @@ export interface components {
             jdMatched?: string[];
             jdNotCovered?: string[];
             timeline?: components["schemas"]["TimelineOption"][];
+            /** Format: date */
+            startDate?: string;
+            /** Format: date */
+            finishDate?: string;
+            /** Format: date */
+            deadline?: string;
+            /** Format: int32 */
+            scheduledWeeks?: number;
+            /** Format: double */
+            weeklyHours?: number;
+            paceStatus?: string;
+            options?: string[];
         };
         SkillReportView: {
             id?: string;
@@ -1125,6 +1232,17 @@ export interface components {
             subscriptionId?: string;
             shortUrl?: string;
             plan?: string;
+        };
+        SubscriptionState: {
+            status?: string;
+            planCode?: string;
+            /** Format: date-time */
+            trialEndsAt?: string;
+            /** Format: date-time */
+            currentPeriodEnd?: string;
+            /** Format: date-time */
+            foundingPriceLockUntil?: string;
+            hasAccess?: boolean;
         };
         CodeRequest: {
             /** Format: email */
@@ -1269,6 +1387,7 @@ export interface components {
         Row: {
             item?: components["schemas"]["Item"];
             progress?: components["schemas"]["ItemProgress"];
+            note?: string;
         };
         TopicPractice: {
             focus?: string;
@@ -1278,6 +1397,8 @@ export interface components {
             resources?: {
                 [key: string]: components["schemas"]["ResourceState"];
             };
+            topicNote?: string;
+            track?: string;
         };
         Today: {
             /** Format: date */
@@ -1294,6 +1415,85 @@ export interface components {
                 [key: string]: components["schemas"]["Row"][];
             };
             due?: components["schemas"]["DueItem"][];
+            /** Format: int32 */
+            missedTasks?: number;
+        };
+        SearchHit: {
+            type?: string;
+            topicSlug?: string;
+            topicTitle?: string;
+            key?: string;
+            title?: string;
+            kind?: string;
+            snippet?: string;
+        };
+        AreaReport: {
+            slug?: string;
+            name?: string;
+            /** Format: int32 */
+            startLevel?: number;
+            /** Format: int32 */
+            targetLevel?: number;
+            /** Format: int32 */
+            score?: number;
+            /** Format: int32 */
+            topicsTotal?: number;
+            /** Format: int32 */
+            topicsDone?: number;
+            /** Format: int32 */
+            questionsTotal?: number;
+            /** Format: int32 */
+            questionsSolved?: number;
+            /** Format: int32 */
+            questionsRevise?: number;
+            /** Format: int32 */
+            checkpointsTotal?: number;
+            /** Format: int32 */
+            checkpointsPassed?: number;
+            /** Format: double */
+            hoursTotal?: number;
+            /** Format: double */
+            hoursDone?: number;
+            nextTopicSlug?: string;
+            nextTopicTitle?: string;
+        };
+        LiveReport: {
+            trackName?: string;
+            /** Format: int32 */
+            readinessPercent?: number;
+            /** Format: date */
+            startDate?: string;
+            /** Format: date */
+            finishDate?: string;
+            /** Format: date */
+            deadline?: string;
+            paceStatus?: string;
+            /** Format: int32 */
+            weeksLeft?: number;
+            /** Format: int32 */
+            missedTasks?: number;
+            /** Format: double */
+            plannedHoursPerWeek?: number;
+            /** Format: double */
+            doneHoursPerWeek?: number;
+            /** Format: int32 */
+            topicsTotal?: number;
+            /** Format: int32 */
+            topicsDone?: number;
+            /** Format: int32 */
+            questionsTotal?: number;
+            /** Format: int32 */
+            questionsSolved?: number;
+            /** Format: int32 */
+            checkpointsTotal?: number;
+            /** Format: int32 */
+            checkpointsPassed?: number;
+            /** Format: double */
+            hoursTotal?: number;
+            /** Format: double */
+            hoursDone?: number;
+            areas?: components["schemas"]["AreaReport"][];
+            focus?: string[];
         };
         Referral: {
             status?: string;
@@ -1368,12 +1568,31 @@ export interface components {
             /** Format: date */
             start?: string;
             headline?: string;
-            units?: string[];
+            topics?: components["schemas"]["WeekTopic"][];
             /** Format: int32 */
             minutes?: number;
             /** Format: int32 */
             minutesDone?: number;
             days?: components["schemas"]["ScheduleDay"][];
+        };
+        WeekTopic: {
+            slug?: string;
+            title?: string;
+            unit?: string;
+        };
+        NoteGroup: {
+            topicSlug?: string;
+            topicTitle?: string;
+            unit?: string;
+            notes?: components["schemas"]["NoteView"][];
+        };
+        NoteView: {
+            key?: string;
+            kind?: string;
+            title?: string;
+            body?: string;
+            /** Format: date-time */
+            updatedAt?: string;
         };
         CompanyView: {
             slug?: string;
@@ -1388,25 +1607,14 @@ export interface components {
             stem?: string;
             options?: string[];
         };
-        SubscriptionState: {
-            status?: string;
-            planCode?: string;
-            /** Format: date-time */
-            trialEndsAt?: string;
-            /** Format: date-time */
-            currentPeriodEnd?: string;
-            /** Format: date-time */
-            foundingPriceLockUntil?: string;
-            hasAccess?: boolean;
-        };
         Providers: {
             email?: boolean;
             google?: boolean;
         };
         CsrfToken: {
-            parameterName?: string;
-            token?: string;
             headerName?: string;
+            token?: string;
+            parameterName?: string;
         };
         CsrfResponse: {
             headerName?: string;
@@ -1560,6 +1768,94 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PlanView"];
+                };
+            };
+        };
+    };
+    notes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoteGroup"][];
+                };
+            };
+        };
+    };
+    saveNote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoteInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoteRow"];
+                };
+            };
+        };
+    };
+    notifications: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationPrefs"];
+                };
+            };
+        };
+    };
+    setNotifications: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NotificationPrefs"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationPrefs"];
                 };
             };
         };
@@ -2005,6 +2301,32 @@ export interface operations {
             };
         };
     };
+    cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    [key: string]: unknown;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubscriptionState"];
+                };
+            };
+        };
+    };
     requestCode: {
         parameters: {
             query?: never;
@@ -2317,6 +2639,48 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SkillReportView"];
+                };
+            };
+        };
+    };
+    search: {
+        parameters: {
+            query: {
+                q: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchHit"][];
+                };
+            };
+        };
+    };
+    report: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveReport"];
                 };
             };
         };
