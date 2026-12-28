@@ -86,6 +86,20 @@ public final class ContentLoader {
                             c.sourceCount())
                     .update();
         }
+        for (ContentModel.ExperienceDef e : bundle.experiences()) {
+            jdbc.sql("""
+                            insert into linked_experience (release_id, id, company, role, track_slug, interviewed_month, date_basis,
+                                                           outcome, experience_years, rounds, topics, summary, source, url)
+                            values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?::jsonb, ?::jsonb, ?, ?, ?)
+                            """)
+                    .params(releaseId, e.id(), e.company().trim(), e.role().trim(), e.track(),
+                            java.sql.Date.valueOf(e.interviewed() + "-01"), e.dateBasis() == null ? "interviewed" : e.dateBasis(),
+                            e.outcome(), e.experienceYears(),
+                            json.writeValueAsString(e.rounds() == null ? List.of() : e.rounds()),
+                            json.writeValueAsString(e.topics() == null ? List.of() : e.topics()),
+                            e.summary().trim(), e.source().trim(), e.url())
+                    .update();
+        }
         return releaseId;
     }
 

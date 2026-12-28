@@ -25,6 +25,7 @@ const GROUPS: { title: string; items: NavItem[] }[] = [
     title: "Practice",
     items: [
       { href: "/tracker", label: "Tracker", icon: "tracker", tone: "mint" },
+      { href: "/interviews", label: "Interviews", icon: "building", tone: "pink" },
       { href: "/notes", label: "Notes", icon: "notes", tone: "gold" },
       { href: "/search", label: "Search", icon: "search", tone: "sky" },
     ],

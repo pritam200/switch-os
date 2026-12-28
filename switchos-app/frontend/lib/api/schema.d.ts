@@ -356,6 +356,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/experiences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_1"];
+        put?: never;
+        post: operations["share_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/checkpoints/{topic}/attempts": {
         parameters: {
             query?: never;
@@ -542,6 +558,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["moderate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/experiences/{id}/visibility": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["hide"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1044,6 +1076,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/experiences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["recent"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/experiences/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["delete_1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1346,6 +1410,9 @@ export interface components {
             consent?: boolean;
             ndaConfirmed?: boolean;
         };
+        Created: {
+            id?: string;
+        };
         AttemptRequest: {
             answers?: number[];
         };
@@ -1436,6 +1503,9 @@ export interface components {
         };
         Moderation: {
             status: string;
+        };
+        Visibility: {
+            hidden?: boolean;
         };
         TaskView: {
             /** Format: int64 */
@@ -1765,6 +1835,42 @@ export interface components {
             /** Format: date-time */
             updatedAt?: string;
         };
+        CompanyCount: {
+            name?: string;
+            /** Format: int32 */
+            count?: number;
+        };
+        Experience: {
+            id?: string;
+            kind?: string;
+            company?: string;
+            role?: string;
+            track?: string;
+            interviewed?: string;
+            dateBasis?: string;
+            outcome?: string;
+            /** Format: int32 */
+            experienceYears?: number;
+            rounds?: string[];
+            topics?: string[];
+            questions?: string[];
+            body?: string;
+            source?: string;
+            url?: string;
+            author?: string;
+            mine?: boolean;
+            postedOn?: string;
+        };
+        ExperiencePage: {
+            items?: components["schemas"]["Experience"][];
+            /** Format: int32 */
+            total?: number;
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            pageSize?: number;
+            companies?: components["schemas"]["CompanyCount"][];
+        };
         CompanyView: {
             slug?: string;
             name?: string;
@@ -1783,9 +1889,9 @@ export interface components {
             google?: boolean;
         };
         CsrfToken: {
+            headerName?: string;
             parameterName?: string;
             token?: string;
-            headerName?: string;
         };
         CsrfResponse: {
             headerName?: string;
@@ -1835,6 +1941,16 @@ export interface components {
             rounds?: string;
             topics?: string[];
             status?: string;
+            createdAt?: string;
+        };
+        AdminExperience: {
+            id?: string;
+            company?: string;
+            role?: string;
+            interviewed?: string;
+            questions?: string[];
+            tips?: string;
+            hidden?: boolean;
             createdAt?: string;
         };
         DeleteRequest: {
@@ -2470,6 +2586,59 @@ export interface operations {
             };
         };
     };
+    list_1: {
+        parameters: {
+            query?: {
+                company?: string;
+                track?: string;
+                outcome?: string;
+                from?: string;
+                to?: string;
+                q?: string;
+                kind?: string;
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperiencePage"];
+                };
+            };
+        };
+    };
+    share_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShareRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Created"];
+                };
+            };
+        };
+    };
     attempt: {
         parameters: {
             query?: never;
@@ -2744,6 +2913,30 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["Moderation"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    hide: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Visibility"];
             };
         };
         responses: {
@@ -3429,6 +3622,46 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["InterviewReport"][];
                 };
+            };
+        };
+    };
+    recent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminExperience"][];
+                };
+            };
+        };
+    };
+    delete_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

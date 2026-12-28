@@ -61,7 +61,7 @@ export default function SprintPage() {
           <p className="font-semibold text-ink">Company sprints are coming soon.</p>
           <p className="mt-1 text-sm text-ink-2">
             We only build a sprint from verified interview reports, and we don&apos;t have enough yet. You can help by{" "}
-            <Link href="/settings#stories" className="font-medium text-violet hover:underline">sharing your interview experience</Link>.
+            <Link href="/interviews" className="font-medium text-violet hover:underline">sharing your interview experience</Link>.
           </p>
         </Card>
       ) : (

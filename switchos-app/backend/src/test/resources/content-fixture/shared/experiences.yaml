@@ -1,0 +1,25 @@
+experiences:
+  - id: acme-sde2-2025-03
+    company: Acme
+    role: SDE 2 (backend)
+    track: demo
+    interviewed: 2025-03
+    date_basis: interviewed
+    outcome: offer
+    experience_years: 3
+    rounds: [Online assessment, DSA, Low-level design, Hiring manager]
+    topics: [graphs, caching]
+    summary: "Four rounds after an OA; design round was a rate limiter."
+    source: Example Blog
+    url: https://example.com/acme-sde2
+  - id: globex-sdet-2024-06
+    company: Globex
+    role: SDET
+    interviewed: 2024-06
+    date_basis: posted
+    outcome: rejected
+    rounds: [Automation coding, API testing]
+    topics: [selenium, rest-assured]
+    summary: "Automation round on a login page, then API test design."
+    source: Example Blog
+    url: https://example.com/globex-sdet

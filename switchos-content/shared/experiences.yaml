@@ -1,0 +1,927 @@
+experiences:
+- id: nykaa-sdet-2026-11
+  company: Nykaa
+  role: SDET (QA Automation)
+  track: sdet
+  interviewed: 2026-11
+  date_basis: posted
+  outcome: unknown
+  rounds:
+  - Online assessment
+  - DSA and SQL
+  - Project and API testing
+  topics:
+  - arrays
+  - sliding window
+  - SQL self join
+  - HTTP methods
+  - API testing
+  - string coding
+  summary: Aptitude plus DSA online test, then a round of easy-medium DSA with SQL
+    and HTTP basics, and a project deep dive with API testing questions.
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/post/8604928/nykaa-interview-experience-sdet-qa-autom-r1xh/
+- id: makemytrip-sse-1-frontend-2026-10
+  company: MakeMyTrip
+  role: Senior Software Engineer I (Frontend)
+  track: frontend
+  interviewed: 2026-10
+  date_basis: posted
+  outcome: offer
+  experience_years: 3
+  rounds:
+  - DSA and React coding
+  - Project design and React
+  - Design deep dive and tooling
+  topics:
+  - React
+  - stopwatch
+  - debounce
+  - AbortController
+  - Webpack
+  - bundlers
+  - Git
+  - project design
+  summary: 'Three technical rounds: a DSA problem plus a React stopwatch, a debounced
+    search with request cancelling, then project design and build tooling.'
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/post/8565477/make-my-trip-interview-experience-for-ss-qp5f/
+- id: salesforce-amts-2026-09
+  company: Salesforce
+  role: Associate Member of Technical Staff
+  track: fresher-sde
+  interviewed: 2026-09
+  date_basis: posted
+  outcome: offer
+  rounds:
+  - Online assessment
+  - DSA
+  - OOP and LLD
+  - Hiring manager
+  topics:
+  - heaps
+  - graphs
+  - dynamic programming
+  - LRU cache
+  - LFU cache
+  - system design basics
+  summary: 'Pool campus hiring for Hyderabad: an easy OA, a three-problem DSA round,
+    coding LRU then LFU caches with clean OOP, and an onsite HM round.'
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/post/8514030/
+- id: medianet-sre-2026-08
+  company: Media.net
+  role: Site Reliability Engineer
+  track: devops-sre
+  interviewed: 2026-08
+  date_basis: posted
+  outcome: rejected
+  rounds:
+  - Linux online test
+  - Machine coding
+  - Technical interview
+  topics:
+  - Linux
+  - shell scripting
+  - TCP server
+  - proxies
+  - load balancing
+  - consistent hashing
+  - CAP theorem
+  summary: 'Bangalore SRE: scenario Linux test, machine coding a TCP key-value server
+    extended with proxy and load balancer; cut after the first tech discussion.'
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/post/8436269/medianet-sre-interview-experience-bangal-sap1/
+- id: ebay-cloud-sre-2026-05
+  company: eBay
+  role: Cloud SRE
+  track: devops-sre
+  interviewed: 2026-05
+  date_basis: posted
+  outcome: rejected
+  rounds:
+  - Online assessment
+  - Coding 1
+  - Coding 2
+  - Coding 3
+  - Hiring manager
+  - Bar raiser
+  topics:
+  - DSA
+  - networking protocols
+  - HTTP status codes
+  - alerting
+  - Kubernetes
+  - toil reduction
+  summary: Bangalore Cloud SRE loop that was mostly DSA; the bar raiser added browser-request
+    design, TCP/UDP/QUIC, alerting and Kubernetes before a no-hire.
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/post/8159896/ebay-bangalore-cloud-sre-interview-exper-vnhk/
+- id: amazon-sdet-2-2026-03
+  company: Amazon
+  role: SDET II (L5)
+  track: sdet
+  interviewed: 2026-03
+  date_basis: posted
+  outcome: unknown
+  rounds:
+  - Online assessment
+  - System design
+  - Hiring manager
+  - DSA
+  - Bar raiser
+  topics:
+  - system design
+  - leadership principles
+  - Gas Station
+  - Zigzag Conversion
+  - test strategy
+  - scalable test systems
+  summary: 'Chennai SDET II loop: design a notes app, HM behavioral, two medium DSA
+    problems, and a bar raiser on test strategy; per-round verdicts all positive.'
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/post/7629323/amazon-sdet-ii-interview-experience-chen-8w7b/
+- id: accenture-devops-2025-11
+  company: Accenture
+  role: DevOps Engineer
+  track: devops-sre
+  interviewed: 2025-11
+  date_basis: posted
+  outcome: unknown
+  rounds:
+  - Technical deep dive 1
+  - Technical deep dive 2
+  topics:
+  - Kubernetes upgrades
+  - VPC & NAT
+  - Terraform
+  - Jenkins
+  - Docker multi-stage
+  - Ansible Vault
+  - IAM
+  summary: 'Two hands-on technical rounds probing production DevOps work: cluster
+    upgrades and PDBs, VPC design in Terraform, pipeline debugging and secrets handling.'
+  source: Medium
+  url: https://medium.com/@sre-devops-interview/accenture-devops-engineer-interview-experience-7c2ab4b88e9d
+- id: amazon-sysde1-2025-10
+  company: Amazon
+  role: System Development Engineer I
+  track: devops-sre
+  interviewed: 2025-10
+  date_basis: posted
+  outcome: offer
+  rounds:
+  - Online assessment
+  - DSA & behavioral
+  - OS/Linux/networking & behavioral
+  - Advanced DSA & behavioral
+  - Leadership principles
+  topics:
+  - Linux debugging
+  - disk usage
+  - DNS
+  - TLS
+  - BFS/graphs
+  - leadership principles
+  summary: Hyderabad SysDE loop pairing DSA with a Linux debugging round on a hung
+    box caused by a full disk, plus DNS/TLS questions and Leadership Principles throughout.
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/post/7287909/amazon-system-development-engineer-i-int-nxef/
+- id: ibm-devops-2025-10
+  company: IBM
+  role: DevOps Engineer
+  track: devops-sre
+  interviewed: 2025-10
+  date_basis: posted
+  outcome: rejected
+  rounds:
+  - Technical deep dive
+  - Scenario problem solving
+  topics:
+  - Kubernetes
+  - Docker
+  - Linux
+  - Python
+  - automation
+  summary: 'Bengaluru DevOps interview the author rated hard: Kubernetes architecture,
+    containers, Linux and Python automation, plus questions on past project challenges.'
+  source: Medium
+  url: https://medium.com/@sre-devops-interview/ibm-devops-engineer-interview-experience-a31e4a04cb23
+- id: oracle-ase-2025-10
+  company: Oracle
+  role: Associate Software Engineer
+  track: fresher-sde
+  interviewed: 2025-10
+  date_basis: posted
+  outcome: offer
+  rounds:
+  - Online assessment
+  - Technical
+  - Technical
+  - Managerial and LLD
+  - HR
+  topics:
+  - linked lists
+  - graphs
+  - DBMS
+  - operating systems
+  - networking
+  - React
+  - low-level design
+  summary: On-campus offer after an OA with CS-fundamentals MCQs, two technical rounds
+    on DSA, OS, DBMS and web stack, an LLD plus behavioral round, and HR.
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/post/7238629/
+- id: cisco-sre-2025-10
+  company: Cisco
+  role: Site Reliability Engineer
+  track: devops-sre
+  interviewed: 2025-10
+  date_basis: posted
+  outcome: unknown
+  rounds:
+  - HR screen
+  - Hands-on coding
+  - SRE architecture
+  - Technical
+  - Managerial/technical
+  topics:
+  - Terraform
+  - AWS
+  - boto3
+  - Docker
+  - Kubernetes ingress
+  - Istio
+  - monitoring
+  summary: 'Hands-on loop: write Terraform, Dockerfiles and boto3 scripts, apply SRE
+    thinking to a multi-tier architecture, then Kubernetes and Istio deep dives.'
+  source: Medium
+  url: https://medium.com/@sre-devops-interview/cisco-sre-site-reliability-engineer-interview-experience-1f267c2665e6
+- id: intuit-swe2-2025-08
+  company: Intuit
+  role: Software Engineer 2 (Spring Boot backend)
+  track: java-backend
+  interviewed: 2025-08
+  date_basis: posted
+  outcome: offer
+  experience_years: 1.9
+  rounds:
+  - Phone screen
+  - Take-home project
+  - API build
+  - Coding and debugging
+  - AI/ML concepts
+  - Hiring manager
+  topics:
+  - linked lists
+  - Spring Boot
+  - pagination
+  - exception handling
+  - rate limiting
+  - testing
+  - RAG
+  summary: 'Bangalore loop built around a Spring Boot take-home: extend it with new
+    APIs onsite, debug a Java client, then an AI/ML concepts chat and a manager round.'
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/interview-experience/7079757
+- id: ey-frontend-developer-2025-08
+  company: EY
+  role: Frontend Developer
+  track: frontend
+  interviewed: 2025-08
+  date_basis: interviewed
+  outcome: unknown
+  experience_years: 3.5
+  rounds:
+  - React and JavaScript technical
+  topics:
+  - useEffect
+  - useLayoutEffect
+  - React.memo
+  - Context API
+  - event loop
+  - promises
+  - deep copy
+  - Web Vitals
+  summary: 'Only the first round is covered: a rapid run through React hooks and routing,
+    JS promises and event loop, plus two small string coding tasks.'
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/interview-experience/7142108
+- id: walmart-swe3-devops-2025-08
+  company: Walmart Global Tech
+  role: Software Engineer III (Java + DevOps)
+  track: devops-sre
+  interviewed: 2025-08
+  date_basis: posted
+  outcome: offer
+  rounds:
+  - Coding & resume deep dive
+  - Coding & resume deep dive
+  - Hiring manager
+  - Location manager chat
+  - HR
+  topics:
+  - Jenkins
+  - Kubernetes
+  - Istio
+  - Kafka
+  - canary deployments
+  - system design
+  - SQL
+  summary: 'Java-plus-DevOps role in Bangalore: two coding rounds with resume probing
+    on CI/CD and Kubernetes, then a manager round on design, canaries and behavior.'
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/post/7039649/
+- id: flipkart-sde2-2025-07
+  company: Flipkart
+  role: SDE 2 (backend)
+  track: java-backend
+  interviewed: 2025-07
+  date_basis: interviewed
+  outcome: rejected
+  experience_years: 3
+  rounds:
+  - Machine coding
+  - DSA
+  - Low-level design
+  - Low-level design
+  topics:
+  - machine coding
+  - binary trees
+  - topological sort
+  - schema design
+  - concurrency
+  - booking systems
+  summary: Cleared machine coding and DSA, but two LLD rounds on support ticketing
+    and airline booking drew critique on schema extensibility; not selected.
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/post/7560534/flipkart-sde-2-interview-experience-by-a-tzl5/
+- id: pwc-devops-2025-06
+  company: PwC
+  role: DevOps Engineer
+  track: devops-sre
+  interviewed: 2025-06
+  date_basis: interviewed
+  outcome: rejected
+  rounds:
+  - Azure & Terraform technical
+  - Kubernetes & CI/CD technical
+  - Director round
+  topics:
+  - Azure DevOps
+  - Terraform state
+  - PowerShell
+  - Kubernetes
+  - Docker
+  - CI/CD
+  summary: 'Week-long Bengaluru process: an Azure-centric tech round, a Kubernetes
+    and pipelines round, then a director chat on ownership and impact of automation.'
+  source: Medium
+  url: https://medium.com/@sre-devops-interview/pwc-devops-interview-experience-questions-asked-badeea8eeda8
+- id: zomato-sde-1-ui-2025-06
+  company: Zomato
+  role: SDE-1 UI
+  track: frontend
+  interviewed: 2025-06
+  date_basis: interviewed
+  outcome: offer
+  rounds:
+  - UI and machine coding
+  - UI and system design
+  - VP discussion
+  topics:
+  - event loop
+  - React reconciliation
+  - browser rendering
+  - polyfills
+  - React internals
+  - frontend system design
+  summary: Fundamentals and machine coding first, then polyfills plus designing a
+    calendar app's frontend, closing with a career-fit talk with a VP.
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/post/8359475/zomato-sde-1-ui-interview-experience-by-84krj/
+- id: flipkart-ui-engineer-2-2025-06
+  company: Flipkart
+  role: UI Engineer 2
+  track: frontend
+  interviewed: 2025-06
+  date_basis: interviewed
+  outcome: offer
+  experience_years: 4
+  rounds:
+  - Machine coding
+  - Code review
+  - DSA
+  - UI tech concepts
+  - Hiring manager
+  topics:
+  - chat app
+  - debounce
+  - performance
+  - localStorage
+  - event loop
+  - async vs defer
+  - web security
+  - JWT
+  summary: Built a chat app in 90 minutes, defended the code, solved two graph/interval
+    DSA problems, then a deep UI fundamentals round and an HM chat.
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/post/6909362/flipkart-ui-engineer-2-bangalore-july-20-6rlz/
+- id: razorpay-frontend-engineer-2025-02
+  company: Razorpay
+  role: Frontend Engineer
+  track: frontend
+  interviewed: 2025-02
+  date_basis: posted
+  outcome: offer
+  rounds:
+  - Machine coding
+  - Hiring manager
+  - UI tech and web fundamentals
+  topics:
+  - searchable dropdown
+  - large lists
+  - service workers
+  - CORS
+  - critical rendering path
+  - HTTP caching
+  - custom hooks
+  summary: React machine coding on a reusable searchable dropdown, an HM chat, then
+    browser fundamentals and writing a small custom hook.
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/post/6399134/razorpay-frontend-engineer-by-anonymous_-axql
+- id: infosys-specialist-programmer-2025-02
+  company: Infosys
+  role: Specialist Programmer
+  track: fresher-sde
+  interviewed: 2025-02
+  date_basis: posted
+  outcome: offer
+  rounds:
+  - Pre-placement talk
+  - Online assessment
+  - Technical interview
+  - System design discussion
+  topics:
+  - segment trees
+  - recursion
+  - tree traversal
+  - LFU cache
+  - caching
+  - design patterns
+  summary: 'Campus drive: a 3-hour one-way OA, then same-day interviews on tree traversal,
+    coding an LFU cache, and a small read-vs-write design talk.'
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/post/6436250/
+- id: walmart-sde3-2025-02
+  company: Walmart Global Tech
+  role: SDE 3 (Java backend)
+  track: java-backend
+  interviewed: 2025-02
+  date_basis: posted
+  outcome: offer
+  experience_years: 2.6
+  rounds:
+  - DSA
+  - Core Java
+  - Hiring manager
+  - HR
+  topics:
+  - binary search
+  - topological sort
+  - Java concurrency
+  - collections
+  - exceptions
+  - API optimization
+  summary: 'Bangalore loop: one DSA round, a deep core Java round on threads and immutability,
+    then a short HM chat on caching and heap dumps. Offer in about 20 days.'
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/interview-experience/6412363/
+- id: amazon-sde1-2025-01
+  company: Amazon
+  role: SDE 1 (new grad)
+  track: fresher-sde
+  interviewed: 2025-01
+  date_basis: interviewed
+  outcome: offer
+  rounds:
+  - Online assessment
+  - DSA
+  - Machine coding and leadership principles
+  - Bar raiser
+  topics:
+  - dynamic programming
+  - backtracking
+  - object-oriented design
+  - leadership principles
+  summary: 'Fresher hire in India: OA with work-style test, a DP and backtracking
+    round, a Snake and Ladder design round, and an LP-heavy bar raiser.'
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/post/6361672/
+- id: swiggy-sde-1-frontend-2024-12
+  company: Swiggy
+  role: SDE-1 Frontend
+  track: frontend
+  interviewed: 2024-12
+  date_basis: interviewed
+  outcome: rejected
+  rounds:
+  - Online test
+  - Third-party screening
+  - Senior frontend engineer
+  - Hiring manager
+  topics:
+  - React hooks
+  - useRef
+  - promises
+  - machine coding
+  - file explorer
+  - auto-suggest
+  - performance
+  summary: Online test mixed DSA, JS and a React file-explorer build; later rounds
+    covered hooks, a cursor-tracking sandbox task and app design from scratch.
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/post/6334442/
+- id: swiggy-sde2-2024-11
+  company: Swiggy
+  role: SDE 2 (Java / Spring Boot backend)
+  track: java-backend
+  interviewed: 2024-11
+  date_basis: interviewed
+  outcome: unknown
+  experience_years: 2.5
+  rounds:
+  - DSA and backend concepts
+  - Resume and low-level design
+  topics:
+  - binary trees
+  - stacks
+  - SOLID
+  - SQL vs NoSQL
+  - Spring IoC
+  - low-level design
+  summary: 'Two rounds: tree and string DSA plus Spring DI and SOLID questions, then
+    a project deep dive with a vehicle rental LLD. Result not shared.'
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/post/6836296/
+- id: jpmorgan-sde2-2024-11
+  company: JPMorgan Chase
+  role: Java Developer (SDE 2)
+  track: java-backend
+  interviewed: 2024-11
+  date_basis: interviewed
+  outcome: offer
+  rounds:
+  - Online assessment
+  - System design
+  - Behavioral
+  - DSA and code review
+  topics:
+  - system design
+  - event streaming
+  - hashing
+  - OOP
+  - Java keywords
+  - code review
+  summary: Bangalore offer after an OA, a cloud-storage design discussion focused
+    on scale, a behavioral round, and a final round fixing a weak piece of Java code.
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/interview-experience/6222564/
+- id: zepto-sdet-2-2024-11
+  company: Zepto
+  role: SDET 2
+  track: sdet
+  interviewed: 2024-11
+  date_basis: posted
+  outcome: unknown
+  rounds:
+  - Bar raiser technical
+  - Internal technical
+  - Managerial
+  topics:
+  - string coding
+  - SQL
+  - Selenium alerts
+  - REST Assured
+  - Jenkins
+  - Docker
+  - Playwright
+  - design patterns
+  summary: External bar raiser mixed coding, SQL, Selenium and REST Assured; second
+    round was all CI, containers, Playwright and framework design talk.
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/post/6026438/zepto-sdet2-interview-experience-by-flas-ff5c/
+- id: thoughtworks-graduate-developer-2024-11
+  company: Thoughtworks
+  role: Graduate Application Developer
+  track: fresher-sde
+  interviewed: 2024-11
+  date_basis: interviewed
+  outcome: offer
+  rounds:
+  - Online coding test
+  - Code pairing
+  - Technical interview
+  - Culture fit
+  topics:
+  - refactoring
+  - code smells
+  - testing
+  - OOP
+  - SOLID
+  - SQL
+  - data modeling
+  summary: 'Referral-based off-campus hire: HackerRank test, pair refactoring on legacy
+    code with two engineers, OOP and SQL interview, then a STAR culture round.'
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/interview-experience/6111508
+- id: razorpay-sse-2024-10
+  company: Razorpay
+  role: Senior Software Engineer (SDE 2)
+  track: java-backend
+  interviewed: 2024-10
+  date_basis: interviewed
+  outcome: offer
+  experience_years: 3.5
+  rounds:
+  - Machine coding
+  - System design
+  - Hiring manager
+  topics:
+  - machine coding
+  - version control design
+  - URL shortener
+  - database design
+  - scalability
+  - TDD
+  summary: 'Three one-hour rounds: build a mini Git with rollback, design a URL shortener
+    with multi-year retention, and an HM round that probed testing practices.'
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/post/6229095/
+- id: cohesity-sre-2024-09
+  company: Cohesity
+  role: Site Reliability Engineer
+  track: devops-sre
+  interviewed: 2024-09
+  date_basis: interviewed
+  outcome: offer
+  rounds:
+  - Online MCQ test
+  - Technical interview 1
+  - Technical interview 2
+  - HR
+  topics:
+  - Linux
+  - operating systems
+  - file systems
+  - OSI model
+  - DHCP
+  - cloud basics
+  summary: 'Campus SRE hiring with no DSA at all: an MCQ test on OS, networking and
+    Linux, then two fundamentals-heavy tech rounds and a behavioral HR chat.'
+  source: GeeksforGeeks
+  url: https://www.geeksforgeeks.org/interview-experiences/cohesity-interview-experience-for-site-reliability-engineer-role-on-campus-2024/
+- id: google-sre-se-2024-08
+  company: Google
+  role: SRE Systems Engineer (L3)
+  track: devops-sre
+  interviewed: 2024-08
+  date_basis: interviewed
+  outcome: rejected
+  experience_years: 3
+  rounds:
+  - Scripting & Linux screen
+  - Scripting
+  - Linux internals
+  - Troubleshooting
+  - Googleyness & leadership
+  topics:
+  - Linux
+  - inodes
+  - awk
+  - networking tools
+  - troubleshooting
+  - load balancing
+  - behavioral
+  summary: 'Bangalore SRE-SE loop: scripting, Linux internals and a long open-ended
+    troubleshooting round; tech went fine but the behavioral round led to a no.'
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/interview-experience/6006265/Google-SRE-SE-or-Bangalore-or-L3-or-Rejected/
+- id: zoho-software-developer-2024-08
+  company: Zoho
+  role: Software Developer (fresher)
+  track: fresher-sde
+  interviewed: 2024-08
+  date_basis: posted
+  outcome: rejected
+  rounds:
+  - Written test
+  - Coding
+  - Coding
+  - System design
+  - Face to face
+  topics:
+  - Java basics
+  - aptitude
+  - arrays
+  - strings
+  - matrix shortest path
+  - intervals
+  - system design
+  summary: 'Off-campus Chennai drive: aptitude and Java MCQs, two coding rounds, then
+    a license-tracking system design round where the candidate was cut.'
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/interview-experience/5598298
+- id: apple-sdet-2024-07
+  company: Apple
+  role: SDET
+  track: sdet
+  interviewed: 2024-07
+  date_basis: interviewed
+  outcome: pending
+  rounds:
+  - Online test
+  - Coding and API
+  - Functional testing
+  - Hiring manager
+  - SDET basics
+  topics:
+  - arrays
+  - coin change
+  - API design
+  - TestNG
+  - test scenarios
+  - behavioral
+  summary: 'Hyderabad loop: online test, DSA plus TestNG and API design, a test-scenario
+    writing round, a long behavioral HM round and a final basics check.'
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/interview-experience/5745819/
+- id: tata-1mg-sde-1-frontend-2024-05
+  company: Tata 1mg
+  role: SDE-1 Frontend
+  track: frontend
+  interviewed: 2024-05
+  date_basis: interviewed
+  outcome: rejected
+  rounds:
+  - DSA and JS fundamentals
+  - Coding and frontend concepts
+  topics:
+  - hoisting
+  - let vs const
+  - TypeScript
+  - debounce
+  - Promise.all polyfill
+  - prototypal inheritance
+  - useMemo
+  summary: 'Two rounds: an easy JS coding task plus language basics, then debounce,
+    a Promise.all polyfill and how useMemo works under the hood.'
+  source: DEV Community
+  url: https://dev.to/heysujal/tata-1mg-sde1-frontend-engineer-interview-experience-21nh
+- id: swiggy-sdet-2024-05
+  company: Swiggy
+  role: SDET
+  track: sdet
+  interviewed: 2024-05
+  date_basis: interviewed
+  outcome: offer
+  experience_years: 0
+  rounds:
+  - Technical 1
+  - Technical 2
+  - Hiring manager
+  topics:
+  - easy DSA
+  - cart flow testing
+  - API testing
+  - black box vs white box
+  - OOP
+  - SQL vs NoSQL
+  - scaling
+  - performance testing
+  summary: 'Fresher hire: easy coding plus testing a cart flow, more DSA and OOP,
+    then an HM round mixing stack/queue code with test scenarios and basic system
+    design.'
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/post/5235311/swiggy-sdet-remote-may-2024-offer
+- id: goldman-sachs-associate-2024-05
+  company: Goldman Sachs
+  role: Associate (Java developer)
+  track: java-backend
+  interviewed: 2024-05
+  date_basis: interviewed
+  outcome: offer
+  experience_years: 3
+  rounds:
+  - Online test
+  - DSA
+  - DSA
+  - Engineering practices
+  - Design and architecture
+  - Hiring manager
+  topics:
+  - arrays
+  - binary trees
+  - SQL joins
+  - garbage collection
+  - SOLID
+  - Spring Boot
+  - puzzles
+  summary: Bangalore loop of six stages mixing DSA and a puzzle with Java internals,
+    SQL joins, SOLID and Spring Boot questions, ending with an SDLC-focused HM round.
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/interview-experience/5387011/
+- id: phonepe-sde2-2024-05
+  company: PhonePe
+  role: Software Engineer (backend, SDE 2 level)
+  track: java-backend
+  interviewed: 2024-05
+  date_basis: interviewed
+  outcome: offer
+  experience_years: 7.5
+  rounds:
+  - Machine coding
+  - DSA
+  - System design
+  - Hiring manager
+  topics:
+  - machine coding
+  - strategy pattern
+  - binary search
+  - binary trees
+  - API design
+  - leaderboards
+  summary: Bengaluru process opened with a 2.5-hour take-home style machine coding
+    task on ticket assignment, then DSA, a tagging-service HLD and an HM talk.
+  source: LeetCode Discuss
+  url: https://leetcode.com/discuss/post/5390347/
+- id: leadsquared-sdet-2023-08
+  company: LeadSquared
+  role: SDET
+  track: sdet
+  interviewed: 2023-08
+  date_basis: posted
+  outcome: unknown
+  rounds:
+  - Coding
+  - Automation
+  - Managerial
+  topics:
+  - arrays
+  - strings
+  - Selenium WebDriver
+  - Page Factory
+  - explicit waits
+  - TestNG
+  - test case design
+  summary: Array and string coding, then a Selenium round covering Page Factory, waits
+    and TestNG ordering, ending with manual test design for a parking system.
+  source: GeeksforGeeks
+  url: https://www.geeksforgeeks.org/interview-experiences/leadsquared-interview-experience-for-sdet-fte/
+- id: airtel-digital-sdet-2023-06
+  company: Airtel Digital
+  role: SDET
+  track: sdet
+  interviewed: 2023-06
+  date_basis: interviewed
+  outcome: rejected
+  experience_years: 2
+  rounds:
+  - Technical 1
+  - Technical 2
+  topics:
+  - Java OOP
+  - TestNG
+  - SQL
+  - priority vs severity
+  - networking basics
+  - Cypress
+  - Appium
+  - Docker
+  summary: First round on Java, TestNG, SQL and a string count task; second went wide
+    on networking, Cypress vs Appium, Docker and JVM memory.
+  source: GeeksforGeeks
+  url: https://www.geeksforgeeks.org/interview-experiences/airtel-digital-interview-experience-for-sdet/
+- id: hashedin-devops-2022-12
+  company: HashedIn by Deloitte
+  role: DevOps Engineer 1
+  track: devops-sre
+  interviewed: 2022-12
+  date_basis: interviewed
+  outcome: offer
+  rounds:
+  - Online coding test
+  - Technical interview 1
+  - Technical interview 2
+  topics:
+  - AWS EC2 & S3
+  - Docker
+  - Git
+  - networking
+  - SQL
+  - Python
+  - multi-tenancy
+  summary: 'Campus DevOps hire: easy coding test, then two tech rounds on AWS basics,
+    Docker and Git plus CS fundamentals and why the candidate picked DevOps.'
+  source: GeeksforGeeks
+  url: https://www.geeksforgeeks.org/interview-experiences/hashedin-by-deloitte-interview-experience-for-devops-engineer-1/

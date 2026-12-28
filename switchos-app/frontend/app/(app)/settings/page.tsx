@@ -12,7 +12,6 @@ export default function SettingsPage() {
   const router = useRouter();
   const [confirm, setConfirm] = useState("");
   const [message, setMessage] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
-  const [report, setReport] = useState({ company: "", role: "", rounds: "", topics: "", consent: false, ndaConfirmed: false });
   const [story, setStory] = useState({ companyType: "product", consentLevel: "anonymous", body: "" });
   const [reminders, setReminders] = useState<boolean | null>(null);
 
@@ -40,23 +39,6 @@ export default function SettingsPage() {
     const { response, error } = await api.DELETE("/api/v1/me", { body: { confirm } });
     if (response.status === 204) router.replace("/");
     else setMessage({ tone: "error", text: problemMessage(error) });
-  }
-
-  async function sendReport() {
-    const { response, error } = await api.POST("/api/v1/interview-reports", {
-      body: {
-        company: report.company,
-        role: report.role,
-        rounds: report.rounds.split("\n").map((s) => s.trim()).filter(Boolean),
-        topics: report.topics.split(",").map((s) => s.trim()).filter(Boolean),
-        consent: report.consent,
-        ndaConfirmed: report.ndaConfirmed,
-      },
-    });
-    if (response.status === 202) {
-      setReport({ company: "", role: "", rounds: "", topics: "", consent: false, ndaConfirmed: false });
-      setMessage({ tone: "ok", text: "Thanks. We review every report before using it." });
-    } else setMessage({ tone: "error", text: problemMessage(error) });
   }
 
   async function sendStory() {
@@ -93,16 +75,12 @@ export default function SettingsPage() {
         </label>
       </Card>
 
-      <Card tone="sky" id="stories" className="flex flex-col gap-3">
-        <h2 className="font-semibold text-ink">Share an interview experience</h2>
-        <p className="text-sm text-ink-2">Only what you&apos;re allowed to share. Never questions covered by an NDA. Reviewed before use, and kept anonymous.</p>
-        <input className={input} placeholder="Company" value={report.company} onChange={(e) => setReport({ ...report, company: e.target.value })} />
-        <input className={input} placeholder="Role, e.g. SDE 2 backend" value={report.role} onChange={(e) => setReport({ ...report, role: e.target.value })} />
-        <textarea className={input} rows={3} placeholder="Rounds, one per line, e.g. DSA - 2 mediums" value={report.rounds} onChange={(e) => setReport({ ...report, rounds: e.target.value })} />
-        <input className={input} placeholder="Topics, comma separated" value={report.topics} onChange={(e) => setReport({ ...report, topics: e.target.value })} />
-        <label className="flex items-center gap-2 text-sm text-ink-2"><input type="checkbox" className="accent-violet" checked={report.consent} onChange={(e) => setReport({ ...report, consent: e.target.checked })} />I agree SwitchOS can use this, anonymised, to help others prepare.</label>
-        <label className="flex items-center gap-2 text-sm text-ink-2"><input type="checkbox" className="accent-violet" checked={report.ndaConfirmed} onChange={(e) => setReport({ ...report, ndaConfirmed: e.target.checked })} />This doesn&apos;t include anything I agreed to keep confidential.</label>
-        <Button onClick={sendReport} disabled={!report.company || !report.role || !report.consent || !report.ndaConfirmed}>Send report</Button>
+      <Card tone="sky" id="stories" className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="font-semibold text-ink">Share an interview experience</h2>
+          <p className="text-sm text-ink-2">Post the questions you were asked, tagged with company and month. It helps the next person.</p>
+        </div>
+        <Link href="/interviews" className="rounded-xl bg-surface-2 px-4 py-2.5 text-sm font-semibold text-ink ring-1 ring-line hover:ring-violet">Open Interviews</Link>
       </Card>
 
       <Card tone="mint" className="flex flex-col gap-3">

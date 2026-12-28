@@ -86,7 +86,55 @@ public final class ContentValidator {
                 }
             });
         }
+        checkExperiences(bundle.experiences(), trackSlugs, issues);
         return issues;
+    }
+
+    private static final Pattern MONTH = Pattern.compile("20\\d{2}-(0[1-9]|1[0-2])");
+    private static final Set<String> OUTCOMES = Set.of("offer", "rejected", "pending", "unknown");
+    private static final Set<String> BLOCKED_SOURCES = Set.of("glassdoor.", "ambitionbox.");
+
+    private void checkExperiences(List<ContentModel.ExperienceDef> experiences, Set<String> trackSlugs, List<ContentIssue> issues) {
+        Set<String> ids = new HashSet<>();
+        Set<String> urls = new HashSet<>();
+        for (ContentModel.ExperienceDef e : experiences) {
+            String w = "shared/experiences.yaml#" + e.id();
+            requireSlug(e.id(), w, "experience id", issues);
+            if (e.id() != null && !ids.add(e.id())) {
+                issues.add(ContentIssue.error(w, "duplicate id"));
+            }
+            if (blank(e.company()) || blank(e.role()) || blank(e.source())) {
+                issues.add(ContentIssue.error(w, "company, role and source are required"));
+            }
+            if (e.track() != null && !trackSlugs.contains(e.track())) {
+                issues.add(ContentIssue.error(w, "track '" + e.track() + "' does not exist"));
+            }
+            if (e.interviewed() == null || !MONTH.matcher(e.interviewed()).matches()) {
+                issues.add(ContentIssue.error(w, "interviewed must be YYYY-MM"));
+            }
+            if (e.dateBasis() != null && !Set.of("interviewed", "posted").contains(e.dateBasis())) {
+                issues.add(ContentIssue.error(w, "date_basis must be interviewed or posted"));
+            }
+            if (e.outcome() == null || !OUTCOMES.contains(e.outcome())) {
+                issues.add(ContentIssue.error(w, "outcome must be offer, rejected, pending or unknown"));
+            }
+            if (e.url() == null || !e.url().startsWith("https://")) {
+                issues.add(ContentIssue.error(w, "url must be https"));
+            } else {
+                if (BLOCKED_SOURCES.stream().anyMatch(e.url()::contains)) {
+                    issues.add(ContentIssue.error(w, "links to sites whose terms forbid reuse are not allowed"));
+                }
+                if (!urls.add(e.url())) {
+                    issues.add(ContentIssue.error(w, "duplicate url"));
+                }
+            }
+            if (e.summary() == null || e.summary().isBlank() || e.summary().length() > 200) {
+                issues.add(ContentIssue.error(w, "summary is required, in our own words, at most 200 characters"));
+            }
+            if (e.rounds() != null && e.rounds().size() > 10 || e.topics() != null && e.topics().size() > 10) {
+                issues.add(ContentIssue.error(w, "at most 10 rounds and 10 topics"));
+            }
+        }
     }
 
     private void checkCheckpoints(Track track, List<ContentIssue> issues) {

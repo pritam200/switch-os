@@ -64,7 +64,12 @@ public final class ContentReader {
             synonymList = syn == null || syn.synonyms() == null ? List.of() : syn.synonyms();
         }
         List<ContentModel.CompanyDef> companies = readAll(root.resolve("companies"), ContentModel.CompanyDef.class, root, issues);
-        return new Result(new Bundle(tracks, resourceList, problemList, synonymList, companies), issues);
+        List<ContentModel.ExperienceDef> experiences = List.of();
+        if (Files.isRegularFile(root.resolve("shared/experiences.yaml"))) {
+            ContentModel.ExperiencesFile exp = parse(root.resolve("shared/experiences.yaml"), ContentModel.ExperiencesFile.class, root, issues);
+            experiences = exp == null || exp.experiences() == null ? List.of() : exp.experiences();
+        }
+        return new Result(new Bundle(tracks, resourceList, problemList, synonymList, companies, experiences), issues);
     }
 
     private <T> List<T> readAll(Path dir, Class<T> type, Path root, List<ContentIssue> issues) {

@@ -98,11 +98,24 @@ public final class ContentModel {
         }
     }
 
+    public record ExperiencesFile(List<ExperienceDef> experiences) {
+    }
+
+    public record ExperienceDef(String id, String company, String role, String track, String interviewed, String dateBasis,
+                                String outcome, Integer experienceYears, List<String> rounds, List<String> topics,
+                                String summary, String source, String url) {
+    }
+
     public record Bundle(List<Track> tracks, List<ResourceDef> resources, List<ProblemDef> problems,
-                         List<SynonymDef> synonyms, List<CompanyDef> companies) {
+                         List<SynonymDef> synonyms, List<CompanyDef> companies, List<ExperienceDef> experiences) {
 
         public Bundle(List<Track> tracks, List<ResourceDef> resources, List<ProblemDef> problems) {
-            this(tracks, resources, problems, List.of(), List.of());
+            this(tracks, resources, problems, List.of(), List.of(), List.of());
+        }
+
+        public Bundle(List<Track> tracks, List<ResourceDef> resources, List<ProblemDef> problems,
+                      List<SynonymDef> synonyms, List<CompanyDef> companies) {
+            this(tracks, resources, problems, synonyms, companies, List.of());
         }
     }
 }

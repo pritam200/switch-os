@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.switchos.billing.RazorpayGateway;
 import com.switchos.content.ContentLoader;
+import com.switchos.web.RateLimiter;
 import com.switchos.content.ContentReader;
 import com.switchos.content.ContentRepository;
 import com.switchos.support.Browser;
@@ -76,10 +77,14 @@ class ProductFlowTest {
     ContentRepository content;
     @Autowired
     JsonMapper json;
+    @Autowired
+    RateLimiter limiter;
 
     @BeforeEach
     void setUp() {
         clock.reset();
+        limiter.clear();
+        jdbc.sql("delete from email_code").update();
         jdbc.sql("delete from app_user").update();
         jdbc.sql("delete from waitlist").update();
         jdbc.sql("delete from payment_event").update();
