@@ -10,7 +10,7 @@ switchos:
   # The address people open in the browser. Locally: http://localhost:3000.
   # With ngrok or Cloudflare Tunnel: the https address it prints, for example https://abcd-1234.ngrok-free.app
   # Google sign-in redirects and payment return links are built from this.
-  web-base-url: http://localhost:3000
+  web-base-url: https://stallion-mahogany-domelike.ngrok-free.dev
 
   auth:
     # Any long random string. Generate one with: openssl rand -hex 32
@@ -19,11 +19,11 @@ switchos:
     #   log  = printed in the API console (local only)
     #   smtp = emailed using the spring.mail settings below
     #   none = email sign-in switched off
-    code-sender: log
+    code-sender: smtp
 
   # Sender shown on sign-in and reminder emails. Must be an address your SMTP provider lets you send from.
   mail:
-    from: no-reply@example.com
+    from: devpritamsingh1@gmail.com
     from-name: SwitchOS
 
   razorpay:
@@ -50,13 +50,13 @@ spring:
   # Amazon SES (Mumbai): host email-smtp.ap-south-1.amazonaws.com, port 587, SES SMTP credentials
   # Resend: host smtp.resend.com, port 587, username resend, password = your API key
   # mail:
-    # host: smtp.gmail.com
-    # port: 587
-    # username: you@gmail.com
-    # password: your-app-password
-    # properties:
-      # mail.smtp.auth: true
-      # mail.smtp.starttls.enable: true
+    host: smtp.gmail.com
+    port: 587
+    username: devpritamsingh1@gmail.com
+    password: hzknwvbklptarvom
+    properties:
+        mail.smtp.auth: true
+        mail.smtp.starttls.enable: true
       # mail.smtp.connectiontimeout: 10000
       # mail.smtp.timeout: 10000
       # mail.smtp.writetimeout: 10000

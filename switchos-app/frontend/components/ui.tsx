@@ -7,22 +7,58 @@ import { Icon } from "./icons";
 
 export type Tone = "violet" | "pink" | "sky" | "mint" | "gold" | "flame";
 
+/* Kept for older imports. New code uses the theme tokens below. */
 export const TONE_HEX: Record<Tone, [string, string]> = {
-  violet: ["#4f46e5", "#2563eb"],
-  pink: ["#e11d48", "#f97316"],
-  sky: ["#0284c7", "#0d9488"],
-  mint: ["#059669", "#10b981"],
-  gold: ["#d97706", "#f59e0b"],
-  flame: ["#ea580c", "#f97316"],
+  violet: ["#84cc16", "#65a30d"],
+  pink: ["#e4572e", "#c7431f"],
+  sky: ["#84cc16", "#65a30d"],
+  mint: ["#84cc16", "#65a30d"],
+  gold: ["#e4572e", "#c7431f"],
+  flame: ["#e4572e", "#c7431f"],
 };
 
+const CORAL_TONES: Tone[] = ["pink", "gold", "flame"];
+const isCoral = (tone: Tone) => CORAL_TONES.includes(tone);
+
+export type Theme = "dark" | "light" | "neutral";
+const THEMES: { value: Theme; label: string; icon: string }[] = [
+  { value: "dark", label: "Dark", icon: "moon" },
+  { value: "light", label: "Light", icon: "today" },
+  { value: "neutral", label: "Neutral", icon: "settings" },
+];
+
+/** Dark / Light / Neutral switch. Choice is saved and restored before paint. */
+export function ThemeSwitch({ className = "" }: { className?: string }) {
+  const [theme, setTheme] = useState<Theme>("dark");
+  useEffect(() => {
+    const current = document.documentElement.dataset.theme;
+    if (current === "light" || current === "neutral" || current === "dark") setTheme(current);
+  }, []);
+  function choose(next: Theme) {
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("switchos-theme", next); } catch { /* private mode */ }
+  }
+  return (
+    <div role="group" aria-label="Theme" className={`inline-flex rounded-full bg-surface-2 p-1 ring-1 ring-line ${className}`}>
+      {THEMES.map((t) => (
+        <button key={t.value} type="button" onClick={() => choose(t.value)} aria-pressed={theme === t.value}
+          className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${theme === t.value ? "bg-accent text-accent-ink" : "text-ink-2 hover:text-ink"}`}>
+          <Icon name={t.icon} className="h-3.5 w-3.5" />
+          {t.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function Card({ children, className = "", id, tone }: { children: ReactNode; className?: string; id?: string; tone?: Tone | "accent" }) {
-  const style = tone && tone !== "accent"
-    ? ({ "--card-a": TONE_HEX[tone][0], "--card-b": TONE_HEX[tone][1] } as CSSProperties)
+  const style = tone
+    ? ({ "--card-a": tone !== "accent" && isCoral(tone) ? "var(--coral)" : "var(--accent)" } as CSSProperties)
     : undefined;
   return (
     <div id={id} style={style}
-      className={`card-glow rounded-2xl bg-surface p-6 ring-1 ring-line/90 ${tone ? "card-accent overflow-hidden" : ""} ${className}`}>
+      className={`card-glow rounded-2xl bg-surface p-6 ring-1 ring-line ${tone ? "card-accent overflow-hidden" : ""} ${className}`}>
       {children}
     </div>
   );
@@ -32,17 +68,17 @@ export function PageHeader({ eyebrow, title, subtitle, actions, icon, art, child
   eyebrow?: ReactNode; title: ReactNode; subtitle?: ReactNode; actions?: ReactNode; icon?: string; art?: ArtName; children?: ReactNode;
 }) {
   return (
-    <header className="hero-panel relative overflow-hidden rounded-3xl p-6 ring-1 ring-line/90 sm:p-7">
+    <header className="hero-panel relative overflow-hidden rounded-3xl p-6 ring-1 ring-line sm:p-7">
       <div className="relative flex items-center gap-6">
         <div className="min-w-0 flex-1">
           <div className="flex items-start gap-4">
             {icon && (
-              <span className="bg-accent-gradient mt-1 hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white shadow-md sm:flex">
+              <span className="mt-1 hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent text-accent-ink sm:flex">
                 <Icon name={icon} className="h-6 w-6" />
               </span>
             )}
             <div className="min-w-0">
-              {eyebrow && <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-3">{eyebrow}</p>}
+              {eyebrow && <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent-strong">{eyebrow}</p>}
               <h1 className="text-3xl font-extrabold leading-tight text-ink sm:text-4xl">{title}</h1>
               {subtitle && <p className="mt-2 max-w-2xl text-ink-2">{subtitle}</p>}
             </div>
@@ -68,11 +104,10 @@ export function EmptyState({ art = "rest", title, children, action }: { art?: Ar
 }
 
 export function StatTile({ tone, icon, value, label, hint }: { tone: Tone; icon: ReactNode; value: ReactNode; label: string; hint?: ReactNode }) {
-  const [a, b] = TONE_HEX[tone];
+  const coral = isCoral(tone);
   return (
-    <div className="card-glow relative overflow-hidden rounded-2xl bg-surface p-4 ring-1 ring-line/90">
-      <div className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full opacity-10 blur-2xl" style={{ background: a }} />
-      <div className="flex h-9 w-9 items-center justify-center rounded-xl text-white shadow-sm" style={{ backgroundImage: `linear-gradient(135deg, ${a}, ${b})` }}>
+    <div className="card-glow relative overflow-hidden rounded-2xl bg-surface p-4 ring-1 ring-line">
+      <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${coral ? "bg-coral-soft text-coral-strong" : "bg-accent-soft text-accent-strong"}`}>
         {icon}
       </div>
       <p className="mt-3 text-2xl font-extrabold leading-none text-ink">{value}</p>
@@ -83,33 +118,22 @@ export function StatTile({ tone, icon, value, label, hint }: { tone: Tone; icon:
 }
 
 export function Chip({ tone = "violet", children }: { tone?: Tone; children: ReactNode }) {
-  const [a] = TONE_HEX[tone];
   return (
-    <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold"
-      style={{ background: `${a}16`, color: a }}>
+    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${isCoral(tone) ? "bg-coral-soft text-coral-strong" : "bg-accent-soft text-accent-strong"}`}>
       {children}
     </span>
   );
 }
 
 export function Button({
-  children,
-  onClick,
-  variant = "primary",
-  disabled,
-  type = "button",
-  className = "",
+  children, onClick, variant = "primary", disabled, type = "button", className = "",
 }: {
-  children: ReactNode;
-  onClick?: () => void;
-  variant?: "primary" | "ghost" | "danger";
-  disabled?: boolean;
-  type?: "button" | "submit";
-  className?: string;
+  children: ReactNode; onClick?: () => void; variant?: "primary" | "ghost" | "danger";
+  disabled?: boolean; type?: "button" | "submit"; className?: string;
 }) {
   const styles = {
-    primary: "bg-gradient-to-r from-violet to-cobalt text-white shadow-md shadow-violet/25 hover:brightness-110 active:translate-y-px",
-    ghost: "bg-surface text-ink ring-1 ring-line hover:bg-surface-2 hover:ring-ink/20",
+    primary: "bg-accent text-accent-ink hover:brightness-105 active:translate-y-px",
+    ghost: "bg-surface text-ink ring-1 ring-line hover:bg-surface-2",
     danger: "bg-red-600 text-white hover:bg-red-700",
   }[variant];
   return (
@@ -120,11 +144,11 @@ export function Button({
   );
 }
 
-export function LinkButton({ href, children, variant = "primary" }: { href: string; children: ReactNode; variant?: "primary" | "ghost" }) {
+export function LinkButton({ href, children, variant = "primary", className = "" }: { href: string; children: ReactNode; variant?: "primary" | "ghost"; className?: string }) {
   const styles = variant === "primary"
-    ? "bg-gradient-to-r from-violet to-cobalt text-white shadow-md shadow-violet/25 hover:brightness-110"
-    : "bg-surface text-ink ring-1 ring-line hover:bg-surface-2 hover:ring-ink/20";
-  return <Link href={href} className={`inline-block rounded-xl px-4 py-2.5 text-sm font-semibold transition ${styles}`}>{children}</Link>;
+    ? "bg-accent text-accent-ink hover:brightness-105"
+    : "bg-surface text-ink ring-1 ring-line hover:bg-surface-2";
+  return <Link href={href} className={`inline-block rounded-xl px-4 py-2.5 text-sm font-semibold transition ${styles} ${className}`}>{children}</Link>;
 }
 
 export function ProgressRing({ value, size = 96, label }: { value: number; size?: number; label?: string }) {
@@ -132,20 +156,13 @@ export function ProgressRing({ value, size = 96, label }: { value: number; size?
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const pct = Math.max(0, Math.min(100, value));
-  const gid = `ring-${useId().replace(/:/g, "")}`;
+  useId();
   return (
     <div className="relative" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} stroke="rgba(15,23,42,0.08)" strokeWidth={stroke} fill="none" />
-        <circle cx={size / 2} cy={size / 2} r={r} stroke={`url(#${gid})`} strokeWidth={stroke} fill="none" strokeLinecap="round"
+        <circle cx={size / 2} cy={size / 2} r={r} stroke="var(--line)" strokeWidth={stroke} fill="none" />
+        <circle cx={size / 2} cy={size / 2} r={r} stroke="var(--accent-strong)" strokeWidth={stroke} fill="none" strokeLinecap="round"
           strokeDasharray={c} strokeDashoffset={c - (pct / 100) * c} style={{ transition: "stroke-dashoffset 600ms ease" }} />
-        <defs>
-          <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#4f46e5" />
-            <stop offset="55%" stopColor="#0284c7" />
-            <stop offset="100%" stopColor="#10b981" />
-          </linearGradient>
-        </defs>
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="text-xl font-bold text-ink">{Math.round(pct)}%</span>
@@ -155,7 +172,7 @@ export function ProgressRing({ value, size = 96, label }: { value: number; size?
   );
 }
 
-export function Bar({ value, color = "bg-gradient-to-r from-violet to-cobalt" }: { value: number; color?: string }) {
+export function Bar({ value, color = "bg-accent" }: { value: number; color?: string }) {
   return (
     <div className="h-2 w-full overflow-hidden rounded-full bg-ink/[0.08]">
       <div className={`h-full rounded-full ${color}`} style={{ width: `${Math.max(0, Math.min(100, value))}%`, transition: "width 500ms ease" }} />
@@ -165,10 +182,10 @@ export function Bar({ value, color = "bg-gradient-to-r from-violet to-cobalt" }:
 
 export function Notice({ tone = "info", children }: { tone?: "info" | "warn" | "error" | "ok"; children: ReactNode }) {
   const styles = {
-    info: "bg-sky/10 text-ink ring-sky/25",
-    warn: "bg-flame/10 text-ink ring-flame/30",
-    error: "bg-red-50 text-red-900 ring-red-200",
-    ok: "bg-mint/10 text-ink ring-mint/30",
+    info: "bg-accent-soft text-ink ring-accent/30",
+    warn: "bg-coral-soft text-ink ring-coral/30",
+    error: "bg-red-500/10 text-ink ring-red-500/30",
+    ok: "bg-accent-soft text-ink ring-accent/30",
   }[tone];
   return <div className={`rounded-xl px-4 py-3 text-sm ring-1 ${styles}`}>{children}</div>;
 }
@@ -183,7 +200,7 @@ export function Loading() {
     <div className="flex flex-col gap-5" aria-busy="true">
       <p role="status" className={slow ? "text-center text-ink-2" : "sr-only"}>{slow ? "This is taking longer than it should." : "Loading…"}</p>
       {slow && (
-        <button onClick={() => window.location.reload()} className="mx-auto rounded-lg px-3 py-1.5 text-sm text-ink ring-1 ring-line hover:ring-violet">
+        <button onClick={() => window.location.reload()} className="mx-auto rounded-lg px-3 py-1.5 text-sm text-ink ring-1 ring-line hover:ring-accent-strong">
           Try again
         </button>
       )}

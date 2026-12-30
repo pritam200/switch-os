@@ -15,21 +15,21 @@ export function Art({ name, className = "h-40 w-40", decorative = false, preload
 }) {
   const { src, alt } = ART[name];
   return (
-    <span className={`relative block ${name === "study" ? "overflow-hidden rounded-[1.75rem] shadow-md ring-1 ring-ink/10" : ""} ${className}`}>
+    <span className={`relative block ${name === "study" ? "overflow-hidden rounded-[1.75rem] ring-1 ring-line" : ""} ${className}`}>
       <Image src={src} alt={decorative ? "" : alt} fill sizes={sizes} preload={preload} className="object-contain" />
     </span>
   );
 }
 
 export function LogoMark({ size = 34 }: { size?: number }) {
-  return <Image src="/art/mark.webp" alt="" width={size} height={size} className="shrink-0 rounded-[24%] shadow-md shadow-violet/20" />;
+  return <Image src="/art/mark.webp" alt="" width={size} height={size} className="shrink-0 rounded-[24%] ring-1 ring-line" />;
 }
 
 export function Wordmark({ size = 34 }: { size?: number }) {
   return (
     <span className="flex items-center gap-2 text-lg font-extrabold tracking-tight text-ink">
       <LogoMark size={size} />
-      <span>Switch<span className="bg-gradient-to-r from-violet to-cobalt bg-clip-text text-transparent">OS</span></span>
+      <span>Switch<span className="text-accent-strong">OS</span></span>
     </span>
   );
 }

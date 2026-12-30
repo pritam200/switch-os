@@ -8,7 +8,7 @@ import type { SubscriptionState } from "@/lib/types";
 import { useSession } from "@/lib/use-session";
 import { Wordmark } from "./brand";
 import { Icon } from "./icons";
-import { TONE_HEX, type Tone } from "./ui";
+import { ThemeSwitch, type Tone } from "./ui";
 
 type NavItem = { href: string; label: string; icon: string; tone: Tone; match?: string[] };
 
@@ -56,16 +56,14 @@ function isActive(item: NavItem, path: string) {
 
 function NavLink({ item, path, onNavigate }: { item: NavItem; path: string; onNavigate?: () => void }) {
   const active = isActive(item, path);
-  const [a, b] = TONE_HEX[item.tone];
   return (
     <Link href={item.href} onClick={onNavigate} aria-current={active ? "page" : undefined}
-      className={`group flex items-center gap-3 rounded-xl px-2.5 py-2 text-sm transition ${active ? "bg-violet/[0.08] font-semibold text-ink ring-1 ring-violet/15" : "font-medium text-ink-2 hover:bg-surface-2 hover:text-ink"}`}>
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition"
-        style={active ? { backgroundImage: `linear-gradient(135deg, ${a}, ${b})`, color: "#ffffff" } : { background: `${a}16`, color: a }}>
+      className={`group flex items-center gap-3 rounded-xl px-2.5 py-2 text-sm transition ${active ? "bg-accent-soft font-semibold text-ink ring-1 ring-line" : "font-medium text-ink-2 hover:bg-surface-2 hover:text-ink"}`}>
+      <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition ${active ? "bg-accent text-accent-ink" : "bg-surface-2 text-ink-2 group-hover:text-ink"}`}>
         <Icon name={item.icon} className="h-[18px] w-[18px]" />
       </span>
       {item.label}
-      {active && <span className="ml-auto h-1.5 w-1.5 rounded-full" style={{ background: a }} />}
+      {active && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-accent-strong" />}
     </Link>
   );
 }
@@ -128,15 +126,16 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="mt-auto flex flex-col gap-3">
         {billing?.hasAccess && trialDaysLeft !== null && (
           <Link href="/billing" onClick={onNavigate}
-            className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-violet to-cobalt p-4 text-white shadow-md shadow-violet/20 transition hover:brightness-105">
-            <p className="text-xs font-semibold uppercase tracking-wide text-white/80">Free trial</p>
-            <p className="mt-1 text-lg font-bold">{trialDaysLeft === 0 ? "Ends today" : `${trialDaysLeft} day${trialDaysLeft === 1 ? "" : "s"} left`}</p>
-            <p className="mt-1 text-xs text-white/85">Lock the ₹199/month founding price →</p>
+            className="relative overflow-hidden rounded-2xl bg-accent p-4 text-accent-ink transition hover:brightness-105">
+            <p className="text-xs font-bold uppercase tracking-wide opacity-70">Free trial</p>
+            <p className="mt-1 text-lg font-extrabold">{trialDaysLeft === 0 ? "Ends today" : `${trialDaysLeft} day${trialDaysLeft === 1 ? "" : "s"} left`}</p>
+            <p className="mt-1 text-xs font-medium opacity-80">Lock the ₹199/month founding price →</p>
           </Link>
         )}
+        <ThemeSwitch className="self-start" />
         {user && (
           <div className="flex items-center gap-3 rounded-2xl bg-surface-2 p-3 ring-1 ring-line">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet to-cobalt font-bold text-white">{initial}</span>
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent font-bold text-accent-ink">{initial}</span>
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold text-ink">{user.name || "You"}</p>
               <p className="truncate text-xs text-ink-3">{user.email}</p>
@@ -151,7 +150,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div data-accent={current?.tone ?? "violet"} className="flex min-h-full flex-1">
+    <div className="flex min-h-full flex-1">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-3 focus:py-2 focus:text-ink focus:shadow-lg focus:ring-1 focus:ring-line">Skip to content</a>
 
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col gap-6 overflow-y-auto border-r border-line bg-surface/95 px-4 py-5 backdrop-blur-xl lg:flex">
@@ -173,7 +172,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         {menuOpen && (
           <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-            <button className="absolute inset-0 bg-ink/40 backdrop-blur-sm" aria-label="Close menu" onClick={() => setMenuOpen(false)} />
+            <button className="absolute inset-0 bg-black/50 backdrop-blur-sm" aria-label="Close menu" onClick={() => setMenuOpen(false)} />
             <div className="absolute inset-y-0 left-0 flex w-[82%] max-w-xs flex-col gap-6 overflow-y-auto bg-surface px-4 py-5 shadow-2xl ring-1 ring-line">
               <div className="flex items-center justify-between px-1">
                 <Logo />
@@ -187,9 +186,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         )}
 
         {billing && !billing.hasAccess && (
-          <div className="border-b border-flame/20 bg-flame/10 px-4 py-2.5 text-center text-sm text-ink">
+          <div className="border-b border-line bg-coral-soft px-4 py-2.5 text-center text-sm text-ink">
             Your {billing.status === "trialing" ? "free trial has ended" : "subscription isn't active"}. Your plan and progress are saved.{" "}
-            <Link href="/billing" className="font-semibold text-flame underline">Subscribe for ₹199/month</Link>
+            <Link href="/billing" className="font-semibold text-coral-strong underline">Subscribe for ₹199/month</Link>
           </div>
         )}
 
@@ -199,13 +198,10 @@ export function AppShell({ children }: { children: ReactNode }) {
           {TABS.map((href) => {
             const item = all.find((i) => i.href === href)!;
             const active = isActive(item, path);
-            const [a] = TONE_HEX[item.tone];
             return (
               <Link key={href} href={href} aria-current={active ? "page" : undefined}
-                className="flex flex-col items-center gap-0.5 rounded-xl py-1 text-[11px] font-medium transition"
-                style={{ color: active ? a : "#64748b" }}>
-                <span className={`flex h-8 w-12 items-center justify-center rounded-full transition ${active ? "" : "bg-transparent"}`}
-                  style={active ? { background: `${a}1a` } : undefined}>
+                className={`flex flex-col items-center gap-0.5 rounded-xl py-1 text-[11px] font-medium transition ${active ? "text-accent-strong" : "text-ink-3"}`}>
+                <span className={`flex h-8 w-12 items-center justify-center rounded-full transition ${active ? "bg-accent-soft" : "bg-transparent"}`}>
                   <Icon name={item.icon} className="h-5 w-5" />
                 </span>
                 {item.label === "Skill report" ? "Report" : item.label}

@@ -1,158 +1,132 @@
 @import "tailwindcss";
 
+/* SwitchOS: one accent (volt), one signal color (coral), three themes.
+   Dark default; light/neutral restored before paint (app/layout.tsx).
+   Legacy color names collapse onto accent/coral for older pages. */
 @theme inline {
-  --color-canvas: #f7f8fc;
-  --color-surface: #ffffff;
-  --color-surface-2: #f1f5f9;
-  --color-ink: #0f172a;
-  --color-ink-2: #475569;
-  --color-ink-3: #64748b;
-  --color-line: #e2e8f0;
-
-  --color-violet: #4f46e5;
-  --color-cobalt: #2563eb;
-  --color-night: #0f172a;
-  --color-night-2: #1e293b;
-  --color-night-3: #334155;
-  --color-flame: #ea580c;
-  --color-gold: #d97706;
-  --color-mint: #059669;
-  --color-pink: #e11d48;
-  --color-sky: #0284c7;
-  --color-lime: #10b981;
-
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-coral: var(--coral);
+  --color-coral-strong: var(--coral-strong);
+  --color-coral-soft: var(--coral-soft);
+  --color-violet: var(--accent-strong);
+  --color-cobalt: var(--accent-strong);
+  --color-sky: var(--accent-strong);
+  --color-mint: var(--accent-strong);
+  --color-lime: var(--accent);
+  --color-flame: var(--coral-strong);
+  --color-gold: var(--coral-strong);
+  --color-pink: var(--coral-strong);
+  --color-night: #0e1113;
+  --color-night-2: #161a1d;
+  --color-night-3: #232b27;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-:root {
-  --accent: #4f46e5;
-  --accent-2: #2563eb;
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0e1113; --surface: #161a1d; --surface-2: #1e2428;
+  --ink: #f2f4f1; --ink-2: #a8b0aa; --ink-3: #7d877f; --line: #262d2a;
+  --accent: #c6f24e; --accent-ink: #1a2405; --accent-strong: #c6f24e;
+  --accent-soft: rgba(198,242,78,.12); --on-accent-strong: #1a2405;
+  --coral: #ff7a59; --coral-strong: #ff7a59;
+  --coral-soft: rgba(255,122,89,.12); --on-coral-strong: #2a120b;
+  --shadow: 0 1px 2px rgb(0 0 0/.35);
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #f4f6f1; --surface: #fcfdf9; --surface-2: #eef2e8;
+  --ink: #171b15; --ink-2: #4e584c; --ink-3: #7a8577; --line: #dde5d6;
+  --accent: #b7e33f; --accent-ink: #1e2b05; --accent-strong: #4f7a08;
+  --accent-soft: rgba(140,190,40,.14); --on-accent-strong: #fff;
+  --coral: #e4572e; --coral-strong: #c7431f;
+  --coral-soft: rgba(228,87,46,.1); --on-coral-strong: #fff;
+  --shadow: 0 1px 2px rgb(23 27 21/.05), 0 12px 32px -20px rgb(23 27 21/.18);
+}
+[data-theme="neutral"] {
+  color-scheme: light;
+  --canvas: #e8e6e1; --surface: #f4f2ed; --surface-2: #ece9e2;
+  --ink: #23211e; --ink-2: #5f5a52; --ink-3: #8a8478; --line: #d8d3c8;
+  --accent: #667f3a; --accent-ink: #fff; --accent-strong: #556e2e;
+  --accent-soft: rgba(102,127,58,.12); --on-accent-strong: #fff;
+  --coral: #c96f4a; --coral-strong: #a85636;
+  --coral-soft: rgba(201,111,74,.12); --on-coral-strong: #fff;
+  --shadow: 0 1px 2px rgb(35 33 30/.05), 0 12px 32px -20px rgb(35 33 30/.16);
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
+html { scroll-behavior: smooth; }
 body {
-  background-color: var(--color-canvas);
+  background-color: var(--canvas);
   background-image:
-    radial-gradient(64rem 34rem at 105% -12%, rgba(79, 70, 229, 0.08), transparent 60%),
-    radial-gradient(52rem 30rem at -10% -5%, rgba(2, 132, 199, 0.08), transparent 60%),
-    radial-gradient(44rem 28rem at 50% 115%, rgba(234, 88, 12, 0.05), transparent 60%);
+    radial-gradient(56rem 30rem at 105% -12%, var(--accent-soft), transparent 60%),
+    repeating-radial-gradient(circle at 112% -6%, transparent 0 46px, color-mix(in srgb, var(--line) 55%, transparent) 46px 47px);
   background-attachment: fixed;
-  color: var(--color-ink);
+  color: var(--ink);
+  transition: background-color .25s ease, color .25s ease;
 }
+::selection { background: var(--accent); color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+input::placeholder, textarea::placeholder { color: var(--ink-3); }
 
-[data-accent="violet"] { --accent: #4f46e5; --accent-2: #2563eb; }
-[data-accent="pink"] { --accent: #e11d48; --accent-2: #f97316; }
-[data-accent="sky"] { --accent: #0284c7; --accent-2: #0d9488; }
-[data-accent="mint"] { --accent: #059669; --accent-2: #10b981; }
-[data-accent="gold"] { --accent: #d97706; --accent-2: #f59e0b; }
-[data-accent="flame"] { --accent: #ea580c; --accent-2: #f97316; }
-
-.app-main h1 {
-  color: var(--color-ink);
-  letter-spacing: -0.025em;
-}
-
-.text-gradient {
-  background-image: linear-gradient(90deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.bg-accent-gradient {
-  background-image: linear-gradient(135deg, var(--accent), var(--accent-2));
-}
-
-.card-glow {
-  position: relative;
-  box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 8px 24px -14px rgba(15, 23, 42, 0.09);
-}
-
+.app-main h1 { color: var(--ink); letter-spacing: -.025em; }
+.text-gradient { color: var(--accent-strong); }
+.bg-accent-gradient { background-color: var(--accent); color: var(--accent-ink); }
+.card-glow { position: relative; box-shadow: var(--shadow); }
 .card-accent::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  border-radius: 1rem 1rem 0 0;
-  background-image: linear-gradient(90deg, var(--card-a, var(--accent)), var(--card-b, var(--accent-2)));
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 2px;
+  background: var(--card-a, var(--accent));
 }
-
-@keyframes rise {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
-}
-
-.app-main > * {
-  animation: rise 280ms ease-out both;
-}
-
-/* Soft tinted banner at the top of each page; follows the page accent. */
 .hero-panel {
-  background-color: var(--color-surface);
+  background-color: var(--surface);
   background-image:
-    radial-gradient(28rem 16rem at 96% 0%, color-mix(in srgb, var(--accent-2) 15%, transparent), transparent 72%),
-    linear-gradient(125deg, color-mix(in srgb, var(--accent) 9%, #ffffff) 0%, #ffffff 58%, color-mix(in srgb, var(--accent-2) 6%, #ffffff) 100%);
-  box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 12px 30px -16px rgba(15, 23, 42, 0.1);
+    radial-gradient(28rem 16rem at 96% 0%, var(--accent-soft), transparent 72%),
+    repeating-radial-gradient(circle at 104% -10%, transparent 0 34px, color-mix(in srgb, var(--line) 60%, transparent) 34px 35px);
+  box-shadow: var(--shadow);
 }
 
-@keyframes shimmer {
-  to { background-position: -200% 0; }
+/* Older pages: gradient buttons become solid volt, readable in all themes. */
+.from-violet.to-cobalt, .from-violet.to-sky, .from-mint.to-lime {
+  background-image: none; background-color: var(--accent); color: var(--accent-ink);
 }
+.bg-violet.text-white, .bg-mint.text-white, .bg-sky.text-white { color: var(--on-accent-strong); }
+.bg-flame.text-white, .bg-gold.text-white, .bg-pink.text-white { color: var(--on-coral-strong); }
+.bg-ink.text-white { color: var(--canvas); }
 
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.app-main > * { animation: rise 280ms ease-out both; }
+@keyframes shimmer { to { background-position: -200% 0; } }
 .skeleton {
-  background-image: linear-gradient(90deg, rgba(15, 23, 42, 0.05) 25%, rgba(15, 23, 42, 0.1) 50%, rgba(15, 23, 42, 0.05) 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.6s linear infinite;
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--ink) 5%, transparent) 25%, color-mix(in srgb, var(--ink) 10%, transparent) 50%, color-mix(in srgb, var(--ink) 5%, transparent) 75%);
+  background-size: 200% 100%; animation: shimmer 1.6s linear infinite;
 }
-
 @keyframes pop {
-  0% { opacity: 0; transform: scale(0.7) translateY(12px); }
+  0% { opacity: 0; transform: scale(.7) translateY(12px); }
   60% { opacity: 1; transform: scale(1.06); }
   100% { transform: none; }
 }
-
-.pop {
-  animation: pop 420ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
-}
-
-@keyframes float {
-  50% { transform: translateY(-10px); }
-}
-
-.float {
-  animation: float 6s ease-in-out infinite;
-}
-
+.pop { animation: pop 420ms cubic-bezier(.2,.9,.3,1.2) both; }
+.float { animation: none; }
 @keyframes confetti {
-  from { transform: translate(0, -20px) rotate(0); opacity: 1; }
-  to { transform: translate(var(--drift), 560px) rotate(var(--spin)); opacity: 0; }
+  from { transform: translate(0,-20px) rotate(0); opacity: 1; }
+  to { transform: translate(var(--drift),560px) rotate(var(--spin)); opacity: 0; }
 }
-
 .confetti {
-  position: absolute;
-  top: 0;
-  width: 8px;
-  height: 13px;
-  border-radius: 2px;
+  position: absolute; top: 0; width: 8px; height: 13px; border-radius: 2px;
   animation: confetti 2.4s ease-in both;
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .skeleton, .pop, .float { animation: none; }
+  .skeleton, .pop { animation: none; }
   .confetti { display: none; }
   .app-main > * { animation: none; }
   html { scroll-behavior: auto; }
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
 }

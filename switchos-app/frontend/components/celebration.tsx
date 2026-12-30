@@ -4,7 +4,7 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { Art } from "./brand";
 import { Icon } from "./icons";
 
-const COLORS = ["#4f46e5", "#0284c7", "#f59e0b", "#10b981", "#ea580c", "#e11d48"];
+const COLORS = ["#c6f24e", "#ff7a59", "#84cc16", "#e4572e", "#f2f4f1"];
 
 export function Confetti({ pieces = 44 }: { pieces?: number }) {
   return (
@@ -31,20 +31,20 @@ export function Celebration({ title, text, xp, onClose }: { title: string; text:
   }, []);
   return (
     <dialog ref={ref} onClose={onClose} aria-labelledby="celebration-title"
-      className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-sm overflow-hidden rounded-[2rem] bg-surface p-0 text-ink shadow-2xl ring-1 ring-line backdrop:bg-ink/45 backdrop:backdrop-blur-sm">
-      <div className="absolute inset-0 bg-gradient-to-b from-violet/12 via-sky/5 to-transparent" />
+      className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-sm overflow-hidden rounded-[2rem] bg-surface p-0 text-ink shadow-2xl ring-1 ring-line backdrop:bg-black/60 backdrop:backdrop-blur-sm">
+      <div className="absolute inset-x-0 top-0 h-1.5 bg-accent" />
       <Confetti />
       <div className="relative flex flex-col items-center gap-3 p-7 text-center">
         <Art name="celebrate" className="pop h-52 w-52" decorative />
         <h2 id="celebration-title" className="text-3xl font-extrabold text-ink">{title}</h2>
         <div className="text-ink-2">{text}</div>
         {(xp ?? 0) > 0 && (
-          <p className="flex items-center gap-1.5 rounded-full bg-gold/10 px-4 py-1.5 font-bold text-gold ring-1 ring-gold/25">
+          <p className="flex items-center gap-1.5 rounded-full bg-accent-soft px-4 py-1.5 font-bold text-accent-strong ring-1 ring-accent/30">
             <Icon name="star" className="h-4 w-4" /> +{xp} XP
           </p>
         )}
         <button autoFocus onClick={() => ref.current?.close()}
-          className="mt-2 w-full rounded-xl bg-gradient-to-r from-violet to-cobalt px-5 py-3 font-semibold text-white shadow-md shadow-violet/25 transition hover:brightness-110">
+          className="mt-2 w-full rounded-xl bg-accent px-5 py-3 font-semibold text-accent-ink transition hover:brightness-105">
           Keep going
         </button>
       </div>
@@ -57,7 +57,7 @@ export function RewardToast({ children }: { children: ReactNode }) {
   return (
     <div role="status" className="pointer-events-none fixed inset-x-4 bottom-24 z-40 flex justify-center lg:bottom-8">
       {children && (
-        <p className="pop flex items-center gap-2 rounded-2xl bg-gradient-to-r from-mint to-lime px-5 py-3 font-bold text-white shadow-xl shadow-mint/30">
+        <p className="pop flex items-center gap-2 rounded-2xl bg-accent px-5 py-3 font-bold text-accent-ink shadow-xl">
           <Icon name="star" className="h-5 w-5 shrink-0" /> {children}
         </p>
       )}
